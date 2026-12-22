@@ -1,0 +1,515 @@
+# One Video To Learn Trie Data Structure
+# https://www.youtube.com/watch?v=YNPjanKJio4
+
+Hello kids, welcome to another DSA video. Today we'll be looking at 'Tri'. And let me tell you one more thing: if someone asks you about 'Tri' in an interview, you can assume they're trying to get you into trouble. 'Tri' is a topic that's taught at the very end (as is happening on my channel), or it's not taught at all, and students don't even study it. Right? So, no one knows more than 10%of people. This isn't because it's a very difficult topic. No, it's an easy topic, but no one studies it. If someone is asking you about Tri, Segmentary, Fenwick Tree, etc., then assume it's a tough interview; they're trying to get you into trouble. Right? They're expecting you to say you don't know Tri, and Tri is something that, if you don't know, no power in the world can make you solve that question. This is what it means. You either understand TRAI or you don't. You can't think about TRAI on your own. Okay? So, watch this video about TRAI. After watching this video, you'll fully understand TRAI and remember it for the rest of your life. When did we study TRAI? We studied it in 2021 or 2022. It's been four or five years. I still remember it completely. Okay? So, don't worry, I'll explain it very simply. Listen carefully. So TRAI doesn't have a full form. TRAI is a data structure, and TRAI comes from retrieval. Okay? Retrieval is a word, isn't it? So TRAI comes from here. This TRAI is the same TRAI. So TRAI is derived from retrieval. So, it's somehow related. Retrieval means to find something and find it. So TRAI is derived from this word. If we give you a practical example of a trie, the autocomplete on your phone means that as soon as you type " Pratyush"(pratyush) on your phone, it shows you "Pratyush." This is called autocomplete. Trie is used for suggestions. Go to your contacts and type "Su"(su), and you see Suraj and Surendra. How does it appear? It appears with the help of a trie, so that's its main function. Okay? So, look, a trie is a data structure. A trie is a data structure, and it's a somewhat complex data structure. It's not that simple. It's a somewhat complex data structure. You might have studied arrays and linked lists, so this is a mixture of those and a bit of a complex type. So, what does a trie do? A trie's job is to store things. What to store? To store things, mainly words. What? To store words, mainly words. The main use of a trie is when you want to store a word. So, there's a hash map for storing words. You can store them in a hash map. Yes, you can. But a very important aspect of a trie is how a word is stored in it. Suppose your trie is empty at first. We're just explaining what happens, setting the stage. You need to store an apple. What do you need to store? You need to store an apple. Okay? So, you would go directly to a hash map and insert an apple. A hash map, which is an unordered set, would make an apple one, and it would be stored. How would an apple be stored in a trie? The trie will create levels within itself. What would it create? It would create levels. So, its first level would be its root level. What would it be? Its root level. This is its level zero. This is level one. A would be stored here. A would be stored here. So, what would happen after that? Then you would go to the next level. P would be stored at the next level. On the next level, there'll be another P store. On the next level, there'll be another L store, and on the very last level, there'll be the E store. This is how the Apple store works. Now, suppose you want to get an App Store. After Apple, you go to the App Store. It starts the same way. Now, since you can see what an app is? A P E. So, at level zero, A is already stored. Nothing will happen. You can move down from A. P is already stored here. That's great. Now, if you want to get an E store, this will create another level, and there will be the E store. Now, both things are stored in this tree: Apple and App. If you want to read Apple, if you want to search for Apple, you always start at the root. At the root, you'll look for the first letter, "A"? You'll find "Yes, A" is written there. That's great. Move down from A. The next letter after that is " P." So, you'll ask, "Is P" written on this level, on this level one? "You said it's written exactly," P. "Now what do you do? Now if you want to find" A, " you'll scroll down. You'll find" E " here. A trie looks like it's stored letter by letter, level by level. Nothing is stored all at once. Each letter is stored at a level. This is an introduction, a diagram. We know you might not understand what kind of data structure this is right now. But that's what a trie is called. Okay. Let's move on. Now let's explain its implementation and its details. So, for a small example, let's say we want to create a trie in which we want to insert a word, and it's not very long. Our word only has two possible letters: either" A "or" B. "What? Our word only has two possible letters. Although there are 26 letters in English, for this example, let's assume you just want to enter a word made up of a and b and do the rest. If you want, you can do a b. a b a b a a a b, meaning a word made up of a and b, okay? So, when a trie is created, what are the levels we're talking about? What happens at each level? First, you create a large box. It has an address. For example, when we were studying linked lists, remember creating a node? Remember? We created a strict node. What do we create? A strict node. What was a strict node? It was a large box with two parts. This box was for storing your data, meaning your number, and this box was for storing the address of the next box, which we called the next pointer. So, 200 was stored here, and this large box had an address of 100. If you had to add one more, what would you create? You would create another large box. Its address was 200. This one would point to this, and it would come here, and if you didn't want to go any further, you would write null here. This is what a linked list is, and what was at the head? What was at the head, or the root? 100 was stored so you could point to this box. This was what a linked list was. We hope everyone knows linked lists. If you don't, then look what I'm doing right now. Okay? A trie is the same thing. Just like the box in a linked list, this is a box. Its name is a trie. What's its name? A trie is a trie. Now, what's inside it? The box in the linked list had a data, and a next. What's in it? It has two parts. What's in it? It has two parts. Okay. Now, since our word is made up of a and b, there will be a value of what is the length of a and b? You have to store two letters, right? It's an array of two. What will it be? It's an array of two. This array of two will be an array of size two. What's its name? This entire array is called next. This entire array is called next, and it has two boxes. Okay. One box, the zero box, is for a, and the one box is for b. What does it do? I'll explain. Just understand that this is its structure. Now, what is this second part? It's called is end, and it's a Boolean variable. A Boolean is end means it ends here. Initially, this array, this next array, will have null in both boxes. What will it be? Null, and here too, null, and is end will be false at the beginning. Okay? This is its structure. What does it mean? What does next mean, and what does is end mean? No problem, you'll understand everything. But initially, the trie looks like this. For example, the box for a linked list looked like this, and the box for a trie looked like this. When we wrote a linked list, what did we do? We wrote" struct "and" node "and created two parts. One part was called" int data "and the other part was called" node pointer next. "What did this mean? What would this" next "point to? It would contain the address of another node. This was typical of a linked list. What would we write in the trie? We would write our" struct try. "Okay. What else would we write? Now, first of all, it has a Boolean part called" isAnd "which is false initially, so this becomes one. Now, inside it, there's an array of pointers, so it looks something like this. Try, or just call it" node, " whatever you want. So, write a note here. This is" node "here, and now this will be" node star. "The name of this array is" next, "and what is the size of this array? Two. Why is it two? Because we only want to represent a and b. If you want to do everything, replace the two with 26; it doesn't matter, and close it. So what is this? This was the structure of a linked list, and this is the structure of a trie. They're the same, the difference is what's inside it. This one had data inside it, and it had an isEnd variable inside it. It's the same. Now, this one had a next inside it, which contained an address. This one doesn't have a next inside it. It's an array that will contain two addresses: one for a, one for b. So, your trie is ready. It looks something like this initially. Now, suppose someone wants to do something. Now, we need to insert a. What do we insert? Which word? a b. We need to insert a word called a b into this trie, so how do we do that? We'll do this: first, any insertion will always start from the top, from level zero. So, first, we'll say we'll start at the root, or what you call the head in a linked list. The beginning of a linked list is called the head. So, here, the starting point of the trie is called the root. Now, in the root, 100, this 100 is the address of the root. Okay. After that, you extract each letter one by one. What is The first letter of A B becomes A. The first letter is A. Okay, now we see what is the next array of this 100 root. Now, what index does A stand for? It stands for zero. The first box of next is for A, the second box is for B. If there were more, the third would be for C. So, you create an array the size of the letters you need in your word. If you were to create an array of all English, you would create an array of size 26. Okay, now we'll check if the next to the root is zero, because A is represented by zero. If it's null, if it's null, is it null here? Is the zero next to the root null? Yes, it is null. This means this level doesn't yet know that A is already there. Okay, if that's the case, what will we do? We'll create a new one. We'll create a new trie structure. Node star TMP is equal to new node. What? New node. We've created this new node. Okay. Now what? Another level has been created. Another level has been created that looks like this. Its address will be 200. This will also contain the same two types of elements. This will also contain an array called next, 0 1, and this will be null at the beginning, and this will also be null at the beginning, and This will also have an if end, which will be false at the beginning. It's ready. What's its name? TMP. You've created this. What will you do next? If this was null, then root next to zero, fill in the address of the TMP. What do you do with the TMP? Fill in the address. So, what is the address of the TMP? 200. Pick it up and fill it in. Delete the null and fill in 200. Okay. Now that's all done. Now this 200 points to this. Now this 200 points to this, so it's getting created. Okay. Are you finished with the word? Have you completely inserted A B? No. You've only done one. So your word isn't finished yet, right? No, my word isn't finished. No problem. Go ahead. Go down to the next level. What do you do now? Root is equal to TMP. Root is equal to TMP. So, what address is stored in root now? 200. The work at level zero is done. That was just for the first letter of the one letter content. Its work is done. We've come down to the second letter. Now what's your route? 200. Your route has now reached this box. Repeat the same process. Find the next letter from the word. What's the next letter? c = b. The next letter you need to do is b. Do the same thing. Now, for this route that has reached 200, what index of next is for b? 1 or 0, not 0, for a. 0 is always for a. 1 is for b. 2 is for c. 3 is for d. Okay, is 1 null? This will be checked. Do you see that the first index of next of 200 is null? Yes, it is null. What will we do? We'll do the same thing. Create another TMP. Another TMP, because this is a loop. The TMP is inside the loop. Just use TMP = newNode as many times as you want. As soon as you do this, what happens? Another node is created. Another node is created. What's its name? Its address is 300. Well, it contains the same things. It also has an array and an if end. This if end is initially false, and what is filled in both of these arrays first? It's filled with null. Anything created will be created like this. Okay, it's created. OK. Now what do we do? The next step is to change the next root's next 1 to the TMP. That means, where it was at the place of b, fill in the TMP address here. So where did it start pointing? It started pointing here. Where did it start pointing? It started pointing here. Now, move the root forward. Now, set the root to 300, and it's finished. Now, your word is finished. Both a and b are done. When you get to the end, you see that my word is finished. We ran the loop on my word," A, "and processed all the letters. What do you do next? Where did your root appear at the end? It was at 300. So, set this end of 300 to true. Meaning, what will you write here after erasing 300? Write" true. "Look, after inserting A and B, your try looks something like this. Where did we start? We started here. Because of inserting A and B, the address at the first level where A is, is 200. If you go down to 200, the address of B at 200 is 300. If you go down to 300, both A and B are null, but this thing at 300 is true. This is how something is inserted. Let me show you another example. It's not over yet. Pay attention. Pay patient attention. Now A B has been inserted. A B has been inserted. Your try looks like this. No problem. We'll insert one more thing now. We want to insert another word called A A B. After A B, A A B. Repeat the same process. First, where will we set the root? At the root. Where will we set the root? We'll set the root to 100. Okay. Find the first letter. What is the first letter? A. Okay. See what index does A map to next to the root? The zero index. Is it null? Meaning, is the next zero to the root null? No. It's not null. Why isn't it null? Because A B has already been inserted. That's the trick of the try. A B was already inserted. Now it's not null. Now it's 200 here. It's not null. No problem. If it's not null, jump directly there. What should you do directly? Root is equal to the zero next to root. Deliver the root to whatever address that is. What were you doing last time when it was null? Now that it's null, you were creating another box. Writing to it and then going to that box. Now something is already written there. 200 is written, don't erase it again and again. Jump to 200 and come to the next letter. A is done. A is finished. Okay. When you reach the next letter, your root is now 200. What's the next letter? It's A. Do the same thing. Is the A next to 200 null? Does the A next to A mean the zero next to 200 is null? Is the zero index next to 200 null? Yes, it's null. If it's null, what should you do? Same thing you've been doing so far. TMP is equal to a new node. Another node has been created. Another node is ready. Create another node next to it. What's happened to this one? Where did we create it? We create it right here. After deleting this one, another node is ready. Another node is ready here. Its address is 400. In this, too, the next array is initially both null and it also has an is end, which is false. Now what will we do? Where was your route? It was at 200. You see, this 200 was null. You've created a new route. Now what will we do? Put its new address in it. Put it in it. Write it in TMP. Now, what has happened to its a here? It's now 400. What has happened here? 400. And update the route you wrote. Root is equal to root dot next zero. Update that. Okay, this a is also finished. What happened when you came down? And yes, what is this pointing to now? This is what it's pointing to. It's pointing to this. Very good. Now, come down and come down. What is your root now? Your root is 400. Your last letter is left. What is your last letter? B. Check. Is the index of the one next to 400, B, null? Yes, it is absolutely null. Do the same thing. Create a new TMP. It is equal to the new node. When you create a new TMP, it will be created below. Its address will be 500. It will have both the same things. This one will be null. This one will be null. This one will be false. Very good. Update the one next to the root. So, what do you do here? Write 500 here. It will point to this. And make the root in the TMP. So, what do you do after changing the root? Make it 500. Now your word is finished. Your loop is finished. What do you do at the end? What should we do with the" is end "of the root it's in? Make it true. Why are we making this" is end "appear repeatedly? You'll understand when we search. Make the" true "of" is end "true. We mark it green. We mark it true. Look, after inserting two words, your try looks something like this. Remember which two words were inserted. A B was inserted. A A B was inserted. Now, how was it inserted? Look, how was A B inserted? Go to the first rule. Go up the first level for the first letter. Is A B, meaning the first letter A? Is it non-null? It's absolutely non-null. Now, go to where it's pointing. The next letter is B. Is its B non-null? It's absolutely non-null. Go to where it's pointing. Now, since A B has ended, its" is end " is true." True "means you know that the word you've been following so far still exists. That word is inserted. We need to search for" A AB. "Okay, let's start from the top. First, come to the root at 100. Look at the first letter," A. "Is its zero not null? Yes, it's not null. It points to 200. We've reached 200 on its own. Again," A. "Is its zero not null? No, it's not null. It's at 400. We've reached 400 on its own. Is" B "non-null? Yes, it's definitely non-null. It's jumped to 500. Now, when you've exhausted all your letters, do you see" True "here? Yes, we see" True. "This means both" A B "and" A AB "are present. Now, what does" True "mean? Why did we make it" True "? Even if we hadn't, we would have found it. We'll show you. Now, if someone asks you, was the word" a a a "ever inserted in this try? Was the double" a "ever inserted in this try? The answer is no. Why?" A B "was inserted." A A B "was inserted. Only" double A "was never inserted. How can we find this out? We can find it out the same way. Let's search. We're searching for the first letter," A A. "Find the first letter," A. "Start at the root. Is the" A "in the root non-null? Absolutely. If it's null anywhere, then we're done. We'll show you in the next example. But when we're looking for" A, "is the" A "in the root non-null? Yes, the" A "is non-null. Let's come to 200. Come to 200. Is the" A "in this 200 non-null? Yes, that's also non-null. Now you've come to 400. Understand this very carefully. Where is your root? It's at 400. Now the word you were searching for is over. You were searching for A A. One A was found here. One A was found here. You're here. Now, was A A ever inserted? How do we know that? If this 400 is false, that means A A was never inserted. A B must have been. A C must have been. Only double A was not inserted. Because if double A had been inserted, it would have been true. Obviously, it would have been. That's what we're doing. When we inserted A B, we inserted A here. B here. And after inserting it, we came here and made it true. When we inserted double A B, the first A was here. The second A was here. One B of this was here. And after that, we went and made it true. So, both of them are there. But when we searched for double A, the first A was found here. The second A was found here. Then, when we came back here," This is not true. " This means that only double A wasn't inserted. Something must have been done to the rest. Double A isn't present in your try. That's its significance. Which one? Is and which one. Generally, when we insert anything into a try, if you want to insert A A A, your try will look something like this. At your root at level zero, A will be non-null. You'll come to level two. Now, here, at level one, A will also be non-null. You'll come to level ah, which one? Two. This one will also be non-null, and you'll come to level three. Nothing will happen here. Both A and B will be null, but it will be true. When you insert a triple A, the first A goes here, the second A goes here, the third A goes here, and the fourth, the fourth level, the fourth box, has an" Is "and" True "value. So, don't ever forget that if it's a triple A, the third box will have" No, No, No. "The third means the fourth box will have" Is "and" True "values, because we search as we insert. This shows that the double A was never inserted in this try. So, this search works like this. Now, suppose someone tells you to do one thing: try searching for" B. "Was" B " ever searched for in this try? Let's see. We always start from the root. We're at the root. What index does" B "of the root, this box, and the next one point to? One. Is it non-null? No, it's null. If it's null, then the matter is over." B " must not have been inserted. There's no word starting with" B "or" B "in this try. Suppose someone asks," Is Baba? " Hey, look at the first letter. If the first letter in the root is null, it means that no word in the world starting with B can be found in this trie. If you find it here, where do you go down? This one is for words starting with A. If someone asks you if AA is B and you found 200 here, that's fine, there was still a possibility. But someone asks if BABA is B? The position of B in the root itself is null. If B had been inserted, it wouldn't have been null. There would have been some value here. Someone would have inserted a value here, someone would have written an address. A null here means that neither B is in this trie, nor is there any word starting with B. So, as soon as you find a null at any letter position, it's game over. Even if you found everything, found AA, but when your search ended and you saw that it was false, it meant that AA wasn't the only one. Something must have come after AA. This is two. This is how we insert, this is how we search. What is the third thing? Prefix search. What is it? Prefix search. What does prefix search tell you? Is there any word starting with AA in this try? Is there any word starting with AA? Yes, there is. You just need to make one change. The search will remain the same. You need to search for double A. Search for the first A at the root. Is this position non-null? Yes, it is non-null. Search for the second letter at this level. Is the position of A non-null? It is definitely non-null. When you reach 400, you no longer need to search for ' is' and 'is'. 'is' means strictly double A or not. I'm not asking you that. Is there any word starting with double A? Yes, there will be. You've come this far, and instead of two A's everywhere, you've found two addresses. Meaning, there must be something. There's no need to pay attention to 'is ' and 'is'. So, if you don't find a null, meaning you look at every letter in the address, it means there must be a word starting with that letter. This is called a prefix search. Search and prefix search are exactly the same. Search also checks if you find a non-null or not, but Search checks one more thing: whether the box you're standing on has an" Is "ending in" True. "If" Is "and" True "means the word is strictly available." A AB "was inserted. If it's not true, double A means it's double A, but double A isn't alone." A AB "also had a double A, so if there's a word starting with" Double A, "you return" True. "Where does this advantage and difference exist? Search and Insert. Search, sorry, Search, and Prefix Search. Did you understand this? We think it might have been there, but even if it wasn't, there's no problem. Please leave a comment and we'll explain. Just to summarize. What do you do in insert? First of all, what is try? Try is nothing. Try is a big box. We write that big box as a struct try. Well, this big box contains two things. First, there's a boolean variable called is/end. Then there's an array that stores pointers to the try itself at each level. For example, in a linked list, node star next was there. What's there? Try star next. One more thing to remember: write try here, write node here, write your father's name here, whatever you want. It's just a name, okay? Try star next. Now, since we were using two, we assumed we would have two letters, but when you write normal English, what do you write? 26 letters, so you can write 26 here. That's it. After that, there's a constructor for try. When you create a new box, what should be there? What should be there? What should be there? It should be false and all for i is equal to 0 i less than 26 i plus all, the next one should be null. What is this? It's a constructor. When you create a box for the first time, what should be its state? There should be something, right? So we say that initially, is end should be false and all should be null. Its entire box should be null. Okay, that's very good. Then we close our construct. This way you create," This is my box. " Very good. What do you do after that? Then, when you need to insert, the first thing we do is create a root. We'll write a sorry node, not a try. We first create a root. Root is equal to new try. New try. What does this do? It creates a root box. All its next values are null, and its element is also false. Very good. What do we do next? When we try to perform an insert, we call insert.insert.ok. In insert, we send the root, and you send whatever word you want. How do we write insert? I'll write insert and show you. What do we do in insert? Void insert. Insert will return two things. One, you'll always get the root, and the other will return whatever word you want to insert. Okay. That's great. First, we'll find the length of the word. Sorry, int is equal to what? We'll find the size of the word. What do we find? We'll find the size. That's great. Also, let's have an int i. Now, we'll start looping through the letters one by one. So, for i is equal to zero. i less than n. i plus n. Okay. After that, we'll extract its characters one by one. The character c is equal to the word i. Okay. So, where will your root be first? Your root will be at the top. It will be at 100. You extract a. What do you need to look at first? If whatever character comes next to the root, what should we tell you? A will always be marked zero. B will be marked one. C will be marked two. But the key value of a is 97. When the computer sees a, it sees 97, not zero. So what do you want to do? What if we store c as minus 97? The computer will see a as 97, and we add 97 minus 97, so a becomes zero. If b is b, the computer will see 98, and we'll add 97 to it, bringing it to one. When the computer sees c, we'll subtract 97, and it becomes two. So, we'll see that c minus 97 equals null. If it's null, what do you do? You need to create a new node, because it's null, so you have no where left to go. You'll have to create a new box. So, create a new box. TMP is equal to a new node, and the new box is ready. Now, store it in the null position. Where? C minus 97 is equal to TMP. That's it. After that, root is equal to TMP. Else, if it's not null, move down. If it's not null, don't touch it. Don't pretend that root already had something stored in A. If you inserted A B, A was stored. Now, if you want to store A B, don't touch it. A exists, right? Move down below it. Simply, what do you do? Root is equal to root. Next, c minus 97, and close it. Where will all the letters be processed? Processing will happen inside this loop. When you're finished, remember not to leave it, or your entire attempt will be wasted. Wherever the root is, set its" Is End " to true. It's over. What should you do with its" End "? Make it true, and that's it. Close it. Did you understand? I mean, if we want to insert a root, the first root was this. Your root was this. Root is equal to 100. You want to insert a double" A. "Insert the first" A. " Write some address here. Go below it. Now your" Root is equal to 200. " Insert the second" A. "Write 300 here. Go below that. Your root is 300 here. You've finished both letters. Three boxes for two letters. Set the last box to true here. That's it. Insertion is complete. Did you understand? Did you do what I explained? Did you do anything different? Okay, how do you write a search? Search is very simple. Now, if you want to search, you'll write a Boolean search. Okay, what's passed in a Boolean search? Whatever your root is. Okay, what else? You want to search for a word. If you want to search for a word, fine. Let's search. Do the same thing. Int n is equal to word dot size. Okay, very good. And then int i. Start searching one by one, loop. For i is equal to 0, i is less than n plus i plus i. Okay, first, find the character. It is equal to word of i. Now, if the character you want is null at the next position of this root, it can't be there. Come back. Meaning, if this position of the next position of the root is null, return false. This thing can't happen. So, you inserted ab and then inserted double ab. Someone is asking you if there's a word starting with b? Hey, the b of root is empty, brother. The b was never inserted. Return false immediately. Immediately end the game with a snap of your fingers. Okay. If it's not, then go down. Then go down to where it was. Go to whatever was next to the root. If it's found, that's great. Now, what do you need to check after everything is done? If you look at the root, If you find a null, the game ends here. You've exited the loop, meaning you haven't found a null. There was something in each of the keys. You've come to the end, and you've found all the letters. But if its is equal to equals false, then return false. No, it's not a double a. It must be something starting with a double a. The double a was strictly never inserted. If it was, it would be true. Not so, if you found it, you return true. It's over. This is a voice search. What do you do in a prefix search? One thing needs to be removed. Remove this. Prefix search means you found A, found another A, and you're here. Now you've found the double A. All you had to do was search for it, whether there was a word starting with double A or double A. Well, it's there, it's there. If you inserted double A or B, you didn't find it. What if you didn't find it? You found the double A, right? If you found double A, you'd have finished your prefix. That's how it works. Autocomplete. You type PRA. You found PRA. If something comes after PRA, you must have inserted Pratyush. PRA might not have been there. There's no problem, you're being asked to search for a prefix. So, if you remove these two lines, what will your search convert to? It will convert to a prefix search. Everything else will remain the same. Every line will remain the same. The search mechanism is the same, isn't it? You search for every letter, right? If you find null, where will it come from? Don't search for it. But if all the letters are found, the search imposes a stricter condition:" isnt "must be true. Only then is it a strict match. The prefix search says" isnt "isn't needed. There must be something else starting with that. So, look at this. This is the search function, and this is the insert function. So, this is what the try does, and what is the time complexity of all three? Order of l where l is equal to the length of the word. Length of word means if you insert AB, it will take you order of two. If you insert AA BAA, it will take order of six. Whatever the length of this word, it will take you as many steps as the length of the word. In all three, it takes you the same number of steps for the insert, the search, and the prefix search, because what are you doing? Look, you're looping. What are you doing each time? Looping over the letters of the word, doing something. Look here too, you're doing something, something, something. So, the worst complexity of a try is always equal to the length of the word. Neither more nor less. It's possible that your search fails early, but that's okay. The complexity of an insert is exactly the length of the word, minus the number of letters. So, the try is complete. It's done. You don't need to make any changes to it. Why did we write 26 here? Because, just like in the two examples, we created one for a and one for b. In 26, you need to create an array of size 26, from A, B, C, D, to Z. So, if someone tells you to insert p, you'll insert from the index of p. If someone tells you to insert q, you'll insert from the index of q. This is called a try. There's no need to learn more about a try than this. Yes, there are a couple of questions. This is the first one. It's called Implement Try. It's finished here. There's another question, perhaps another version of the same thing. Okay? Then try it. This is what a trial is. There's no other concept of a trial. You have to learn the structure of a trial. You have to understand three things in a trial: how to do it this way. Please write this down in your notebook. Don't just recite my words like a panacea, like, I'm saying, listen, I'm giving a lecture, so listen. No, no, no. We won't do it in the notebook. Look, we're also doing it in the notebook. These days, we've started showing it. Look, this. Can you see this? We understand only when we do it in the notebook. You too should write this down in your notebook. If you have any comments, please ask. If you have any doubts, please ask. We'll meet in the next lecture. Thank you very much for coming.
+
+
+[00:00] Hello kids, welcome to another DSA video. Today we'll be looking at 'Tri'. And
+[00:03] let me tell you one more thing: if someone asks you about 'Tri' in an
+[00:06] interview, you can assume they're trying to get you into trouble.
+[00:10] 'Tri' is a topic that's taught at the very end (as is happening on my channel
+[00:13] ), or it's not taught at all, and students don't even study it. Right? So
+[00:17] , no one knows more than 10%of people. This isn't because it's a very difficult
+[00:21] topic. No, it's an easy topic, but no one studies it.
+[00:24] If someone is asking you about Tri, Segmentary, Fenwick Tree, etc., then
+[00:28] assume it's a tough interview; they're trying to get you into trouble. Right?
+[00:32] They're expecting you to say you don't know Tri, and Tri is something that, if
+[00:36] you don't know, no power in the world can make you solve that question.
+[00:41] This is what it means. You either understand TRAI or you don't
+[00:45] . You can't think about TRAI on your own. Okay?
+[00:48] So, watch this video about TRAI. After watching this video, you'll fully
+[00:51] understand TRAI and remember it for the rest of your life. When did we study
+[00:54] TRAI? We studied it in 2021 or 2022. It's been four or five years. I still
+[00:58] remember it completely. Okay? So, don't worry, I'll explain it very simply.
+[01:01] Listen carefully. So TRAI doesn't have a full form.
+[01:05] TRAI is a data structure, and TRAI comes from retrieval. Okay? Retrieval is a
+[01:10] word, isn't it? So TRAI comes from here. This TRAI is
+[01:14] the same TRAI. So TRAI is derived from retrieval. So, it's somehow related.
+[01:17] Retrieval means to find something and find it. So TRAI is derived from this
+[01:21] word. If we give you a practical example of a
+[01:24] trie, the autocomplete on your phone
+[01:28] means that as soon as you type " Pratyush"(pratyush) on your phone, it
+[01:32] shows you "Pratyush." This is called autocomplete.
+[01:36] Trie is used for suggestions. Go to your contacts and type "Su"(su),
+[01:41] and you see Suraj and Surendra. How does it appear? It appears with the
+[01:45] help of a trie, so that's its main function. Okay?
+[01:48] So, look, a trie is a data structure. A trie is a data structure, and it's a
+[01:51] somewhat complex data structure. It's not that simple. It's a somewhat complex
+[01:55] data structure. You might have studied arrays and linked
+[01:59] lists, so this is a mixture of those and a bit of a complex type.
+[02:04] So, what does a trie do? A trie's job is to store things. What to
+[02:09] store? To store things, mainly words. What? To store words, mainly words. The
+[02:14] main use of a trie is when you want to store a word. So, there's a hash map for
+[02:18] storing words. You can store them in a hash map. Yes, you can. But a very
+[02:22] important aspect of a trie is how a word is stored in it. Suppose your trie is
+[02:27] empty at first. We're just explaining what happens, setting the stage. You
+[02:30] need to store an apple. What do you need to store? You need to
+[02:34] store an apple. Okay? So, you would go directly to a hash map and insert an
+[02:37] apple. A hash map, which is an unordered set, would make an apple one, and it
+[02:40] would be stored. How would an apple be stored in a trie?
+[02:44] The trie will create levels within itself. What would it create? It would
+[02:47] create levels. So, its first level would be its root level. What would it be? Its
+[02:52] root level. This is its level zero. This is level one. A would be stored here. A
+[02:58] would be stored here. So, what would happen after that? Then you would go to
+[03:02] the next level. P would be stored at the next level.
+[03:06] On the next level, there'll be another P store.
+[03:10] On the next level, there'll be another L store, and on the very last level,
+[03:13] there'll be the E store. This is how the Apple store works. Now,
+[03:18] suppose you want to get an App Store. After Apple, you go to the App Store. It
+[03:23] starts the same way. Now, since you can see what an app is? A P E. So, at level
+[03:29] zero, A is already stored. Nothing will happen. You can move down from A. P is
+[03:33] already stored here. That's great. Now, if you want to get an E store, this will
+[03:38] create another level, and there will be the E store. Now, both things are stored
+[03:44] in this tree: Apple and App. If you want to read Apple, if you want to search for
+[03:49] Apple, you always start at the root. At the root, you'll look for the first
+[03:53] letter, "A"? You'll find "Yes, A" is written there. That's great. Move down
+[03:58] from A. The next letter after that is " P." So, you'll ask, "Is P" written on
+[04:03] this level, on this level one? "You said it's written exactly," P. "Now what do
+[04:08] you do? Now if you want to find" A, " you'll scroll down. You'll find" E "
+[04:13] here. A trie looks like it's stored letter by
+[04:17] letter, level by level. Nothing is stored all at once. Each
+[04:21] letter is stored at a level. This is an introduction, a diagram.
+[04:26] We know you might not understand what kind of data structure this is right now
+[04:29] . But that's what a trie is called. Okay. Let's move on. Now let's explain its
+[04:34] implementation and its details. So, for a small example, let's say we
+[04:38] want to create a trie in which we want to insert a word, and it's not very long
+[04:42] . Our word only has two possible letters:
+[04:45] either" A "or" B. "What? Our word only has two possible letters.
+[04:49] Although there are 26 letters in English, for this example, let's assume you
+[04:53] just want to enter a word made up of a and b and do the rest. If you want, you
+[04:59] can do a b. a b a b a a a b, meaning a word made up of a and b, okay?
+[05:05] So, when a trie is created, what are the levels we're talking about? What happens
+[05:09] at each level? First, you create a large box. It has an address. For example,
+[05:15] when we were studying linked lists, remember creating a node? Remember? We
+[05:19] created a strict node. What do we create? A strict node. What was a strict node
+[05:22] ? It was a large box with two parts.
+[05:26] This box was for storing your data, meaning your number, and this box was
+[05:30] for storing the address of the next box, which we called the next pointer.
+[05:34] So, 200 was stored here, and this large box had an address of 100. If you had to
+[05:40] add one more, what would you create? You would create another large box.
+[05:45] Its address was 200. This one would point to this, and it would come here,
+[05:48] and if you didn't want to go any further, you would write null here.
+[05:52] This is what a linked list is, and what was at the head? What was at the head,
+[05:56] or the root? 100 was stored so you could point to this box. This was what a
+[06:00] linked list was. We hope everyone knows linked lists. If you don't, then look
+[06:03] what I'm doing right now. Okay? A trie is the same thing. Just like the
+[06:08] box in a linked list, this is a box. Its name is a trie. What's its name? A trie
+[06:12] is a trie. Now, what's inside it? The box in the linked list had a data, and a
+[06:16] next. What's in it? It has two parts. What's in it? It has two parts. Okay.
+[06:21] Now, since our word is made up of a and b, there will be a value of what is the
+[06:27] length of a and b? You have to store two letters, right? It's an array of two.
+[06:31] What will it be? It's an array of two. This array of two will be an array of
+[06:35] size two. What's its name? This entire array is called next. This entire array
+[06:40] is called next, and it has two boxes. Okay.
+[06:43] One box, the zero box, is for a, and the one box is for b.
+[06:49] What does it do? I'll explain. Just understand that this is its structure.
+[06:53] Now, what is this second part? It's called is end, and it's a Boolean
+[07:00] variable. A Boolean is end means it ends here.
+[07:06] Initially, this array, this next array, will have null in both boxes.
+[07:11] What will it be? Null, and here too, null, and is end
+[07:14] will be false at the beginning. Okay?
+[07:17] This is its structure. What does it mean? What does next mean, and what does is
+[07:21] end mean? No problem, you'll understand everything. But initially, the trie
+[07:25] looks like this. For example, the box for a linked list
+[07:28] looked like this, and the box for a trie looked like this.
+[07:31] When we wrote a linked list, what did we do? We wrote" struct "and" node "and
+[07:37] created two parts. One part was called" int data "and the
+[07:41] other part was called" node pointer next.
+[07:43] "What did this mean? What would this" next "point to? It would contain the
+[07:47] address of another node. This was typical of a linked list. What would we
+[07:51] write in the trie? We would write our" struct try. "Okay. What else would we
+[07:55] write? Now, first of all, it has a Boolean part
+[07:57] called" isAnd "which is false initially, so this becomes one.
+[08:01] Now, inside it, there's an array of pointers, so it looks something like
+[08:05] this. Try, or just call it" node, " whatever you want. So, write a note here
+[08:12] . This is" node "here, and now this will be" node star. "The name of this array
+[08:16] is" next, "and what is the size of this array? Two. Why is it two? Because we
+[08:20] only want to represent a and b. If you want to do everything, replace the two
+[08:25] with 26; it doesn't matter, and close it. So what is this? This was the
+[08:29] structure of a linked list, and this is the structure of a trie. They're the
+[08:33] same, the difference is what's inside it. This one had data inside it, and it
+[08:36] had an isEnd variable inside it. It's the same. Now, this one had a next
+[08:40] inside it, which contained an address. This one doesn't have a next inside it.
+[08:44] It's an array that will contain two addresses: one for a, one for b. So,
+[08:48] your trie is ready. It looks something like this initially.
+[08:52] Now, suppose someone wants to do something. Now, we need to insert a.
+[08:57] What do we insert? Which word? a b. We need to insert a word called a b into
+[09:02] this trie, so how do we do that? We'll do this: first, any insertion will
+[09:08] always start from the top, from level zero.
+[09:12] So, first, we'll say we'll start at the root, or what you call the head in a
+[09:16] linked list. The beginning of a linked list is called the head. So, here, the
+[09:19] starting point of the trie is called the root. Now, in the root, 100, this 100 is
+[09:22] the address of the root. Okay. After that, you extract each letter one
+[09:26] by one. What is The first letter of A B
+[09:29] becomes A. The first letter is A. Okay, now we see what
+[09:37] is the next array of this 100 root. Now, what index does A stand for? It
+[09:42] stands for zero. The first box of next is for A, the second box is for B. If
+[09:47] there were more, the third would be for C. So, you create an array the size of
+[09:51] the letters you need in your word. If you were to create an array of all
+[09:56] English, you would create an array of size 26. Okay, now we'll check if the
+[10:00] next to the root is zero, because A is represented by zero.
+[10:05] If it's null, if it's null, is it null here?
+[10:11] Is the zero next to the root null? Yes, it is null. This means this level
+[10:17] doesn't yet know that A is already there.
+[10:21] Okay, if that's the case, what will we do? We'll create a new one. We'll create
+[10:27] a new trie structure. Node star TMP is equal to new node. What? New node. We've
+[10:35] created this new node. Okay. Now what? Another level has been created
+[10:40] . Another level has been created that
+[10:42] looks like this. Its address will be 200. This will also contain the same two
+[10:46] types of elements. This will also contain an array called
+[10:49] next, 0 1, and this will be null at the beginning, and this will also be null at
+[10:53] the beginning, and This will also have an if end,
+[10:56] which will be false at the beginning. It's
+[11:00] ready. What's its name? TMP. You've created this.
+[11:05] What will you do next? If this was null, then root next to zero, fill in the
+[11:12] address of the TMP. What do you do with the TMP? Fill in the
+[11:16] address. So, what is the address of the TMP?
+[11:20] 200. Pick it up and fill it in. Delete the null and fill in 200. Okay.
+[11:28] Now that's all done. Now this 200 points to this. Now this 200 points to this, so
+[11:33] it's getting created. Okay. Are you finished with the word? Have you
+[11:36] completely inserted A B? No. You've only done one. So your word isn't finished
+[11:41] yet, right? No, my word isn't finished. No problem. Go ahead.
+[11:45] Go down to the next level. What do you do now? Root is equal to TMP. Root is
+[11:52] equal to TMP. So, what address is stored in root now? 200. The work at level zero
+[11:57] is done. That was just for the first letter of the one letter content. Its
+[12:01] work is done. We've come down to the second letter. Now what's your route?
+[12:06] 200. Your route has now reached this box.
+[12:10] Repeat the same process. Find the next letter from the word. What's the next
+[12:13] letter? c = b. The next letter you need to do is b. Do the same thing.
+[12:21] Now, for this route that has reached 200, what index of next is for b?
+[12:28] 1 or 0, not 0, for a. 0 is always for a. 1 is for b. 2 is for c. 3 is for d.
+[12:34] Okay, is 1 null? This will be checked. Do you see that the first index of next
+[12:42] of 200 is null? Yes, it is null. What will we do? We'll
+[12:46] do the same thing. Create another TMP. Another TMP, because
+[12:50] this is a loop. The TMP is inside the loop.
+[12:53] Just use TMP = newNode as many times as you want.
+[13:00] As soon as you do this, what happens? Another node is created. Another node is
+[13:05] created. What's its name?
+[13:09] Its address is 300. Well, it contains the same things.
+[13:15] It also has an array and an if end.
+[13:20] This if end is initially false, and what is filled in both of these arrays first
+[13:22] ? It's filled with null. Anything created
+[13:25] will be created like this. Okay, it's created. OK. Now what do we do?
+[13:29] The next step is to change the next root's next 1 to the TMP.
+[13:35] That means, where it was at the place of b, fill in the TMP address here.
+[13:42] So where did it start pointing? It started pointing here. Where did it
+[13:45] start pointing? It started pointing here. Now, move the root forward.
+[13:49] Now, set the root to 300, and it's finished.
+[13:53] Now, your word is finished. Both a and b are done.
+[13:57] When you get to the end, you see that my word is finished. We ran the loop on my
+[14:01] word," A, "and processed all the letters.
+[14:04] What do you do next? Where did your root appear at the end?
+[14:13] It was at 300. So, set this end of 300 to true.
+[14:19] Meaning, what will you write here after erasing 300?
+[14:24] Write" true. "Look, after inserting A and B, your try looks something like
+[14:29] this. Where did we start? We started here.
+[14:33] Because of inserting A and B, the address at the first level where A is,
+[14:39] is 200. If you go down to 200, the address of B at 200 is 300. If you go
+[14:45] down to 300, both A and B are null, but this thing at 300 is true.
+[14:52] This is how something is inserted. Let me show you another example. It's
+[14:55] not over yet. Pay attention. Pay patient attention.
+[14:58] Now A B has been inserted. A B has been inserted. Your try looks like this. No
+[15:03] problem. We'll insert one more thing now.
+[15:05] We want to insert another word called A A B. After A B, A A B. Repeat the same
+[15:11] process. First, where will we set the root? At
+[15:15] the root. Where will we set the root? We'll set the root to 100. Okay. Find
+[15:20] the first letter. What is the first letter? A. Okay. See what index does A
+[15:25] map to next to the root? The zero index. Is it null?
+[15:30] Meaning, is the next zero to the root null?
+[15:36] No. It's not null. Why isn't it null? Because A B has already been inserted.
+[15:40] That's the trick of the try. A B was already inserted. Now it's not null. Now
+[15:44] it's 200 here. It's not null. No problem. If it's not null, jump
+[15:49] directly there. What should you do directly?
+[15:52] Root is equal to the zero next to root. Deliver the root to whatever address
+[15:58] that is. What were you doing last time when it was null? Now that it's null,
+[16:02] you were creating another box. Writing to it and then going to that box
+[16:06] . Now something is already written there. 200 is written, don't erase it again
+[16:09] and again. Jump to 200 and come to the next letter. A is done. A is finished.
+[16:15] Okay. When you reach the next letter, your
+[16:18] root is now 200. What's the next letter? It's A. Do the same thing.
+[16:24] Is the A next to 200 null? Does the A next to A mean the zero next
+[16:30] to 200 is null? Is the zero index next to 200 null? Yes, it's null.
+[16:37] If it's null, what should you do? Same thing you've been doing so far.
+[16:41] TMP is equal to a new node. Another node has been created. Another
+[16:46] node is ready. Create another node next to it.
+[16:50] What's happened to this one? Where did we create it? We create it right here.
+[16:54] After deleting this one, another node is ready. Another node is ready here.
+[17:00] Its address is 400. In this, too, the next array is initially both null and it
+[17:06] also has an is end, which is false. Now what will we do? Where was your
+[17:10] route? It was at 200. You see, this 200 was
+[17:14] null. You've created a new route. Now what will we do?
+[17:18] Put its new address in it. Put it in it. Write it in TMP. Now, what
+[17:25] has happened to its a here? It's now 400. What has happened here? 400. And
+[17:32] update the route you wrote. Root is equal to root dot next zero.
+[17:40] Update that. Okay, this a is also finished. What happened when you came
+[17:45] down? And yes, what is this pointing to now? This is what it's pointing to. It's
+[17:49] pointing to this. Very good. Now, come down and come down. What is your root
+[17:53] now? Your root is 400. Your last letter is left. What is your last letter? B.
+[17:59] Check. Is the index of the one next to 400, B,
+[18:04] null? Yes, it is absolutely null.
+[18:07] Do the same thing. Create a new TMP. It is equal to the new node. When you
+[18:12] create a new TMP, it will be created below. Its address will be 500. It will
+[18:16] have both the same things. This one will be null. This one will be null.
+[18:21] This one will be false. Very good. Update the one next to the root.
+[18:26] So, what do you do here? Write 500 here. It will point to this.
+[18:31] And make the root in the TMP. So, what do you do after changing the root? Make
+[18:36] it 500. Now your word is finished. Your loop is finished.
+[18:41] What do you do at the end? What should we do with the" is end "of
+[18:46] the root it's in? Make it true. Why are we making this" is end "appear
+[18:50] repeatedly? You'll understand when we search.
+[18:53] Make the" true "of" is end "true. We mark it green.
+[18:58] We mark it true. Look, after inserting two words, your
+[19:04] try looks something like this. Remember which two words were inserted. A B was
+[19:09] inserted. A A B was inserted. Now, how was it inserted? Look, how was A B
+[19:14] inserted? Go to the first rule. Go up the first level for the first letter.
+[19:19] Is A B, meaning the first letter A? Is it non-null? It's absolutely non-null.
+[19:24] Now, go to where it's pointing. The next letter is B. Is its B non-null? It's
+[19:29] absolutely non-null. Go to where it's pointing.
+[19:33] Now, since A B has ended, its" is end " is true."
+[19:38] True "means you know that the word you've been following so far still
+[19:42] exists. That word is inserted. We need to search
+[19:47] for" A AB. "Okay, let's start from the top.
+[19:50] First, come to the root at 100. Look at the first letter," A. "Is its zero not
+[19:55] null? Yes, it's not null. It points to 200. We've reached 200 on its own. Again
+[19:59] ," A. "Is its zero not null? No, it's not null. It's at 400. We've reached 400
+[20:03] on its own. Is" B "non-null? Yes, it's definitely non-null.
+[20:08] It's jumped to 500. Now, when you've exhausted all your letters, do you see"
+[20:13] True "here? Yes, we see" True. "This means both" A B "and" A AB "are present
+[20:17] . Now, what does" True "mean? Why did we make it" True "? Even if we hadn't, we
+[20:21] would have found it. We'll show you. Now, if someone asks you, was the word"
+[20:29] a a a "ever inserted in this try? Was the double" a "ever inserted in this
+[20:37] try? The answer is no. Why?" A B "was inserted." A A B "was inserted.
+[20:44] Only" double A "was never inserted. How can we find this out? We can find it out
+[20:48] the same way. Let's search.
+[20:50] We're searching for the first letter," A A. "Find the first letter," A. "Start at
+[20:54] the root. Is the" A "in the root non-null?
+[20:58] Absolutely. If it's null anywhere, then we're done. We'll show you in the next
+[21:02] example. But when we're looking for" A, "is the"
+[21:05] A "in the root non-null? Yes, the" A "is non-null.
+[21:09] Let's come to 200. Come to 200. Is the" A "in this 200 non-null?
+[21:15] Yes, that's also non-null. Now you've come to 400. Understand this very
+[21:19] carefully. Where is your root? It's at 400. Now the word you were
+[21:25] searching for is over. You were searching for A A. One A was
+[21:29] found here. One A was found here. You're here. Now, was A A ever inserted?
+[21:35] How do we know that? If this 400 is false, that means A A was
+[21:41] never inserted. A B must have been. A C must have been.
+[21:47] Only double A was not inserted. Because if double A had been inserted, it would
+[21:53] have been true. Obviously, it would have been. That's what we're doing. When we
+[21:57] inserted A B, we inserted A here. B here. And after inserting it, we came
+[22:03] here and made it true. When we inserted double A B, the first A was here. The
+[22:08] second A was here. One B of this was here.
+[22:13] And after that, we went and made it true. So, both of them are there. But when
+[22:16] we searched for double A, the first A was found here.
+[22:19] The second A was found here. Then, when we came back here," This is not true. "
+[22:25] This means that only double A wasn't inserted.
+[22:29] Something must have been done to the rest.
+[22:31] Double A isn't present in your try. That's its significance. Which one? Is
+[22:36] and which one. Generally, when we insert anything into a try, if you want to
+[22:42] insert A A A, your try will look something like this. At your root at
+[22:47] level zero, A will be non-null. You'll come to level two. Now, here, at level
+[22:53] one, A will also be non-null. You'll come to level ah, which one?
+[22:59] Two. This one will also be non-null, and
+[23:02] you'll come to level three. Nothing will happen here. Both A and B
+[23:07] will be null, but it will be true. When you insert a triple A, the first A
+[23:13] goes here, the second A goes here, the third A goes here, and the fourth, the
+[23:18] fourth level, the fourth box, has an" Is "and" True "value.
+[23:23] So, don't ever forget that if it's a triple A, the third box will have" No,
+[23:27] No, No. "The third means the fourth box will have" Is "and" True "values,
+[23:31] because we search as we insert. This shows that the double A was never
+[23:37] inserted in this try. So, this search works like this.
+[23:43] Now, suppose someone tells you to do one thing: try searching for" B. "Was" B "
+[23:49] ever searched for in this try? Let's see. We always start from the root
+[23:54] . We're at the root.
+[23:57] What index does" B "of the root, this box, and the next one point to?
+[24:01] One. Is it non-null? No, it's null. If it's null, then the matter is over." B "
+[24:07] must not have been inserted. There's no word starting with" B "or" B "in this
+[24:12] try. Suppose someone asks," Is Baba? " Hey, look at the first letter.
+[24:18] If the first letter in the root is null, it means that no word in the world
+[24:23] starting with B can be found in this trie.
+[24:27] If you find it here, where do you go down?
+[24:31] This one is for words starting with A. If someone asks you if AA is B and you
+[24:35] found 200 here, that's fine, there was still a possibility.
+[24:39] But someone asks if BABA is B? The position of B in the root itself is null
+[24:44] . If B had been inserted, it wouldn't have been null. There would have been
+[24:48] some value here. Someone would have inserted a value here, someone would
+[24:51] have written an address. A null here means that neither B is in
+[24:55] this trie, nor is there any word starting with B. So, as soon as you find
+[25:00] a null at any letter position, it's game over.
+[25:04] Even if you found everything, found AA, but when your search ended and you saw
+[25:08] that it was false, it meant that AA wasn't the only one.
+[25:12] Something must have come after AA. This is two. This is how we insert, this is
+[25:16] how we search. What is the third thing? Prefix search. What is it? Prefix search
+[25:22] . What does prefix search tell you? Is there any word starting with AA in
+[25:29] this try? Is there any word starting with AA? Yes
+[25:33] , there is. You just need to make one change.
+[25:36] The search will remain the same. You need to search for double A. Search for
+[25:39] the first A at the root. Is this position non-null? Yes, it is non-null.
+[25:44] Search for the second letter at this level. Is the position of A non-null? It
+[25:48] is definitely non-null. When you reach 400, you no longer need to search for '
+[25:53] is' and 'is'. 'is' means strictly double A or not. I'm not asking you that.
+[25:58] Is there any word starting with double A? Yes, there will be.
+[26:02] You've come this far, and instead of two A's everywhere, you've found two
+[26:06] addresses. Meaning, there must be something.
+[26:09] There's no need to pay attention to 'is ' and 'is'.
+[26:12] So, if you don't find a null, meaning you look at every letter in the address
+[26:16] , it means there must be a word starting with that letter.
+[26:20] This is called a prefix search. Search and prefix search are exactly the same.
+[26:25] Search also checks if you find a non-null or not, but Search checks one
+[26:29] more thing: whether the box you're standing on has an" Is "ending in" True
+[26:33] . "If" Is "and" True "means the word is
+[26:37] strictly available." A AB "was inserted.
+[26:41] If it's not true, double A means it's double A, but double A isn't alone."
+[26:46] A AB "also had a double A, so if there's a word starting with" Double A, "you
+[26:50] return" True. "Where does this advantage and difference exist?
+[26:54] Search and Insert. Search, sorry, Search, and Prefix Search. Did you understand
+[26:59] this? We think it might have been there, but even if it wasn't, there's no
+[27:01] problem. Please leave a comment and we'll explain
+[27:04] . Just to summarize. What do you do in insert? First of all,
+[27:09] what is try? Try is nothing. Try is a big box.
+[27:13] We write that big box as a struct try. Well, this big box contains two things.
+[27:19] First, there's a boolean variable called is/end.
+[27:23] Then there's an array that stores pointers to the try itself at each level
+[27:26] . For example, in a linked list, node star
+[27:29] next was there. What's there? Try star next.
+[27:33] One more thing to remember: write try here, write node here, write your
+[27:36] father's name here, whatever you want. It's just a name, okay? Try star next.
+[27:43] Now, since we were using two, we assumed we would have two letters, but when you
+[27:47] write normal English, what do you write?
+[27:50] 26 letters, so you can write 26 here. That's it. After that, there's a
+[27:55] constructor for try. When you create a new box, what should
+[27:59] be there? What should be there? What should be there?
+[28:04] It should be false and all for i is equal to 0 i less than 26 i plus all,
+[28:11] the next one should be null. What is this? It's a constructor.
+[28:17] When you create a box for the first time, what should be its state?
+[28:21] There should be something, right? So we say that initially, is end should be
+[28:24] false and all should be null. Its entire box should be null. Okay, that's very
+[28:28] good. Then we close our construct. This way you create," This is my box. "
+[28:34] Very good. What do you do after that? Then, when you need to insert, the first
+[28:39] thing we do is create a root. We'll write a sorry node, not a try.
+[28:45] We first create a root. Root is equal to new try. New try. What
+[28:51] does this do? It creates a root box. All its next values are null, and its
+[28:56] element is also false. Very good. What do we do next?
+[29:00] When we try to perform an insert, we call insert.insert.ok.
+[29:06] In insert, we send the root, and you send whatever word you want.
+[29:10] How do we write insert? I'll write insert and show you. What do we do in
+[29:14] insert? Void insert. Insert will return two
+[29:18] things. One, you'll always get the root, and the other will return whatever
+[29:23] word you want to insert. Okay. That's great.
+[29:27] First, we'll find the length of the word. Sorry, int is equal to what? We'll
+[29:33] find the size of the word. What do we find? We'll find the size.
+[29:37] That's great. Also, let's have an int i. Now, we'll start looping through the
+[29:42] letters one by one. So, for i is equal to zero. i less than
+[29:47] n. i plus n. Okay. After that, we'll extract its characters
+[29:52] one by one. The character c is equal to the word i. Okay. So, where will your
+[29:57] root be first? Your root will be at the top. It will be at 100. You extract a.
+[30:01] What do you need to look at first? If
+[30:06] whatever character comes next to the root, what should we tell you?
+[30:12] A will always be marked zero. B will be marked one. C will be marked
+[30:17] two. But the key value of a is 97. When the
+[30:20] computer sees a, it sees 97, not zero. So what do you want to do?
+[30:26] What if we store c as minus 97? The computer will see a as 97, and we
+[30:33] add 97 minus 97, so a becomes zero. If b is b, the computer will see 98, and
+[30:39] we'll add 97 to it, bringing it to one. When the computer sees c, we'll subtract
+[30:44] 97, and it becomes two. So, we'll see that c minus 97 equals
+[30:51] null. If it's null, what do you do?
+[30:56] You need to create a new node, because it's null, so you have no where left to
+[31:00] go. You'll have to create a new box. So, create a new box. TMP is equal to a
+[31:05] new node, and the new box is ready. Now, store it in the null position.
+[31:12] Where? C minus 97 is equal to TMP. That's it. After that, root is equal to
+[31:21] TMP. Else, if it's not null, move down. If
+[31:25] it's not null, don't touch it. Don't pretend that root already had something
+[31:29] stored in A. If you inserted A B, A was stored. Now, if you want to store A B,
+[31:33] don't touch it. A exists, right? Move down below it. Simply, what do you do?
+[31:38] Root is equal to root. Next, c minus 97, and close it. Where
+[31:48] will all the letters be processed? Processing will happen inside this loop
+[31:51] . When you're finished, remember not to leave it, or your entire attempt will be
+[31:57] wasted. Wherever the root is, set its" Is End "
+[32:01] to true.
+[32:04] It's over. What should you do with its" End "? Make
+[32:08] it true, and that's it. Close it.
+[32:11] Did you understand? I mean, if we want to insert a root, the
+[32:15] first root was this. Your root was this.
+[32:17] Root is equal to 100. You want to insert a double" A. "Insert the first" A. "
+[32:21] Write some address here. Go below it.
+[32:25] Now your" Root is equal to 200. " Insert the second" A. "Write 300 here.
+[32:30] Go below that. Your root is 300 here. You've finished both letters. Three
+[32:34] boxes for two letters. Set the last box to true here. That's it. Insertion is
+[32:39] complete. Did you understand? Did you do what I explained? Did you do anything
+[32:43] different? Okay, how do you write a search? Search is very simple.
+[32:47] Now, if you want to search, you'll write a Boolean search.
+[32:51] Okay, what's passed in a Boolean search? Whatever your root is. Okay, what else
+[32:56] ? You want to search for a word. If you want to search for a word, fine.
+[33:00] Let's search. Do the same thing. Int n is equal to word dot size. Okay, very
+[33:06] good. And then int i. Start searching one by
+[33:10] one, loop. For i is equal to 0, i is less than n plus i plus i. Okay, first,
+[33:17] find the character. It is equal to word of i.
+[33:22] Now, if the character you want is null at the next position of this root, it
+[33:26] can't be there. Come back.
+[33:29] Meaning, if this position of the next position of the root is null, return
+[33:37] false. This thing can't happen. So, you
+[33:41] inserted ab and then inserted double ab.
+[33:44] Someone is asking you if there's a word starting with b? Hey, the b of root is
+[33:48] empty, brother. The b was never inserted. Return false immediately. Immediately
+[33:51] end the game with a snap of your fingers. Okay.
+[33:55] If it's not, then go down. Then go down to where it was. Go to
+[34:01] whatever was next to the root. If it's found, that's great.
+[34:05] Now, what do you need to check after everything is done? If you look at the
+[34:10] root, If you find a null, the game ends here.
+[34:13] You've exited the loop, meaning you
+[34:17] haven't found a null. There was something in each of the keys.
+[34:20] You've come to the end, and you've found all the letters. But if its is equal to
+[34:26] equals false, then return false. No, it's not a double a. It must be
+[34:33] something starting with a double a. The double a was strictly never inserted. If
+[34:37] it was, it would be true. Not so, if you found it, you return true
+[34:42] . It's over. This is a voice search. What
+[34:46] do you do in a prefix search? One thing needs to be removed.
+[34:51] Remove this. Prefix search means you found A, found another A, and you're
+[34:55] here. Now you've found the double A. All you had to do was search for it, whether
+[34:59] there was a word starting with double A or double A. Well, it's there, it's
+[35:02] there. If you inserted double A or B, you didn't find it. What if you didn't
+[35:06] find it? You found the double A, right? If you found double A, you'd have
+[35:08] finished your prefix. That's how it works. Autocomplete. You type PRA. You
+[35:13] found PRA. If something comes after PRA, you must have inserted Pratyush. PRA
+[35:16] might not have been there. There's no problem, you're being asked to search
+[35:19] for a prefix. So, if you remove these two lines, what
+[35:22] will your search convert to? It will convert to a prefix search.
+[35:26] Everything else will remain the same. Every line will remain the same. The
+[35:29] search mechanism is the same, isn't it? You search for every letter, right? If
+[35:32] you find null, where will it come from? Don't search for it. But if all the
+[35:35] letters are found, the search imposes a stricter condition:" isnt "must be true
+[35:39] . Only then is it a strict match. The
+[35:42] prefix search says" isnt "isn't needed. There must be something else starting
+[35:44] with that. So, look at this. This is the search
+[35:47] function, and this is the insert function. So, this is what the try does
+[35:51] , and what is the time complexity of all three?
+[35:54] Order of l where l is equal to the length of the word.
+[35:59] Length of word means if you insert AB, it will take you order of two.
+[36:04] If you insert AA BAA, it will take order of six. Whatever the length of this word
+[36:09] , it will take you as many steps as the length of the word. In all three, it
+[36:13] takes you the same number of steps for the insert, the search, and the prefix
+[36:15] search, because what are you doing? Look, you're looping. What are you doing
+[36:19] each time? Looping over the letters of the word, doing something. Look here too
+[36:23] , you're doing something, something, something. So, the worst complexity of a
+[36:27] try is always equal to the length of the word.
+[36:31] Neither more nor less. It's possible that your search fails early, but that's
+[36:34] okay. The complexity of an insert is exactly the length of the word, minus
+[36:38] the number of letters.
+[36:41] So, the try is complete. It's done. You don't need to make any changes to it.
+[36:45] Why did we write 26 here? Because, just like in the two examples, we created one
+[36:48] for a and one for b. In 26, you need to create an array of size 26, from A, B, C
+[36:52] , D, to Z. So, if someone tells you to insert p, you'll insert from the index
+[36:56] of p. If someone tells you to insert q, you'll insert from the index of q. This
+[37:00] is called a try. There's no need to learn more about a try than this. Yes,
+[37:04] there are a couple of questions. This is the first one. It's called Implement Try
+[37:08] . It's finished here. There's another question, perhaps
+[37:10] another version of the same thing. Okay? Then try it. This is what a trial is.
+[37:14] There's no other concept of a trial. You have to learn the structure of a trial.
+[37:18] You have to understand three things in a trial: how to do it this way. Please
+[37:21] write this down in your notebook. Don't just recite my words like a panacea,
+[37:24] like, I'm saying, listen, I'm giving a lecture, so listen. No, no, no. We won't
+[37:27] do it in the notebook. Look, we're also doing it in the notebook. These days,
+[37:29] we've started showing it. Look, this. Can you see this?
+[37:32] We understand only when we do it in the notebook. You too should write this down
+[37:35] in your notebook. If you have any comments, please ask. If you have any
+[37:38] doubts, please ask. We'll meet in the next lecture. Thank you very much for
+[37:41] coming.

@@ -1,0 +1,863 @@
+# Prefix Sum Easy Hai Yaar
+# https://www.youtube.com/watch?v=pNd8NnYoQVM
+
+Hello kids, so before we begin, I will ask you two or three questions. Very easy questions. These questions will decide whether you will understand prefix sums or not. Because why would you watch such a long video? Let's decide right now. It will take 1 minute, no more than that. I promise. Okay? Everyone must watch cricket. I don't watch it that much. But I know a little bit about it. Suppose you are maintaining a cricket scorecard. What are you maintaining? You know, there is a scoreboard that tracks how many runs are scored after every over. It is your responsibility to maintain that. So, when the cricket match started, let's assume it's over number one. Right? Who? Let's assume over number one. At that time, the score was zero. Let's assume at over zero. In over zero, the score is zero. Okay. Right? Now, now, now over one is done. One over has ended. Suppose in this over, Rohit Sharma hit 10 runs in six balls. Now what will you write here? What will you write now? Think and tell me. We will write 10. Does everyone understand that we should write 10 here? Right? Go ahead and write it. Because another over happened after that. In this over, Kohli hit 20 runs in six balls. How much? He hit 20 runs in this over. Now what will you write here? What will you write? Think and tell me what you will write. Up to this over, it was 10. Now Kohli hit 20 more runs in six balls. Now what will be written here? Those who are saying 30, that is very good. Okay? The next over came. The next over came. Over two. Again, only five runs could be scored in this over. It was a very hard situation in this over. Only five runs were scored. Now what will you write here? It is obvious. We will write 35. If you understand this, then you know prefix sums. You know prefix sums. You already know it. It’s just that no one has taught you in that way. You can definitely learn it. Those who didn't understand this, those who didn't get what I wrote, they shouldn't watch this video. You won't understand this video. Go and study class four, five, six, or seven math. NCERT, I am saying this very seriously. This is exactly what a prefix sum is. Nothing more than this is a prefix sum. If you understand this, then smile, be happy. You already know prefix sum. You just might not know that in coding language, it is called prefix sum. But everyone who understands how this scoreboard is being maintained already knows prefix sum. That is the first thing. Let's go. This was about how you solved it. How did you say that we should write 35 here? It is not by magic, right? You must have thought of something before saying it. You must have thought to write 35 here. How? So, for this, you were maintaining a running sum in your mind. What were you doing? You were maintaining a running sum of how much has been scored so far. When the match started, at zero overs, how many runs were on the scoreboard? Zero runs were scored. So you wrote there that zero has been scored. Now, if 10 runs were scored in one over. Then how will you write 10 here? You will say that my running sum so far plus 10 more runs in this over. So 0 + 10, let's write 10 as the score so far. Now, in the next over, 20 more runs were scored. How many? 20 more runs were scored. Now, what will you write here? You will say, how many runs were there so far? There were 10 runs. There were 10 runs so far. How many runs were scored in this particular over? 20 runs were scored. So let's add them up and write 30. Very good. Now come to the next over. Only five runs were scored in this over. What did you do? What was the score so far? 30 runs were on the board. How many runs were scored in this over? Only five runs. So what should the new score be? 35 runs. What should the new score be? 35 runs. That is how you told me, right? You didn't do anything else, like apply some other math formula or something like that. Everyone did exactly this. This is what is called a prefix sum. In English, what do people from England call this? They call it a prefix sum. So, what is a prefix sum? Suppose you are given an array. Suppose you are given an array. We will conduct this video in three phases. Today is the simple phase one. In phase one, you will understand everything. We will do three questions. All three are connected to this. There is no question outside of this. Let's assume you are given an array. 1 3 2 5 6 2 is your array. What is this? It is an array. Okay. Now, if a question asks you to convert this array into a running sum. Convert it into what? Convert? Convert it into a running sum. This means they want you to create an array of the same length as this one. You have been given a task, this is your task. 0 1 2 3 4 5. Right? What do you have to do? Let's assume The name of this array is 'pre'. This is your original array that you have been given. You need to fill this 'pre' array. But how do you fill it? Fill it in the same way as you created the math scoreboard. Meaning, what should 'pre' of zero be? Array of zero. It should be just that. Okay. What should 'pre' of one be? Array of zero plus array of one. Okay. What should 'pre' of two be? Array of zero plus array of one plus array of two. Do you see the pattern? The way you need to fill it. In the same way, what should 'pre' of five be? Array of zero plus array of one plus array of two plus array of three plus array of four plus array of five. Meaning, what value should you put in ' pre' of i? If we ask you to state the value of 'pre' of i, what is its value? The sum starting from array of zero up to array of i, this sum is called a prefix sum. This is what is called a prefix sum. A prefix sum is nothing else. This is exactly what is called a prefix sum. If someone asks you to tell them the prefix of i. Meaning, tell them the prefix sum up to the i-th index. Then it simply means start from array of zero and go up to array of i. Add everything and give us a running sum. Meaning, how will we fill this array? What will be in prefix of zero? Array of zero. One. Okay. What should be in prefix of one? The sum from array of zero to array of one, meaning the sum of this whole thing, meaning it should be four. What should prefix of two be? The sum from the beginning up to two. 1 + 3 + 2, meaning six. What should prefix of three be? The sum from the beginning up to three. 1 + 3 is 4, + 2 is 6, and + 5 is 11. Okay. What should the prefix of four be? The sum from the start up to four. 1 + 3 + 2... 1 + 3 + 4 + 6 + 11...17, the answer is 17. What should the prefix of five be? The sum from the start up to five, meaning what is the total sum? 19. What do you call this? This is called a prefix sum array. This is called a prefix array. And what is the sum written at each index called? It is called the prefix sum. Is there any hard math in this? Does it look like any complex math has been inserted anywhere? No. Just like a scoreboard was made, what is this prefix? This is a prefix scoreboard. And what is this array? This array shows how many runs were scored in each over. In over number zero, Kohli scored one run. In over number one, Rohit Sharma scored three runs. In over number two, Pandya scored two runs. In over number three, Kohli scored five runs. You have to maintain a scoreboard. What does the scoreboard tell us? If someone asks, what is this 11? What does it directly mean? How many runs were scored from the start up to the third over? 11 runs were scored. Look at this. From the start to the third over, meaning in over numbers 0, 1, 2, 3, how many runs? 11 runs. Is this true? Yes, this is absolutely true. What is this called? Prefix array. And what is this sum called? Prefix sum. The entire DSF pattern revolves around this. Let's move on. I hope you understood this. There is no complex or complicated calculation here. It is simple addition. What is it? Simple addition. It does not involve multiplication. It is all a game of simple addition. Let's go. This is exactly our first question. Exactly what we explained above, that you have to maintain a running sum. This is our question. The name of this question is LeetCode 1480. Meaning you have been given an array. You have been given an array. A simple 1, 2, 3, 4 is your array. What is this? It is an array. What is your task? You have to return it. The running sum of the array. What? The running sum of the array. Meaning you have to return an array itself. You have to return an array. Let's assume the name of this array is prefix. The name of this array is prefix. So what do you have to do? You have to return an array. But what kind of array should it be? That array should be a running sum. If we name this array 'pre'. Then as I told you, how will you find pre of i? To find pre of i, you have to start from zero of the array. You have to start from the beginning. And add everything up. Up to where? Up to the i-th index. For example, what should pre of two be? You have to start from zero of the array. And keep adding up to two of the array. What will be its value? What is array of zero? 1 + 2 + 3 = 6, what should its value be? Six. This is your job. You have to create this array and return it. What is this array called? Prefix sum array. So this is a very easy question. Okay. Now I have given enough of a lecture on what this is and what that is. How will we implement this here? How to solve this? How to code it? You might just look at it and say, yeah, sure, I'll write it. This will be one and this will be three. This will be six. This will be ten. This array is formed. But it's not like that. You will have to code it. So how do you do this, assuming you know nothing? You are sitting in an exam. You are told to code this. Write its function. So one thing that comes to my mind is to use a brute force approach. What will we do? First of all, we will find the length of our array. First of all, we will find the length of the array given to us. Okay. After that, we will create our new array. After that, we will create our new array. It will be of size n. So the new array is ready. Okay. Now we have to construct the new array. So now we can do one thing. Meaning, what is coming to my mind as a weak student, as a silly student. We will check every index, i = 0, i < n, i plus plus, we will visit every index. Now for every index, we have to make pre. We know what pre of i is. Pre of i means you start from zero and keep adding up to array of i. So why not run another loop? Meaning, why not run another loop like this. j = 0 to j < = i and j ++, also we will take a sum = 0 above that, and here we will do sum = sum + array of j, and this loop will end, finally we will write this sum in pre of i and the game is over. What did we do? We didn't do anything in this. We didn't do anything complex here. What did we do? When i is zero. Okay? First of all, we will create a sum variable. After that, we will go from j = 0 to j < = i. Meaning up to here, and we will add everything into sum. So what will the sum be? My sum will add array of zero. j will not go beyond that. Finally, we will write this value in pre of zero, whatever comes in the sum. Doing this, we will do it for everyone. Simple, this will get the job done. Very good. This will get the job done. What will be its complexity? What will be its time complexity? How many times is this loop running? n times. It's running n times, right brother? It is running from zero to n. Okay, how many times is this loop running? It's running i times. It's running i times. In the worst case, in the worst case when your i = n. Then the internal loop will also run n times. So its worst time complexity will be order of n². Whoever, whichever great person doesn't understand, go watch episode six. What if you understand time complexity in 20 minutes, you will understand it immediately. So what was its time complexity? It was order of n². Whenever this order of n² comes, there should be a little pain in your heart because order of n² doesn't look good. Neither does anyone like writing it, nor does anyone like reading it. Something will have to be done about this. But we have solved this question. Okay, let's see what can be done now and look at something for this. Hmm. Let's think a bit more. Let's think a bit more. Look. What was our formula? The formula we saw, what is pre of i? Let's try to write that down once. This was your array. This was your original array, right? 1 2 3 and 4 0 1 2 and three. This was your original array. This was your pre array. 1 2 3 4 of the same size. Okay. What was pre of i? What did you think in your mind? That pre of i means we add everything from array of zero up to array of i. Everyone thought the same, right? This is the formula given in the question too, and we understood this is how it works, right? Let's write it down, see what is pre of zero? What will pre of zero be? Array of zero, what will pre of zero be? Array of zero, because we have to sum from array of zero up to array of i. If pre of zero is zero, then we sum from zero to zero. Array of zero. Okay. What will pre of one be? Pre of one means summing from the beginning of the array up to one. Array of zero plus array of one. Okay? What will pre of two be? We had to sum from the beginning of the array up to two. So, array of zero plus array of one plus array of two. Simple. What will pre of three be? We had to sum from the beginning of the array up to three. Array of zero plus array of one plus array of two plus array of three. This is the formula. Isn't this what is happening in the code above? Is this not what is happening in this code? Well, do you see any kind of pattern in this formula or not? Look at this formula very carefully. Look at the table that has been made very closely. Do you see anything strange in it? Does anything seem to be repeating? It definitely does. Look, this thing is exactly this thing. What? This part here is exactly this part here. This part here is exactly This part here is exactly this part here. So my question is, when we were making the cricket scoreboard, when you knew at one point, son, that in over zero there are zero runs. Suppose there are 10 runs in over one. Assume the total is 30 runs in over two, and when you came to write about over three, someone told you that someone scored five runs in this, then what did you do? You simply added five to the previous sum, the running sum up to the last over, and wrote 35. That is what you did, right? When you reached over three, you didn't go back to look from the very beginning, did you? No need for the beginning, right? What was the score until the last over? 30 runs. How many runs did someone score in this over? Five runs. What should the score be? 35 runs. Add five to 30. So when we were doing this in cricket, no one in cricket watches the entire 50 overs before making a decision if it's a 50- over match. No, no one does that. That's what everyone does, right? So when that was happening in cricket, why are we doing this useless thing here, adding everything from the start? There is no need to add everything from the start. Why is there no need to add from the start? Let me tell you. Look, this is your array. This is your array. This is where the beauty of prefix sum comes into play. 1, 2, 3, 4, and this is your prefix array. This is your prefix array that you need to create. Right? First of all, what will be the prefix of zero? What will be the prefix of zero? You have to add from the start of the array up to zero. Meaning, add from index zero to zero. So this is just array of zero. Everyone knows this. No one has any doubt that there is any calculation to be done here. No calculation is required. So this is one. Now you know that. Okay. Now you need to find the prefix of one. What does prefix of one mean? By this over, this much score has been made. You need to find the value here. Which means, prefix of one should technically be array of zero plus array of one. But where is the value of array of zero already stored? In prefix of zero. Prefix of zero already has the value of array of zero. So can we write that prefix of one is equal to prefix of zero plus array of one? Exactly, didn't you do this on the cricket scoreboard, finding what the score of this over would be? Suppose 30 runs were made until the previous over. In this over, someone scored five runs; what is the total running score? 35. Exactly the same thing you did in cricket, right? So do the same thing here as well. Same. After that, when you go to find prefix of two, first of all, prefix of one is done. Prefix of zero plus array of one. What is it? We already had one stored in prefix of zero. Plus array of one, 1 + 2 becomes 3. That's it, it's over. You are calculating prefix of two. There were three runs until the previous over. Someone scored five runs in this over. What will be the score? 3 + 5 is eight runs. Meaning, the score until the previous over was one. Plus how many runs someone scored in this over, just add that, my friend. So what did prefix of two become? Three. Plus, how much was scored in this second over? Three runs. Meaning 3 + 3, six runs. Game over. Prefix of three. What was the score until the previous over? The score was six runs. How many runs were scored in this over? Four runs were scored. What should the total score be? 10 runs. Meaning, how much was there in the previous over? How much was scored in this over? 10 runs. Did it fill up or not? Take a look. This is it. Is there any mistake in this? Look above. We had given it somewhere, right? We must have written it somewhere. Where was it? Right? 1 3 6 10, this is what came. 1 3 6 10, what are we doing? We are using the same cricket analogy, brother. First of all, what are we doing? Prefix 0 = array of zero. Everyone knows that this is what it will be by the formula. Okay. After that, for i = 1 to i < n, i plus plus; why start i from one because zero is already done. What will prefix of i be? What will the current over's scoreboard be? What was the total scoreboard until the previous over? Plus, how many runs were scored in this over? How many runs were scored in this over? What is this i? In this over, what was the score until the previous over, i-1? If you do it like this, won't you get the answer? You absolutely will. What is its time complexity? Order of n, it only takes one pass, right? Nothing else is being used. This is called prefix sum. Where did we start from? We will go to everyone and look at everyone by matching and adding from the start. Later we realized, why are you doing that? Just do it like a cricket scoreboard is made. We did that and the complexity decreased. Did it decrease or not? What is this called? This is called a prefix array. This is called a prefix array. And this technique is called prefix sum. What is this technique called? It is called prefix sum. There is no substance left in this question. This question is solved exactly like this. What needs to be done in this question? First of all, prefix zero equals array zero. We have to start from somewhere. So, array zero it is. Assume that. After that, prefix i equals what was there until before. Add the current one. Got the running sum. That is what running sum means, isn't it brother, that you had scored these many runs. Until the previous over, the whole team was at 50 runs. In this over, the team scored 10 more runs. What is the team's score now? It became 60 runs. This is the simple math. The question is over. Let's move to the next question. Right? Now come to the next question. Suppose you are back at the cricket board and you are maintaining the scoreboard. This is your scoreboard. What is this of yours? 10 overs of the game have been played. In 10 overs, you made this scoreboard. What does this scoreboard represent? Not how many runs were scored in each over. How many runs were scored up to this over. A scoreboard just like a normal scoreboard. Meaning if you see, 70 runs had been scored by seven overs. How much? 70 runs had been scored by seven overs. It is not that 70 runs were scored in the seventh over. Okay? So if you look, the team is going at a run rate of 10 every over. A good team. Right? So scoring 10 runs every over, we reached 100 runs in 10 overs. Very good. It is a scoreboard of what was happening. Okay. Now suppose in this, six overs are a powerplay, as far as I have an idea that six overs are a powerplay in IPL. So this part, this is the part of the powerplay. What is this? It is a powerplay, right brother? There are six overs in a powerplay, maybe in 20 overs. Right? Okay. So if someone asks you a question, tell me how many runs were scored in the powerplay? How much? How many runs were scored in the powerplay? What will be its answer? Its answer is simple. How many runs were there after six overs? 60. You will say 60 runs were scored. That is it, right brother? How many runs were scored in the powerplay? Meaning, how many runs were scored from over one to six? 60 runs were scored. Everyone understands this much. But someone asks the question in a tricky way. How many runs were scored after the powerplay? How many runs were scored after the powerplay? Meaning, until six overs it was the powerplay, brother. How many runs were scored here? Tell me that. How many runs were scored after the powerplay? Now you are sweating, thinking, what are they asking? How is this? We can tell up to the powerplay. Looking at the scoreboard, what can we tell about how many runs were scored up to each over? We can say that, well, up to six overs it was 60 runs, so 60 runs must have been scored in the power play. Alright, and up to 10 overs it was 100 runs. We know the total. Now, how many runs were scored after the power play? We don't know that. Yes, we do, we do. Use your brain a little. What does "after the power play" mean? How many runs were scored from over number seven to 10? That's what you want to ask, right? How many runs were scored after the power play? Okay, how do we calculate this? Look, what is the total number of runs scored? What is the total number of runs scored so far? 100 runs have been scored. 100 runs, right brother? See, a total of 100 runs have been played in 10 overs, right? Okay, how many runs were scored in the power play? 60 runs were scored. You can tell the power play runs just by looking, right? See, what was the score after the sixth over? The score was 60. 10 overs of play have been completed. The total runs scored are 100. 60 runs were already scored in the power play. So how many runs must have been scored after the power play? Just subtract them, brother. Only 40 runs must have been scored after the power play. I'm telling you again. If someone asks you, "Hey, this is the score." How many runs did the Indian team score after the power play? So you think, "Okay, how much did they score after the power play?" Well, it's 100 so far. We can see on the scoreboard that after the 10th over, it has reached 100 runs. How many runs were scored up to the power play? 60 runs. That is also visible. It is clearly visible. So if 60 runs have been scored in the power play and my total runs are 100, then how many runs must have been scored after the power play? 40 runs must have been scored. This is called a range sum or a range query. Exactly this thing is called a range query. When you are asked a direct question, a question about the middle. When you are asked a question about the middle. Understand with another example. I will tell you the formula for this as well. But understand with another example. Suppose this is from another game. 0 1 2, I won't write it as zero because I am explaining to you in overs, so I will write it as one, two. 1 2 3 4 5, it is a game of five overs. Your scoreboard looks something like this. Your scoreboard looks something like this. What did someone ask you? Tell me one thing. How many runs were scored from the third to the fifth over? How many runs were scored from the third to the fifth over? I mean, tell me the total runs scored in the third, fourth, and fifth overs combined. You might get worried or stressed about it. But there is no need to worry. Hey, brother, what were the total runs scored from the zeroth to the fifth over? 50 runs. You can see it, right? 50 runs written on the board. Okay. Now, how many runs were scored by the second over? 20 runs were scored. So, how much is left from the third to the fifth? 50-20, it must be 30 runs, brother. It must be 30 runs. If someone asks you, tell me one thing, how many runs were scored from the third to the fifth? So what did you do? What were the total runs scored up to five overs? 50 runs. How many runs were scored up to the second over? 20 runs. So, how many more runs must have been scored to reach 50? 30 more runs must have been scored. This is what range sum is. What do I mean by that? Now, understand this as an array. Now, understand this as an array. What? Understand it as an array. 0, 1, 2, 3, 4, 10, 20, 30, 40, 50. If someone asks you, brother, tell me, what will be the sum from two to four? What will be its running sum? It's simple, how many runs were scored in total from zero to four? 50 runs. Since you have to do it from two to four, what comes before two? One. How many runs are scored from zero to one? 20 runs. So, how many runs must have been scored from two to four? 30 runs must have been scored. How many must have been scored? 30 runs must have been scored. I will also prove this. I was showing you this on the scoreboard. You don't have a scoreboard. You will just be given the runs. You will just be given the runs. See, I will prove it to you. This is your array. What is this of yours? An array. This is your array. 0 1 2 3 4 5, this is your array. If someone asks you to tell them the sum from two to four. Meaning, tell me its sum. What is this? What do you see? Sum 3 plus 2 is 5, and plus 5 is 10, you know it is 10. But how will you calculate this? For this, you will have to use a loop, right? i = 2, i < = 4, and you will have to sum it up. But what if we build a scoreboard for this first, brother? Let's quickly build a scoreboard for this. 0 1 2 3 4 5, a scoreboard, meaning a prefix scoreboard. 1 3 6 8 13 and 17, what is this? This is your scoreboard. Now if someone asks you for the sum from two to four. Then what will you do? What is the sum from zero to four? 13. Okay. They are asking for two to four, right? What is the sum from zero to one? Three. Now, what will be the sum from two to four? We will subtract it, brother. It will be 10. Is this 10 the same 10? It is the exact same 10. This is how range queries work. If you didn't build this scoreboard and didn't use this trick, how would you find the sum from two to four? You would have had to look at i = 2 and i = 4 once. If you have to do this repeatedly, then what will you do? Will you keep doing the same thing over and over? Keep running loops from two to four. In the next question, they asked what three to four is? Tell me. Run the loop again. Then they asked what one to five is? Tell me. Running the loop again. Is this all we are going to do? What is better than this? Build a scoreboard like in cricket. Now someone is asking for the sum from two to four. So fine, we will tell them. You want to know the sum from two to four, right? Meaning, zero to four had 13 runs. Zero to one had three runs, so how many more runs are needed? Now, 13-3, 10 runs will make it work. It became a simple matter. So now, whenever someone asks you a range query, whenever someone asks a range query, saying I will give you a left and a right. They will give you a left and a right. You have to tell us the sum between them. Then what will it be? Scoreboard at the right index minus scoreboard at left-1, not left, why left-1? When you had to find the sum from two to four, what did you do? What was the total from zero to four and what was the total from zero to one? You needed two, right? You needed two. What was the total from zero to four? Who contains that? Score of four. Score of four itself means the sum from zero to four. Who contains zero to one? Score of one. Score of one just means from zero over to one over. Minus score of one. Look here. This has become its formula. If anyone ever asks you repeatedly in an array that we will give you a left index and a right index. You just tell us the sum from left to right. So what is the first thing you need to do? Create a scoreboard. After that, apply a simple formula. Score of right minus score of left minus one. But there is a catch in this. Suppose this is your scoreboard. This is your scoreboard. 10 20 30 40 50 is your scoreboard. If someone asks you that left is equal to two and right is equal to three, then we know how to do this. What do we know? Score of three, 40, minus score of left minus one, 20, this one. Equal to 20. We know this. But if someone asks you left equals zero and right equals three, how do we apply the formula here? Its formula was score of right minus score of left minus one, but left is zero, so that becomes minus one. This is useless. There is no need to apply this formula here. What is someone asking you? To tell the sum from zero to three. How much? Tell the sum from zero to three. Hey, that is what is in score of three, brother. What does score of three mean? The sum from zero to three. That is what score of three is, right? Score of three does not mean anything else. What does score of three mean? What is the sum from the beginning up to three? That is exactly what it is asking. So when you are asked for left equals zero, when you get this edge case, what should you simply return? Score of right. There is no hassle of doing left and right subtraction here. You want the sum from zero to right, right? Just take the score of right. If left is not zero, then what will you do? Score of right minus score of left minus one. Is this making sense to everyone or not? This is the technique to solve range queries. Range query means, brother, we will give you an array and you will tell us its sum. Now, if you calculate this sum without a scoreboard, you will have trouble. You will have to use a loop. But if you build a scoreboard, you get a very simple formula if you need the sum from left to right. If left is zero, just take the score of right. If left is not zero, it does not matter. Score of right minus score of left minus one. So, you have already solved this LeetCode 303 question. The whole point of this question is that you need to perform range queries. Whenever you see a range query, you will have to use prefix sum. If you try to loop through it. Looping will not get the job done. You will get a time limit exceeded. How many times will you loop? The range query problem usually means we will give you 100,000 queries. I mean, this left-right, right? They won't ask for left-right just once. They will keep asking. They will ask you for left-right 100,000 times. If you go to loop every single time for 100,000 queries. Thinking, let's just loop from two to four and find it. No, that is not how it works. So, what do you need to do this? You are given an array. From the array, you need a prefix array or scoreboard, whatever you want to call it; the meaning of the scoreboard is that you write the sum from zero to i at that position. Once the scoreboard is built. After that, you just apply this simple formula. So, this is phase one of prefix sum. There is one more question, P1 index, but that is for the next lecture because it would be too much. Right? So, prefix sum is essentially just this. Now, going forward, these things gradually become a bit more complex. So, you have to use different data structures. Prefix sum gets complex within that. The core idea of prefix sum is limited to the scoreboard only. Maintaining a cricket scoreboard is exactly what prefix sum is. There is no other concept beyond that in prefix sum. Gradually, the data structures will become more complex. Now you will find that arrays aren't working or you are facing some trouble. That is the complexity. There is no other new concept coming. Look into this. Do both these questions. You will find the link in the description, and let's meet in the next lecture. Alright, thank you very much for coming.
+
+
+[00:00] Hello kids, so before we begin, I will
+[00:02] ask you two or three questions. Very
+[00:03] easy questions. These questions will
+[00:05] decide whether you will understand
+[00:07] prefix sums or not. Because why would
+[00:09] you watch such a long video? Let's
+[00:10] decide right now. It will take 1 minute
+[00:12] , no more than that. I promise. Okay?
+[00:14] Everyone must watch cricket. I don't
+[00:15] watch it that much. But I know a little
+[00:17] bit about it. Suppose you are
+[00:18] maintaining a cricket scorecard. What
+[00:21] are you maintaining? You know, there is
+[00:22] a scoreboard that tracks how many runs
+[00:23] are scored after every over. It is your
+[00:24] responsibility to maintain that. So,
+[00:26] when the cricket match started, let's
+[00:27] assume it's over number one. Right? Who
+[00:29] ? Let's assume over number one. At that
+[00:32] time, the score was zero. Let's assume
+[00:34] at over zero. In over zero, the score
+[00:35] is zero. Okay. Right? Now, now, now
+[00:38] over one is done. One over has ended.
+[00:40] Suppose in this over, Rohit Sharma hit
+[00:42] 10 runs in six balls. Now what will you
+[00:43] write here? What will you write now?
+[00:44] Think and tell me. We will write 10.
+[00:46] Does everyone understand that we should
+[00:47] write 10 here? Right? Go ahead and
+[00:49] write it. Because another over happened
+[00:51] after that. In this over, Kohli hit 20
+[00:54] runs in six balls. How much? He hit 20
+[00:56] runs in this over. Now what will you
+[00:58] write here? What will you write? Think
+[00:59] and tell me what you will write. Up to
+[01:01] this over, it was 10. Now Kohli hit 20
+[01:03] more runs in six balls. Now what will
+[01:05] be written here? Those who are saying
+[01:07] 30, that is very good. Okay? The next
+[01:10] over came. The next over came. Over two
+[01:12] . Again, only five runs could be scored
+[01:14] in this over. It was a very hard
+[01:15] situation in this over. Only five runs
+[01:17] were scored. Now what will you write
+[01:18] here? It is obvious. We will write 35.
+[01:21] If you understand this, then you know
+[01:24] prefix sums. You know prefix sums. You
+[01:27] already know it. It’s just that no
+[01:29] one has taught you in that way. You can
+[01:30] definitely learn it. Those who didn't
+[01:33] understand this, those who didn't get
+[01:34] what I wrote, they shouldn't watch this
+[01:36] video. You won't understand this video.
+[01:39] Go and study class four, five, six, or
+[01:41] seven math. NCERT, I am saying this
+[01:43] very seriously. This is exactly what a
+[01:45] prefix sum is. Nothing more than this
+[01:47] is a prefix sum. If you understand this
+[01:49] , then smile, be happy. You already
+[01:52] know prefix sum. You just might not
+[01:54] know that in coding language, it is
+[01:56] called prefix sum. But everyone who
+[01:59] understands how this scoreboard is
+[02:00] being maintained already knows prefix
+[02:02] sum. That is the first thing. Let's go.
+[02:06] This was about how you solved it. How
+[02:08] did you say that we should write 35
+[02:10] here? It is not by magic, right? You
+[02:11] must have thought of something before
+[02:12] saying it. You must have thought to
+[02:14] write 35 here. How? So, for this, you
+[02:16] were maintaining a running sum in your
+[02:18] mind. What were you doing? You were
+[02:19] maintaining a running sum of how much
+[02:21] has been scored so far. When the match
+[02:23] started, at zero overs, how many runs
+[02:26] were on the scoreboard? Zero runs were
+[02:29] scored. So you wrote there that zero
+[02:30] has been scored. Now, if 10 runs were
+[02:33] scored in one over. Then how will you
+[02:35] write 10 here? You will say that my
+[02:38] running sum so far plus 10 more runs in
+[02:41] this over. So 0 + 10, let's write 10 as
+[02:45] the score so far. Now, in the next over
+[02:48] , 20 more runs were scored. How many?
+[02:50] 20 more runs were scored. Now, what
+[02:52] will you write here? You will say, how
+[02:54] many runs were there so far? There were
+[02:56] 10 runs. There were 10 runs so far. How
+[02:58] many runs were scored in this
+[02:59] particular over? 20 runs were scored.
+[03:01] So let's add them up and write 30. Very
+[03:04] good. Now come to the next over. Only
+[03:07] five runs were scored in this over.
+[03:08] What did you do? What was the score so
+[03:11] far? 30 runs were on the board. How
+[03:13] many runs were scored in this over?
+[03:14] Only five runs. So what should the new
+[03:17] score be? 35 runs. What should the new
+[03:19] score be? 35 runs. That is how you told
+[03:21] me, right? You didn't do anything else,
+[03:23] like apply some other math formula or
+[03:24] something like that. Everyone did
+[03:25] exactly this. This is what is called a
+[03:27] prefix sum. In English, what do people
+[03:31] from England call this? They call it a
+[03:34] prefix sum. So, what is a prefix sum?
+[03:36] Suppose you are given an array. Suppose
+[03:39] you are given an array. We will conduct
+[03:41] this video in three phases. Today is
+[03:42] the simple phase one. In phase one, you
+[03:44] will understand everything. We will do
+[03:45] three questions. All three are
+[03:47] connected to this. There is no question
+[03:49] outside of this. Let's assume you are
+[03:51] given an array. 1 3 2 5 6 2 is your
+[03:56] array. What is this? It is an array.
+[03:58] Okay. Now, if a question asks you to
+[04:02] convert this array into a running sum.
+[04:06] Convert it into what? Convert? Convert
+[04:08] it into a running sum. This means they
+[04:10] want you to create an array of the same
+[04:13] length as this one. You have been given
+[04:15] a task, this is your task. 0 1 2 3 4 5.
+[04:19] Right? What do you have to do? Let's
+[04:22] assume The name of this array is 'pre'.
+[04:24] This
+[04:25] is your original array that you have
+[04:27] been given. You need to fill this 'pre'
+[04:29] array. But how do you fill it? Fill it
+[04:32] in the same way as you created the math
+[04:34] scoreboard. Meaning, what should 'pre'
+[04:37] of zero be? Array of zero. It should be
+[04:40] just that. Okay. What should 'pre' of
+[04:44] one be? Array of zero plus array of one
+[04:47] . Okay. What should 'pre' of two be?
+[04:51] Array of zero plus array of one plus
+[04:54] array of two. Do you see the pattern?
+[04:56] The way you need to fill it. In the
+[04:58] same way, what should 'pre' of five be?
+[05:02] Array of zero plus array of one plus
+[05:05] array of two plus array of three plus
+[05:09] array of four plus array of five.
+[05:12] Meaning, what value should you put in '
+[05:15] pre' of i? If we ask you to state the
+[05:18] value of 'pre' of i, what is its value?
+[05:22] The sum starting from array of zero up
+[05:27] to array of i, this sum is called a
+[05:32] prefix sum. This is what is called a
+[05:35] prefix sum. A prefix sum is nothing
+[05:37] else. This is exactly what is called a
+[05:40] prefix sum. If someone asks you to tell
+[05:43] them the prefix of i. Meaning, tell
+[05:46] them the prefix sum up to the i-th
+[05:47] index. Then it simply means start from
+[05:51] array of zero and go up to array of i.
+[05:54] Add everything and give us a running
+[05:57] sum. Meaning, how will we fill this
+[05:58] array? What will be in prefix of zero?
+[06:01] Array of zero. One. Okay. What should
+[06:04] be in prefix of one? The sum from array
+[06:07] of zero to array of one, meaning the
+[06:09] sum of this whole thing, meaning it
+[06:11] should be four. What should prefix of
+[06:14] two be? The sum from the beginning up
+[06:17] to two. 1 + 3 + 2, meaning six. What
+[06:21] should prefix of three be? The sum from
+[06:24] the beginning up to three. 1 + 3 is 4,
+[06:27] + 2 is 6, and + 5 is 11. Okay. What
+[06:30] should the prefix of four be? The sum
+[06:33] from the start up to four. 1 + 3 + 2...
+[06:36] 1 + 3 + 4 + 6 + 11...17, the answer is
+[06:40] 17. What should the prefix of five be?
+[06:44] The sum from the start up to five,
+[06:47] meaning what is the total sum? 19. What
+[06:52] do you call this? This is called a
+[06:55] prefix sum array. This is called a
+[06:58] prefix array. And what is the sum
+[07:01] written at each index called? It is
+[07:04] called the prefix sum. Is there any
+[07:06] hard math in this? Does it look like
+[07:08] any complex math has been inserted
+[07:09] anywhere? No. Just like a scoreboard
+[07:11] was made, what is this prefix? This is
+[07:14] a prefix scoreboard. And what is this
+[07:16] array? This array shows how many runs
+[07:19] were scored in each over. In over
+[07:21] number zero, Kohli scored one run. In
+[07:24] over number one, Rohit Sharma scored
+[07:25] three runs. In over number two, Pandya
+[07:28] scored two runs. In over number three,
+[07:30] Kohli scored five runs. You have to
+[07:32] maintain a scoreboard. What does the
+[07:34] scoreboard tell us? If someone asks,
+[07:37] what is this 11? What does it directly
+[07:40] mean? How many runs were scored from
+[07:42] the start up to the third over? 11 runs
+[07:45] were scored. Look at this. From the
+[07:48] start to the third over, meaning in
+[07:50] over numbers 0, 1, 2, 3, how many runs?
+[07:52] 11 runs. Is this true? Yes, this is
+[07:55] absolutely true. What is this called?
+[07:57] Prefix array. And what is this sum
+[08:00] called? Prefix sum. The entire DSF
+[08:03] pattern revolves around this. Let's
+[08:06] move on. I hope you understood this.
+[08:08] There is no complex or complicated
+[08:10] calculation here. It is simple addition
+[08:12] . What is it? Simple addition. It does
+[08:14] not involve multiplication. It is all a
+[08:15] game of simple addition. Let's go. This
+[08:18] is exactly our first question. Exactly
+[08:20] what we explained above, that you have
+[08:21] to maintain a running sum. This is our
+[08:23] question. The name of this question is
+[08:26] LeetCode 1480. Meaning you have been
+[08:29] given an array. You have been given an
+[08:32] array. A simple 1, 2, 3, 4 is your
+[08:35] array. What is this? It is an array.
+[08:38] What is your task? You have to return
+[08:42] it. The running sum of the array. What?
+[08:45] The running sum of the array. Meaning
+[08:47] you have to return an array itself. You
+[08:51] have to return an array. Let's assume
+[08:54] the name of this array is prefix. The
+[08:57] name of this array is prefix. So what
+[08:59] do you have to do? You have to return
+[09:01] an array. But what kind of array should
+[09:03] it be? That array should be a running
+[09:06] sum. If we name this array 'pre'. Then
+[09:09] as I told you, how will you find pre of
+[09:13] i? To find pre of i, you have to start
+[09:16] from zero of the array. You have to
+[09:19] start from the beginning. And add
+[09:21] everything up. Up to where? Up to the
+[09:24] i-th index. For example, what should
+[09:26] pre of two be? You have to start from
+[09:29] zero of the array. And keep adding up
+[09:32] to two of the array. What will be its
+[09:34] value? What is array of zero? 1 + 2 + 3
+[09:36] = 6, what should its value be? Six.
+[09:39] This is your job. You have to create
+[09:41] this array and return it. What is this
+[09:43] array called? Prefix sum array. So this
+[09:45] is a very easy question. Okay. Now I
+[09:47] have given enough of a lecture on what
+[09:48] this is and what that is. How will we
+[09:50] implement this here? How to solve this?
+[09:52] How to code it? You might just look at
+[09:54] it and say, yeah, sure, I'll write it.
+[09:55] This will be one and this will be three
+[09:57] . This will be six. This will be ten.
+[09:58] This array is formed. But it's not like
+[10:00] that. You will have to code it. So how
+[10:02] do you do this, assuming you know
+[10:03] nothing? You are sitting in an exam.
+[10:05] You are told to code this. Write its
+[10:07] function. So one thing that comes to my
+[10:10] mind is to use a brute force approach.
+[10:12] What will we do? First of all, we will
+[10:14] find the length of our array. First of
+[10:17] all, we will find the length of the
+[10:19] array given to us. Okay. After that, we
+[10:22] will create our new array. After that,
+[10:24] we will create our new array. It will
+[10:26] be of size n. So the new array is ready
+[10:28] . Okay. Now we have to construct the
+[10:30] new array. So now we can do one thing.
+[10:32] Meaning, what is coming to my mind as a
+[10:34] weak student, as a silly student. We
+[10:37] will check every index, i = 0, i < n, i
+[10:40] plus plus, we will visit every index.
+[10:43] Now for every index, we have to make
+[10:45] pre. We know what pre of i is. Pre of i
+[10:49] means you start from zero and keep
+[10:52] adding up to array of i. So why not run
+[10:56] another loop? Meaning, why not run
+[10:58] another loop like this. j = 0 to j < =
+[11:02] i and j ++, also we will take a sum = 0
+[11:07] above that, and here we will do sum =
+[11:11] sum + array of j, and this loop will
+[11:15] end, finally we will write this sum in
+[11:19] pre of i and the game is over. What did
+[11:23] we do? We didn't do anything in this.
+[11:24] We didn't do anything complex here.
+[11:26] What did we do? When i is zero. Okay?
+[11:29] First of all, we will create a sum
+[11:31] variable. After that, we will go from j
+[11:35] = 0 to j < = i. Meaning up to here, and
+[11:38] we will add everything into sum. So
+[11:40] what will the sum be? My sum will add
+[11:42] array of zero. j will not go beyond
+[11:44] that. Finally, we will write this value
+[11:47] in pre of zero, whatever comes in the
+[11:49] sum. Doing this, we will do it for
+[11:50] everyone. Simple, this will get the job
+[11:52] done. Very good. This will get the job
+[11:54] done. What will be its complexity? What
+[11:56] will be its time complexity? How many
+[11:58] times is this loop running? n times.
+[12:00] It's running n times, right brother? It
+[12:01] is running from zero to n. Okay, how
+[12:03] many times is this loop running? It's
+[12:06] running i times. It's running i times.
+[12:09] In the worst case, in the worst case
+[12:12] when your i = n. Then the internal loop
+[12:16] will also run n times. So its worst
+[12:18] time complexity will be order of n².
+[12:21] Whoever, whichever great person doesn't
+[12:23] understand, go watch episode six. What
+[12:26] if you understand time complexity in 20
+[12:28] minutes, you will understand it
+[12:29] immediately. So what was its time
+[12:31] complexity? It was order of n².
+[12:34] Whenever this order of n² comes, there
+[12:36] should be a little pain in your heart
+[12:38] because order of n² doesn't look good.
+[12:40] Neither does anyone like writing it,
+[12:41] nor does anyone like reading it.
+[12:42] Something will have to be done about
+[12:44] this. But we have solved this question.
+[12:46] Okay, let's see what can be done now
+[12:47] and look at something for this. Hmm.
+[12:50] Let's think a bit more. Let's think a
+[12:52] bit more. Look. What was our formula?
+[12:55] The formula we saw, what is pre of i?
+[12:57] Let's try to write that down once. This
+[13:00] was your array. This was your original
+[13:02] array, right? 1 2 3 and 4 0 1 2 and
+[13:05] three. This was your original array.
+[13:07] This was your pre array. 1 2 3 4 of the
+[13:10] same size. Okay. What was pre of i?
+[13:14] What did you think in your mind? That
+[13:16] pre of i means we add everything from
+[13:18] array of zero up to array of i.
+[13:21] Everyone thought the same, right? This
+[13:23] is the formula given in the question
+[13:25] too, and we understood this is how it
+[13:27] works, right? Let's write it down, see
+[13:28] what is pre of zero? What will pre of
+[13:30] zero be? Array of zero, what will pre
+[13:32] of zero be? Array of zero, because we
+[13:34] have to sum from array of zero up to
+[13:35] array of i. If pre of zero is zero,
+[13:37] then we sum from zero to zero. Array of
+[13:39] zero. Okay. What will pre of one be?
+[13:42] Pre of one means summing from the
+[13:43] beginning of the array up to one. Array
+[13:46] of zero plus array of one. Okay? What
+[13:50] will pre of two be? We had to sum from
+[13:52] the beginning of the array up to two.
+[13:54] So, array of zero plus array of one
+[13:57] plus array of two. Simple. What will
+[14:00] pre of three be? We had to sum from the
+[14:02] beginning of the array up to three.
+[14:05] Array of zero plus array of one plus
+[14:08] array of two plus array of three. This
+[14:11] is the formula. Isn't this what is
+[14:13] happening in the code above? Is this
+[14:14] not what is happening in this code?
+[14:15] Well, do you see any kind of pattern in
+[14:17] this formula or not? Look at this
+[14:19] formula very carefully. Look at the
+[14:21] table that has been made very closely.
+[14:24] Do you see anything strange in it? Does
+[14:26] anything seem to be repeating? It
+[14:28] definitely does. Look, this thing is
+[14:31] exactly this thing. What? This part
+[14:35] here is exactly this part here. This
+[14:38] part here is exactly This part here
+[14:42] is exactly this part
+[14:44] here. So my question is, when we were
+[14:48] making the cricket scoreboard, when you
+[14:51] knew at one point, son, that in over
+[14:54] zero there are zero runs. Suppose there
+[14:58] are 10 runs in over one. Assume the
+[15:02] total is 30 runs in over two, and when
+[15:05] you came to write about over three,
+[15:08] someone told you that someone scored
+[15:10] five runs in this, then what did you do
+[15:13] ? You simply added five to the previous
+[15:18] sum, the running sum up to the last
+[15:21] over, and wrote 35. That is what you
+[15:23] did, right? When you reached over three
+[15:26] , you didn't go back to look from the
+[15:27] very beginning, did you? No need for
+[15:29] the beginning, right? What was the
+[15:32] score until the last over? 30 runs. How
+[15:35] many runs did someone score in this
+[15:36] over? Five runs. What should the score
+[15:39] be? 35 runs. Add five to 30. So when we
+[15:42] were doing this in cricket, no one in
+[15:44] cricket watches the entire 50 overs
+[15:45] before making a decision if it's a 50-
+[15:47] over match. No, no one does that.
+[15:49] That's what everyone does, right? So
+[15:51] when that was happening in cricket, why
+[15:53] are we doing this useless thing here,
+[15:55] adding everything from the start? There
+[15:57] is no need to add everything from the
+[15:59] start. Why is there no need to add from
+[16:01] the start? Let me tell you. Look, this
+[16:04] is your array. This is your array. This
+[16:07] is where the beauty of prefix sum comes
+[16:08] into play. 1, 2, 3, 4, and this is your
+[16:11] prefix array. This is your prefix array
+[16:14] that you need to create. Right? First
+[16:16] of all, what will be the prefix of zero
+[16:19] ? What will be the prefix of zero? You
+[16:20] have to add from the start of the array
+[16:22] up to zero. Meaning, add from index
+[16:24] zero to zero. So this is just array of
+[16:26] zero. Everyone knows this. No one has
+[16:28] any doubt that there is any calculation
+[16:29] to be done here. No calculation is
+[16:31] required. So this is one. Now you know
+[16:34] that. Okay. Now you need to find the
+[16:37] prefix of one. What does prefix of one
+[16:40] mean? By this over, this much score has
+[16:43] been made. You need to find the value
+[16:46] here. Which means, prefix of one should
+[16:49] technically be array of zero plus array
+[16:51] of one. But where is the value of array
+[16:54] of zero already stored? In prefix of
+[16:57] zero. Prefix of zero already has the
+[16:59] value of array of zero. So can we write
+[17:03] that prefix of one is equal to prefix
+[17:06] of zero plus array of one? Exactly,
+[17:10] didn't you do this on the cricket
+[17:11] scoreboard, finding what the score of
+[17:12] this over would be? Suppose 30 runs
+[17:15] were made until the previous over. In
+[17:18] this over, someone scored five runs;
+[17:21] what is the total running score? 35.
+[17:23] Exactly the same thing you did in
+[17:25] cricket, right? So do the same thing
+[17:27] here as well. Same. After that, when
+[17:30] you go to find prefix of two, first of
+[17:32] all, prefix of one is done. Prefix of
+[17:35] zero plus array of one. What is it? We
+[17:37] already had one stored in prefix of
+[17:40] zero. Plus array of one, 1 + 2 becomes
+[17:43] 3. That's it, it's over. You are
+[17:45] calculating prefix of two. There were
+[17:47] three runs until the previous over.
+[17:49] Someone scored five runs in this over.
+[17:51] What will be the score? 3 + 5 is eight
+[17:54] runs. Meaning, the score until the
+[17:57] previous over was one. Plus how many
+[18:01] runs someone scored in this over, just
+[18:03] add that, my friend. So what did prefix
+[18:06] of two become? Three. Plus, how much
+[18:09] was scored in this second over? Three
+[18:12] runs. Meaning 3 + 3, six runs. Game
+[18:16] over. Prefix of three. What was the
+[18:20] score until the previous over? The
+[18:22] score was six runs. How many runs were
+[18:24] scored in this over? Four runs were
+[18:26] scored. What should the total score be?
+[18:28] 10 runs. Meaning, how much was there in
+[18:31] the previous over? How much was scored
+[18:34] in this over? 10 runs. Did it fill up
+[18:37] or not? Take a look. This is it. Is
+[18:39] there any mistake in this? Look above.
+[18:40] We had given it somewhere, right? We
+[18:41] must have written it somewhere. Where
+[18:43] was it? Right? 1 3 6 10, this is what
+[18:46] came. 1 3 6 10, what are we doing? We
+[18:50] are using the same cricket analogy,
+[18:52] brother. First of all, what are we
+[18:55] doing? Prefix 0 = array of zero.
+[18:58] Everyone knows that this is what it
+[18:59] will be by the formula. Okay. After
+[19:02] that, for i = 1 to i < n, i plus plus;
+[19:06] why start i from one because zero is
+[19:09] already done. What will prefix of i be?
+[19:13] What will the current over's scoreboard
+[19:15] be? What was the total scoreboard until
+[19:18] the previous over? Plus, how many runs
+[19:21] were scored in this over? How many runs
+[19:24] were scored in this over? What is this
+[19:27] i? In this over, what was the score
+[19:30] until the previous over, i-1? If you do
+[19:33] it like this, won't you get the answer?
+[19:36] You absolutely will. What is its time
+[19:38] complexity? Order of n, it only takes
+[19:40] one pass, right? Nothing else is being
+[19:42] used. This is called prefix sum. Where
+[19:45] did we start from? We will go to
+[19:47] everyone and look at everyone by
+[19:49] matching and adding from the start.
+[19:50] Later we realized, why are you doing
+[19:52] that? Just do it like a cricket
+[19:54] scoreboard is made. We did that and the
+[19:56] complexity decreased. Did it decrease
+[19:59] or not? What is this called? This is
+[20:01] called a prefix array. This is called a
+[20:04] prefix array. And this technique is
+[20:07] called prefix sum. What is this
+[20:09] technique called? It is called prefix
+[20:11] sum. There is no substance left in this
+[20:13] question. This question is solved
+[20:14] exactly like this. What needs to be
+[20:15] done in this question? First of all,
+[20:17] prefix zero equals array zero. We have
+[20:19] to start from somewhere. So, array zero
+[20:21] it is. Assume that. After that, prefix
+[20:24] i equals what was there until before.
+[20:26] Add the current one. Got the running
+[20:28] sum. That is what running sum means,
+[20:31] isn't it brother, that you had scored
+[20:33] these many runs. Until the previous
+[20:35] over, the whole team was at 50 runs. In
+[20:36] this over, the team scored 10 more runs
+[20:38] . What is the team's score now? It
+[20:39] became 60 runs. This is the simple math
+[20:41] . The question is over. Let's move to
+[20:43] the next question. Right? Now come to
+[20:45] the next question. Suppose you are back
+[20:47] at the cricket board and you are
+[20:48] maintaining the scoreboard. This is
+[20:49] your scoreboard. What is this of yours?
+[20:51] 10 overs of the game have been played.
+[20:52] In 10 overs, you made this scoreboard.
+[20:54] What does this scoreboard represent?
+[20:56] Not how many runs were scored in each
+[20:57] over. How many runs were scored up to
+[20:59] this over. A scoreboard just like a
+[21:00] normal scoreboard. Meaning if you see,
+[21:02] 70 runs had been scored by seven overs.
+[21:04] How much? 70 runs had been scored by
+[21:06] seven overs. It is not that 70 runs
+[21:07] were scored in the seventh over. Okay?
+[21:09] So if you look, the team is going at a
+[21:11] run rate of 10 every over. A good team.
+[21:12] Right? So scoring 10 runs every over,
+[21:15] we reached 100 runs in 10 overs. Very
+[21:17] good. It is a scoreboard of what was
+[21:19] happening. Okay. Now suppose in this,
+[21:21] six overs are a powerplay, as far as I
+[21:23] have an idea that six overs are a
+[21:26] powerplay in IPL. So this part, this is
+[21:28] the part of the powerplay. What is this
+[21:30] ? It is a powerplay, right brother?
+[21:32] There are six overs in a powerplay,
+[21:33] maybe in 20 overs. Right? Okay. So if
+[21:36] someone asks you a question, tell me
+[21:38] how many runs were scored in the
+[21:39] powerplay? How much? How many runs were
+[21:42] scored in the powerplay? What will be
+[21:44] its answer? Its answer is simple. How
+[21:46] many runs were there after six overs?
+[21:47] 60. You will say 60 runs were scored.
+[21:49] That is it, right brother? How many
+[21:50] runs were scored in the powerplay?
+[21:52] Meaning, how many runs were scored from
+[21:53] over one to six? 60 runs were scored.
+[21:54] Everyone understands this much. But
+[21:56] someone asks the question in a tricky
+[21:58] way. How many runs were scored after
+[21:59] the powerplay? How many runs were
+[22:01] scored after the powerplay? Meaning,
+[22:04] until six overs it was the powerplay,
+[22:06] brother. How many runs were scored here
+[22:08] ? Tell me that. How many runs were
+[22:10] scored after the powerplay? Now you are
+[22:11] sweating, thinking, what are they
+[22:12] asking? How is this? We can tell up to
+[22:14] the powerplay. Looking at the
+[22:15] scoreboard, what can we tell about how
+[22:17] many runs were scored up to each over?
+[22:19] We can say that, well, up to six overs
+[22:21] it was 60 runs, so 60 runs must have
+[22:22] been scored in the power play. Alright,
+[22:24] and up to 10 overs it was 100 runs. We
+[22:26] know the total. Now, how many runs were
+[22:27] scored after the power play? We don't
+[22:29] know that. Yes, we do, we do. Use your
+[22:31] brain a little. What does "after the
+[22:33] power play" mean? How many runs were
+[22:36] scored from over number seven to 10?
+[22:39] That's what you want to ask, right? How
+[22:40] many runs were scored after the power
+[22:41] play? Okay, how do we calculate this?
+[22:43] Look, what is the total number of runs
+[22:45] scored? What is the total number of
+[22:47] runs scored so far? 100 runs have been
+[22:48] scored. 100 runs, right brother? See, a
+[22:50] total of 100 runs have been played in
+[22:51] 10 overs, right? Okay, how many runs
+[22:53] were scored in the power play? 60 runs
+[22:56] were scored. You can tell the power
+[22:58] play runs just by looking, right? See,
+[22:59] what was the score after the sixth over
+[23:01] ? The score was 60. 10 overs of play
+[23:03] have been completed. The total runs
+[23:05] scored are 100. 60 runs were already
+[23:07] scored in the power play. So how many
+[23:09] runs must have been scored after the
+[23:10] power play? Just subtract them, brother
+[23:12] . Only 40 runs must have been scored
+[23:13] after the power play. I'm telling you
+[23:15] again. If someone asks you, "Hey, this
+[23:18] is the score." How many runs did the
+[23:20] Indian team score after the power play?
+[23:22] So you think, "Okay, how much did they
+[23:24] score after the power play?" Well, it's
+[23:26] 100 so far. We can see on the
+[23:28] scoreboard that after the 10th over, it
+[23:29] has reached 100 runs. How many runs
+[23:31] were scored up to the power play? 60
+[23:33] runs. That is also visible. It is
+[23:35] clearly visible. So if 60 runs have
+[23:37] been scored in the power play and my
+[23:39] total runs are 100, then how many runs
+[23:41] must have been scored after the power
+[23:43] play? 40 runs must have been scored.
+[23:45] This is called a range sum or a range
+[23:47] query. Exactly this thing is called a
+[23:50] range query. When you are asked a
+[23:53] direct question, a question about the
+[23:55] middle. When you are asked a question
+[23:57] about the middle. Understand with
+[23:59] another example. I will tell you the
+[24:01] formula for this as well. But
+[24:02] understand with another example.
+[24:04] Suppose this is from another game. 0 1
+[24:07] 2, I won't write it as zero because I
+[24:09] am explaining to you in overs, so I
+[24:10] will write it as one, two. 1 2 3 4 5,
+[24:13] it is a game of five overs. Your
+[24:15] scoreboard looks something like this.
+[24:17] Your scoreboard looks something like
+[24:19] this. What did someone ask you? Tell me
+[24:22] one thing. How many runs were scored
+[24:25] from the third to the fifth over? How
+[24:28] many runs were scored from the third to
+[24:30] the fifth over? I mean, tell me the
+[24:32] total runs scored in the third, fourth,
+[24:34] and fifth overs combined. You might get
+[24:36] worried or stressed about it. But there
+[24:38] is no need to worry. Hey, brother, what
+[24:40] were the total runs scored from the
+[24:42] zeroth to the fifth over? 50 runs. You
+[24:44] can see it, right? 50 runs written on
+[24:46] the board. Okay. Now, how many runs
+[24:49] were scored by the second over? 20 runs
+[24:53] were scored. So, how much is left from
+[24:55] the third to the fifth? 50-20, it must
+[24:58] be 30 runs, brother. It must be 30 runs
+[25:02] . If someone asks you, tell me one
+[25:04] thing, how many runs were scored from
+[25:06] the third to the fifth? So what did you
+[25:08] do? What were the total runs scored up
+[25:10] to five overs? 50 runs. How many runs
+[25:13] were scored up to the second over? 20
+[25:15] runs. So, how many more runs must have
+[25:17] been scored to reach 50? 30 more runs
+[25:19] must have been scored. This is what
+[25:20] range sum is. What do I mean by that?
+[25:23] Now, understand this as an array. Now,
+[25:26] understand this as an array. What?
+[25:28] Understand it as an array. 0, 1, 2, 3,
+[25:31] 4, 10, 20, 30, 40, 50. If someone asks
+[25:35] you, brother, tell me, what will be the
+[25:38] sum from two to four? What will be its
+[25:42] running sum? It's simple, how many runs
+[25:45] were scored in total from zero to four?
+[25:48] 50 runs. Since you have to do it from
+[25:51] two to four, what comes before two? One
+[25:54] . How many runs are scored from zero to
+[25:57] one? 20 runs. So, how many runs must
+[25:59] have been scored from two to four? 30
+[26:01] runs must have been scored. How many
+[26:03] must have been scored? 30 runs must
+[26:04] have been scored. I will also prove
+[26:06] this. I was showing you this on the
+[26:08] scoreboard. You don't have a scoreboard
+[26:09] . You will just be given the runs. You
+[26:11] will just be given the runs. See, I
+[26:13] will prove it to you. This is your
+[26:15] array. What is this of yours? An array.
+[26:18] This is your array. 0 1 2 3 4 5, this
+[26:21] is your array. If someone asks you to
+[26:25] tell them the sum from two to four.
+[26:28] Meaning, tell me its sum. What is this?
+[26:32] What do you see? Sum 3
+[26:33] plus 2 is 5, and plus 5 is 10, you know
+[26:36] it is 10. But how will you calculate
+[26:37] this? For this, you will have to use a
+[26:39] loop, right? i = 2, i < = 4, and you
+[26:41] will have to sum it up. But what if we
+[26:45] build a scoreboard for this first,
+[26:47] brother? Let's quickly build a
+[26:49] scoreboard for this. 0 1 2 3 4 5, a
+[26:51] scoreboard, meaning a prefix scoreboard
+[26:55] . 1 3 6 8 13 and 17, what is this? This
+[27:01] is your scoreboard. Now if someone asks
+[27:04] you for the sum from two to four. Then
+[27:06] what will you do? What is the sum from
+[27:09] zero to four? 13. Okay. They are asking
+[27:13] for two to four, right? What is the sum
+[27:15] from zero to one? Three. Now, what will
+[27:19] be the sum from two to four? We will
+[27:21] subtract it, brother. It will be 10. Is
+[27:24] this 10 the same 10? It is the exact
+[27:26] same 10. This is how range queries work
+[27:29] . If you didn't build this scoreboard
+[27:31] and didn't use this trick, how would
+[27:34] you find the sum from two to four? You
+[27:36] would have had to look at i = 2 and i =
+[27:39] 4 once. If you have to do this
+[27:41] repeatedly, then what will you do? Will
+[27:42] you keep doing the same thing over and
+[27:43] over? Keep running loops from two to
+[27:46] four. In the next question, they asked
+[27:47] what three to four is? Tell me. Run the
+[27:49] loop again. Then they asked what one to
+[27:51] five is? Tell me. Running the loop
+[27:52] again. Is this all we are going to do?
+[27:54] What is better than this? Build a
+[27:56] scoreboard like in cricket. Now someone
+[27:58] is asking for the sum from two to four.
+[28:00] So fine, we will tell them. You want to
+[28:01] know the sum from two to four, right?
+[28:03] Meaning, zero to four had 13 runs. Zero
+[28:06] to one had three runs, so how many more
+[28:08] runs are needed? Now, 13-3, 10 runs
+[28:10] will make it work. It became a simple
+[28:12] matter. So now, whenever someone asks
+[28:15] you a range query, whenever someone
+[28:17] asks a range query, saying I will give
+[28:19] you a left and a right. They will give
+[28:22] you a left and a right. You have to
+[28:24] tell us the sum between them. Then what
+[28:26] will it be? Scoreboard at the right
+[28:30] index minus scoreboard at left-1, not
+[28:34] left, why left-1? When you had to find
+[28:38] the sum from two to four, what did you
+[28:40] do? What was the total from zero to
+[28:43] four and what was the total from zero
+[28:45] to one? You needed two, right? You
+[28:47] needed two. What was the total from
+[28:48] zero to four? Who contains that? Score
+[28:52] of four. Score of four itself means the
+[28:54] sum from zero to four. Who contains
+[28:57] zero to one? Score of one. Score of one
+[29:00] just means from zero over to one over.
+[29:03] Minus score of one. Look here. This has
+[29:05] become its formula. If anyone ever asks
+[29:08] you repeatedly in an array that we will
+[29:10] give you a left index and a right index
+[29:13] . You just tell us the sum from left to
+[29:15] right. So what is the first thing you
+[29:17] need to do? Create a scoreboard. After
+[29:20] that, apply a simple formula. Score of
+[29:23] right minus score of left minus one.
+[29:26] But there is a catch in this. Suppose
+[29:29] this is your scoreboard. This is your
+[29:31] scoreboard. 10
+[29:34] 20 30 40 50 is your scoreboard. If
+[29:38] someone asks you that left is equal to
+[29:40] two and right is equal to three, then
+[29:42] we know how to do this. What do we know
+[29:44] ? Score of three, 40, minus score of
+[29:47] left minus one, 20, this one. Equal to
+[29:51] 20. We know this. But if someone asks
+[29:54] you left equals zero and right equals
+[29:56] three, how do we apply the formula here
+[29:58] ? Its formula was score of right minus
+[30:02] score of left minus one, but left is
+[30:05] zero, so that becomes minus one. This
+[30:08] is useless. There is no need to apply
+[30:10] this formula here. What is someone
+[30:12] asking you? To tell the sum from zero
+[30:14] to three. How much? Tell the sum from
+[30:17] zero to three. Hey, that is what is in
+[30:20] score of three, brother. What does
+[30:22] score of three mean? The sum from zero
+[30:24] to three. That is what score of three
+[30:25] is, right? Score of three does not mean
+[30:27] anything else. What does score of three
+[30:29] mean? What is the sum from the
+[30:30] beginning up to three? That is exactly
+[30:32] what it is asking. So when you are
+[30:34] asked for left equals zero, when you
+[30:36] get this edge case, what should you
+[30:38] simply return? Score of right. There is
+[30:42] no hassle of doing left and right
+[30:43] subtraction here. You want the sum from
+[30:45] zero to right, right? Just take the
+[30:46] score of right. If left is not zero,
+[30:48] then what will you do? Score of right
+[30:52] minus score of left minus one. Is this
+[30:57] making sense to everyone or not? This
+[31:01] is the technique to solve range queries
+[31:03] . Range query means, brother, we will
+[31:06] give you an array and you will tell us
+[31:08] its sum. Now, if you calculate this sum
+[31:11] without a scoreboard, you will have
+[31:12] trouble. You will have to use a loop.
+[31:14] But if you build a scoreboard, you get
+[31:15] a very simple formula if you need the
+[31:17] sum from left to right. If left is zero
+[31:19] , just take the score of right. If left
+[31:21] is not zero, it does not matter. Score
+[31:22] of right minus score of left minus one.
+[31:24] So, you have already solved this
+[31:26] LeetCode 303 question. The whole point
+[31:29] of this question is that you need to
+[31:31] perform range queries. Whenever you see
+[31:34] a range query, you will have to use
+[31:36] prefix sum. If you try to loop through
+[31:38] it. Looping will not get the job done.
+[31:39] You will get a time limit exceeded. How
+[31:41] many times will you loop? The range
+[31:42] query problem usually means we will
+[31:44] give you 100,000 queries. I mean, this
+[31:45] left-right, right? They won't ask for
+[31:46] left-right just once. They will keep
+[31:47] asking. They will ask you for
+[31:49] left-right 100,000 times. If you go to
+[31:50] loop every single time for 100,000
+[31:51] queries. Thinking, let's just loop from
+[31:53] two to four and find it. No, that is
+[31:54] not how it works. So, what do you need
+[31:56] to do this? You are given an array.
+[31:58] From the array, you need a prefix array
+[32:00] or scoreboard, whatever you want to
+[32:01] call it; the meaning of the scoreboard
+[32:03] is that you write the sum from zero to
+[32:04] i at that position. Once the scoreboard
+[32:06] is built. After that, you just apply
+[32:08] this simple formula. So, this is phase
+[32:10] one of prefix sum. There is one more
+[32:12] question, P1 index, but that is for the
+[32:14] next lecture because it would be too
+[32:15] much. Right? So, prefix sum is
+[32:17] essentially just this. Now, going
+[32:20] forward, these things gradually become
+[32:22] a bit more complex. So, you have to use
+[32:24] different data structures. Prefix sum
+[32:26] gets complex within that. The core idea
+[32:29] of prefix sum is limited to the
+[32:30] scoreboard only. Maintaining a cricket
+[32:32] scoreboard is exactly what prefix sum
+[32:34] is. There is no other concept beyond
+[32:36] that in prefix sum. Gradually, the data
+[32:38] structures will become more complex.
+[32:40] Now you will find that arrays aren't
+[32:42] working or you are facing some trouble.
+[32:45] That is the complexity. There is no
+[32:47] other new concept coming. Look into
+[32:49] this. Do both these questions. You will
+[32:51] find the link in the description, and
+[32:52] let's meet in the next lecture. Alright
+[32:53] , thank you very much for coming.

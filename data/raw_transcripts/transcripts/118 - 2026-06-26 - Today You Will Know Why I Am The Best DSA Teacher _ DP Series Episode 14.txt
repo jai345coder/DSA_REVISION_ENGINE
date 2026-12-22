@@ -1,0 +1,409 @@
+# Today You Will Know Why I Am The Best DSA Teacher | DP Series Episode 14
+# https://www.youtube.com/watch?v=6XSrjOmTJio
+
+Today's lecture is a very satisfying one. It could be a very long one, but it shouldn't be, because today we're covering four questions at once. We've never covered four questions together in any video before. We've only covered three sometimes. DP on stocks is a very popular topic. Many people have already covered it. It has four questions. Buy and Sell Stocks starts with one. It goes up to four. There's also five, but five is probably the Lead Code Premium. I don't actually have the Lead Code Premium. Of those, one is easy. Two is medium. Three and four are hard. So, how people teach it is: one one day, two the next day, three the next day, and fourth the next day. But this isn't the right way to teach. We'll teach all four of them together. And teaching together doesn't mean teaching each one one by one. No. By the time we're done teaching you Buy and Sell Stocks One, you'll have understood this much. After that, take as long as it takes—10 minutes, 15 minutes, 20 minutes. Once you've understood One well, all you have to do is copy and paste it into 2, 3, 4. What do you have to do? Just copy and paste and change the value of one variable. Whose value do you want to change? The value of one variable and a couple of lines. Okay? So, focus completely on understanding this. Don't think it's easy. Some people might think this question is easy. Why waste so much time on it? It could have happened this way. It could have happened. But you don't want to understand that. Your goal is to understand this. So, we're getting ready for Four. Listen carefully from One. You won't understand One. You won't understand anything. Okay? So, what does the question tell you? What does Buy and Sell Stocks mean? You've been given an array. Okay? You've been given an array. What have you been given? An array. Okay? There are numbers written in the array. What are those numbers, right? Those numbers are prices. Prices. Prices of what? They're prices of stocks. Prices of stocks. For example, if you've been given an array like 7 1 5 3 6 and 4, then 0 1 2 3 4 5, then you're given the prices of these stocks every day. Daily prices mean on the first day this is the price. On the second day this is the price. On the third day these are the prices of such and such stocks. So what is your job? What is your job? You have one chance. How much chance do you have? You have one chance to buy the stock once. You can buy it once. Don't worry about the money. No matter how expensive it is, you can buy it. And you can sell it once. How many times? You can sell it once. So what's your job? You'll wake up on day zero. What time will you wake up? You'll wake up on day zero. Every day you'll monitor the stock price in this way. The power you have throughout the day is a one-time power, allowing you to buy it once. For example, if you buy that stock on day zero, it costs you ₹ 7. So, you'll end up with ₹ 7. You no longer have the option to buy it later. You can only buy one stock. You can sell it later if you want. That's up to you. That's your choice. You can sell it if you want. For example, you get carried away one day and sell it for ₹ 3 on day three. For how much? You sold it for ₹ 3. What was your net profit? -4. Because you bought it for ₹ 7 and sold it for ₹ 3. How much profit did you make? -4. You need to find your maximum possible profit. What do you need to find? The maximum possible profit. If you find your maximum possible profit is -4, then you should return zero. Because why would anyone make a negative profit? Make a profit of zero. Do nothing. So, this is your question. Like, what should the answer to this question be? You should buy here. What should you buy? Buy for one. So, how much did you buy? You bought the stock for ₹ 1. And you should sell it this day. When it's ₹ 6, you sell it this day. So, what was your net profit? You can make a profit of ₹ 5. So, this is your question. Okay. Now, this might sound very simple to people. People will think we'll do one thing. What do we do in general? This is a very real-world problem, isn't it? Generally, when you buy, you want to buy at the lowest price possible. Anyone in business wants to buy at the lowest price possible, and when they sell, they want to sell at the highest price possible. How much? They want to sell at the highest possible price. Isn't this what happens in business, brother? You read about what profit is in 9/10? Selling price minus cost price. So, the cost price has to be reduced. The selling price has to be increased. Then someone will say, "Okay, let's do this: find the minimum value of the array." He will say, "Okay, brother, find it." So, suppose you find out that the minimum value of this array is ₹ 1, sir. So, we'll buy it for one. He'll say, "Buy it, brother." And someone else will say, "We'll also find the maximum value of this array," which we will find out is ₹ 7. Now, that's impossible. You'll say, 7-1, not 6. Now, you're saying you'll buy on the lowest day. So, you buy on day one and then say you'll sell on the highest day. How can that happen for ₹ 7? It's impossible that you buy on June 22nd and sell on June 20th, so you don't have to time travel. You buy on June 22nd and sell the next day, or on the 23rd. Now, someone might say, "Let's give a session for this too. Let's find the lowest price." They'll say, "Okay, find it, and then go and sell at whatever the highest price is next to that minimum." Then someone might say, "Okay, sir, we bought at the lowest price. Whatever the highest price after one is, which is six, we'll sell at six." So, my ₹ 5 answer is there. So why not make it? "Why not make it from this? Let's explain that too. Look, this logic is sound. This logic should come to mind. Everyone should. What you're saying is, let's assume this is one. After this comes 2, 3, and 4. Okay? Let's make it zero like this. This is your logic, right? 0 1 2 3 4 5 Let's assume this one is the minimum value. What should your logic be? Let's find the minimum, which is ₹ 1. Buy it for ₹ 1. Whatever is next to one, which is four, sell it for four. Net profit becomes three. That's your logic. Okay? But now, let's deliberately write this for four days. Before this one, let's assume that it is written 100 and 1 lakh. 100 and 1 lakh. Now what should we do? Should the answer be three? No. What should the answer be? You should buy it for ₹ 100 and sell it for ₹ 1 lakh. Meaning, your answer should be ₹ 99,900. What's your answer? ₹ 3. That's why it won't work. We're telling you all this so you don't have any doubts about why we didn't tell you this. Did they not know? Did they not understand? You should know why it won't work. So you understand that it won't work. Finding the minimum or maximum isn't going to work. Do whatever you want. Okay? Now, let's start explaining this question to you: what to do with it? What can you do with it? Look. First of all, this is a question of choice. We've been telling you from the beginning that whenever you look at a DP problem, check whether it's a choice question. Is this a question of free will? What? Can you imagine an algorithm that would work every time? Such an algorithm means if this minimum-maximum algorithm worked every time. Then it wouldn't be a DP question. Then you could have done some math-based question. But here, we're getting the idea. You can't create an algorithm from the start, saying," Let's buy the minimum and sell the maximum. "No, because it's dependent. You're learning new stock prices every day. So, you won't always have a choice. What choice will you have? How many choices do you have in this question? One choice is to buy it. Another choice is to buy it, and another is to sell it. What choice is there? You have this choice all the time. Okay? So, what's the way to solve this? Look at buy and sell. Buy and sell are two transactions. How much is a transaction? Two transactions. How much? Two transactions. These are two transactions. Okay? Okay? Two transactions. Okay? Well, tell me one thing, it's normal that if someone hasn't bought yet, can they sell? Can they sell? Can they sell? No. If someone hasn't bought, how can they sell? If you haven't bought anything, can you sell? You won't sell your hand. You can't sell. Okay? So, if you haven't bought, you can't sell. If you have bought, you have the option to sell. Everyone understands this. It's not rocket science that the option to sell only opens after buying. The option to sell doesn't exist initially. If you buy a car, you won't be able to sell it. That's great. So, what's your limitation in this question? I told you, you can buy once. You can sell once. What can you do once? You can sell. What will we do with this? We'll convert this buy and sell into a transaction. What? One buy, one sell. What total transaction do you have? How many total transactions are allowed? Two transactions are allowed. Okay? One buy, one sale. So, let's assume initially that your transaction is equal to two. When your transaction is equal to two, this means you haven't bought yet. You haven't bought anything initially, so until then, the transaction will remain two. You only have the option to buy. Only the option to buy will remain open. Yes, yes. Only the option to buy will remain open. Once you buy, the option will remain open, meaning you can do two things. Either you buy that day, or you do nothing. Either you do nothing. It's not necessary to buy. But as long as you have two transactions, you don't have the option to sell, in my opinion. That's great. If you buy. If you choose to, one day you wake up and decide to buy. What do we do? You had two transactions. One buy and one sell. When your buy transaction is complete, how many transactions do you have left? How many transactions are left? One transaction left. If you have one transaction left, you no longer have the option to buy. Just because you've already bought means you can't buy twice. Now you have the option to sell or do nothing. Now you don't have the option to buy. Let me explain again. Initially, we thought we had two transactions. As long as you see that my transactions are two, you only have the option to buy. Buy or nothing. Once you buy, we'll reduce the transaction by one because the one transaction is already complete. When your transaction is one, you only have the option to sell. Now you don't have the option to buy, or you can sell, or you can do nothing. Even if you sell, we'll reduce the transaction by one. We'll reduce the transaction by one, making it zero. Now you have zero transactions allowed. If you have zero transactions allowed, you have only one thing left to do, which is nothing. Now you can't do anything. Now your profit is going to be zero in the future. You've done what you had to do. You've bought once, you've sold once. Now you have nothing left to do. So, does everyone understand this or not? When we were saying you have a choice, what is a choice? How is a choice? We'll decide based on these transactions. Two transactions means either buy or do nothing. One transaction means either sell or do nothing. Zero transactions means do nothing. Now you're left with nothing left to do. So this could be our recursion. What recursion could this be? We'll pass two things into the recursion. What will we pass? First, what day are you on? What day's stock are you looking at? And we'll pass a K value. What does K mean? Number of transactions left. What? Number of transactions left. Yes, yes, number of transactions left. Based on K, we'll decide what choices are available and write them down. Sorry, the light went out. So, based on K, we'll decide what's available and what's not. Okay? If you try to buy on a particular day. Suppose you try to buy one day. 0 1 2 Let's say this is one. This is two, and this is three. Let's say when i = 0 and your k = 2. So you decide that today we'll buy. Today we'll buy. So what will happen by buying? What will happen by buying? Your wallet will be charged -1. You'll have to do plus or minus one, or simply put, you'll have to subtract -1 from whatever you have because you're buying. Buying reduces money. Suppose when i is 2, you say we'll sell now. Because when i is 2 and k is 1, you'll say, okay, k1 is now, we want to sell. When you sell, you'll add +3. Selling increases money. Buying reduces money. That's what happens, brother. Suppose you have ₹ 100. You say," Let's buy a book for ₹ 50 today, and your bank will charge -50. "Then you say," Okay, now if we sell it for ₹ 70, your bank will charge +70. "That's 120, and that's why you'll say you made a profit of ₹ 20. So, what will we do when you buy? In the AI buy, your money will decrease by that much. What will you add to it when you sell? Plus, AI will increase your money by that much. That's your profit. See, automatically, when you do this, you make a profit of ₹ 20. You don't need to do anything extra. That's right. That's what you have at the beginning. That's right. It's -50, plus 70. How much profit is there? ₹ 20. Whatever profit remains at the end, whatever maximum profit remains, we'll return that. Let's write a recursion for this. So, we hope this is all a story. You understand the entire story, because it's going to be very important later. Right now, you might be feeling a bit overkill. I mean, you shouldn't have done so much. There's also a for loop to solve this. You can do it by writing a simple for loop. But that's not AI. The interviewer won't ask you that. The interviewer will ask you stock two, three, or four. Right? They won't ask one. That's why we're not interested in teaching you that. Right? Let's move on to the INT function. What will we pass in? First, we'll take the vector int a, which is your price array. Then you're n times. i means what day you're currently on, and INT k. Right? What is k for this question? Two. How many transactions do you have? Two. Because it says you can buy once and sell once. So, what's the total? Two transactions. Right? First, if i equals n, then it's equal to n. So, you've gone through the whole day, so what? Zero. You can't do anything, right? What will you do after that? It's all over, the stock market is closed, so what will you do? Zero. Now, if K equals 0, what did we teach you? If there are zero transactions left (what does K mean? How many transactions are left), if there is zero left, how much profit will there be? Nothing, brother, nothing, nothing, the return is zero, the matter is over. Now you have to decide whether you will sell or buy. K is not zero, meaning K is something, K is either two or one. Now you have to decide whether you will sell or buy. What power do you have? So, if k equals 2, which case is this? A buy case. Which case is this? A buy case. So, you have two choices. Your first choice is to buy. You buy. What does buying mean? Fun an n i + 1, and if you buy, your transaction will be less than one. You're using a transaction. What will you do? K-1, K-1, and K-1-AI, what did we say? When you buy something, you use-AI. So, this is the first choice in which you buy. What is the second choice? You won't do anything. You'll pass it. Meaning, we won't buy. So, if we don't buy, you'll move on. Neither K will change, nor will anything be minused. Of these two choices, we'll return the maximum of these two. That's over. Now, what does 'else else else' mean? You're in the selling phase. Suppose K isn't zero. Look, K isn't zero. If K isn't two, what will K be? It's one. Okay? So, ' else else else', now you have the power to sell. You can sell the same thing as before if you want. a n i + 1. And even if you sell, your transaction will decrease. Your transaction will decrease. Now, if you sell, you'll do a i plus a i. If you sell, your money will increase. It decreased above. It will increase with the buy and the sell. You have another option here: do nothing. You can skip this and move on. It's not necessary to sell. It's not necessary at all. Leave k as it is and return the maximum of C1 and C2. There you go, else it's over. You're done. Look at this code carefully. Stick this code in your mind carefully and understand it. Let's get to the main function. What will we do in the main function? Let's get to the main function. Int, this is your stock function. This is your stocks function. You're given just one vector. A, okay? First, int n = a dot size. Okay. Okay. Now we'll create a k ourselves. We'll create a k ourselves. How much should this query have? k means the number of transactions you allowed. So, you just wrote k = 2 here. There you go. That's it. It's over. Now, just use it. What do you do next? Int gain is equal to your function. Call it. How do you call the function? From which day should we start? From the zeroth day. And pass k. After this, keep one thing in mind: if this gain becomes negative. Suppose there's no way to make a profit. It's also possible that there's no way to make a profit. So, if there's no way, what do you do? You don't do anything. Max of zero and gain. Max of zero and gain. Okay? There's no need for it like that. We think that something that doesn't do anything will do the job. Let's quickly check that we don't feel the need to do anything. Wait a second. There's no special need for this to work. We think that in our case, we won't do anything. It's up to our choice, isn't it? Why waste a negative value? We won't do anything. If we feel like it. So, if we don't do anything, we're just accepting it. Okay, my internet is down. Okay? There's no need for it. There's no need for it. Okay? There's no need for it anyway. If there is, please check it. We don't think my code didn't run. The internet is down. No, there's no need. Just do this. Just do this. If we don't do anything, we won't do anything. There you have it. Buy and sell stocks. This easy question is over. Yes. Now this is recursion. You have to convert this to a DPR. You have to convert this to a tabulation. We don't want to focus on that. We don't have to do anything with that. What are these? What are i and k? So what type are you going to do? Create a DPR for i + 1 and k + 1 and memorize it. We're not going to explain it now because it's been around for a long time. It's just two or three lines. My goal is to teach you the next three problems. So, this problem was created like this. Memorize it. Tabulate it after memorizing it. You'll have already learned that too. But now this problem has arisen. Now see how little time it will take to make two, three, four. Let's move on. Buy and sell two stocks. Now come to two. Okay? Buy and sell two stocks. Read this question. The question has one meaning. In the previous question, how much were you allowed? One buy and one sell. In this, you are allowed unlimited transactions. Yes, unlimited transactions mean buy as many as you want. Sell as many as you want. But this doesn't mean you buy three stocks and sell them all. No, sell them one by one. Meaning, buy one. Sell that one. Buy again if you feel like it. Then sell. Then buy. Then sell. Meaning, it should be in the same order. It shouldn't mean that you buy and accumulate 10 items at once and then sell them in a row. No, you shouldn't do that. Buy, sell, buy, sell, buy, sell. This is unlimited. This means, what was your number of transactions? The number of transactions in the previous question was two. In this, the number of transactions is infinite. Meaning, buy as many times as you want, son. But you have to buy in order, then sell. Don't do it like selling beforehand, that's against the rules. Meaning, this thing is unlimited. Now, this is a completely new question. You'll have to spend another 20 minutes for this. No, you won't have to. No, you won't have to. Let's do this by applying a small trick to what we learned in the previous question. See what was happening in the previous question? In the previous question, we started with k = 2. So, when k = 2, you had the option to buy. You had the option to buy or do nothing. Right? When we bought, we added -1 to k = 1. Now, when k = 1, we said," Now you have the option to sell. "Okay, after selling, we would set it to -1 again. And when k = 0, we said," Now you can't do anything. "That's what we were doing. Okay. In this question, we won't be able to do that. Look at it this way: an infinite transaction doesn't mean you can pass k to infinity. Then how will a DP array be created? Infinity doesn't mean anything. Some people might think that infinity means we'll pass k = INT max. So, son, the DP array you created, we didn't create it ourselves. You must have created it. We're sure you've already created it. Where would you get infinite memory in this? We can't do that. No, there's no need to do it anymore. Why don't we just do one thing? Why don't we just do one thing? Tell me one thing, let's just pass k = 2. Let's pass k = 2 in this too. But someone will say that there are two transactions, infinitely allowed. Infinitely allowed. Okay? Pass k = 2 in the buy. Okay? Pass it as it is. Now, when you buy, make it k = 1. That's fine. You can also sell at k = 1. But after the sell, instead of changing it to -1, make it back to k = 2. Meaning, it's back to k = 2. Here, this is what we're trying to say? You should pass k = 2 initially. Keep the same check: when k = 2, we'll buy. That's good. After buying, change it to k = 1. That's fine. At k = 1, the same code checks that k = 1 means a sell. But after selling, change it to k = 2 again. Don't make k = 0. Zero will stop the program. Make it k = 2 again. What happens is that it automatically converts to infinity. Why are we saying this? Suppose you had k = 2. You bought one. It became k = 1. It became k = 1. That means you bought one. At k = 1, you sold one more time. Now you have the option to sell. So you sell again and make it two again. So now you've sold one. Now your k has become two again. Meaning you have the buying power again. You can buy again if you want. And make it one again. It's now one. Now you have the power to sell it again. If you want, you can sell it again and make it two. So you see, this has become a cycle in itself. So, by changing just one word, this two transaction will automatically become an infinite transaction. Where do you need to change it? Where do you need to change it? Look, by is as it is. By is as it is. This is for by. Let it be. Remove it if you want. It won't be needed because we won't let k become zero. No, don't remove it if you feel like it. No problem, remove it. By is fine. Sell is also fine. You just need to change it in one place. After selling, we were doing k-1, pass it back to two here. Make it two here again. After k = 1, do it again and make it two. The program is over. As we said, it would be very easy. Understand two also. It's over. Not a single line in the main function will change. A minus here has been converted to a plus. Your program is finished. Go ahead and run it and customize Buy and Sell Stocks Two as you see fit. Let's move on to Buy and Sell Stocks Three. We told you that all the hard work will be done in One. The rest of it isn't even small. They're useless. Both are fake questions. Now come back. Buy and Sell Stocks Three. Buy and Sell Stocks Three. This is a hard question. This hard question means it's hard for the lead code. It's not hard for us. Not hard for us at all. Don't consider it hard at all. Let's read the three question and see what it says. You have one, oh, oh, oh, oh, oh, oh. What question is this? You can do almost two transactions. How many? You can do two transactions. You can do two transactions. Now, in this question, the meaning of" transaction "is reversed. In this question, the meaning of" transaction "is reversed. Two transactions means one transaction, meaning this buy-sell. These people with lead codes count this as one transaction. And another buy-and-sell. Another buy-and-sell. This is counted as one transaction. So, you have the opportunity to do this twice. Meaning, buy and sell once, buy and sell twice. So, this is the question. This question is a very stupid question. This question is also a very stupid question. Why, let us tell you also. Now look at their transactions, what was our transaction? Buy means one transaction. Sell means one transaction. So, if you have two allowed, that means you get 1/1 sale, 1/1 sale. So, what is the total? We were writing k, you're allowed a total of k = 4. Yes, you're allowed k = 4. Now, now, when you start with k = 4, look at the beginning. But the code we wrote in the first one will break because what is the first code checking? It was checking only three things: k = 0, k = 1, k = 2. It said nothing in this one. It said sell. It said buy. But now we've reached k = 4. Because now, how many things are allowed in total? Four things. Two means you can say buy, sell, buy twice. Four things are allowed. So we'll have to change it a little. Let's see what needs to be changed. Look, initially, k = 4 will be there. You can only say buy. You can only say buy here. By doing buy, you'll make it k = 3. Now that you've already said buy once, you can sell it. By doing sell, you'll make it k = 2. Now, we'll reduce the sell as well. Now, in the sell, it's not like we'll add it back. We did that at infinity. Now we'll do the normal thing we were doing. Buy minus one, sell minus one. Okay? K = 2 is reached. You can buy again. After that, you'll reach k = 1. Sell again at k = 1, and then go to k = 0, and once again, it ends at k = 0. This is how it works. So, notice one thing: You can buy here. You can buy here. Meaning, when k = 4 and 2, you can buy. And sell here, and sell here. Meaning, when k = 3 and one, you can sell. Do you see anything? Whenever k is even, you can buy. When k is odd, you can sell. Look at it, look at it. That's it, isn't it? Nothing else is happening. When k is even, you can buy at four and two. At four and two. When the value of k is odd, you can sell at what? At three and one. That's it, right? So just do that. What do you do? Take out that code. Take out your code. Change a few things. First of all, the first thing we did in the cell for infinity, change it back to k- 1. Now, omit k = 0. Instead of checking if equal to two, check if k modulo two is equal to 0. What does this mean? Even, yes, yes, even. Otherwise, the else statement should remain the same. Look at this code. Look at this code. In your main function, you had k = 2 here. Change it to k = 4. What do you change to k equal to two here? Change it to four. That's the end of the code for buy and own stocks three. That's all the code you needed to change. That's all you needed to understand. So, there won't be any problems with this either. I sincerely hope so. Okay, this is a hard question, by the way. This is a very hard question. Okay? Let's go to four. Let's go to four. Buy sell sticks four. Let's see what four does. Four will take less time. Four will take even less time, what does four do? Okay, four says it's the same. Now, now, in three, how many lead code transactions are you talking about in three? Two transactions were allowed, how many two transactions were allowed? Transaction means the lead code counts the buy sell as one transaction, so what did we do to it? We made k = 4, we turned two into buy, sell, buy, sell into 2. What does this question tell you? You have k transactions allowed. You'll get a K in this question. What does the lead code understand by transaction? It considers buy and sell as one transaction. So what do we do? We won't do anything. We'll simply make K = K*K*2 and print the code for three. It's over. That's what it's saying. That's the only change. In the three above, you had two allowed. Meaning, in our world, 2*2 was four allowed. In this question, k transactions are allowed. So how many will be allowed in our world? k*2 transactions. Leave everything else the same. What difference does it make? Hey, once you've solved for k = 4, won't the equation work for k = 8? Won't the equation work for k = 10? Absolutely. Why won't it work? So what do you do? Simply put, extract your main function from your main function. Where did the main function go? Now, instead of k = 4, you get k in this function. You also get k. Simply, what do you do? Remove the int here and k = k*2 is gone. Buy and Stocks four is gone. Let the recursion above be as it is. We've already finished with the bi-and self-stuck fours. How many minutes did it take? It took 2 minutes to solve one lead code hard question. That's why we told you to think of one as 2, 3, 4, and it will fall like that. It will fall like dominoes. So go ahead and solve all four questions. What should you solve? Solve the first one, and your job is to memorize the first one in DP and tabulate it. You should also tabulate it yourself. We didn't explain that today because it wasn't my main focus today: to teach memorization. No, we've already taught that. We need to teach you how to build anything. How to think about anything from the ground up. So if you were to start solving four directly, you'd wonder what he's teaching. Isn't it? If we had taught him on different days, saying we taught one first. Now, by the time I taught One, the next day I came to teach Two, and you realized that you had forgotten One. Now I taught Two, then the next day we took a break and came to teach Three, but you forgot everything. So we should not do that. That is why my goal was to tell such One Day Four in one slot, one at a time, in short. So solve this and now it has been 15 days for DP. You people have learned a useful DP. What is work like? You have learned a very good DP. I will meet you in the next one.
+
+
+[00:00] Today's lecture is a very satisfying one. It could be a very long one, but
+[00:04] it shouldn't be, because today we're covering four questions at once. We've
+[00:07] never covered four questions together in any video before. We've only covered
+[00:10] three sometimes. DP on stocks is a very popular topic. Many people have already
+[00:14] covered it. It has four questions. Buy and Sell Stocks starts with one. It
+[00:18] goes up to four. There's also five, but five is probably the Lead Code Premium.
+[00:22] I don't actually have the Lead Code Premium. Of those, one is easy. Two is
+[00:26] medium. Three and four are hard. So, how people teach it is: one one day,
+[00:30] two the next day, three the next day, and fourth the next day. But this isn't
+[00:34] the right way to teach. We'll teach all four of them together. And teaching
+[00:39] together doesn't mean teaching each one one by one. No. By the time we're done
+[00:43] teaching you Buy and Sell Stocks One, you'll have understood this much. After
+[00:49] that, take as long as it takes—10 minutes, 15 minutes, 20 minutes. Once
+[00:53] you've understood One well, all you have to do is copy and paste it into 2,
+[00:58] 3, 4. What do you have to do? Just copy and paste and change the value of one
+[01:02] variable. Whose value do you want to change? The value of one variable and a
+[01:06] couple of lines. Okay? So, focus completely on understanding this. Don't
+[01:11] think it's easy. Some people might think this question is easy. Why waste
+[01:15] so much time on it? It could have happened this way. It could have
+[01:18] happened. But you don't want to understand that. Your goal is to
+[01:20] understand this. So, we're getting ready for Four. Listen carefully from
+[01:24] One. You won't understand One. You won't understand anything. Okay? So,
+[01:28] what does the question tell you? What does Buy and Sell Stocks mean? You've
+[01:32] been given an array. Okay? You've been given an array. What have you been
+[01:35] given? An array. Okay? There are numbers written in the array. What are
+[01:38] those numbers, right? Those numbers are prices. Prices. Prices of what? They're
+[01:43] prices of stocks. Prices of stocks. For example, if you've been given an array
+[01:50] like 7 1 5 3 6 and 4, then 0 1 2 3 4 5, then you're given the prices of these
+[01:55] stocks every day. Daily prices mean on the first day this is the price. On the
+[02:00] second day this is the price. On the third day these are the prices of such
+[02:04] and such stocks. So what is your job? What is your job? You have one chance.
+[02:09] How much chance do you have? You have one chance to buy the stock once. You
+[02:15] can buy it once. Don't worry about the money. No matter how expensive it is,
+[02:18] you can buy it. And you can sell it once. How many times? You can sell it
+[02:23] once. So what's your job? You'll wake up on day zero. What time will you wake
+[02:29] up? You'll wake up on day zero. Every day you'll monitor the stock price
+[02:32] in this way. The power you have
+[02:37] throughout the day is a one-time power, allowing you to buy it once. For
+[02:44] example, if you buy that stock on day zero, it costs you ₹ 7. So, you'll
+[02:50] end up with ₹ 7. You no longer have the option to buy it later. You can
+[02:54] only buy one stock. You can sell it later if you want. That's up to you.
+[02:59] That's your choice. You can sell it if you want. For example, you get carried
+[03:03] away one day and sell it for ₹ 3 on day three. For how much? You sold it
+[03:08] for ₹ 3. What was your net profit? -4. Because you bought it for ₹ 7 and
+[03:13] sold it for ₹ 3. How much profit did you make? -4. You need to find your
+[03:20] maximum possible profit. What do you need to find? The maximum possible
+[03:25] profit. If you find your maximum possible profit is -4, then you should
+[03:31] return zero. Because why would anyone make a negative profit? Make a profit
+[03:35] of zero. Do nothing. So, this is your question. Like, what should the answer
+[03:39] to this question be? You should buy here. What should you buy? Buy for one.
+[03:44] So, how much did you buy? You bought the stock for ₹ 1. And you should
+[03:49] sell it this day. When it's ₹ 6, you sell it this day. So, what was your net
+[03:56] profit? You can make a profit of ₹ 5. So, this is your question. Okay. Now,
+[04:01] this might sound very simple to people. People will think we'll do one thing.
+[04:05] What do we do in general? This is a very real-world problem, isn't it?
+[04:09] Generally, when you buy, you want to buy at the lowest price possible.
+[04:14] Anyone in business wants to buy at the lowest price possible, and when they
+[04:17] sell, they want to sell at the highest price possible. How much? They want to
+[04:22] sell at the highest possible price. Isn't this what happens in business,
+[04:25] brother? You read about what profit is in 9/10? Selling price minus cost price
+[04:28] . So, the cost price has to be reduced. The selling price has to be increased.
+[04:32] Then someone will say, "Okay, let's do this: find the minimum value of the
+[04:36] array." He will say, "Okay, brother, find it." So, suppose you find out that
+[04:40] the minimum value of this array is ₹ 1, sir. So, we'll buy it for one. He'll
+[04:45] say, "Buy it, brother." And someone else will say, "We'll also find the
+[04:49] maximum value of this array," which we will find out is ₹ 7. Now, that's
+[04:53] impossible. You'll say, 7-1, not 6. Now, you're saying you'll buy on the
+[04:58] lowest day. So, you buy on day one and then say you'll sell on the highest day
+[05:02] . How can that happen for ₹ 7? It's impossible that you buy on June 22nd
+[05:07] and sell on June 20th, so you don't have to time travel. You buy on June
+[05:11] 22nd and sell the next day, or on the 23rd. Now, someone might say, "Let's
+[05:15] give a session for this too. Let's find the lowest price." They'll say, "Okay,
+[05:21] find it, and then go and sell at whatever the highest price is next to
+[05:25] that minimum." Then someone might say, "Okay, sir, we bought at the lowest
+[05:29] price. Whatever the highest price after one is, which is six, we'll sell at six
+[05:34] ." So, my ₹ 5 answer is there. So why not make it? "Why not make it from this
+[05:38] ? Let's explain that too. Look, this logic is sound. This logic should come
+[05:42] to mind. Everyone should. What you're saying is, let's assume this is one.
+[05:47] After this comes 2, 3, and 4. Okay? Let's make it zero like this. This is
+[05:53] your logic, right? 0 1 2 3 4 5 Let's assume this one is the minimum value.
+[05:59] What should your logic be? Let's find the minimum, which is ₹ 1. Buy it for
+[06:04] ₹ 1. Whatever is next to one, which is four, sell it for four. Net profit
+[06:09] becomes three. That's your logic. Okay? But now, let's deliberately write this
+[06:14] for four days. Before this one, let's assume that it is written 100 and 1
+[06:19] lakh. 100 and 1 lakh. Now what should we do? Should the answer be three? No.
+[06:25] What should the answer be? You should buy it for ₹ 100 and sell it for ₹
+[06:30] 1 lakh. Meaning, your answer should be ₹ 99,900. What's your answer? ₹ 3.
+[06:36] That's why it won't work. We're telling you all this so you don't have any
+[06:40] doubts about why we didn't tell you this. Did they not know? Did they not
+[06:44] understand? You should know why it won't work. So you understand that it
+[06:48] won't work. Finding the minimum or maximum isn't going to work. Do
+[06:52] whatever you want. Okay? Now, let's start explaining this question to you:
+[06:56] what to do with it? What can you do with it? Look. First of all, this is a
+[07:02] question of choice. We've been telling you from the beginning that whenever
+[07:05] you look at a DP problem, check whether it's a choice question. Is this a
+[07:09] question of free will? What? Can you imagine an algorithm that would work
+[07:13] every time? Such an algorithm means if this minimum-maximum algorithm worked
+[07:17] every time. Then it wouldn't be a DP question. Then you could have done some
+[07:20] math-based question. But here, we're getting the idea. You can't create an
+[07:24] algorithm from the start, saying," Let's buy the minimum and sell the
+[07:27] maximum. "No, because it's dependent. You're learning new stock prices every
+[07:31] day. So, you won't always have a choice. What choice will you have? How many
+[07:36] choices do you have in this question?
+[07:39] One choice is to buy it. Another choice is to buy it, and another is to sell it
+[07:45] . What choice is there? You have this choice all the time. Okay? So, what's
+[07:52] the way to solve this? Look at buy and sell. Buy and sell are two transactions
+[07:56] . How much is a transaction? Two transactions. How much? Two
+[08:00] transactions. These are two transactions. Okay? Okay? Two
+[08:04] transactions. Okay? Well, tell me one thing, it's normal that if someone
+[08:09] hasn't bought yet, can they sell? Can they sell? Can they sell? No. If
+[08:18] someone hasn't bought, how can they sell? If you haven't bought anything,
+[08:22] can you sell? You won't sell your hand. You can't sell. Okay? So, if you
+[08:26] haven't bought, you can't sell. If you have bought, you have the option to
+[08:32] sell. Everyone understands this. It's not rocket science that the option to
+[08:37] sell only opens after buying. The option to sell doesn't exist initially.
+[08:41] If you buy a car, you won't be able to sell it. That's great. So, what's your
+[08:45] limitation in this question? I told you, you can buy once. You can sell once.
+[08:52] What can you do once? You can sell. What will we do with this? We'll
+[08:56] convert this buy and sell into a transaction. What? One buy, one sell.
+[09:01] What total transaction do you have? How many total transactions are allowed?
+[09:06] Two transactions are allowed. Okay? One buy, one sale. So, let's assume
+[09:11] initially that your transaction is equal to two. When your transaction is
+[09:16] equal to two, this means you haven't bought yet. You haven't bought anything
+[09:21] initially, so until then, the transaction will remain two. You only
+[09:25] have the option to buy. Only the option to buy will remain open. Yes, yes. Only
+[09:33] the option to buy will remain open.
+[09:36] Once you buy, the option will remain open, meaning you can do two things.
+[09:41] Either you buy that day, or you do nothing. Either you do nothing. It's
+[09:45] not necessary to buy. But as long as you have two transactions, you don't
+[09:50] have the option to sell, in my opinion.
+[09:54] That's great. If you buy. If you choose to, one day you wake up and decide to
+[10:00] buy. What do we do? You had two transactions. One buy and one sell.
+[10:07] When your buy transaction is complete, how many transactions do you have left?
+[10:12] How many transactions are left? One transaction left. If you have one
+[10:17] transaction left, you no longer have the option to buy. Just because you've
+[10:22] already bought means you can't buy twice. Now you have the option to sell
+[10:27] or do nothing. Now you don't have the option to buy. Let me explain again.
+[10:33] Initially, we thought we had two transactions. As long as you see that
+[10:38] my transactions are two, you only have the option to buy. Buy or nothing. Once
+[10:43] you buy, we'll reduce the transaction by one because the one transaction is
+[10:47] already complete. When your transaction is one, you only have the option to
+[10:52] sell. Now you don't have the option to buy, or you can sell, or you can do
+[10:56] nothing. Even if you sell, we'll reduce the transaction by one. We'll reduce
+[11:05] the transaction by one, making it zero. Now you have zero transactions allowed.
+[11:12] If you have zero transactions allowed, you have only one thing left to do,
+[11:15] which is nothing. Now you can't do anything. Now your profit is going to
+[11:21] be zero in the future. You've done what you had to do. You've bought once,
+[11:25] you've sold once. Now you have nothing left to do. So, does everyone
+[11:31] understand this or not? When we were saying you have a choice, what is a
+[11:35] choice? How is a choice? We'll decide based on these transactions. Two
+[11:41] transactions means either buy or do nothing. One transaction means either
+[11:46] sell or do nothing. Zero transactions means do nothing. Now you're left with
+[11:51] nothing left to do. So this could be our recursion. What recursion could
+[11:55] this be? We'll pass two things into the recursion. What will we pass? First,
+[12:00] what day are you on? What day's stock are you looking at? And we'll pass a K
+[12:05] value. What does K mean? Number of transactions left. What? Number of
+[12:10] transactions left. Yes, yes, number of transactions left. Based on K, we'll
+[12:16] decide what choices are available and write them down. Sorry, the light went
+[12:21] out. So, based on K, we'll decide what's available and what's not. Okay?
+[12:27] If you try to buy on a particular day.
+[12:31] Suppose you try to buy one day. 0 1 2 Let's say this is one. This is two, and
+[12:37] this is three. Let's say when i = 0 and your k = 2. So you decide that today
+[12:43] we'll buy. Today we'll buy. So what will happen by buying? What will happen
+[12:49] by buying?
+[12:52] Your wallet will be charged -1. You'll have to do plus or minus one, or simply
+[12:59] put, you'll have to subtract -1 from whatever you have because you're buying
+[13:03] . Buying reduces money. Suppose when i is 2, you say we'll sell now. Because
+[13:11] when i is 2 and k is 1, you'll say, okay, k1 is now, we want to sell. When
+[13:16] you sell, you'll add +3. Selling increases money. Buying reduces money.
+[13:22] That's what happens, brother. Suppose you have ₹ 100. You say," Let's buy a
+[13:28] book for ₹ 50 today, and your bank will charge -50. "Then you say," Okay,
+[13:32] now if we sell it for ₹ 70, your bank will charge +70. "That's 120, and
+[13:37] that's why you'll say you made a profit of ₹ 20. So, what will we do when you
+[13:42] buy? In the AI buy, your money will decrease by that much. What will you
+[13:49] add to it when you sell? Plus, AI will increase your money by that much.
+[13:54] That's your profit. See, automatically, when you do this, you make a profit of
+[13:59] ₹ 20. You don't need to do anything extra. That's right. That's what you
+[14:04] have at the beginning. That's right. It's -50, plus 70. How much profit is
+[14:08] there? ₹ 20. Whatever profit remains at the end, whatever maximum profit
+[14:13] remains, we'll return that. Let's write a recursion for this. So, we hope this
+[14:17] is all a story. You understand the entire story, because it's going to be
+[14:20] very important later. Right now, you might be feeling a bit overkill. I mean
+[14:23] , you shouldn't have done so much. There's also a for loop to solve this.
+[14:27] You can do it by writing a simple for loop. But that's not AI. The
+[14:30] interviewer won't ask you that. The interviewer will ask you stock two,
+[14:33] three, or four. Right? They won't ask one. That's why we're not interested in
+[14:37] teaching you that. Right? Let's move on to the INT function. What will we pass
+[14:41] in? First, we'll take the vector int a, which is your price array. Then you're
+[14:49] n times. i means what day you're currently on, and INT k. Right? What is
+[14:56] k for this question? Two. How many transactions do you have? Two. Because
+[14:59] it says you can buy once and sell once. So, what's the total? Two transactions.
+[15:04] Right? First, if i equals n, then it's equal to n. So, you've gone through the
+[15:08] whole day, so what? Zero. You can't do anything, right? What will you do after
+[15:12] that? It's all over, the stock market is closed, so what will you do? Zero.
+[15:17] Now, if K equals 0, what did we teach you? If there are zero transactions
+[15:22] left (what does K mean? How many transactions are left), if there is
+[15:25] zero left, how much profit will there be? Nothing, brother, nothing, nothing,
+[15:29] the return is zero, the matter is over. Now you have to decide whether you will
+[15:33] sell or buy. K is not zero, meaning K is something, K is either two or one.
+[15:38] Now you have to decide whether you will sell or buy. What power do you have? So
+[15:44] , if k equals 2, which case is this? A buy case. Which case is this? A buy
+[15:51] case. So, you have two choices. Your first choice is to buy. You buy. What
+[15:58] does buying mean? Fun an n i + 1, and if you buy, your transaction will be
+[16:03] less than one. You're using a transaction. What will you do? K-1, K-1
+[16:11] , and K-1-AI, what did we say? When you buy something, you use-AI. So, this is
+[16:20] the first choice in which you buy. What is the second choice? You won't do
+[16:23] anything. You'll pass it. Meaning, we won't buy. So, if we don't buy, you'll
+[16:28] move on. Neither K will change, nor will anything be minused. Of these two
+[16:35] choices, we'll return the maximum of these two. That's over. Now, what does
+[16:42] 'else else else' mean? You're in the selling phase. Suppose K isn't zero.
+[16:47] Look, K isn't zero. If K isn't two, what will K be? It's one. Okay? So, '
+[16:52] else else else', now you have the power to sell. You can sell the same thing as
+[16:57] before if you want. a n i + 1. And even if you sell, your transaction will
+[17:03] decrease. Your transaction will decrease. Now, if you sell, you'll do a
+[17:08] i plus a i. If you sell, your money will increase. It decreased above. It
+[17:12] will increase with the buy and the sell. You have another option here: do
+[17:16] nothing. You can skip this and move on. It's not necessary to sell. It's not
+[17:21] necessary at all. Leave k as it is and return the maximum of C1 and C2. There
+[17:29] you go, else it's over. You're done. Look at this code carefully. Stick this
+[17:34] code in your mind carefully and understand it. Let's get to the main
+[17:38] function. What will we do in the main function? Let's get to the main
+[17:41] function. Int, this is your stock function. This is your stocks function.
+[17:47] You're given just one vector. A, okay?
+[17:52] First, int n = a dot size. Okay. Okay. Now we'll create a k ourselves. We'll
+[17:59] create a k ourselves. How much should this query have? k means the number of
+[18:03] transactions you allowed. So, you just wrote k = 2 here. There you go. That's
+[18:08] it. It's over. Now, just use it. What do you do next? Int gain is equal to
+[18:14] your function. Call it. How do you call the function? From which day should we
+[18:18] start? From the zeroth day. And pass k. After this, keep one thing in mind: if
+[18:23] this gain becomes negative. Suppose there's no way to make a profit. It's
+[18:27] also possible that there's no way to make a profit. So, if there's no way,
+[18:32] what do you do? You don't do anything. Max of zero and gain. Max of zero and
+[18:37] gain. Okay? There's no need for it like that. We think that something that
+[18:40] doesn't do anything will do the job.
+[18:43] Let's quickly check that we don't feel the need to do anything. Wait a second.
+[18:49] There's no special need for this to work. We think that in our case, we
+[18:53] won't do anything. It's up to our choice, isn't it? Why waste a negative
+[18:56] value? We won't do anything. If we feel like it. So, if we don't do anything,
+[19:00] we're just accepting it. Okay, my internet is down. Okay? There's no need
+[19:05] for it. There's no need for it. Okay? There's no need for it anyway. If there
+[19:09] is, please check it. We don't think my code didn't run. The internet is down.
+[19:12] No, there's no need. Just do this. Just do this. If we don't do anything, we
+[19:16] won't do anything. There you have it. Buy and sell stocks. This easy question
+[19:20] is over. Yes. Now this is recursion. You have to convert this to a DPR. You
+[19:24] have to convert this to a tabulation. We don't want to focus on that. We
+[19:27] don't have to do anything with that. What are these? What are i and k? So
+[19:31] what type are you going to do? Create a DPR for i + 1 and k + 1 and memorize it
+[19:35] . We're not going to explain it now because it's been around for a long
+[19:38] time. It's just two or three lines. My goal is to teach you the next three
+[19:42] problems. So, this problem was created like this. Memorize it. Tabulate it
+[19:46] after memorizing it. You'll have already learned that too. But now this
+[19:49] problem has arisen. Now see how little time it will take to make two, three,
+[19:53] four. Let's move on. Buy and sell two stocks. Now come to two. Okay? Buy and
+[19:58] sell two stocks. Read this question. The question has one meaning. In the
+[20:02] previous question, how much were you allowed? One buy and one sell. In this,
+[20:06] you are allowed unlimited transactions. Yes, unlimited transactions mean buy as
+[20:11] many as you want. Sell as many as you want. But this doesn't mean you buy
+[20:16] three stocks and sell them all. No, sell them one by one. Meaning, buy one.
+[20:23] Sell that one. Buy again if you feel like it. Then sell. Then buy. Then sell
+[20:30] . Meaning, it should be in the same order. It shouldn't mean that you buy
+[20:33] and accumulate 10 items at once and then sell them in a row. No, you
+[20:37] shouldn't do that. Buy, sell, buy, sell, buy, sell. This is unlimited. This
+[20:44] means, what was your number of transactions? The number of
+[20:48] transactions in the previous question was two. In this, the number of
+[20:51] transactions is infinite. Meaning, buy as many times as you want, son. But you
+[20:55] have to buy in order, then sell. Don't do it like selling beforehand, that's
+[21:00] against the rules. Meaning, this thing is unlimited. Now, this is a completely
+[21:04] new question. You'll have to spend another 20 minutes for this. No, you
+[21:07] won't have to. No, you won't have to. Let's do this by applying a small trick
+[21:11] to what we learned in the previous question. See what was happening in the
+[21:15] previous question? In the previous question, we started with k = 2. So,
+[21:20] when k = 2, you had the option to buy. You had the option to buy or do nothing
+[21:25] . Right? When we bought, we added -1 to k = 1. Now, when k = 1, we said," Now
+[21:32] you have the option to sell. "Okay, after selling, we would set it to -1
+[21:38] again. And when k = 0, we said," Now you can't do anything. "That's what we
+[21:44] were doing. Okay. In this question, we won't be able to do that. Look at it
+[21:48] this way: an infinite transaction doesn't mean you can pass k to infinity
+[21:52] . Then how will a DP array be created? Infinity doesn't mean anything. Some
+[21:56] people might think that infinity means we'll pass k = INT max. So, son, the DP
+[22:01] array you created, we didn't create it ourselves. You must have created it.
+[22:06] We're sure you've already created it.
+[22:08] Where would you get infinite memory in this? We can't do that. No, there's no
+[22:12] need to do it anymore. Why don't we just do one thing? Why don't we just do
+[22:16] one thing? Tell me one thing, let's just pass k = 2. Let's pass k = 2 in
+[22:20] this too. But someone will say that there are two transactions, infinitely
+[22:25] allowed. Infinitely allowed. Okay? Pass k = 2 in the buy. Okay? Pass it as it
+[22:31] is. Now, when you buy, make it k = 1. That's fine. You can also sell at k =
+[22:43] 1. But after the sell, instead of changing it to -1, make it back to k =
+[22:48] 2. Meaning, it's back to k = 2. Here, this is what we're trying to say? You
+[22:58] should pass k = 2 initially. Keep the same check: when k = 2, we'll buy.
+[23:04] That's good. After buying, change it to k = 1. That's fine. At k = 1, the same
+[23:11] code checks that k = 1 means a sell.
+[23:15] But after selling, change it to k = 2 again. Don't make k = 0. Zero will stop
+[23:21] the program. Make it k = 2 again. What happens is that it automatically
+[23:27] converts to infinity. Why are we saying this? Suppose you had k = 2. You bought
+[23:33] one. It became k = 1. It became k = 1. That means you bought one. At k = 1,
+[23:40] you sold one more time. Now you have the option to sell. So you sell again
+[23:44] and make it two again. So now you've sold one. Now your k has become two
+[23:49] again. Meaning you have the buying power again. You can buy again if you
+[23:54] want. And make it one again. It's now one. Now you have the power to sell it
+[23:59] again. If you want, you can sell it again and make it two. So you see, this
+[24:05] has become a cycle in itself. So, by changing just one word, this two
+[24:09] transaction will automatically become an infinite transaction. Where do you
+[24:14] need to change it? Where do you need to change it? Look, by is as it is. By is
+[24:20] as it is. This is for by. Let it be. Remove it if you want. It won't be
+[24:24] needed because we won't let k become zero. No, don't remove it if you feel
+[24:28] like it. No problem, remove it. By is fine. Sell is also fine. You just need
+[24:32] to change it in one place. After selling, we were doing k-1, pass it
+[24:37] back to two here. Make it two here again. After k = 1, do it again and
+[24:43] make it two. The program is over. As we said, it would be very easy. Understand
+[24:48] two also. It's over. Not a single line in the main function will change. A
+[24:52] minus here has been converted to a plus. Your program is finished. Go ahead
+[24:56] and run it and customize Buy and Sell Stocks Two as you see fit. Let's move
+[25:01] on to Buy and Sell Stocks Three. We told you that all the hard work will be
+[25:04] done in One. The rest of it isn't even small. They're useless. Both are fake
+[25:10] questions. Now come back. Buy and Sell Stocks Three. Buy and Sell Stocks Three
+[25:15] . This is a hard question. This hard question means it's hard for the lead
+[25:18] code. It's not hard for us. Not hard for us at all. Don't consider it hard
+[25:24] at all. Let's read the three question and see what it says. You have one, oh,
+[25:29] oh, oh, oh, oh, oh. What question is this? You can do almost two
+[25:34] transactions. How many? You can do two transactions. You can do two
+[25:41] transactions. Now, in this question, the meaning of" transaction "is
+[25:45] reversed. In this question, the meaning of" transaction "is reversed. Two
+[25:50] transactions means one transaction, meaning this buy-sell. These people
+[25:55] with lead codes count this as one transaction. And another buy-and-sell.
+[26:02] Another buy-and-sell. This is counted as one transaction. So, you have the
+[26:08] opportunity to do this twice. Meaning, buy and sell once, buy and sell twice.
+[26:14] So, this is the question. This question is a very stupid question. This
+[26:18] question is also a very stupid question. Why, let us tell you also. Now look
+[26:23] at their transactions, what was our transaction? Buy means one transaction.
+[26:28] Sell means one transaction. So, if you have two allowed, that means you get
+[26:33] 1/1 sale, 1/1 sale. So, what is the total? We were writing k, you're
+[26:40] allowed a total of k = 4. Yes, you're allowed k = 4. Now, now, when you start
+[26:45] with k = 4, look at the beginning. But the code we wrote in the first one will
+[26:52] break because what is the first code checking? It was checking only three
+[26:56] things: k = 0, k = 1, k = 2. It said nothing in this one. It said sell. It
+[27:03] said buy. But now we've reached k = 4. Because now, how many things are
+[27:07] allowed in total? Four things. Two means you can say buy, sell, buy twice.
+[27:11] Four things are allowed. So we'll have to change it a little. Let's see what
+[27:15] needs to be changed. Look, initially, k = 4 will be there. You can only say buy
+[27:19] . You can only say buy here. By doing buy, you'll make it k = 3. Now that
+[27:26] you've already said buy once, you can sell it. By doing sell, you'll make it
+[27:30] k = 2. Now, we'll reduce the sell as well. Now, in the sell, it's not like
+[27:34] we'll add it back. We did that at infinity. Now we'll do the normal thing
+[27:37] we were doing. Buy minus one, sell minus one. Okay? K = 2 is reached. You
+[27:43] can buy again. After that, you'll reach k = 1. Sell again at k = 1, and then go
+[27:50] to k = 0, and once again, it ends at k = 0. This is how it works. So, notice
+[27:57] one thing: You can buy here. You can buy here. Meaning, when k = 4 and 2,
+[28:04] you can buy. And sell here, and sell here. Meaning, when k = 3 and one, you
+[28:14] can sell. Do you see anything? Whenever k is even, you can buy. When k is odd,
+[28:24] you can sell. Look at it, look at it. That's it, isn't it? Nothing else is
+[28:29] happening. When k is even, you can buy at four and two. At four and two. When
+[28:36] the value of k is odd, you can sell at what? At three and one. That's it,
+[28:42] right? So just do that. What do you do? Take out that code. Take out
+[28:47] your code. Change a few things. First of all, the first thing we did in the
+[28:53] cell for infinity, change it back to k- 1. Now, omit k = 0. Instead of checking
+[29:01] if equal to two, check if k modulo two is equal to 0. What does this mean?
+[29:08] Even, yes, yes, even. Otherwise, the else statement should remain the same.
+[29:14] Look at this code. Look at this code.
+[29:18] In your main function, you had k = 2 here. Change it to k = 4. What do you
+[29:23] change to k equal to two here? Change it to four. That's the end of the code
+[29:28] for buy and own stocks three. That's all the code you needed to change.
+[29:31] That's all you needed to understand. So, there won't be any problems with this
+[29:34] either. I sincerely hope so. Okay, this is a hard question, by the way. This is
+[29:38] a very hard question. Okay? Let's go to four. Let's go to four. Buy sell sticks
+[29:46] four. Let's see what four does. Four will take less time. Four will take
+[29:50] even less time, what does four do? Okay, four says it's the same. Now, now,
+[29:56] in three, how many lead code transactions are you talking about in
+[30:00] three? Two transactions were allowed, how many two transactions were allowed?
+[30:05] Transaction means the lead code counts the buy sell as one transaction, so
+[30:08] what did we do to it? We made k = 4, we turned two into buy, sell, buy, sell
+[30:13] into 2. What does this question tell you? You have k transactions allowed.
+[30:19] You'll get a K in this question. What does the lead code understand by
+[30:23] transaction? It considers buy and sell as one transaction. So what do we do?
+[30:28] We won't do anything. We'll simply make K = K*K*2 and print the code for three.
+[30:36] It's over. That's what it's saying. That's the only change. In the three
+[30:41] above, you had two allowed. Meaning, in our world, 2*2 was four allowed. In
+[30:46] this question, k transactions are allowed. So how many will be allowed in
+[30:50] our world? k*2 transactions. Leave everything else the same. What
+[30:53] difference does it make? Hey, once you've solved for k = 4, won't the
+[30:58] equation work for k = 8? Won't the equation work for k = 10? Absolutely.
+[31:03] Why won't it work? So what do you do? Simply put, extract your main function
+[31:07] from your main function. Where did the main function go? Now, instead of k = 4
+[31:12] , you get k in this function. You also get k. Simply, what do you do? Remove
+[31:20] the int here and k = k*2 is gone. Buy and Stocks four is gone. Let the
+[31:26] recursion above be as it is. We've already finished with the bi-and
+[31:29] self-stuck fours. How many minutes did it take? It took 2 minutes to solve one
+[31:33] lead code hard question. That's why we told you to think of one as 2, 3, 4,
+[31:37] and it will fall like that. It will fall like dominoes. So go ahead and
+[31:42] solve all four questions. What should you solve? Solve the first one, and
+[31:45] your job is to memorize the first one in DP and tabulate it. You should also
+[31:50] tabulate it yourself. We didn't explain that today because it wasn't my main
+[31:53] focus today: to teach memorization. No, we've already taught that. We need to
+[31:57] teach you how to build anything. How to think about anything from the ground up
+[32:02] . So if you were to start solving four directly, you'd wonder what he's
+[32:05] teaching. Isn't it? If we had taught him on different days, saying we taught
+[32:09] one first. Now, by the time I taught One, the next day I came to teach Two,
+[32:11] and you realized that you had forgotten One. Now I taught Two, then the next
+[32:14] day we took a break and came to teach Three, but you forgot everything. So we
+[32:17] should not do that. That is why my goal was to tell such One Day Four in one
+[32:21] slot, one at a time, in short. So solve this and now it has been 15 days for DP
+[32:26] . You people have learned a useful DP. What is work like? You have learned a
+[32:29] very good DP. I will meet you in the next one.

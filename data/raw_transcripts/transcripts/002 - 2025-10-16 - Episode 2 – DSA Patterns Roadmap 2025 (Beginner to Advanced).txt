@@ -1,0 +1,211 @@
+# Episode 2 – DSA Patterns Roadmap 2025 (Beginner to Advanced)
+# https://www.youtube.com/watch?v=S8tpzqrwnHk
+
+So, the thing everyone has been waiting for for many days, well not many days, four days. I have taught DSA Basics in four lectures. As much as I understand, as much as is necessary and required, I have taught you those DSA Basics. If you haven't watched them yet, or if you are new to the channel or missed it, this is the playlist; go and watch all four classes, you will get a good understanding. If you are at absolute zero. If you already know a bit of coding, then there is no need to watch this; don't just increase views or waste your time unnecessarily. Now, let's get to the pattern sheet. Many people are asking where to get the sheet. I said, you can go to Instagram and check the pinned reel, comment there and it will be sent. But since some don't want to do that, I will provide it in the description, no problem. Another thing is that you don't have to send me a share request here. I cannot give you access permission. Why can't I? Because you will delete the sheet, I know there are mischievous kids out there, if I grant access, you will go and delete it. What you have to do is go to File and select 'Make a copy'. By making a copy, it will be downloaded to your computer. After that, you can do whatever you want with it. Okay? Don't raise an access request. I will not approve it. Go to the file and select 'Make a copy'. Now, what is in this sheet? There are 28 patterns in this sheet. Not topics. I am not talking about topics. If there were topics in this sheet, it would say Arrays, Linked Lists. Right? There would be 50 questions on Arrays. Then 50 questions on Linked Lists. No. This sheet has patterns. Or rather, algorithms. In every algorithm, you will find array questions too. Linked List questions as well. Stacks too, and Queues as well. If that question fits into that pattern, then it will be included in that pattern. Right? There are about 28 patterns and less than 200 questions in it. Okay? You see 208, but some lines just have pattern names written. So, to be exact, there are probably 190 questions. 190 questions and my target is, because many are asking how many days it will take? What is the roadmap? And you should ask. I know that all of you have limited time. That is why I intend to finish this entire thing by January 13th. January 13th is my birthday. So I want you all to be experts in patterns by that day, and for this channel to hit 100k subscribers on my birthday. So, these are my two targets. We will definitely achieve the first target. The second target is up to you people. It is not in my hands. It is not in my control. But the first one is in my control. And another question that comes up is whether this will be paid or free, or if it will become paid in the middle. It will not. It will remain completely free because I neither have the time, nor do I have the inclination right now to launch it as a paid course, build a website, put the course on it, and do all that stuff. I just want to teach. I have no monetary expectations from you people. I have a small expectation from you that you subscribe to the channel. Go and follow on Instagram. Go and follow on LinkedIn. You will find the links for Instagram and LinkedIn in the about section. You will find the YouTube subscribe button right here somewhere. So that is all the expectation I have from you, and I don't want anything else from you because I don't think you can give me anything that I don't already have. So I have no expectations, the whole thing will be free, and classes will come every day until January 13th. So there are about 200 questions and 28 patterns. You have about 89 days left, so by doing two to three questions every day, we will remain right on schedule. A video will come every day. I don't really celebrate Diwali, Chhath Puja, Christmas, or New Year much. It doesn't make a difference to me, and it shouldn't to you either. If you are students, festivals shouldn't make that much of a difference to you. That being said, I am also human. It is possible that I might get sick. Some sudden office work might come up, so a day here or there might happen. And you will have to give me that much leeway, as I am not a machine, I am human. But I will try my best to stay on time, and I will never take this for granted— posting today, not tomorrow, posting today, not tomorrow. I don't like that. I like a routine. You should also like a routine. Okay? Now you all download this sheet. Look at it, study it. From tomorrow, we will start understanding the questions and patterns one by one. I will explain the meaning of the patterns to you. I will explain the meaning of the questions. I will teach you how to read a question and figure out which pattern applies, and then you will have to solve it yourself. To solve them, you must have a LeetCode account. You should have a GFG account. They are free to create. Please take a look. So, create both of those accounts. Download the sheet. Follow me on Instagram, follow me on LinkedIn, subscribe, and get ready. From tomorrow, I will try to change your life for the better. And the second thing is, if you guys are still here—for those who aren't, that's fine. But if you are still here, let me tell you a little bit about myself. My name is Pratyush. I completed my B.Tech from a private college. I completed my M.Tech from IIT Dhanbad. After that, I got a job at a startup. Currently, I work at Akamai, which is the world's largest networking company. So, this is a little bit of an introduction about myself so that you never feel that I am lying or misleading you. I am who I am. This is what I have achieved. Many people also say, "You are from an IIT.""How will you teach us?""We are from private colleges." So, look, IIT is neither my weakness nor is it my strength. Neither can you excite me by calling me an IITian, nor can you make me feel guilty by calling me an IITian. So, say whatever you want to think or believe. I didn't get into IIT through anyone's recommendation. I didn't get into IIT by paying money. No one can do that anyway. I worked hard to get into IIT. I also worked hard for placement after getting into IIT. If you think that just getting into an IIT guarantees placement, then the placement ratio of IIT Dhanbad is 74%. Sorry, the placement rate at IIT Bombay is 74%, which is the best IIT in the country. IIT Dhanbad is a mid-level or lower-level IIT. So you can understand that I have worked hard for everything, and you can say whatever you want. You can keep thinking whatever you want. In my view, the only thing that should matter to you is that if you are here to learn and I am here to teach, my teaching style should be what matters to you. You can say that my teaching style is bad. You can say that you don't explain things well. That's okay, I can understand all of that. You cannot say that you are from an IIT, a private college, or that you are fair, dark, thin, or fat. That should not make any difference to you. That is my life. You should only care about whether or not you are understanding what I am teaching. Beyond that, you have your own personal life. I have my own journey. You have your own journey. So there is no point in talking about all of that. You can keep commenting. It doesn't make any difference. Anyway, get ready for tomorrow and I will see you tomorrow. I am not quite sure about the fixed time for when I will upload. I will see. At least one will come in the day. When it will come or how it will come, I will let you know via a community post. For now, let's end this video and make sure you get the sheet. Whether you do anything else or not. Thank you.
+
+
+[00:00] So, the thing everyone has been waiting
+[00:01] for for many days, well not many days,
+[00:03] four days. I have taught DSA Basics in
+[00:05] four lectures. As much as I understand,
+[00:08] as much as is necessary and required, I
+[00:10] have taught you those DSA Basics. If
+[00:12] you haven't watched them yet, or if you
+[00:14] are new to the channel or missed it,
+[00:16] this is the playlist; go and watch all
+[00:18] four classes, you will get a good
+[00:19] understanding. If you are at absolute
+[00:21] zero. If you already know a bit of
+[00:23] coding, then there is no need to watch
+[00:25] this; don't just increase views or
+[00:26] waste your time unnecessarily. Now,
+[00:28] let's get to the pattern sheet. Many
+[00:30] people are asking where to get the
+[00:32] sheet. I said, you can go to Instagram
+[00:34] and check the pinned reel, comment
+[00:35] there and it will be sent. But since
+[00:37] some don't want to do that, I will
+[00:39] provide it in the description, no
+[00:41] problem. Another thing is that you
+[00:43] don't have to send me a share request
+[00:46] here. I cannot give you access
+[00:48] permission. Why can't I? Because you
+[00:51] will delete the sheet, I know there are
+[00:53] mischievous kids out there, if I grant
+[00:55] access, you will go and delete it. What
+[00:57] you have to do is go to File and select
+[00:59] 'Make a copy'. By making a copy, it
+[01:01] will be downloaded to your computer.
+[01:02] After that, you can do whatever you
+[01:03] want with it. Okay? Don't raise an
+[01:05] access request. I will not approve it.
+[01:07] Go to the file and select 'Make a copy'
+[01:09] . Now, what is in this sheet? There are
+[01:11] 28 patterns in this sheet. Not topics.
+[01:14] I am not talking about topics. If there
+[01:15] were topics in this sheet, it would say
+[01:17] Arrays, Linked Lists. Right? There
+[01:19] would be 50 questions on Arrays. Then
+[01:20] 50 questions on Linked Lists. No. This
+[01:22] sheet has patterns. Or rather,
+[01:24] algorithms. In every algorithm, you
+[01:26] will find array questions too. Linked
+[01:27] List questions as well. Stacks too, and
+[01:29] Queues as well. If that question fits
+[01:31] into that pattern, then it will be
+[01:32] included in that pattern. Right? There
+[01:34] are about 28 patterns and less than 200
+[01:37] questions in it. Okay? You see 208, but
+[01:40] some lines just have pattern names
+[01:42] written. So, to be exact, there are
+[01:44] probably 190 questions. 190 questions
+[01:46] and my target is, because many are
+[01:48] asking how many days it will take? What
+[01:50] is the roadmap? And you should ask. I
+[01:52] know that all of you have limited time.
+[01:54] That is why I intend to finish this
+[01:56] entire thing by January 13th. January
+[01:58] 13th is my birthday. So I want you all
+[02:00] to be experts in patterns by that day,
+[02:02] and for this channel to hit 100k
+[02:04] subscribers on my birthday. So, these
+[02:06] are my two targets. We will definitely
+[02:08] achieve the first target. The second
+[02:09] target is up to you people. It is not
+[02:11] in my hands. It is not in my control.
+[02:13] But the first one is in my control. And
+[02:15] another question that comes up is
+[02:17] whether this will be paid or free, or
+[02:19] if it will become paid in the middle.
+[02:20] It will not. It will remain completely
+[02:24] free because I neither have the time,
+[02:26] nor do I have the inclination right now
+[02:28] to launch it as a paid course, build a
+[02:31] website, put the course on it, and do
+[02:33] all that stuff. I just want to teach. I
+[02:36] have no monetary expectations from you
+[02:39] people. I have a small expectation from
+[02:41] you that you subscribe to the channel.
+[02:43] Go and follow on Instagram. Go and
+[02:45] follow on LinkedIn. You will find the
+[02:46] links for Instagram and LinkedIn in the
+[02:48] about section. You will find the
+[02:49] YouTube subscribe button right here
+[02:50] somewhere. So that is all the
+[02:52] expectation I have from you, and I
+[02:54] don't want anything else from you
+[02:55] because I don't think you can give me
+[02:57] anything that I don't already have. So
+[02:59] I have no expectations, the whole thing
+[03:01] will be free, and classes will come
+[03:03] every day until January 13th. So there
+[03:05] are about 200 questions and 28 patterns
+[03:07] . You have about 89 days left, so by
+[03:09] doing two to three questions every day,
+[03:11] we will remain right on schedule. A
+[03:14] video will come every day. I don't
+[03:15] really celebrate Diwali, Chhath Puja,
+[03:17] Christmas, or New Year much. It doesn't
+[03:19] make a difference to me, and it
+[03:20] shouldn't to you either. If you are
+[03:21] students, festivals shouldn't make that
+[03:22] much of a difference to you. That being
+[03:24] said, I am also human. It is possible
+[03:26] that I might get sick. Some sudden
+[03:28] office work might come up, so a day
+[03:30] here or there might happen. And you
+[03:31] will have to give me that much leeway,
+[03:33] as I am not a machine, I am human. But
+[03:36] I will try my best to stay on time, and
+[03:38] I will never take this for granted—
+[03:40] posting today, not tomorrow, posting
+[03:42] today, not tomorrow. I don't like that.
+[03:44] I like a routine. You should also like
+[03:46] a routine. Okay? Now you all download
+[03:49] this sheet. Look at it, study it. From
+[03:51] tomorrow, we will start understanding
+[03:53] the questions and patterns one by one.
+[03:54] I will explain the meaning of the
+[03:55] patterns to you. I will explain the
+[03:56] meaning of the questions. I will teach
+[03:58] you how to read a question and figure
+[04:00] out which pattern applies, and then you
+[04:01] will have to solve it yourself. To
+[04:03] solve them, you must have a LeetCode
+[04:05] account. You should have a GFG account.
+[04:07] They are free to create. Please take a
+[04:08] look. So, create both of those accounts
+[04:10] . Download the sheet. Follow me on
+[04:12] Instagram, follow me on LinkedIn,
+[04:14] subscribe, and get ready. From tomorrow
+[04:17] , I will try to change your life for
+[04:19] the better. And the second thing is, if
+[04:22] you guys are still here—for those who
+[04:24] aren't, that's fine. But if you are
+[04:26] still here, let me tell you a little
+[04:27] bit about myself. My name is Pratyush.
+[04:29] I completed my B.Tech from a private
+[04:31] college. I completed my M.Tech from IIT
+[04:33] Dhanbad. After that, I got a job at a
+[04:35] startup. Currently, I work at Akamai,
+[04:37] which is the world's largest networking
+[04:38] company. So, this is a little bit of an
+[04:41] introduction about myself so that you
+[04:43] never feel that I am lying or
+[04:44] misleading you. I am who I am. This is
+[04:47] what I have achieved. Many people also
+[04:49] say, "You are from an IIT.""How will
+[04:51] you teach us?""We are from private
+[04:52] colleges." So, look, IIT is neither my
+[04:55] weakness nor is it my strength. Neither
+[04:58] can you excite me by calling me an
+[05:00] IITian, nor can you make me feel guilty
+[05:02] by calling me an IITian. So, say
+[05:04] whatever you want to think or believe.
+[05:06] I didn't get into IIT through anyone's
+[05:08] recommendation. I didn't get into IIT
+[05:10] by paying money. No one can do that
+[05:11] anyway. I worked hard to get into IIT.
+[05:13] I also worked hard for placement after
+[05:15] getting into IIT. If you think that
+[05:17] just getting into an IIT guarantees
+[05:18] placement, then the placement ratio of
+[05:20] IIT Dhanbad is 74%. Sorry, the
+[05:22] placement rate at IIT Bombay is 74%,
+[05:24] which is the best IIT in the country.
+[05:26] IIT Dhanbad is a mid-level or
+[05:29] lower-level IIT. So you can understand
+[05:31] that I have worked hard for everything,
+[05:33] and you can say whatever you want. You
+[05:35] can keep thinking whatever you want. In
+[05:37] my view, the only thing that should
+[05:38] matter to you is that if you are here
+[05:40] to learn and I am here to teach, my
+[05:41] teaching style should be what matters
+[05:42] to you. You can say that my teaching
+[05:45] style is bad. You can say that you
+[05:46] don't explain things well. That's okay,
+[05:48] I can understand all of that. You
+[05:50] cannot say that you are from an IIT, a
+[05:51] private college, or that you are fair,
+[05:53] dark, thin, or fat. That should not
+[05:55] make any difference to you. That is my
+[05:57] life. You should only care about
+[05:59] whether or not you are understanding
+[06:01] what I am teaching. Beyond that, you
+[06:02] have your own personal life. I have my
+[06:04] own
+[06:05] journey. You have your own journey. So
+[06:07] there is no point in talking about all
+[06:09] of that. You can keep commenting. It
+[06:11] doesn't make any difference. Anyway,
+[06:13] get ready for tomorrow and I will see
+[06:16] you tomorrow. I am not quite sure about
+[06:18] the fixed time for when I will upload.
+[06:21] I will see. At least one will come in
+[06:22] the day. When it will come or how it
+[06:24] will come, I will let you know via a
+[06:25] community post. For now, let's end this
+[06:28] video and make sure you get the sheet.
+[06:30] Whether you do anything else or not.
+[06:31] Thank you.

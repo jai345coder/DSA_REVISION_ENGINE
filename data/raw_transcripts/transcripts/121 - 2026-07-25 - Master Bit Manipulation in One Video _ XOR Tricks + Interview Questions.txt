@@ -1,0 +1,728 @@
+# Master Bit Manipulation in One Video | XOR Tricks + Interview Questions
+# https://www.youtube.com/watch?v=T56nhL8Y1po
+
+After this one video, you will never have trouble understanding bit manipulation again, nor will you need to watch anyone else's or any other video of mine. That is my hope. Okay? So, a disclaimer: grab some water and settle in, because I don't know how long this video will be. Because everything I know about bit manipulation, everything I have understood in my life so far, and everything you need for placements or just to be a general computer science student, I feel you must know bit manipulation. Because the basics of a computer, the very wires it is built from, if you don't understand that, I don't think you will go very far in your computer science career, because no matter how many websites, apps, or whatever AI/ML stuff you do. The foundation of the computer, the electricity it is built upon, if you don't understand that, you won't grasp things at a deeper level. So, again, everything required for placements and as much bit manipulation as you need, I will explain it to you today. Let's go, so look, what is bit manipulation? Why does bit manipulation exist? How much do you need to study? Why do you need to study it? Why was it made this way? For that, look here. Imagine two soldiers are standing there. Okay? One is a commander and one is a general soldier. Okay? The commander is standing very far away on a mountain, and his soldier is standing with a gun, very far from him. Okay? Now, the commander has to pass an order every day on whether the soldier should fire the gun or not. That is the only order he has to pass. Now, imagine the commander has a flare gun. You know a flare gun, like in PUBG, right? That flare gun has only two types of capabilities. Either you can shoot a red flare up into the sky. Meaning, a red flare where the whole sky will glow red, or you can shoot a green flare from it. Only these two things are possible with a flare gun. Okay? Great. Now, the commander has told this to the soldier. This soldier is standing ready with his yellow gun, waiting to fire as soon as the commander says so. He told him, "Do one thing: every night at 10:00 PM, look towards me." I am very far away. But it's fine, it will be night, just generally look towards my mountain. Every night at 10:00 PM, I will fire either a red flare or a green flare from a flare gun, and you will see it because the light is visible. People can see light, right? Even from very far away, light is visible in the dark. If the flare I fire is red, then do not fire your gun. Okay? That's great, the soldier said, "Yes, sir." And if the flare I fire is green at 10:00 PM, then you fire your gun. That is all that was discussed. Every night at 10:00 PM, the soldier looks toward his commander; if a red flare goes up, he does nothing. If a green flare goes up, then he fires his gun. Now tell me, how simple of a way of communication is this? For this communication, do you need anything else? Do you need a phone? No. Do you need a computer? No, internet? No. A letter? No. A messenger? No. From however far away, as long as you can see the hill even a little bit. Isn't it a very easy way of communication—if it's a red flare, do nothing. If it's a green flare, you have to fire. This is exactly what is called bit manipulation. And all of today's—not just today's—ever since computers were invented until today's modern supercomputers, all operate this way. All of them operate in exactly this way. That you don't fire on a red flare and you do fire on a green flare. But a doubt might come to your mind that this is quite basic, just firing or not firing. For example, if the commander wants to say, for instance, fire two rounds, how would that be communicated? Fire three rounds, how would that be communicated? Fire only one round, how would that be communicated? Here, it's just about whether to fire or not to fire. It's very much an on-and-off type of thing; off means don't fire. On means fire one round. But if he wants to say, "Do one thing, fire two rounds," how would he tell him? For that, you don't have to do much. For that, you just need to get one more flare gun. For that, you just need to get one more flare gun. Now the commander won't fire one flare gun. The commander will fire two flare guns. Either red or green can come out of both. Now both of them have decided, " Look, son, do it like this." Now we are firing two flare guns. Either red or green can come out from both. So, how many total combinations are possible? Four combinations are possible. How? Either we fire red-red from both flare guns. That is possible. We fire red from the first flare gun and green from the second. Absolutely possible. We fire green from the first flare gun and red from the second. So the soldier says, that's possible. Or we fire green from both flare guns. Now we are using two flares, right brother? Red and green can both come out from both of them. So, in total, we can do four things. Now, the soldier has been explained what all four mean. If red-red is coming from both, just sit there and do nothing. Meaning, do nothing. Do nothing. If red comes from the first and green from the second, then do one thing. You fire one shot. If green comes from the first and red from the second, you fire two shots. If green comes from both, you fire three shots. See, just by adding one flare gun, how much your capability increased. What could you tell before? Fire a shot or don't fire. Now you can tell four things. Don't fire, fire one shot, fire two shots, fire three shots. So, if you want to give more complex instructions. Someone might say, no, we also need to explain firing two shots then one bomb. Fire two shots and drop a bomb, or anything else in the world with landmines. I mean, you even want to tell him to do one thing, leave your post. Go to my house. Take my wife shopping, and come back. If you want to give instructions even up to that point. You just need to increase the number of flare guns. Increase the number of flare guns. From which red or green comes out. Depending on the pattern. Someone might say, we brought five flare guns. We brought five flare guns. Red, green, red, green comes out of them. So any combination is possible from that, right? It's possible we fired red, red from the first, and green from the middle two. Fired green from the middle two. What is the meaning of this combination? This combination will have some meaning that is decided. When the soldier sees this combination, what? Which combination? Red, green, red, green, red. He will do whatever task he has been told to do. This is how computers work. The number of flare guns a computer has is not just one, two, or three. How many are there? They are in the millions. Computers have millions of flare guns. Thousands of flare guns. And a computer can produce any combination it wants. This is what is called bit manipulation. And these red flare guns and green flare guns, the red bullet and green bullet, this red bullet is called zero in computer language. And this green one is called one in computer language. This is exactly all that a computer understands. Whatever complex thing comes to your mind that you do on a computer. From printing 'Hello World', watching movies, playing games, sending a WhatsApp message to your friend, or using Twitter—any task you do on a computer today is ultimately a combination. A combination of what? Of these red and green flare guns, which the computer calls what? Zero or one. Meaning, you have many flare guns. To do a task, you produce a combination of many red, green, red, green, red, green ones. And by reading that, by seeing that signal, just like the soldier understood, the computer understands what this person wants to do. When you watch a movie on Netflix, how does that movie reach you? How does that movie come from Netflix's office to your laptop or your mobile? That movie is nothing else. It is just a lot of 001 combinations. There might be millions of zeros and ones in it. To deliver a single movie to you, millions of such 001 01 0101 are coming to your computer. How do they come? They come through optical fibers. Does it use optical fiber? It uses light. What is light? This is exactly it: red or green, meaning light on or off, on or off. This is what is called bit manipulation. And with bit manipulation, you can do things you never even imagined. You can solve complex DSA questions. You can do every single thing you cannot even think of. With whose help? Just this red, green, red, green, red, green, or 0 1 0 1 0 1 0 1—what is this called? A bit. This zero and this one is called a bit. And a computer only understands two bits. Either zero or one. Now let's move on. Now the topic is the binary number system. What I told you, that computers only understand red and green, or zero and one. This is called the binary number system. What does binary mean? Two. What is the meaning of binary? Two. The number system we use is called the decimal number system. What does decimal, or deca, mean? 10. Do you understand? Okay? So the system we use is called decimal. The number system the computer uses is called binary. So there must be some conversion between the two, because we don't understand binary. And it doesn't understand decimal. Why doesn't it understand decimal? Such a thought should come to your mind, shouldn't we make the computer understand decimal? No! What is a computer? What is a computer at the end of the day? You've seen an electric bulb, right? In the first class of electrical engineering, they show a bulb. A bulb is connected to a switch. In which two states can a bulb exist? Either the bulb can be lit or it can be off, there is no other state besides that. This bulb, this bulb here, can be either on or off. You might say it could be dim, that's a different matter, but in general, what does a bulb do? We turn the switch on. The bulb lights up. We turn it off. The bulb goes off. This is called electrical engineering. If you lock millions of such bulbs in a box, that is called a computer. So, what is a computer, at its most simplest form? Just bring billions of such bulbs together and pack them in one place. And assign them a meaning, that if these first five bulbs are lit, it means this. If the last 50 bulbs are lit, then it means that. That is what is called a computer. Now, since bulbs only have two, what are these bulbs called in CSE? Transistors, you must have heard at some point that transistors are getting smaller. It's nothing else. It is a bulb. Either it lights up or it doesn't. If electricity goes through it, it will light up. If electricity doesn't go through, it won't light up. Because a bulb only has two states. A bulb cannot do anything else. A bulb can be on, or it can be off. It doesn't know how to do anything else. That is why computers only understand binary. But we understand decimal. Decimal means the digits in our number system are from zero to nine. And if you want to create any other number, you can make it from combinations of 0-9. You can, right? How? If you want to make 105, what would you make? 105. In 105, there is a one, a zero, and a five. Everything is from these digits. Computers have binary. So, computers only have zero and one available. Computers don't understand 2, 3, 4, 5. They only understand zero and one. So how do we convert our numbers to binary and binary to our numbers? This problem arose. So it was decided, let's try taking 11. 11 is our number. You and I understand 11. It doesn't understand that. You have to give it to the computer in binary. Now don't think that 11 means it's written as one-one, which is binary. No, this 11 is our number. This 11 is our number. How do we convert it to binary? It was seen that Let's write it in powers of two. So, tell me, what is the highest power of two that is less than 11? If you write 2 to the power of 4, that would be 16. We don't need 16. That is bigger than 11. If you write 2 to the power of 3, that is eight. So it said, yes, start from 2 to the power of 3. So what does the computer do? It writes down everything from 2 to the power of 3 down to 2 to the power of 0. This is done. Now what does it check? What is 2 to the power of 3? It is eight. Is eight less than 11? Yes, eight is less than or equal to 11. So what will it write in its place? It will write one in its place. And now, subtracting eight from your 11, it becomes three. The computer moves forward. What is 2 to the power of 2? Four. Is four less than three? No. So, don't take four. Write zero in place of four. Move forward. What is 2 to the power of 1? Two. Is two less than or equal to your three? Absolutely it is. So we will take this, or we will write one in its place. And since you have now taken two, you will subtract two from your three to get one. The computer will move forward. What is 2 to the power of 0? It is one. Is one equal to or less than this one? Absolutely. So it will take this one as well. Look at this, 1 0 1 1, what has this become? The binary representation of 11. The binary representation of 11. This is how the computer calculates it when you press 11 on your keyboard. But now, how is 1 0 1 1 calculated back into 11? That is also very simple. 1 0 1 1 is a binary number. This is a binary number. You and I won't understand it just by looking at it. You and I don't know what it means. We need 11 so that we can read it. So how does the computer do this? In the binary system, everything has a position. That position starts from here. This is the zero position. This is the one position. This is the two position. This is the three position. Fair enough. Okay. Now what will the computer do? There is a one written here. 1*this position, which is 2 to the power of 0, what will that be? 1*2 to the power of 0 is 1. Okay, there is also a one written here, and it will give this position as a power of two, 1 *2 to the power of 1, meaning two. Okay? Again, there is a zero written here. And it will give the position here as a power of two. So, zero into anything will be zero. Okay? Again, there is a one here, and this is the third position. It will give it 2 to the power of 3. This will become eight. Add all of these up. 1 + 2 + 0 + 8, what does it make? 11. This is what is returned to you and me. So what is this? Binary to decimal conversion. When we write 11, the computer makes it 1011 in its own way. It does some things with it. And when it gets 1011. To show it to you and me, it converts it back to 11 and displays it. So this is the difference between what? The binary and decimal number systems. So the binary number, let's say, in this number 1 0 1 1, how many digits do you see? We see four digits in it. 1 2 3 4, so it is said that this is a four-bit representation. Of how many bits? Four bits. Because you can see four digits in it. In four bits, every digit, every one or zero, is a bit in itself. It is counted as one bit. And where does its positioning start from? It starts from the left. Zero left or right, whatever, I mean you understand from here to there, right? Zero, one, two, and three. Positioning will always start from zero. Not from one. So for any four-bit number, you write it in this way, and the computer also understands it the same way. Now tell me one thing, you have four bits. What is the maximum decimal number you can write in it? What is the maximum decimal number you can represent in it? Now tell me, can you represent the number 128 in this? No. Why can't you? Because what did I tell you? This four-bit number, 1 0 1 1, what is the maximum number that can be represented in these four bits? So you can do one thing, take one in all four bits. The computer only has two numbers. Zero or one, it doesn't understand anything else. Now if someone told you that it is four bits. Try taking one in all four and see what the maximum number is. Let's see, what will this be? Its positioning will be 0 1 2 3, let's convert this to decimal and see what happens. 1*2 power 0, this will be 1*2 power 1, this will be 1*2 power 2, and this will be 1*2 power 3; this becomes one, this becomes two, this becomes four, this becomes eight. Add them all up, what do you get as your answer? 15, meaning in four bits, the maximum decimal number that can be represented is what? 15, minimum, make everything zero, make everything zero, what will be the answer for this? Zero. Because whatever the position, 0 1 2 3, it will be multiplied by zero, right? It is multiplied by what is written here. And the position goes into the power of two. So zero, meaning what range is available to you in four bits? You have zero to 15 available to you. If you want to make 16 in binary. If you want to see the binary of 16, is it possible in four bits? No. You will have to take five bits for that. You will have to take five bits for that. Do you understand? So, as a general rule, if you say that I have x bits, then what range of decimal numbers can you represent with that? From 0 up to 2 to the power of x-1. If you have four bits, what can you do? From 0 to 2 to the power of 4-1, which will be 0 to 16-1, which means from 0 to 15; you cannot represent a number higher than 15 with four bits. This correlates exactly to that flare gun example we had. If the commander needs to give two actions. If the commander needs to give two actions, meaning action number zero and action number one. Then one bit is enough to get the job done. The job will be done with one bit. But if the commander needs to give three actions, for example, meaning action zero, action one, and action two. Then he will have to take two bits. Can you give three types of actions with one flare gun? No. How many actions could you give with one flare gun? Only two. Whether to fire the shot or not? That's it. If you want to give three actions, meaning fire no shots, fire one shot, or fire two shots, then you must keep two flare guns with you. That is why we said that as you need more actions, just keep increasing the number of flare guns, and you will get them. If someone says I have a 10-bit number. I have 10 bits available. It means I have 10 flare guns. So, what is the maximum number he can represent? This can be 0 to 2 to the power of 10-1, which will be 0 to 1024-1; you can represent from 0 to 1023. If you want to represent 2000, then 10 bits will not be enough for you. You will have to take more than 10 bits. So, this is all a matter of math. That is why two is a very important number. When it comes to computer science. Everything is related to two. In our normal lives, everything is related to 10. Because we study the decimal number system. Computers study the binary number system. For them, everything is related to powers of two. Where do all things, from the smallest to the largest, converge? At powers of two. So, it becomes clear that if a computer has to represent a number in the decimal number system, how many bits will it need? That is how it is decided that, hey, this many bits will be needed. Because when you use x bits, you have a range from here to there. You must have studied computer science in college, so some teacher must have told you that the integer we study in C ++ or Java has a range. This is its range. What is this? Because an integer operates on 16 bits. When you write int a, int a actually has 16 bits. int a has 16 bits. Or in some compilers, it has 32 bits. So, according to that, what does 32 bits mean? What is the maximum decimal value that an integer can hold? From 0 to 2 to the power of 32-1. Just that, not more. Does this make sense or not? What is this called? Binary number system, what is it called? Binary number system. Now let's move forward. Since this became a binary number system and the computer started recognizing zero and one. But then another point was raised that our decimal number system has some operations. Our decimal number system has operations or operators, right? Meaning plus, minus, multiplication, division. There are many operators like these. Meaning if someone wants to write 2 + 2, they say it is four. So in computer science, the need arose that since we made it for decimal. We will need it for binary too. So someone said to use the same operators in binary too. But someone said, no, that won't work. Why won't it work? What does a computer understand? One or zero. Now if someone says if a computer wants to do 1 + 1, then what will be the answer to 1 + 1? Someone will say it will be two. But kid, the computer doesn't understand this two, right? The computer only knows two alphabets. Zero and one. So how can the answer to 1 + 1 be two? That is why different types of operators are used in computer science or bit manipulation. What are those different types of operators? The first operator is AND. The first operator is AND. The role of AND is this. If if you do zero AND zero. Where is this AND? It's the one written above seven on your keyboard, it is called AND. Just one AND. If you do zero AND zero, then the result comes out as zero. If you do 0 AND 1, the result is zero. If you do 1 AND 0, the result is also zero. But if you do 1 AND 1, the result is one. Why? Because the AND operator, the AND operator only works when both numbers are one. Only when both numbers are one can the result be one. Otherwise, the result will be zero. Now look here, are both one? No. Both are zero. It will be zero. Are both one? No. One is zero. The answer will be zero. Are both one? No. The answer will be zero. Are both one? Yes. Both are one. So what does AND mean? What does AND mean? When both are true. If both are one, the answer will be one. Otherwise, in every other case, the answer will be zero. Okay? The second operator is OR, and it is just the opposite of AND. Zero AND 0 equals zero, sorry, how is OR written? How is OR written? Zero OR zero. This bar here, this bar is not one. It is a bar. If you look at your keyboard, you will see a bar somewhere. Its answer will be zero. Zero OR one, its answer will be one. One OR zero. Its answer will be one. One OR one. Its answer will be one. Meaning if even one of the two is one, the answer will be one. If both are zero, the answer will be zero. So look at both of these. Look at both of these. These two are just the opposite of each other. What does AND say? What does AND say? That if both are one, we will give the answer one. And OR says that if even one of the two becomes one, we will give you the answer one. So what are these two operators called? AND and OR operators. Okay? Very good. What is the next operator? The next operator is XOR. The next operator is XOR. This is the most important operator. What does XOR say? We can perform XOR on two numbers. So 0 1 0 1 1, what does XOR say? If both are the same. If both are the same, meaning these two are the same. Zero and zero are same. One and this is also same. The answer for same will be zero. If both are different. Zero and one are different. One and zero are also different. Their answer will be one. This is called XOR. What does XOR say? If you do it in computer, you can only do XOR in zero and one, right? Yes. So if both are the same, if we do zero XOR zero, the answer will be zero. If we do one XOR one, the answer will be zero. But if both are different. If we do zero XOR one, the answer will be one. If we do one XOR zero, the answer will be one. How do we write this? One, this symbol, and zero. What does this one mean? This is the XOR operator sign, which you will find above the six key on your keyboard. Okay? Above the six is the XOR symbol, which you might generally call the power symbol in normal math. But if you write this in computer science, what does it mean? XOR operator. What does this mean? XOR operator. So, do you understand why these different operators were needed? Just like in our world's math, there is plus, minus, multiply, and division. What is there in the world of computer science? The main operators are AND, OR, or XOR; what are their symbols? AND, OR, and XOR, so these three basic operators are like our plus and minus; the plus and minus of computers are AND, OR, and XOR. Let's move forward. Come on, before moving forward, let us show you how it works by using it. You try this yourself. Open the compiler and write it. AND operator. Okay? Just write it like this. int A = 6 AND 9, and print it. Now, how will this happen in the computer? You wrote 6 AND 9 in your own language, but the computer doesn't understand 6 and 9. So, it will first convert six into binary. What will be the binary of six? 0 1 1 0, how? Now, you might think it did it instantly. You will also do it instantly. It will take a little practice. Look, what will we do to convert six into binary? We are taking four bits here. Just for explanation. For six, three bits are enough. Because when you take three bits, what can be represented within three bits? From 0 to 2 to the power 3 minus 1, meaning 0 to 7. So for six, three bits are enough. But for nine, you will need four bits. Because nine does not fall between zero and seven. Nine will need four bits. So we can also make six into four bits. Come on, so how will we represent six? Which power of two is less than six? Is it appropriate to take two to the power 3? No. So look, 2, 3, 2. 1, 2, 0, eight. Is it okay to take eight? No. Alright. Eight is greater than six, right? I wrote zero. Is it okay to take four? Absolutely okay. I wrote one here. When you take four, two remains from six. Four is done, two remains after minus. Now, is it appropriate to take two? Absolutely appropriate. Two is less than or equal to two. Take this one. Now this became zero. One came here. Is one less than zero? No, one is not. So zero, then what does this become? 0 1 1 0, similarly, how to write nine? 1 0 0 1, what does nine become? 1 0 0 1, meaning when you write 1 0 0 1, it means 1*2 ^ 3 = 8 and this is 1*2 ^ 0 which is 1. 8 + 1 = 9, the rest are both zero. Okay, now what will the computer do? It will apply the same AND logic. Look here, what will the AND of zero and one be? Are both one? No. So the answer will be zero. What will the AND of one and zero be? Are both one? Absolutely not. The answer will be zero. What about the AND of one and zero, are both one? No. The answer will be zero. And what will the AND of zero and one be? Are both one? Absolutely not. The answer will be zero. Now tell me, when you convert this 0 0 0 0 to decimal, the answer will be zero. So what will your A print on the screen? Zero. Very good. Now you write int B = 6 AND 9, let's see what the answer is. 0 1 1 0 is six. 1 0 0 1 is nine. What will the OR of zero and one be? Is at least one of these one? Yes, it is. One. What about the OR of one and zero, is at least one one? Yes, absolutely. What about the OR of one and zero, is at least one one? Absolutely. What about the OR of zero and one, is at least one one? Absolutely. 1 1 1 1, when you convert this to decimal, the answer will be 15. So what will be the answer for your B? 15. Now you write XOR 6 XOR 9 and print C. Let's see what the answer is. 6 is 0 1 1 0, 9 means 1 0 0 1, what does XOR say? If both are same, the answer will be zero. If both are different, the answer will be one. What is the answer for zero and one? Are they same or different? They are different bits, the answer will be one. The answer for one and zero is one. The answer for zero and one is one. So, what will be the answer for C? 1 1, meaning 15, meaning 15. So, in this way, you can try AND and XOR yourself. Very good. There is one more operator. There is another operator named NOT. Which is named NOT. Write it with an exclamation mark. NOT of six. NOT is nothing complex. What does NOT actually mean? The computer will write 0 1 1 0. After that, it will toggle every bit. What will it do to every bit? It will toggle them. It will turn zero into one. It will turn one into zero. It will turn one into zero, and this one into one. 1 0 0 1, what is the answer? Nine. So, what will be the answer for D? Nine. So, NOT operator means flip every single bit. Make zero a one. Make one a zero. The answer is nine. So these are the four operators. Now, there are two more operators that you need to learn. That is left shift. What is it? Left shift. What is left shift represented by? This is left shift. This is left shift. Meaning two arrows pointing to the left. What does left shift do? If you write six. Suppose someone wrote six. Then what is it? 6 is 0 1 1 0, okay? What does left shift mean? Shift every bit, every bit to the left. Shift every bit to the left. So look, when zero is left-shifted, it will get lost somewhere. The zero will get lost somewhere. Because it is only a four-bit number. The one will shift left and come here. This one will shift and come here. Now this space is left empty. This space is left empty. So, whatever is left empty, the computer puts a zero there on its own. What does it put on its own? The computer puts a zero. What does it put on its own? It puts a zero. Who puts it? The computer puts it. Okay? Yes. Here this becomes one. It will become one. 1 1 0 0, meaning when you left-shifted 0 1 1 0 once, every bit shifted left by one place. So the leftmost bit was lost. The bit on the far end was lost. It was lost, right? Right. Now the remaining bits shifted. And where space was left, we put a zero. What is this number? This is the number. Look here, 0*2 power 0, this is 0*2 power 1, what is this? 1*2 power 2 = 4 and what is this? 1*2 power 3 = 8, if you add them, what do you get? You get 12. Meaning, when you left-shifted six by one, shifted it left once, what did it become? It became 12. What did it become? It became 12. This means when you left-shift any number x times, x times. What do you do? You left-shift it x times, do you know what that number becomes? If you left-shift n by x times, it becomes n*2 raised to the power of x. It becomes this. Try it out and see. You left-shifted six one time. Left-shifted it one time, so what did it become? 6*2 power 1 = 12, 6*2 power 1 which is 12, now the exact opposite, right shift, how is the exact opposite right shift represented? Look from here, look from here, how was the left shift represented? There were two arrows to the left. Right shift, there were two arrows to the right. Let us show you. 1 1 0 0, which is 12. Right-shift it once. So look, this one shifted right and came here. This one came here. This one came here. This one got lost. One spot is left. One spot is left. Now this spot is left. Write a zero there by yourself. 0 1 1 0, what is 0 1 1 0, brother? It is six. It is six. Meaning, when you right-shift n x times, x times, what does it become? n/ n/2 power x, what used to happen in left shift? Multiply by 2 power x, in right shift, divided by 2 power x, meaning if you right-shift 12 one time, what will it become? 12/2 power 1 which is six. Which is six. So, what are both these operators called? Left shift and right shift. Left shift, meaning how is it written? int a = 6 left shift 1. What does this mean? Left-shift six one time, one time. int b = 12 or 16 right shift 2, what does this mean? Right-shift 16 two times. Right-shift two times. What is left shift and right shift? Every bit will move left or right by the number of positions you have specified here, as many times as you want. What is its formula? If someone writes that result = n left shift x, then what will it become? The result will be n*2 raised to the power of x; if someone writes result = n right shift x, what will be the value of the result? n/2 raised to the power of x; so this is left shift and right shift, and you have learned a total of six operators: AND, OR, XOR, NOT, left shift, and right shift. There are only six operators in binary in total. There is no seventh operator besides these. Is there a seventh one or not? Yes, that's fine. There is no seventh operator besides these. So, these were the operators for bitwise manipulation. Now, let's look at some interesting things. Let's see some interesting patterns based on which we will solve questions. Now, as I said, I will teach you some important patterns. You can call learning these a pattern. Call it a trick or whatever, but it is a very important trick. Why is it an important trick? Most importantly, let's see what this means. One left shift i times. Left shift one by i times. So, let me show you by changing the value of i. First, what will be the binary representation of decimal one? Assuming four bits, it is 0 0 1; this is the original one. Meaning i = 0, i = 0 means it is left-shifted zero times. This is the original one, right? It hasn't been shifted yet. Let's try shifting it left once. Meaning i equals, and let's create this here. See, I am making positions here to explain it to you. This is position = 0, this is position = 1, this is position = 2, and this is position = 3, okay? Just to make it easier to understand. i = 1, i = 1, see, this means shift every bit once. Meaning this one, this one will come here. This one will come here. This zero will come here. This zero will come here. Where it is left over, we will put a zero. Okay? Let's try doing it one more time. Let's try doing it one more time. Meaning, what will be the implication? i = 2, meaning again, do it one more time. Put this one here. Meaning one, and this zero will come here. Zero will come here. This will become zero. Okay? Let's try doing it one more time. Let's try doing it one more time. Meaning, this one will come here. So, it came here. Now, the rest are left. These zeros came here. These zeros came here. One is left. So, put it here. See what value is being formed. See what value is being formed. What is its value? One. What is its value? Two. What is its value? Four. What is its value? Five. Sorry, eight. Sorry. What is its value? Eight. Now notice one thing very carefully. When you were left-shifting at i = 0. Meaning no left shift. Which means it was left-shifted zero times. Which bit? Which bit or which position was one? Position zero was one. Position zero was one. When you did i = 1, which position became one? This one. First position. First position. At i = 2, which position was one? Second position. Second position. At i = 3, which position was one? Third position. Third position. Meaning, when you do one left shift i, what kind of number is formed? A number is formed where the ith bit is set. Ith bit set means only the ith bit remains one and all other bits remain zero. All other bits remain zero. Look, when you did i = 2, which bit was set? Which bit was set? Set means one. Set means one. The second bit, meaning the bit at the second position, was one. All other bits were zero. Now, why did we explain this? What will we do with this? Well, it is what it is. This is called a bit mask. This is called a bit mask. I will explain the meaning of bit mask later. But this particular thing, this particular thing is called bit masking. Where all bits are of one type but one particular position is slightly different, that is called bit masking. What is its purpose? What is its purpose? I will tell you its purpose right now. I will tell you its purpose too. If someone tells you that six is a number. Six is a number. What is the representation of six? 0 1 1 0, 0 1 1 0. Okay, write down the positions: 0 1 2 3. If someone says the third bit... the third bit, whenever someone says the (nth) bit, they are talking about the position. So don't think that if someone says this is one, two, or three; no, they are talking based on this position. Someone might say set the third bit, set the third bit, or...or...or even before this, before this, someone asks you a simple question. Is the second bit set? Is the second bit set? Meaning, for the second bit, does it mean whether this bit is one or zero? If someone asks you this question, how will you find out? You would have to look at it bit by bit, right? But there is a way. What can you do? Create a bit mask. Create a bit mask where you shift one to the left by two. Make a one left shift two. When you create this one left shift two, what will it mean? All other bits will become zero and this bit will be one. I just explained, one left shift will come. That is what it means. Add these two together. Add these two together. See what the answer is. 0 0 0 The rest are zero because the meaning of AND is that if even one is zero, the answer will be zero. So when these three bits were zero, obviously it should be zero here. But, but, but this one is one. This bit is one because you—this bit mask is your bit mask. This is your bit mask. Now if this bit is one, then its answer will be one. If this bit were zero here, then its answer would have come out as zero. So look, what is your answer? 0 1 0 0, this is a non-zero result. This is a non-zero result. It can only mean one thing: that the second bit is set. Yes, the second bit is set. If someone asked you a question, take this same number. 6 0 1 1 0, positioning 0 1 2 3, someone is asking if the third bit is set or not? Do the same thing. Create a bit mask of one left shift three. How will that bit mask look? One here, zero everywhere else, perform an AND. Obviously, it will be zero. Obviously, it will be zero. But this bit is one. So now it depends on this bit. It depends on the number you have. Now the bit of your number itself is zero. Its answer will also be zero. Look at this. This is a zero result. A zero result means that The third bit is not set or is unset. So, this is one way to do it. If anyone asks you that you have a number n. Is its ith bit set or not? Is the ith bit set or not? So, what can you do in this case? You can create a bitmask. int bitmask is equal to one left shift i. After that, if n and bitmask not equal to zero then it is set. Else it is unset. Look, this is a trick you can use. Why? Because when you create a bitmask, the very meaning of the bitmask is that we are creating it in a way that at whichever bit you are checking, at whichever position you are setting, only that will be one. Everything else will be zero. So obviously, their AND result will be zero. But where this is one, what will the answer depend on now? It will depend on this x, which is the bit at that position of your number. If the bit at that position of your number is zero. Your answer here will also be zero. If the bit at that position of your number is one, your answer here will be one. So, we will immediately know if it is zero or one. Very good. Well, you can do more work with this bit and you can do more work with this bitmask. Someone told you n = 6. 0 1 1 0, okay. Someone told you to set the third bit. Set the third bit. Meaning, write down the positioning. 0 1 2 3, set the third bit. If the third bit is zero, make it one. If it is one, then too. Meaning, in your answer, the third bit must be one. The rest of the number should remain as it is. What will you do? Look at what you will do. You will create a bitmask. One left shift three, what will that mean? One here, zero everywhere else. OR it. OR it. See what happened. 0 0 1 0 1 1 0 1 0 1, look, what is this? 1 1 0, what was your original number? 0 1 1 0, did your this bit get set? It absolutely got set. Did the remaining three bits stay the same? 1 1 1 0 1 0, yes, they stayed the same. Why? Because this is the property of OR. When you created the bitmask, you made the third bit one in the bitmask. You made all the others zero. Now, whatever the remaining numbers are here, a b c, a b c, 0 1, whatever. Now look, a and zero, so this has become zero. Now it will depend on a. If a is one, then one will come here too. If a is zero, then zero will come here too. If B was one, then one will come here too. If B was zero, then zero will come here too. But the bit that is asked to be set, you made it one. So irrespective of x, whatever x is, zero or one, your answer here will definitely be one. So we did not touch the other bits, just the one we were told to set, the third bit, we went and made it one; this is bit masking. So what have we learned? First of all, whether it is set or not? Is it set or not? Is it set or not? What did we do? Created a bit mask and performed an AND operation. If the answer came zero, then it is not set. If one came, it is set. Very good. What was the second trick we saw? Set it. Set it. Whatever is there, set that bit. Created a bit mask and performed an OR operation with it. Performed an OR operation. It got set automatically. And the rest of the number remained the same. Now look further. Look further. Now someone said n = 6. Write down the positioning 0 1 1 0. 0 1 2 3, toggle it. Toggle the third bit. Toggle the third bit. Meaning, what does toggle mean? If the third bit is zero, make it one. If the third bit is one, make it zero. See what we will do. Create a bit mask. Create a bit mask at the third bit. 1 0 0, perform an XOR with it. Perform an XOR. See what will happen. What will the XOR of 0 and 0 be? Zero. What will the XOR of one and 0 be? One. What will the XOR of one and 0 be? One. So, did these three bits remain the same as they were? They remained exactly the same. Now look at what will happen at the third bit. The XOR of zero and one is one. Did this zero become one? It certainly did. If, if there was a one here, if there was already a one here. Then what would the XOR of one and one be? Zero. So did this one get toggled? It certainly got toggled. So what did you do? Created a bit mask and can toggle any bit, any bit, without touching the rest of the number, without touching the rest of the number. So these three types of tricks, what are they dependent on? They are all on bit masking. On what? Bitmasking. Yes, bitmasking. You can do very powerful things with bit masking. Why are these things possible? Because these operators are designed that way. These operators are built in that very way. So by doing a bitmask and an AND, you find out if it is set or not. And by doing an OR with a bitmask, then that bit, irrespective of what it was, gets set. By doing an XOR, you toggle that bit without touching the rest of the number. Without touching the rest of the number in a step or two. Okay? One more question arises. Unset, unset the third bit. Unset the third bit. Now it was set the third bit. Unset the third bit. What is unset the third bit? It is six. 0 1 1 0, write down the positioning. 0 1 2 3, set the third bit, sorry, unset the third bit means unset this one. Make this one zero. Look at the second bit to understand. This is already zero. Look at the second bit. Meaning the second bit is one, make it zero. Meaning whatever that second bit is, it has to be zero. What to do, just the opposite of set? See, first we will create a bit mask. First we will create a bit mask. What will it be? The bit mask for the second bit, 1 left shift 2. So it will look like this. It will look just like this. What should you do with this? NOT it. Reverse it. Apply a NOT on it. 1 0 1 1, write this down. Here 1 0 1 1, now what to do with this? AND it. Now AND this. Look, 0 AND 1 is 0, 1 AND 1 is 1, 0 AND 1 is 0, 1 AND 0...look, did this zero remain the same? Absolutely. Did this one remain the same? Did this zero remain the same? Absolutely. Did this bit get unset? Absolutely, it got unset. So what did we do in this? Created a bit mask for unset, created NOT of bitmask, did an AND, it got unset. So you guys have learned four types of tricks. Which four types of tricks? First, check if it is set or not. Check if it is set or not, what was it? Bitmask AND, if result is zero, unset; result one, set. Second, set it. Make a bitmask of the ith bit and OR it, it will be done. Third, unset it. Create a bitmask, take the NOT of the bitmask, perform an and it will now be unset. Fourth, toggle it. Create a bitmask for the ith bit, perform an XOR, and it will toggle automatically. So these four operations, these four can become questions in themselves. But what are these four? Tricks. These four are small little tricks. Okay? Look at more tricks. Look at more tricks. It's not over yet. It is a very big topic. Right? Look at more tricks. Check it. Check whether n is odd or even. Is n odd or even? This is your question. Whether n is odd or even. Now you know how to do this. n modulus 2 equals 1. Then it is odd. And if n modulus 2 equals 0, then it is even, but it needs to be solved using bitmask. Notice one thing, let's do one thing. 0 1 2 3 4 5 6 7 are decimal numbers. These are decimal numbers. Yes. Let's write the binary representation for all of them. Let's write them in three bits. Look, zero will be. 0 0 0 1 is 0 0 1, 3 is 0 1 1, 2 is 0 1 0, what is this? 4 and 2, right, okay? 1 1 0 is six, 1 1 1, okay, wrote the binary of everyone. You can also write it very quickly. Notice a pattern, which ones are the odd numbers among these? One is odd, three is odd, five is odd, seven is odd. Look at the last bit or the zeroth bit of all of them, the bit of the odd ones will always be one. Look, the zeroth bit of even numbers will always be zero. Even ones will always have the zeroth bit as zero. Look, zero has zero. Two has zero. Four has zero. Six has zero. Meaning, a pattern is visible. In even numbers, the zeroth bit is unset. In odd numbers, the zeroth bit is set. Just check it. What do you need to check? You need to check if n is even or odd. Which bit are you interested in? The zeroth bit. int bitmask equals one left shift 0, left shift 0 means it will remain one, but that's fine, no problem. How did we check if a bit is set or not? If n AND bitmask equals 0, it means it is unset. It means that it is unset. Print even, else print odd. That's how it worked, right? How did we check if a bit is set or not? By creating a bitmask; once the bitmask is created, if n AND bitmask results in zero, it meant it was unset. It was not set. If it is not set, what kind of number would it be? It would be an even number. Print even. If it is set, what kind of number would it be? It would be an odd number, so print odd. So, these were some general tricks. They aren't that complex, but they are important to know. If you don't know this, you might face trouble later on. What is the last and most important trick? What does n AND n-1 mean? Look, let's take n = 14. Take 14 in four bits. What is 14? Check by doing 1 1 1 0. You will get 14. That's right. Good thing. Very good. Now what do we do? n is 14. So what is n-1 for 14? 13. Try performing an AND operation on them. What will 13 be? 8, 4, 12, and 1 would make 13. 0 and 1. What is this? It is 14. This is 13. Okay? See what happens. Perform an AND operation on it. AND 0 and 1. 0. 1 1 becomes 1. You got 14 here. This 1 1 0 0 means it became 12. What happened here? The rightmost set bit of 14 disappeared. Look, the rightmost set bit of 14 disappeared. The rightmost set bit of 14 disappeared. And it became 12. Do the same thing with 12. Do the same thing with 12. 1 1 0 0 is 12. Try doing this with 11. 1 0 1 1 is 11. Perform AND. See what happens. 0 0 1, look, the rightmost set bit of 12 disappeared. The rest of the number stayed the same. So, what is this trick called? Something like Kernighan, I forgot the pronunciation. It is called Kernighan's something. When you do n AND n-1, the rightmost set bit disappears. What happens to it? It disappears. It becomes zero. If you keep doing this repeatedly, the set bits decrease one by one. The set bits decrease one by one from the right. See, 12 operated with 11 resulted in eight. This is eight. Try doing it one more time with eight. Look, 1 0 0 is eight, right? Do n-1 with this. 0 1 1, this is seven. Do it. And see what happens. It completely disappeared. One by one, all set bits vanished. Even its rightmost set bit disappeared. So, Kernighan's trick, suppose any number n has three set bits. There are three set bits. If you want to remove or even count the set bits one by one, keep doing n AND n -1 until it becomes zero. What will this tell you? How many bits are set in it, and the set bits will keep disappearing one by one from the right. This is the trick. What is the trick? Again, n is given, right? What should you keep doing? Keep doing n = n AND n- 1 as long as n > 0. One by one, the bits with one will disappear from the right, and your number will gradually become zero. What is this called? Kernighan's trick. Now you are ready to solve questions. So, what is the very first question? Let me just open the first question. Uh, where did the first question go? Ah, Count Set Bits. Yes, Count Set Bits. What does LeetCode 338 say? You are given a number n. What is this? Oh, what popped up? Yes, number of...sorry, it's not LeetCode 338, my mistake. LeetCode 191, yes, LeetCode 191, you are given a number n. Count the number of set bits. Count the number of set bits, meaning n = 11 is given. What is 11? 1 0 1 1, what should its answer be? It should be three. You can also do this without this trick if you want. How can you do it? Look, how can you do it? See, you can do one thing, like int res = 0, while n > 0, okay, what will we do? Look, int bit = n%2, if bit == 1, res ++, n = n/2, what are we doing here? I didn't teach this. Look, what are we doing, it's 11, right? It is 11. 11, the thing you studied in school, will come in handy now. Divide by two, what is the answer? Five, what is the remainder? One. Count this, count this, keep it. Divide this by two again, what will five be? Two. What will the remainder be? One. Keep it. Divide two by two again. What will it be? One. What will the remainder be? Zero. When we got one here, we would stop. This number 1 0 1 1 is the representation of 11. This is the same thing your school teacher taught you. We are doing that here. What are we doing? Dividing n by two. If the remainder is one, if the remainder is one, we count it. That is a set bit. If it comes to zero. We do nothing. And we divide it by two. How long do we do this? Until n becomes zero. Until n becomes zero. But you can also do this with Kernighan's trick. The one I just taught you. What trick did I teach? If you keep doing n AND n-1 repeatedly. One by one, the set bits keep disappearing. So what can we do with this? int res = 0 while n > 0 what will we do? What will we do? res ++ and n = n AND n-1, there you go, it's done. What will happen? n will be 11 initially. n will be 11 initially. What will you keep doing repeatedly? 1 0 1 1, Kernighan's trick will first set this bit to zero. This will become your zero. It counted once. There was one set bit. The second set bit will become zero in another round. The third set bit will become zero in another round. What will the answer be? Three. So what did this become? You can count the number of one bits like this. You can do it with the method above too. Or the one below. The method above. It is the code representation of what you studied in school. What does this use? It uses Kernighan's trick. Let's move on. Come. Next question, LeetCode 136 Single Number. Now see, what does Single Number say? That you have an array. You have an array. Okay, every element in that array, meaning every number in that array appears twice, meaning every element is repeated. Except for one, except for one. Yes, except for one. Meaning that your array looks something like this. Look at 4 1 2 1 2, which elements are repeated here? See, one is there twice. Two is there twice. Four is there once. Four is there once. You need to find this four because it is the odd one out. Whenever you get a question like this —missing numbers, something is missing, repeated, or duplicate. XOR will always be used. XOR will always be used. Because what does XOR say? XOR used to say that if you XOR the same numbers, we will make it zero. We will eat it up. We will eat it up. Right? If a number comes that is different, then we will keep it. Then we will provide you with some answer. That's what it said, right? That if you XOR zero and zero, you get zero. If you XOR one and one, you get zero. If you XOR zero and one, the answer will be one. And if you XOR one and zero, the answer will be one. Okay? Meaning if you suppose you XOR two and two, the answer will always be zero. Okay? If you XOR two and four, it will always give a non-zero answer. Because two and four will differ somewhere in their bits. If every bit of two and four were the same, then two would be four. Two and four will differ somewhere. So the answer will always be non-zero. What I mean is that XOR tells you, don't worry. Here, every number has its own friend. One has another one. Two has its own two. Four, poor thing, is alone. What does XOR say? Do one thing, XOR everyone. XOR everyone. What will happen with this? See, you will start doing this. 4 XOR 1 XOR 2 XOR 1 XOR 2. What will happen? One will eat its one. One will eat its one and become zero. Two will eat its two. Two will eat its two. It will make it zero. What will remain? Four. What will its answer be? Zero. When you XOR any number with zero, the answer is that number. Try it and see. What is four? 100 XOR it with zero. See what comes. 100. What is the answer? Four. If you XOR any number with zero, the answer will be the same number. The number will not change. And identical numbers will eat each other up. So what will happen? If we XOR the entire array. If we XOR the entire array, the identical ones will cancel each other out to become a big zero. And the number that remains, which has no partner. The odd one out number XORed with zero, what will the answer be? It will be x, just return this. Just return this. How? See, let int x = 0 remain. For int i = 0, i < a.size and i ++, x = x XOR array of i, and return x. That's it, the matter is closed. Very good, so we have done these two questions. There are three more questions left. I don't really feel like teaching anymore now. The lecture has become too long. I think for you all as well. So, we will do the three questions in the next lecture. But these are the basics of bit manipulation, call it advanced or whatever, you have learned a great deal.
+
+
+[00:01] After this one video, you will never have trouble understanding bit
+[00:04] manipulation again, nor will you need to watch anyone else's or any other
+[00:07] video of mine. That is my hope. Okay? So, a disclaimer: grab some water and
+[00:11] settle in, because I don't know how long this video will be. Because
+[00:14] everything I know about bit manipulation, everything I have
+[00:17] understood in my life so far, and everything you need for placements or
+[00:21] just to be a general computer science student, I feel you must know bit
+[00:24] manipulation. Because the basics of a computer, the very wires it is built
+[00:29] from, if you don't understand that, I don't think you will go very far in
+[00:33] your computer science career, because no matter how many websites, apps, or
+[00:37] whatever AI/ML stuff you do. The foundation of the computer, the
+[00:42] electricity it is built upon, if you don't understand that, you won't grasp
+[00:45] things at a deeper level. So, again, everything required for placements and
+[00:50] as much bit manipulation as you need, I will explain it to you today. Let's go,
+[00:56] so look, what is bit manipulation? Why does bit manipulation exist? How much
+[01:00] do you need to study? Why do you need to study it? Why was it made this way?
+[01:04] For that, look here. Imagine two soldiers are standing there. Okay? One
+[01:07] is a commander and one is a general soldier. Okay? The commander is
+[01:11] standing very far away on a mountain, and his soldier is standing with a gun,
+[01:16] very far from him. Okay? Now, the commander has to pass an order every
+[01:20] day on whether the soldier should fire the gun or not. That is the only order
+[01:24] he has to pass. Now, imagine the commander has a flare gun. You know a
+[01:29] flare gun, like in PUBG, right? That flare gun has only two types of
+[01:32] capabilities. Either you can shoot a red flare up into the sky. Meaning, a
+[01:37] red flare where the whole sky will glow red, or you can shoot a green flare
+[01:41] from it. Only these two things are possible with a flare gun. Okay? Great.
+[01:45] Now, the commander has told this to the soldier. This soldier is standing ready
+[01:50] with his yellow gun, waiting to fire as soon as the commander says so. He told
+[01:54] him, "Do one thing: every night at 10:00 PM, look towards me." I am very
+[01:59] far away. But it's fine, it will be night, just generally look towards my
+[02:03] mountain. Every night at 10:00 PM, I will fire either a red flare or a green
+[02:07] flare from a flare gun, and you will see it because the light is visible.
+[02:12] People can see light, right? Even from very far away, light is visible in the
+[02:15] dark. If the flare I fire is red, then do not fire your gun. Okay? That's
+[02:21] great, the soldier said, "Yes, sir." And if the flare I fire is green at
+[02:26] 10:00 PM, then you fire your gun. That is all that was discussed. Every night
+[02:31] at 10:00 PM, the soldier looks toward his commander; if a red flare goes up,
+[02:35] he does nothing. If a green flare goes up, then he fires his gun. Now tell me,
+[02:41] how simple of a way of communication is this? For this communication, do you
+[02:45] need anything else? Do you need a phone? No. Do you need a computer? No,
+[02:49] internet? No. A letter? No. A messenger? No. From however far away, as long as
+[02:55] you can see the hill even a little bit. Isn't it a very easy way of
+[02:59] communication—if it's a red flare, do nothing. If it's a green flare, you
+[03:03] have to fire. This is exactly what is called bit manipulation. And all of
+[03:08] today's—not just today's—ever since computers were invented until today's
+[03:13] modern supercomputers, all operate this way. All of them operate in exactly
+[03:18] this way. That you don't fire on a red flare and you do fire on a green flare.
+[03:22] But a doubt might come to your mind that this is quite basic, just firing
+[03:27] or not firing. For example, if the commander wants to say, for instance,
+[03:32] fire two rounds, how would that be communicated? Fire three rounds, how
+[03:36] would that be communicated? Fire only one round, how would that be
+[03:39] communicated? Here, it's just about whether to fire or not to fire. It's
+[03:43] very much an on-and-off type of thing; off means don't fire. On means fire one
+[03:48] round. But if he wants to say, "Do one thing, fire two rounds," how would he
+[03:51] tell him? For that, you don't have to do much. For that, you just need to get
+[03:54] one more flare gun. For that, you just need to get one more flare gun. Now the
+[03:58] commander won't fire one flare gun. The commander will fire two flare guns.
+[04:02] Either red or green can come out of both. Now both of them have decided, "
+[04:07] Look, son, do it like this." Now we are firing two flare guns. Either red or
+[04:12] green can come out from both. So, how many total combinations are possible?
+[04:16] Four combinations are possible. How? Either we fire red-red from both flare
+[04:22] guns. That is possible. We fire red from the first flare gun and green from
+[04:26] the second. Absolutely possible. We fire green from the first flare gun and
+[04:31] red from the second. So the soldier says, that's possible. Or we fire green
+[04:35] from both flare guns. Now we are using two flares, right brother? Red and
+[04:39] green can both come out from both of them. So, in total, we can do four
+[04:43] things. Now, the soldier has been explained what all four mean. If
+[04:49] red-red is coming from both, just sit there and do nothing. Meaning, do
+[04:53] nothing. Do nothing. If red comes from the first and green from the second,
+[04:58] then do one thing. You fire one shot. If green comes from the first and red
+[05:03] from the second, you fire two shots. If green comes from both, you fire three
+[05:08] shots. See, just by adding one flare gun, how much your capability increased
+[05:12] . What could you tell before? Fire a shot or don't fire. Now you can tell
+[05:16] four things. Don't fire, fire one shot, fire two shots, fire three shots. So,
+[05:21] if you want to give more complex instructions. Someone might say, no, we
+[05:25] also need to explain firing two shots then one bomb. Fire two shots and drop
+[05:29] a bomb, or anything else in the world with landmines. I mean, you even want
+[05:33] to tell him to do one thing, leave your post. Go to my house. Take my wife
+[05:38] shopping, and come back. If you want to give instructions even up to that point
+[05:41] . You just need to increase the number of flare guns. Increase the number of
+[05:45] flare guns. From which red or green comes out. Depending on the pattern.
+[05:49] Someone might say, we brought five flare guns. We brought five flare guns.
+[05:54] Red, green, red, green comes out of them. So any combination is possible
+[05:58] from that, right? It's possible we fired red, red from the first, and
+[06:02] green from the middle two. Fired green from the middle two. What is the
+[06:07] meaning of this combination? This combination will have some meaning that
+[06:10] is decided. When the soldier sees this combination, what? Which combination?
+[06:13] Red, green, red, green, red. He will do whatever task he has been told to do.
+[06:18] This is how computers work. The number of flare guns a computer has is not
+[06:24] just one, two, or three. How many are there? They are in the millions.
+[06:29] Computers have millions of flare guns. Thousands of flare guns. And a computer
+[06:33] can produce any combination it wants. This is what is called bit manipulation
+[06:38] . And these red flare guns and green flare guns, the red bullet and green
+[06:43] bullet, this red bullet is called zero in computer language. And this green
+[06:49] one is called one in computer language. This is exactly all that a computer
+[06:53] understands. Whatever complex thing comes to your mind that you do on a
+[06:58] computer. From printing 'Hello World', watching movies, playing games, sending
+[07:04] a WhatsApp message to your friend, or using Twitter—any task you do on a
+[07:09] computer today is ultimately a combination. A combination of what? Of
+[07:14] these red and green flare guns, which the computer calls what? Zero or one.
+[07:20] Meaning, you have many flare guns. To do a task, you produce a combination of
+[07:25] many red, green, red, green, red, green ones. And by reading that, by seeing
+[07:30] that signal, just like the soldier understood, the computer understands
+[07:34] what this person wants to do. When you watch a movie on Netflix, how does that
+[07:39] movie reach you? How does that movie come from Netflix's office to your
+[07:43] laptop or your mobile? That movie is nothing else. It is just a lot of 001
+[07:48] combinations. There might be millions of zeros and ones in it. To
+[07:52] deliver a single movie to you, millions of such 001 01 0101 are coming to your
+[07:57] computer. How do they come? They come through optical fibers. Does it use
+[08:01] optical fiber? It uses light. What is light? This is exactly it: red or green
+[08:06] , meaning light on or off, on or off. This is what is called bit manipulation
+[08:10] . And with bit manipulation, you can do things you never even imagined. You can
+[08:15] solve complex DSA questions. You can do every single thing you cannot even
+[08:20] think of. With whose help? Just this red, green, red, green, red, green, or
+[08:25] 0 1 0 1 0 1 0 1—what is this called? A bit. This zero and this one is called
+[08:30] a bit. And a computer only understands two bits. Either zero or one. Now let's
+[08:35] move on. Now the topic is the binary number system. What I told you, that
+[08:40] computers only understand red and green, or zero and one. This is called the
+[08:45] binary number system. What does binary mean? Two. What is the meaning of
+[08:49] binary? Two. The number system we use is called the decimal number system.
+[08:54] What does decimal, or deca, mean? 10. Do you understand? Okay? So the system
+[08:59] we use is called decimal. The number system the computer uses is called
+[09:04] binary. So there must be some conversion between the two, because we
+[09:08] don't understand binary. And it doesn't understand decimal. Why doesn't it
+[09:12] understand decimal? Such a thought should come to your mind, shouldn't we
+[09:14] make the computer understand decimal? No! What is a computer? What is a
+[09:17] computer at the end of the day? You've seen an electric bulb, right? In the
+[09:21] first class of electrical engineering, they show a bulb. A bulb is connected
+[09:25] to a switch. In which two states can a bulb exist? Either the bulb can be lit
+[09:30] or it can be off, there is no other state besides that. This bulb, this
+[09:35] bulb here, can be either on or off. You might say it could be dim, that's a
+[09:40] different matter, but in general, what does a bulb do? We turn the switch on.
+[09:44] The bulb lights up. We turn it off. The bulb goes off. This is called
+[09:47] electrical engineering. If you lock millions of such bulbs in a box, that
+[09:52] is called a computer. So, what is a computer, at its most simplest form?
+[09:57] Just bring billions of such bulbs together and pack them in one place.
+[10:01] And assign them a meaning, that if these first five bulbs are lit, it
+[10:05] means this. If the last 50 bulbs are lit, then it means that. That is what
+[10:09] is called a computer. Now, since bulbs only have two, what are these bulbs
+[10:13] called in CSE? Transistors, you must have heard at some point that
+[10:16] transistors are getting smaller. It's nothing else. It is a bulb. Either it
+[10:20] lights up or it doesn't. If electricity goes through it, it will light up. If
+[10:23] electricity doesn't go through, it won't light up. Because a bulb only has
+[10:26] two states. A bulb cannot do anything else. A bulb can be on, or it can be
+[10:29] off. It doesn't know how to do anything else. That is why computers only
+[10:32] understand binary. But we understand decimal. Decimal means the digits in
+[10:37] our number system are from zero to nine. And if you want to create any other
+[10:42] number, you can make it from combinations of 0-9. You can, right?
+[10:45] How? If you want to make 105, what would you make? 105. In 105, there is a
+[10:51] one, a zero, and a five. Everything is from these digits. Computers have
+[10:54] binary. So, computers only have zero and one available. Computers don't
+[11:00] understand 2, 3, 4, 5. They only understand zero and one. So how do we
+[11:05] convert our numbers to binary and binary to our numbers? This problem
+[11:09] arose. So it was decided, let's try taking 11. 11 is our number. You and I
+[11:15] understand 11. It doesn't understand that. You have to give it to the
+[11:19] computer in binary. Now don't think that 11 means it's written as one-one,
+[11:22] which is binary. No, this 11 is our number. This 11 is our number. How do
+[11:27] we convert it to binary? It was seen that Let's write it in powers of two.
+[11:32] So, tell me, what is the highest power of
+[11:38] two that is less than 11? If you write 2 to the power of 4, that would be 16.
+[11:43] We don't need 16. That is bigger than 11. If you write 2 to the power of 3,
+[11:47] that is eight. So it said, yes, start from 2 to the power of 3. So what does
+[11:51] the computer do? It writes down everything from 2 to the power of 3
+[11:54] down to 2 to the power of 0. This is done. Now what does it check? What is 2
+[11:59] to the power of 3? It is eight. Is eight less than 11? Yes, eight is less
+[12:05] than or equal to 11. So what will it write in its place? It will write one
+[12:09] in its place. And now, subtracting eight from your 11, it
+[12:13] becomes three. The computer moves forward. What is 2 to the power of 2?
+[12:17] Four. Is four less than three? No. So, don't take four. Write zero in place of
+[12:23] four. Move forward. What is 2 to the power of 1? Two. Is two less than or
+[12:28] equal to your three? Absolutely it is. So we will take this, or we will write
+[12:32] one in its place. And since you have now taken two, you will subtract two
+[12:37] from your three to get one. The computer will move forward. What is 2
+[12:40] to the power of 0? It is one. Is one equal to or less than this one?
+[12:45] Absolutely. So it will take this one as well. Look at this, 1 0 1 1, what has
+[12:50] this become? The binary representation of 11. The binary representation of 11.
+[12:55] This is how the computer calculates it when you press 11 on your keyboard. But
+[13:02] now, how is 1 0 1 1 calculated back into 11? That is also very simple. 1 0
+[13:08] 1 1 is a binary number. This is a binary number. You and I won't
+[13:13] understand it just by looking at it. You and I don't know what it means. We
+[13:16] need 11 so that we can read it. So how does the computer do this? In the
+[13:21] binary system, everything has a position. That position starts from
+[13:25] here. This is the zero position. This is the one position. This is the two
+[13:29] position. This is the three position. Fair enough. Okay. Now what will the
+[13:33] computer do? There is a one written here. 1*this position, which is 2 to
+[13:38] the power of 0, what will that be? 1*2 to the power of 0 is 1. Okay, there is
+[13:43] also a one written here, and it will give this position as a power of two, 1
+[13:48] *2 to the power of 1, meaning two. Okay? Again, there is a zero written here.
+[13:53] And it will give the position here as a power of two. So, zero into anything
+[13:57] will be zero. Okay? Again, there is a one here, and this is the third
+[14:01] position. It will give it 2 to the power of 3. This will become eight. Add
+[14:05] all of these up. 1 + 2 + 0 + 8, what does it make? 11. This is what is
+[14:11] returned to you and me. So what is this? Binary to decimal conversion. When we
+[14:16] write 11, the computer makes it 1011 in its own way. It does some things with
+[14:21] it. And when it gets 1011. To show it to you and me, it converts it back to
+[14:28] 11 and displays it. So this is the difference between what? The binary and
+[14:32] decimal number systems. So the binary number, let's say, in this number 1 0 1
+[14:39] 1, how many digits do you see? We see four digits in it. 1 2 3 4, so it is
+[14:46] said that this is a four-bit representation. Of how many bits? Four
+[14:51] bits. Because you can see four digits in it. In four bits, every digit, every
+[14:55] one or zero, is a bit in itself. It is counted as one bit. And where does its
+[15:00] positioning start from? It starts from the left. Zero left or right, whatever,
+[15:05] I mean you understand from here to there, right? Zero, one, two, and three
+[15:09] . Positioning will always start from zero. Not from one. So for any four-bit
+[15:13] number, you write it in this way, and the computer also understands it the
+[15:18] same way. Now tell me one thing, you have four bits. What is the maximum
+[15:24] decimal number you can write in it? What is the maximum decimal number you
+[15:29] can represent in it? Now tell me, can you represent the number 128 in this?
+[15:36] No. Why can't you? Because what did I tell you? This four-bit number, 1 0 1 1
+[15:41] , what is the maximum number that can be represented in these four bits? So
+[15:47] you can do one thing, take one in all four bits. The computer only has two
+[15:52] numbers. Zero or one, it doesn't understand anything else. Now if
+[15:55] someone told you that it is four bits. Try taking one in all four and see what
+[15:59] the maximum number is. Let's see, what will this be? Its positioning will be 0
+[16:04] 1 2 3, let's convert this to decimal and see what happens. 1*2 power 0, this
+[16:10] will be 1*2 power 1, this will be 1*2 power 2, and this will be 1*2 power 3;
+[16:16] this becomes one, this becomes two, this becomes four, this becomes eight.
+[16:22] Add them all up, what do you get as your answer? 15, meaning in four bits,
+[16:28] the maximum decimal number that can be represented is what? 15, minimum, make
+[16:35] everything zero, make everything zero, what will be the answer for this? Zero.
+[16:40] Because whatever the position, 0 1 2 3, it will be multiplied by zero, right?
+[16:44] It is multiplied by what is written here. And the position goes into the
+[16:48] power of two. So zero, meaning what range is available to you in four bits?
+[16:54] You have zero to 15 available to you. If you want to make 16 in binary. If
+[17:01] you want to see the binary of 16, is it possible in four bits? No. You will
+[17:05] have to take five bits for that. You will have to take five bits for that.
+[17:09] Do you understand? So, as a general rule, if you say that I have x bits,
+[17:15] then what range of decimal numbers can you represent with that? From 0 up to 2
+[17:22] to the power of x-1. If you have four bits, what can you do? From 0 to 2 to
+[17:30] the power of 4-1, which will be 0 to 16-1, which means from 0 to 15; you
+[17:36] cannot represent a number higher than 15 with four bits. This correlates
+[17:44] exactly to that flare gun example we had. If the commander needs to give two
+[17:50] actions. If the commander needs to give two actions, meaning action number zero
+[17:54] and action number one. Then one bit is enough to get the job done. The job
+[17:58] will be done with one bit. But if the commander needs to give three actions,
+[18:02] for example, meaning action zero, action one, and action two. Then he
+[18:06] will have to take two bits. Can you give three types of actions with one
+[18:11] flare gun? No. How many actions could you give with one flare gun? Only two.
+[18:14] Whether to fire the shot or not? That's it. If you want to give three actions,
+[18:19] meaning fire no shots, fire one shot, or fire two shots, then you must keep
+[18:22] two flare guns with you. That is why we said that as you need more actions,
+[18:27] just keep increasing the number of flare guns, and you will get them. If
+[18:31] someone says I have a 10-bit number. I have 10 bits available. It means I have
+[18:37] 10 flare guns. So, what is the maximum number he can represent? This can be 0
+[18:43] to 2 to the power of 10-1, which will be 0 to 1024-1; you can represent from
+[18:50] 0 to 1023. If you want to represent 2000, then 10 bits will not be enough
+[18:56] for you. You will have to take more than 10 bits. So, this is all a matter
+[18:59] of math. That is why two is a very important number. When it comes to
+[19:03] computer science. Everything is related to two. In our normal lives, everything
+[19:07] is related to 10. Because we study the decimal number system. Computers study
+[19:10] the binary number system. For them, everything is related to powers of two.
+[19:14] Where do all things, from the smallest to the largest, converge? At powers of
+[19:20] two. So, it becomes clear that if a computer has to represent a number in
+[19:25] the decimal number system, how many bits will it need? That is how it is
+[19:29] decided that, hey, this many bits will be needed. Because when you use x bits,
+[19:33] you have a range from here to there. You must have studied computer science
+[19:38] in college, so some teacher must have told you that the integer we study in C
+[19:42] ++ or Java has a range. This is its range. What is this? Because an integer
+[19:49] operates on 16 bits. When you write int a, int a actually has 16 bits. int a
+[19:57] has 16 bits. Or in some compilers, it has 32 bits. So, according to that,
+[20:03] what does 32 bits mean? What is the maximum decimal value that an integer
+[20:08] can hold? From 0 to 2 to the power of 32-1. Just that, not more. Does this
+[20:14] make sense or not? What is this called? Binary number system, what is it called
+[20:18] ? Binary number system. Now let's move forward. Since this became a binary
+[20:23] number system and the computer started recognizing zero and one. But then
+[20:27] another point was raised that our decimal number system has some
+[20:31] operations. Our decimal number system has operations or operators, right?
+[20:35] Meaning plus, minus, multiplication, division. There are many operators like
+[20:41] these. Meaning if someone wants to write 2 + 2, they say it is four. So in
+[20:45] computer science, the need arose that since we made it for decimal. We will
+[20:48] need it for binary too. So someone said to use the same operators in binary too
+[20:52] . But someone said, no, that won't work. Why won't it work? What does a
+[20:56] computer understand? One or zero. Now if someone says if a computer wants to
+[21:01] do 1 + 1, then what will be the answer to 1 + 1? Someone will say it will be
+[21:05] two. But kid, the computer doesn't understand this two, right? The
+[21:08] computer only knows two alphabets. Zero and one. So how can the answer to 1 + 1
+[21:13] be two? That is why different types of operators are used in computer science
+[21:17] or bit manipulation. What are those different types of operators? The first
+[21:22] operator is AND. The first operator is AND. The role of AND is this. If if you
+[21:30] do zero AND zero. Where is this AND? It's the one written above seven on
+[21:35] your keyboard, it is called AND. Just one AND. If you do zero AND zero, then
+[21:40] the result comes out as zero. If you do 0 AND 1, the result is zero. If you do
+[21:46] 1 AND 0, the result is also zero. But if you do 1 AND 1, the result is one.
+[21:52] Why? Because the AND operator, the AND operator only works when both numbers
+[21:58] are one. Only when both numbers are one can the result be one. Otherwise, the
+[22:03] result will be zero. Now look here, are both one? No. Both are zero. It will be
+[22:08] zero. Are both one? No. One is zero. The answer will be zero. Are both one?
+[22:12] No. The answer will be zero. Are both one? Yes. Both are one. So what does
+[22:18] AND mean? What does AND mean? When both are true. If both are one, the answer
+[22:23] will be one. Otherwise, in every other case, the answer will be zero. Okay?
+[22:27] The second operator is OR, and it is just the opposite of AND. Zero AND 0
+[22:33] equals zero, sorry, how is OR written? How is OR written? Zero OR zero. This
+[22:39] bar here, this bar is not one. It is a bar. If you look at your keyboard, you
+[22:43] will see a bar somewhere. Its answer will be zero. Zero OR one, its answer
+[22:48] will be one. One OR zero. Its answer will be one. One OR one. Its answer
+[22:54] will be one. Meaning if even one of the two is one, the answer will be one. If
+[23:00] both are zero, the answer will be zero. So look at both of these. Look at both
+[23:04] of these. These two are just the opposite of each other. What does AND
+[23:07] say? What does AND say? That if both are one, we will give the answer one.
+[23:12] And OR says that if even one of the two becomes one, we will give you the
+[23:17] answer one. So what are these two operators called? AND and OR operators.
+[23:21] Okay? Very good. What is the next operator? The next operator is XOR. The
+[23:26] next operator is XOR. This is the most important operator. What does XOR say?
+[23:31] We can perform XOR on two numbers. So 0 1 0 1 1, what does XOR say? If both are
+[23:40] the same. If both are the same, meaning these two are the same. Zero and zero
+[23:44] are same. One and this is also same. The answer for same will be zero. If
+[23:49] both are different. Zero and one are different. One and zero are also
+[23:54] different. Their answer will be one. This is called XOR. What does XOR say?
+[23:59] If you do it in computer, you can only do XOR in zero and one, right? Yes. So
+[24:03] if both are the same, if we do zero XOR zero, the answer will be zero. If we do
+[24:07] one XOR one, the answer will be zero. But if both are different. If we do
+[24:11] zero XOR one, the answer will be one. If we do one XOR zero, the answer will
+[24:15] be one. How do we write this? One, this symbol, and zero. What does this one
+[24:21] mean? This is the XOR operator sign, which you will find above the six key
+[24:24] on your keyboard. Okay? Above the six is the XOR symbol, which you might
+[24:28] generally call the power symbol in normal math. But if you write this in
+[24:32] computer science, what does it mean? XOR operator. What does this mean? XOR
+[24:36] operator. So, do you understand why these different operators were needed?
+[24:40] Just like in our world's math, there is plus, minus, multiply, and division.
+[24:43] What is there in the world of computer science? The main operators are AND, OR
+[24:48] , or XOR; what are their symbols? AND, OR, and XOR, so these three basic
+[24:54] operators are like our plus and minus; the plus and minus of computers are AND
+[24:59] , OR, and XOR. Let's move forward. Come on, before moving forward, let us show
+[25:04] you how it works by using it. You try this yourself. Open the compiler and
+[25:08] write it. AND operator. Okay? Just write it like this. int A = 6 AND 9,
+[25:15] and print it. Now, how will this happen in the computer? You wrote 6 AND 9 in
+[25:20] your own language, but the computer doesn't understand 6 and 9. So, it will
+[25:25] first convert six into binary. What will be the binary of six? 0 1 1 0, how
+[25:32] ? Now, you might think it did it instantly. You will also do it
+[25:34] instantly. It will take a little practice. Look, what will we do to
+[25:37] convert six into binary? We are taking four bits here. Just for explanation.
+[25:41] For six, three bits are enough. Because when you take three bits, what can be
+[25:45] represented within three bits? From 0 to 2 to the power 3 minus 1, meaning 0
+[25:50] to 7. So for six, three bits are enough. But for nine, you will need four bits
+[25:55] . Because nine does not fall between zero and seven. Nine will need four
+[25:58] bits. So we can also make six into four bits. Come on, so how will we represent
+[26:02] six? Which power of two is less than six? Is it appropriate to take two to
+[26:06] the power 3? No. So look, 2, 3, 2. 1, 2, 0, eight. Is it okay to take eight?
+[26:14] No. Alright. Eight is greater than six, right? I wrote zero. Is it okay to take
+[26:18] four? Absolutely okay. I wrote one here. When you take four, two remains from
+[26:22] six. Four is done, two remains after minus. Now, is it appropriate to take
+[26:26] two? Absolutely appropriate. Two is less than or equal to two. Take this
+[26:29] one. Now this became zero. One came here. Is one less than zero? No, one is
+[26:34] not. So zero, then what does this become? 0 1 1 0, similarly, how to
+[26:38] write nine? 1 0 0 1, what does nine become? 1 0 0 1, meaning when you write
+[26:46] 1 0 0 1, it means 1*2 ^ 3 = 8 and this is 1*2 ^ 0 which is 1. 8 + 1 = 9, the
+[26:52] rest are both zero. Okay, now what will the computer do? It will apply the same
+[26:58] AND logic. Look here, what will the AND of zero and one be? Are both one? No.
+[27:03] So the answer will be zero. What will the AND of one and zero be? Are both
+[27:07] one? Absolutely not. The answer will be zero. What about the AND of one and
+[27:11] zero, are both one? No. The answer will be zero. And what will the AND of zero
+[27:15] and one be? Are both one? Absolutely not. The answer will be zero. Now tell
+[27:19] me, when you convert this 0 0 0 0 to decimal, the answer will be zero. So
+[27:24] what will your A print on the screen? Zero. Very good. Now you write int B =
+[27:30] 6 AND 9, let's see what the answer is. 0 1 1 0 is six. 1 0 0 1 is nine. What
+[27:40] will the OR of zero and one be? Is at least one of these one? Yes, it is. One
+[27:44] . What about the OR of one and zero, is at least one one? Yes, absolutely. What
+[27:48] about the OR of one and zero, is at least one one? Absolutely. What about
+[27:51] the OR of zero and one, is at least one one? Absolutely. 1 1 1 1, when you
+[27:54] convert this to decimal, the answer will be 15. So what will be the answer
+[27:59] for your B? 15. Now you write XOR 6 XOR 9 and print C. Let's see what the
+[28:05] answer is. 6 is 0 1 1 0, 9 means 1 0 0 1, what does XOR say? If both are same,
+[28:14] the answer will be zero. If both are different, the answer will be one. What
+[28:18] is the answer for zero and one? Are they same or different? They are
+[28:21] different bits, the answer will be one. The answer for one and zero is one. The
+[28:25] answer for zero and one is one. So,
+[28:28] what will be the answer for C? 1 1, meaning 15, meaning 15. So, in this way
+[28:34] , you can try AND and XOR yourself. Very good. There is one more operator.
+[28:39] There is another operator named NOT. Which is named NOT. Write it with an
+[28:43] exclamation mark. NOT of six. NOT is nothing complex. What does NOT actually
+[28:48] mean? The computer will write 0 1 1 0. After that, it will toggle every bit.
+[28:53] What will it do to every bit? It will toggle them. It will turn zero into one
+[28:56] . It will turn one into zero. It will turn one into zero, and this one into
+[28:59] one. 1 0 0 1, what is the answer? Nine. So, what will be the answer for D? Nine
+[29:03] . So, NOT operator means flip every single bit. Make zero a one. Make one a
+[29:08] zero. The answer is nine. So these are the four operators. Now, there are two
+[29:12] more operators that you need to learn. That is left shift. What is it? Left
+[29:18] shift. What is left shift represented by? This is left shift. This is left
+[29:22] shift. Meaning two arrows pointing to the left. What does left shift do? If
+[29:28] you write six. Suppose someone wrote six. Then what is it? 6 is 0 1 1 0,
+[29:33] okay? What does left shift mean? Shift every bit, every bit to the left. Shift
+[29:40] every bit to the left. So look, when zero is left-shifted, it will get lost
+[29:45] somewhere. The zero will get lost somewhere. Because it is only a
+[29:48] four-bit number. The one will shift left and come here. This one will shift
+[29:52] and come here. Now this space is left empty
+[29:58] . This space is left empty. So, whatever is left empty, the computer
+[30:02] puts a zero there on its own. What does it put on its own? The computer puts a
+[30:06] zero. What does it put on its own? It puts a zero. Who puts it? The computer
+[30:10] puts it. Okay? Yes. Here this becomes one. It will become one. 1 1 0 0,
+[30:15] meaning when you left-shifted 0 1 1 0 once, every bit shifted left by one
+[30:21] place. So the leftmost bit was lost. The bit on the far end was lost. It was
+[30:26] lost, right? Right. Now the remaining bits shifted. And where space was left,
+[30:30] we put a zero. What is this number? This is the number. Look here, 0*2
+[30:36] power 0, this is 0*2 power 1, what is this? 1*2 power 2 = 4 and what is this?
+[30:45] 1*2 power 3 = 8, if you add them, what do you get? You get 12. Meaning, when
+[30:51] you left-shifted six by one, shifted it left once, what did it become? It
+[30:58] became 12. What did it become? It became 12. This means when you
+[31:03] left-shift any number x times, x times. What do you do? You left-shift it x
+[31:10] times, do you know what that number becomes? If you left-shift n by x times
+[31:16] , it becomes n*2 raised to the power of x. It becomes this. Try it out and see.
+[31:22] You left-shifted six one time. Left-shifted it one time, so what did
+[31:28] it become? 6*2 power 1 = 12, 6*2 power 1 which is 12, now the exact opposite,
+[31:35] right shift, how is the exact opposite right shift represented? Look from here
+[31:42] , look from here, how was the left shift represented? There were two
+[31:46] arrows to the left. Right shift, there were two arrows to the right. Let us
+[31:50] show you. 1 1 0 0, which is 12. Right-shift it once. So look, this one
+[31:56] shifted right and came here. This one came here. This one came here. This one
+[32:02] got lost. One spot is left. One spot is left. Now this spot is left. Write a
+[32:07] zero there by yourself. 0 1 1 0, what is 0 1 1 0, brother? It is six. It is
+[32:13] six. Meaning, when you right-shift n x times, x times, what does it become? n/
+[32:22] n/2 power x, what used to happen in left shift? Multiply by 2 power x, in
+[32:29] right shift, divided by 2 power x, meaning if you right-shift 12 one time,
+[32:35] what will it become? 12/2 power 1 which is six. Which is six. So, what are both
+[32:42] these operators called? Left shift and right shift. Left shift, meaning how is
+[32:47] it written? int a = 6 left shift 1. What does this mean? Left-shift six one
+[32:56] time, one time. int b = 12 or 16 right shift 2, what does this mean?
+[33:06] Right-shift 16 two times. Right-shift two times. What is left shift and right
+[33:13] shift? Every bit will move left or right by the number of positions you
+[33:17] have specified here, as many times as you want. What is its formula? If
+[33:23] someone writes that result = n left shift x, then what will it become? The
+[33:30] result will be n*2 raised to the power of x; if someone writes result = n
+[33:36] right shift x, what will be the value of the result? n/2 raised to the power
+[33:44] of x; so this is left shift and right shift, and you have learned a total of
+[33:50] six operators: AND, OR, XOR, NOT, left shift, and right shift. There are only
+[33:59] six operators in binary in total. There is no seventh operator besides these.
+[34:05] Is there a seventh one or not? Yes, that's fine. There is no seventh
+[34:08] operator besides these. So, these were the operators for bitwise manipulation.
+[34:12] Now, let's look at some interesting things. Let's see some interesting
+[34:16] patterns based on which we will solve questions. Now, as I said, I will teach
+[34:20] you some important patterns. You can call learning these a pattern. Call it
+[34:24] a trick or whatever, but it is a very important trick. Why is it an important
+[34:26] trick? Most importantly, let's see what this means. One left shift i times.
+[34:31] Left shift one by i times. So, let me show you by changing the value of i.
+[34:36] First, what will be the binary representation of decimal one? Assuming
+[34:41] four bits, it is 0 0 1; this is the original one. Meaning i = 0, i = 0
+[34:47] means it is left-shifted zero times. This is the original one, right? It
+[34:51] hasn't been shifted yet. Let's try shifting it left once. Meaning i equals
+[34:56] , and let's create this here. See, I am making positions here to explain it to
+[35:01] you. This is position = 0, this is position = 1, this is position = 2, and
+[35:08] this is position = 3, okay? Just to make it easier to understand. i = 1, i
+[35:14] = 1, see, this means shift every bit once. Meaning this one, this one will
+[35:21] come here. This one will come here. This zero will come here. This zero
+[35:25] will come here. Where it is left over, we will put a zero. Okay? Let's try
+[35:28] doing it one more time. Let's try doing it one more time. Meaning, what will be
+[35:32] the implication? i = 2, meaning again, do it one more time. Put this one here.
+[35:38] Meaning one, and this zero will come here. Zero will come here. This will
+[35:42] become zero. Okay? Let's try doing it one more time. Let's try doing it one
+[35:45] more time. Meaning, this one will come here. So, it came here. Now, the rest
+[35:50] are left. These zeros came here. These zeros came here. One is left. So, put
+[35:54] it here. See what value is being formed. See what value is being formed. What
+[35:58] is its value? One. What is its value? Two. What is its value? Four. What is
+[36:05] its value? Five. Sorry, eight. Sorry. What is its value? Eight. Now notice
+[36:12] one thing very carefully. When you were left-shifting at i = 0. Meaning no left
+[36:17] shift. Which means it was left-shifted zero times. Which bit? Which bit or
+[36:22] which position was one? Position zero was one. Position zero was one. When
+[36:27] you did i = 1, which position became one? This one. First position. First
+[36:33] position. At i = 2, which position was one? Second position. Second position.
+[36:39] At i = 3, which position was one? Third position. Third position. Meaning, when
+[36:46] you do one left shift i, what kind of number is formed? A number is formed
+[36:52] where the ith bit is set. Ith bit set means only the ith bit remains one and
+[37:00] all other bits remain zero. All other bits remain zero. Look, when you did i
+[37:08] = 2, which bit was set? Which bit was set? Set means one. Set means one. The
+[37:14] second bit, meaning the bit at the second position, was one. All other
+[37:18] bits were zero. Now, why did we explain this? What will we do with this? Well,
+[37:21] it is what it is. This is called a bit mask. This is called a bit mask. I will
+[37:27] explain the meaning of bit mask later.
+[37:31] But this particular thing, this particular thing is called bit masking.
+[37:36] Where all bits are of one type but one particular position is slightly
+[37:41] different, that is called bit masking. What is its purpose? What is its
+[37:45] purpose? I will tell you its purpose right now. I will tell you its purpose
+[37:48] too. If someone tells you that six is a number. Six is a number. What is the
+[37:53] representation of six? 0 1 1 0, 0 1 1 0. Okay, write down the positions: 0 1
+[37:59] 2 3. If someone says the third bit... the third bit, whenever someone says
+[38:04] the (nth) bit, they are talking about the position. So don't think that if
+[38:10] someone says this is one, two, or three; no, they are talking based on this
+[38:14] position. Someone might say set the third bit, set the third bit, or...or
+[38:20] ...or even before this, before this, someone asks you a simple question. Is
+[38:28] the second bit set? Is the second bit set? Meaning, for the second bit, does
+[38:34] it mean whether this bit is one or zero? If someone asks you this question,
+[38:38] how will you find out? You would have to look at it bit by bit, right? But
+[38:41] there is a way. What can you do? Create a bit mask. Create a bit mask where you
+[38:49] shift one to the left by two. Make a one left shift two. When you create
+[38:56] this one left shift two, what will it mean? All other bits will become zero
+[39:01] and this bit will be one. I just explained, one left shift will come.
+[39:05] That is what it means. Add these two together. Add these two together. See
+[39:10] what the answer is. 0 0 0 The rest are zero because the meaning of AND is that
+[39:18] if even one is zero, the answer will be zero. So when these three bits were
+[39:22] zero, obviously it should be zero here. But, but, but this one is one. This bit
+[39:27] is one because you—this bit mask is your bit mask. This is your bit mask.
+[39:31] Now if this bit is one, then its answer will be one. If this bit were zero here
+[39:38] , then its answer would have come out as zero. So look, what is your answer?
+[39:42] 0 1 0 0, this is a non-zero result. This is a non-zero result. It can only
+[39:50] mean one thing: that the second bit is set. Yes, the second bit is set. If
+[39:56] someone asked you a question, take this same number. 6 0 1 1 0, positioning 0 1
+[40:02] 2 3, someone is asking if the third bit is set or not? Do the same thing.
+[40:09] Create a bit mask of one left shift three. How will that bit mask look? One
+[40:14] here, zero everywhere else, perform an AND. Obviously, it will be zero.
+[40:18] Obviously, it will be zero. But this bit is one.
+[40:23] So now it depends on this bit. It depends on the number you have. Now the
+[40:28] bit of your number itself is zero. Its answer will also be zero. Look at this.
+[40:32] This is a zero result. A zero result means that The third bit is not set
+[40:39] or is unset. So, this is one way to do it. If anyone
+[40:44] asks you that you have a number n. Is its ith bit set or not? Is the ith bit
+[40:52] set or not? So, what can you do in this case? You can create a bitmask. int
+[40:58] bitmask is equal to one left shift i.
+[41:03] After that, if n and bitmask not equal to zero then it is set. Else it is
+[41:14] unset. Look, this is a trick you can use. Why? Because when you create a
+[41:19] bitmask, the very meaning of the bitmask is that we are creating it in a
+[41:23] way that at whichever bit you are checking, at whichever position you are
+[41:27] setting, only that will be one. Everything else will be zero. So
+[41:31] obviously, their AND result will be zero. But where this is one, what will
+[41:36] the answer depend on now? It will depend on this x, which is the bit at
+[41:40] that position of your number. If the bit at that position of your number is
+[41:44] zero. Your answer here will also be zero. If the bit at that position of
+[41:47] your number is one, your answer here will be one. So, we will immediately
+[41:51] know if it is zero or one. Very good. Well, you can do more work with this
+[41:56] bit and you can do more work with this bitmask. Someone told you n = 6. 0 1 1
+[42:02] 0, okay. Someone told you to set the third bit. Set the third bit. Meaning,
+[42:10] write down the positioning. 0 1 2 3, set the third bit. If the third bit is
+[42:16] zero, make it one. If it is one, then too. Meaning, in your answer, the third
+[42:21] bit must be one. The rest of the number should remain as it is. What will you
+[42:25] do? Look at what you will do. You will create a bitmask. One left shift three,
+[42:30] what will that mean? One here, zero everywhere else. OR it. OR it. See what
+[42:37] happened. 0 0 1 0 1 1 0 1 0 1, look, what is this? 1 1 0, what was your
+[42:49] original number? 0 1 1 0, did your this bit get set? It absolutely got set. Did
+[42:56] the remaining three bits stay the same? 1 1 1 0 1 0, yes, they stayed the same.
+[43:01] Why? Because this is the property of OR. When you created the bitmask, you
+[43:06] made the third bit one in the bitmask. You made all the others zero. Now,
+[43:11] whatever the remaining numbers are here, a b c, a b c, 0 1, whatever. Now look
+[43:17] , a and zero, so this has become zero. Now it will depend on a. If a is one,
+[43:22] then one will come here too. If a is zero, then zero will come here too. If
+[43:26] B was one, then one will come here too. If B was zero, then zero will come here
+[43:30] too. But the bit that is asked to be set, you made it one. So irrespective
+[43:37] of x, whatever x is, zero or one, your answer here will definitely be one. So
+[43:43] we did not touch the other bits, just the one we were told to set, the third
+[43:48] bit, we went and made it one; this is bit masking. So what have we learned?
+[43:54] First of all, whether it is set or not? Is it set or not? Is it set or not?
+[43:59] What did we do? Created a bit mask and performed an AND operation. If the
+[44:03] answer came zero, then it is not set. If one came, it is set. Very good. What
+[44:08] was the second trick we saw? Set it. Set it. Whatever is there, set that bit
+[44:13] . Created a bit mask and performed an OR operation with it. Performed an OR
+[44:16] operation. It got set automatically. And the rest of the number remained the
+[44:19] same. Now look further. Look further. Now someone said n = 6. Write down the
+[44:27] positioning 0 1 1 0. 0 1 2 3, toggle it. Toggle the third bit. Toggle the
+[44:35] third bit. Meaning, what does toggle mean? If the third bit is zero, make it
+[44:39] one. If the third bit is one, make it zero. See what we will do. Create a bit
+[44:43] mask. Create a bit mask at the third bit. 1 0 0, perform an XOR with it.
+[44:49] Perform an XOR. See what will happen. What will the XOR of 0 and 0 be? Zero.
+[44:54] What will the XOR of one and 0 be? One. What will the XOR of one and 0 be? One.
+[44:59] So, did these three bits remain the same as they were? They remained
+[45:02] exactly the same. Now look at what will happen at the third bit. The XOR of
+[45:05] zero and one is one. Did this zero become one? It certainly did. If, if
+[45:12] there was a one here, if there was already a one here. Then what would the
+[45:16] XOR of one and one be? Zero. So did this one get toggled? It certainly got
+[45:20] toggled. So what did you do? Created a bit mask and can toggle any bit, any
+[45:25] bit, without touching the rest of the number, without touching the rest of
+[45:30] the number. So these three types of tricks, what are they dependent on?
+[45:34] They are all on bit masking. On what? Bitmasking. Yes, bitmasking. You can do
+[45:40] very powerful things with bit masking. Why are these things possible? Because
+[45:44] these operators are designed that way. These operators are built in that very
+[45:48] way. So by doing a bitmask and an AND, you find out if it is set or not. And
+[45:53] by doing an OR with a bitmask, then that bit, irrespective of what it was,
+[45:57] gets set. By doing an XOR, you toggle that bit without touching the rest of
+[46:01] the number. Without touching the rest of the number in a step or two. Okay?
+[46:06] One more question arises. Unset, unset the third bit. Unset the third bit. Now
+[46:13] it was set the third bit. Unset the third bit. What is unset the third bit?
+[46:17] It is six. 0 1 1 0, write down the positioning. 0 1 2 3, set the third bit
+[46:24] , sorry, unset the third bit means unset this one. Make this one zero.
+[46:30] Look at the second bit to understand. This is already zero
+[46:34] . Look at the second bit. Meaning the second bit is one, make it zero.
+[46:38] Meaning whatever that second bit is, it has to be zero. What to do, just the
+[46:42] opposite of set? See, first we will create a bit mask. First we will create
+[46:47] a bit mask. What will it be? The bit mask for the second bit, 1 left shift 2
+[46:51] . So it will look like this. It will look just like this. What should you do
+[46:55] with this? NOT it. Reverse it. Apply a NOT on it. 1 0 1 1, write this down.
+[47:01] Here 1 0 1 1, now what to do with this? AND it. Now AND this. Look, 0 AND 1 is
+[47:09] 0, 1 AND 1 is 1, 0 AND 1 is 0, 1 AND 0...look, did this zero remain the same?
+[47:17] Absolutely. Did this one remain the same? Did this zero remain the same?
+[47:21] Absolutely. Did this bit get unset? Absolutely, it got unset. So what did
+[47:25] we do in this? Created a bit mask for unset, created NOT of bitmask, did an
+[47:31] AND, it got unset. So you guys have learned four types of tricks. Which
+[47:36] four types of tricks? First, check if it is set or not. Check if it is set or
+[47:41] not, what was it? Bitmask AND, if result is zero, unset; result one, set.
+[47:47] Second, set it. Make a bitmask of the ith bit and OR it, it will be done.
+[47:52] Third, unset it. Create a bitmask, take the NOT of the bitmask, perform an and
+[47:58] it will now be unset. Fourth, toggle it. Create a bitmask for the ith
+[48:03] bit, perform an XOR, and it will toggle automatically. So these four operations
+[48:07] , these four can become questions in themselves. But what are these four?
+[48:10] Tricks. These four are small little tricks. Okay? Look at more tricks. Look
+[48:14] at more tricks. It's not over yet. It is a very big topic. Right? Look at
+[48:18] more tricks. Check it. Check whether n is odd or even. Is n odd or even? This
+[48:27] is your question. Whether n is odd or even. Now you know how to do this. n
+[48:31] modulus 2 equals 1. Then it is odd. And if n modulus 2 equals 0, then it is
+[48:37] even, but it needs to be solved using bitmask. Notice one thing, let's do one
+[48:42] thing. 0 1 2 3 4 5 6 7 are decimal numbers. These are decimal numbers. Yes
+[48:49] . Let's write the binary representation for all of them. Let's write them in
+[48:52] three bits. Look, zero will be. 0 0 0 1 is 0 0 1, 3 is 0 1 1, 2 is 0 1 0, what
+[49:04] is this? 4 and 2, right, okay? 1 1 0 is six, 1 1 1, okay, wrote the binary of
+[49:12] everyone. You can also write it very quickly. Notice a pattern, which ones
+[49:16] are the odd numbers among these? One is odd, three is odd, five is odd, seven
+[49:21] is odd. Look at the last bit or the zeroth bit of all of them, the bit of
+[49:26] the odd ones will always be one. Look, the zeroth bit of even numbers will
+[49:32] always be zero. Even ones will always have the zeroth bit as zero. Look, zero
+[49:37] has zero. Two has zero. Four has zero. Six has zero. Meaning, a pattern is
+[49:43] visible. In even numbers, the zeroth bit is unset. In odd numbers, the
+[49:52] zeroth bit is set. Just check it. What do you need to check? You need to check
+[49:58] if n is even or odd. Which bit are you interested in? The zeroth bit. int
+[50:03] bitmask equals one left shift 0, left shift 0 means it will remain one, but
+[50:09] that's fine, no problem. How did we check if a bit is set or not? If n AND
+[50:15] bitmask equals 0, it means it is unset. It means that it is unset. Print even,
+[50:24] else print odd. That's how it worked, right? How did we check if a bit is set
+[50:29] or not? By creating a bitmask; once the bitmask is created, if n AND bitmask
+[50:33] results in zero, it meant it was unset. It was not set. If it is not set, what
+[50:37] kind of number would it be? It would be an even number. Print even. If it is
+[50:41] set, what kind of number would it be? It would be an odd number, so print odd
+[50:45] . So, these were some general tricks. They aren't that complex, but they are
+[50:49] important to know. If you don't know this, you might face trouble later on.
+[50:54] What is the last and most important trick? What does n AND n-1 mean? Look,
+[50:59] let's take n = 14. Take 14 in four bits. What is 14? Check by doing 1 1 1 0.
+[51:06] You will get 14. That's right. Good thing. Very good. Now what do we do? n
+[51:12] is 14. So what is n-1 for 14? 13. Try performing an AND operation on them.
+[51:18] What will 13 be? 8, 4, 12, and 1 would make 13. 0 and 1. What is this? It is
+[51:28] 14. This is 13. Okay? See what happens. Perform an AND operation on it. AND 0
+[51:34] and 1. 0. 1 1 becomes 1. You got 14 here. This 1 1 0 0 means it became 12.
+[51:44] What happened here? The rightmost set bit of 14 disappeared. Look, the
+[51:50] rightmost set bit of 14 disappeared. The rightmost set bit of 14 disappeared
+[51:57] . And it became 12. Do the same thing with 12. Do the same thing with 12. 1 1
+[52:03] 0 0 is 12. Try doing this with 11. 1 0 1 1 is 11. Perform AND. See what
+[52:12] happens. 0 0 1, look, the rightmost set bit of 12 disappeared. The rest of the
+[52:19] number stayed the same. So, what is this trick called? Something like
+[52:26] Kernighan, I forgot the pronunciation. It is called Kernighan's something.
+[52:32] When you do n AND n-1, the rightmost set bit disappears. What happens to it?
+[52:46] It disappears. It becomes zero. If you keep doing this repeatedly, the set
+[52:52] bits decrease one by one. The set bits decrease one by one from the right. See
+[52:58] , 12 operated with 11 resulted in eight. This is eight. Try doing it one more
+[53:02] time with eight. Look, 1 0 0 is eight, right? Do n-1 with this. 0 1 1, this is
+[53:09] seven. Do it. And see what happens. It completely disappeared. One by one, all
+[53:15] set bits vanished. Even its rightmost set bit disappeared. So, Kernighan's
+[53:20] trick, suppose any number n has three set bits. There are three set bits. If
+[53:27] you want to remove or even count the set bits one by one, keep doing n AND n
+[53:33] -1 until it becomes zero. What will this tell you? How many bits are set in
+[53:39] it, and the set bits will keep disappearing one by one from the right.
+[53:42] This is the trick. What is the trick? Again, n is given, right? What should
+[53:47] you keep doing? Keep doing n = n AND n- 1 as long as n > 0. One by one, the
+[53:55] bits with one will disappear from the right, and your number will gradually
+[53:59] become zero. What is this called? Kernighan's trick. Now you are ready to
+[54:03] solve questions. So, what is the very first question? Let me just open the
+[54:07] first question. Uh, where did the first question go? Ah, Count Set Bits. Yes,
+[54:13] Count Set Bits. What does LeetCode 338 say? You are given a number n. What is
+[54:22] this? Oh, what popped up? Yes, number of...sorry, it's not LeetCode 338, my
+[54:29] mistake. LeetCode 191, yes, LeetCode 191, you are given a number n. Count
+[54:37] the number of set bits. Count the number of set bits, meaning n = 11 is
+[54:44] given. What is 11? 1 0 1 1, what should its answer be? It should be three. You
+[54:51] can also do this without this trick if you want. How can you do it? Look, how
+[54:56] can you do it? See, you can do one thing, like int res = 0, while n > 0,
+[55:06] okay, what will we do? Look, int bit = n%2, if bit == 1, res ++, n = n/2, what
+[55:19] are we doing here? I didn't teach this. Look, what are we doing, it's 11, right
+[55:25] ? It is 11. 11, the thing you studied in school, will come in handy now.
+[55:30] Divide by two, what is the answer? Five, what is the remainder? One. Count
+[55:35] this, count this, keep it. Divide this by two again, what will five be? Two.
+[55:41] What will the remainder be? One. Keep it. Divide two by two again. What will
+[55:46] it be? One. What will the remainder be? Zero. When we got one here, we would
+[55:51] stop. This number 1 0 1 1 is the representation of 11. This is the same
+[55:57] thing your school teacher taught you. We are doing that here. What are we
+[56:00] doing? Dividing n by two. If the remainder is one, if the remainder is
+[56:06] one, we count it. That is a set bit. If it comes to zero. We do nothing. And we
+[56:10] divide it by two. How long do we do this? Until n becomes zero. Until n
+[56:16] becomes zero. But you can also do this with Kernighan's trick. The one I just
+[56:21] taught you. What trick did I teach? If you keep doing n AND n-1 repeatedly.
+[56:27] One by one, the set bits keep disappearing. So what can we do with
+[56:31] this? int res = 0 while n > 0 what will we do? What will we do? res ++ and n =
+[56:42] n AND n-1, there you go, it's done. What will happen? n will be 11
+[56:49] initially. n will be 11 initially. What will you keep doing repeatedly? 1 0 1 1
+[56:55] , Kernighan's trick will first set this bit to zero. This will become your zero
+[57:01] . It counted once. There was one set bit. The second set bit will become
+[57:05] zero in another round. The third set bit will become zero in another round.
+[57:07] What will the answer be? Three. So what did this become? You can count the
+[57:10] number of one bits like this. You can do it with the method above too. Or the
+[57:14] one below. The method above. It is the code representation of what you studied
+[57:17] in school. What does this use? It uses Kernighan's trick. Let's move on. Come.
+[57:24] Next question, LeetCode 136 Single Number. Now see, what does Single
+[57:28] Number say? That you have an array. You have an array. Okay, every element
+[57:33] in that array, meaning every number in that array appears
+[57:37] twice, meaning every element is repeated. Except for one, except for
+[57:41] one. Yes, except for one. Meaning that your array looks something like this.
+[57:47] Look at 4 1 2 1 2, which elements are repeated here? See, one is there twice.
+[57:55] Two is there twice. Four is there once. Four is there once. You need to find
+[57:59] this four because it is the odd one out. Whenever you get a question like this
+[58:03] —missing numbers, something is missing, repeated, or duplicate. XOR
+[58:07] will always be used. XOR will always be used. Because what does XOR say? XOR
+[58:14] used to say that if you XOR the same numbers, we will make it zero. We will
+[58:20] eat it up. We will eat it up. Right? If a number comes that is different, then
+[58:25] we will keep it. Then we will provide you with some answer. That's what it
+[58:29] said, right? That if you XOR zero and zero, you get zero. If you XOR one and
+[58:33] one, you get zero. If you XOR zero and one, the answer will be one. And if you
+[58:36] XOR one and zero, the answer will be one. Okay? Meaning if you suppose you
+[58:41] XOR two and two, the answer will always be zero. Okay? If you XOR two and four,
+[58:48] it will always give a non-zero answer. Because two and four will differ
+[58:52] somewhere in their bits. If every bit of two and four were the same, then two
+[58:56] would be four. Two and four will differ somewhere. So the answer will always be
+[59:01] non-zero. What I mean is that XOR tells you, don't worry. Here, every number
+[59:07] has its own friend. One has another one. Two has its own two. Four, poor thing
+[59:12] , is alone. What does XOR say? Do one thing, XOR everyone. XOR everyone. What
+[59:17] will happen with this? See, you will start doing this. 4 XOR 1 XOR 2 XOR 1
+[59:23] XOR 2. What will happen? One will eat its one. One will eat its one and
+[59:29] become zero. Two will eat its two. Two will eat its two. It will make it zero.
+[59:35] What will remain? Four. What will its answer be? Zero. When you XOR any
+[59:41] number with zero, the answer is that number. Try it and see. What is four?
+[59:46] 100 XOR it with zero. See what comes. 100. What is the answer? Four. If you
+[59:53] XOR any number with zero, the answer will be the same number. The number
+[59:57] will not change. And identical numbers will eat each other up. So what will
+[01:00:01] happen? If we XOR the entire array. If we XOR the entire array, the identical
+[01:00:06] ones will cancel each other out to become a big zero. And the number that
+[01:00:11] remains, which has no partner. The odd one out number XORed with zero, what
+[01:00:16] will the answer be? It will be x, just return this. Just return this. How? See
+[01:00:23] , let int x = 0 remain. For int i = 0, i < a.size and i ++, x = x XOR array of
+[01:00:36] i, and return x. That's it, the matter is closed. Very good, so we have done
+[01:00:47] these two questions. There are three more questions left. I don't really
+[01:00:52] feel like teaching anymore now. The lecture has become too long. I think
+[01:00:54] for you all as well. So, we will do the three questions in the next lecture.
+[01:00:57] But these are the basics of bit manipulation, call it advanced or
+[01:01:01] whatever, you have learned a great deal.

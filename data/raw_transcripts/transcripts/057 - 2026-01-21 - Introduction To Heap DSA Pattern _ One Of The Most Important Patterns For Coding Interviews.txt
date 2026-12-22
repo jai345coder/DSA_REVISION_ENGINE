@@ -1,0 +1,931 @@
+# Introduction To Heap DSA Pattern | One Of The Most Important Patterns For Coding Interviews
+# https://www.youtube.com/watch?v=_1AbrkD8pak
+
+If someone asks us, what are the most important topics for interviews these days? Many would think, okay, the most important must be the hardest ones, like Graphs or DP. Many people have been commenting to just leave everything else. And just teach DP directly. No. The most important topics are Binary Search and Heaps. Why are they important? Because look, only 10% or 5%of companies ask about DP and Graphs. The very simple topics you have been studying, like patterns. Two pointers, sliding window, Kadane's— these can be kept in the easy-to-medium category, but these topics, Stack, Binary Search, and Heap, are in the middle. They are the foundation of the entire DSA. They come right in the middle, after you have studied all the easy stuff. After that, you reached the middle, and now you will move on to the hard stuff. After Heaps, you go directly into hard levels like Trees, Graphs, DP, and Recursion. This is the central part. In 60 to 70%of interviews, Binary Search, Heaps, and Stacks are asked. So it is very important that you study the Heap data structure and study it carefully. I don't want you to just memorize what a heap is, no. I will tell you exactly what we will cover in this lecture. At the end, I will teach you pattern recognition. But before that, you need to understand what a heap is. What is a heap in the real world? Everyone must have had a pyramid in school. I will explain using that example. Why? Why is it important to understand? Because although heaps exist in Python, C ++, and Java, and are already built-in. But you need to understand how a heap actually works. They ask, okay, you are using a heap. How does the heap work? What is a heap? Why does it exist? Why is it used? What is the power of a heap? So, we will discuss all of that in this. So, watch the video until the end. At the end, I will teach you the pattern recognition. And in the next five or six lectures, I will try to ensure you can solve all heap questions and recognize, "Okay, this was asked in this question." This is what a heap offers us. That is why a heap was used here. It's not that the topic title says "Heap," so we just applied a heap. No. Why apply a heap? And you will realize how powerful a data structure the heap is. So, let's get started. Right? You must have all seen those pyramids in your schools, right? Pyramids were made in PT class or in groups where people would form a pyramid with four people at the bottom. Two people above them, and one at the very top. In that, what used to happen was that the lightest child in the class. The child who remained a bit small, whose development didn't happen much. Who didn't get enough to eat. That child would stay at the very top. The lightest, smallest child at the top. And where would the fattest, chubbiest kids stay? At the bottom, they would form a base with their backs. So how was it formed? See, who would be at the top? The lightest child. Let's assume the lightest child in the class, whose weight is the least. His weight would be, let's say, 40 kilos. So this child is at the top. Okay. Below him, below him, whose back would he be standing on? He would be standing on the backs of two children. So let's assume he is standing on their backs. Now, it is obvious that those whose backs he is standing on must weigh more than 40. If their weight was 20, then he would have been sent to the top instead. The lightest child in the class weighs 40. Let's assume their weights are 45 and 50. Right? He is standing on their backs. Whose backs are those two on? Those two would also be standing on the backs of two boys, and those boys would be the fattest in the class. So, let's assume this one fat kid weighs 70 kilos, and he is standing on the back of another who weighs, say, 80 kilos. Similarly, this 50-kilo child would be standing on the backs of two. So those two must also be bigger than him. If the two children the 50-kilo child was standing on weighed less than 50, then that child would have been sent to the top. So let's assume he is standing on their backs. His weight would be, let's say, 60 kilos. It could be anything, but it must be more than 50, right? And his weight should be, let's say, 90 kilos. Right? So the pyramid was formed like this, and we would say that this child at the top is the lightest, and the pyramid would be complete. This is what "cheap" is. Now look. You are sitting in the audience. Suppose you are sitting here in the audience, far away. Right? You are sitting here as an audience. Okay? Now, you have no idea how this pyramid was built. This pyramid was built by the PE teacher. Okay? The PE teacher made them build it by force, saying, "Come on, you four, stand here.""You stay there, and you stay there." You don't know anything. If I were to ask you one question, tell me one thing. Just look at the pyramid and tell me which is the lightest kid in the class? Which is the lightest or the smallest kid? Which is the smallest kid? Which is the lightest kid? Well, it's very easy for you to say. Why? Because you know that this pyramid is built in such a way that the light kid stands on the backs of the heavier kids. So, the lightest kid will be at the very top of the pyramid. So you will say, "Yeah, the lightest kid is this one, the 40- kilo one." Very good, you can tell immediately. Okay? But if I ask you to tell me, who is the heaviest kid in the class? Heaviest, meaning which kid is the fattest? You won't be able to tell. Why won't you be able to tell? See, how is this pyramid built? The light kid stays on top. Each light kid stands on the backs of two kids. Right. But look at this kid, the 40-kilo one. He is standing on the backs of these two. Obviously. It is also obvious that the weight of these two is less than this one. Only then is this kid on top; otherwise, they would have swapped places. Right. But, but, but, I have written 45 here. I have written 50 here. If we even reverse these two like this. Suppose you see the 45-kilo kid on the left side. And you see the 50-kilo kid on the right side. If we were to reverse them. What does reversing mean? Suppose I say, no, no, do one thing, send the 50-kilo kid here and the 45-kilo kid there. Then see, there is no difference in the pyramid. The pyramid will still stand; it won't collapse. It still won't fall. It's still a very good pyramid. So, whether 50 and 45—is 50 on the left or is 50 on the right? It doesn't matter. What matters? That both 50 and 45 must be less than the kid above them, the one standing on their backs with both feet. That's how it works in a pyramid, right? There aren't any other rules. Similarly, look at the end; the heaviest kids in the class are at the bottom. 70, 80, 60, 90—even if we swap their positions. Suppose we write 60 here, 70 here, 80 here, and 90 here. It won't make any difference. Why won't it make a difference? Because this 50-kilo kid is standing on the backs of these two. So, what matters? That the weight of these two kids must be more than this one. Meaning, it must be greater than 50. See, it is greater than 50. Similarly, the 45-kilo kid is standing on the backs of these two. So, their combined weight must be more than 45, which it is. Now, if we write 90 here and 60 here, what difference would it make? Well, your right foot is here and your left foot is there. Does it matter to anyone if the 60-kilo kid is on this side or that side? In a pyramid, the two kids you are standing on must weigh more than you. That’s all that matters. So, if I ask you who the heaviest kid in the class is? You won't be able to tell. You see, you might have an intuition that the heaviest means the biggest kid. So the biggest kid will be in the last layer. This last layer, meaning those on the ground. These four kids, look, they aren't standing on anyone's back. They aren't standing on anyone's back. They are on the ground. So, in a way, you'd know that yes, the biggest kid will be at the bottom. But which one is the biggest among them? For that, you'd have to weigh them to find out. You can't just say, "Yes, that third kid looks the heaviest." You can't say, why? Because you don't know how it was set up, right? I might be the PE teacher. I can arrange them however I want. I could write 80 here. And write 90 here, so what would happen? Then you wouldn't be able to answer this question. But who is the lightest kid in the class? Anyone can answer that. Why? Because everyone knows which is the lightest kid in this pyramid. The one visible at the very top. Since this kid is visible at the very top, you'll immediately say, "Yeah, the 40-kilo kid is the lightest." If I ask you the question, who is the second smallest? Second smallest means, after 40, what is the smallest one? You'll have an intuition that after 40, the smallest is either 50 or 45. But whether 50 is on the right or 50 is on the left, you don't know. You cannot answer this question either. Which one is the third smallest? Can't say. You will know that it is here. But which one is here? Between 50 and 45, which child is where? Can't tell. You can only answer one question: who is the lightest, meaning the smallest child? The one at the top. You can say that yes, the child visible at the top of the pyramid is the lightest child. Everyone in the world can answer this. But other than that, any question like which is the second smallest? Which is the third smallest? Heaviest, no, no, it's not possible. It is not possible without looking at them one by one. What kind of questions are you able to answer here with this? The lightest, smallest child in the class —this is what we call a Min Heap. This is a Min Heap. What does a Min Heap say? Min Heap. I haven't taught you trees yet. That is why I am giving you the example of a pyramid. When I teach trees, all these things will become clear. A Min Heap is a data structure, a Min Heap is a data structure in which you can insert things. You will insert. We will tell you how this pyramid will do it later. But you can put things into it. You can say, "Hey, I have these seven children. " Their weights are this much. Insert them all and make a Min Heap. Meaning, build a pyramid. That pyramid will be built. After that, if you ask it which one is the smallest? Which one is the smallest? Then it will tell you immediately. Just like you, an audience member, can see it immediately. The top one is the smallest. It will tell you immediately. Besides this, if you ask any question like, tell me which one is the biggest? Don't know. It could be anyone. Any one of the ones at the bottom. Which is the second smallest? Don't know. Third smallest? Don't know. Second biggest? Any other question is useless. It cannot tell you that. Does this make sense? So what is this? This is a Min Heap. Why is it a Min Heap? Because this pyramid is such that we will discuss Max Heap right now. But this is a Min Heap. So, there are two types of heaps. Min and Max. There is Min and there is also Max. In Max, you must have guessed it. Which is the biggest child? You can tell that immediately. In Min, which is the smallest child? You can tell that immediately. Okay. Now, that’s just what you can tell. But what all can you do in a heap? You can do three types of things in a heap. First, one is asking which is the smallest; we are talking about Min Heap, don't worry about Max Heap. I will explain Max Heap later. One is that you can ask. You can ask which one is the smallest. It will be told immediately, meaning in order of one. Now, can you also insert something? Suppose a new child arrives. For example, if in this pyramid we assume that this 90 kg child wasn't there at all. It wasn't there; a PT teacher was just creating it. Your pyramid was looking like this. Okay, you need to insert a child whose weight is 35 kilos. Is it possible? If a 35 kg child comes at the end saying "I also want to join the pyramid," then how will it be inserted? Look, first of all, look at how the insertion happens. What will the PT teacher do? The space empty at the end of the pyramid; which space is empty in the pyramid? You can see in the pyramid that this spot is empty. The last one, this is the last spot, everything else is filled. What does the last mean? It starts from here. This will be one, then two, three, four, five, six, seven, the seventh position is empty. The last position is empty. So what will the PT teacher do? First, he will make the 35 kg child stand at the end. What does standing at the end mean? He will tell him to come here. He will tell him to come here. So he has arrived. Now the 35 kg child is in the pyramid. But now your pyramid will break. Why will it break? Because this is a 35 kg child. Above him, you have a 45 kg person standing. Above that, there were 40 kilos, so the 35 one will gradually get crushed. Okay. So the PT teacher feels that the heap, your pyramid hasn't become interesting yet. Now, what will the PT teacher do? Look, there's a rule for this pyramid, what is the rule? What is the rule for this pyramid? That if a child is here and stands on the backs of two people, then if their weight is, say, 40 kg, the child standing on top of any two children. Both these children, on whose backs he is standing. Their weight should be more than 40. Their weight should be more than 40. Otherwise, this pyramid will collapse. If you have a 40 kg child and you put him on top of, say, a 20 kg child, then the 20 kg child will get crushed and won't survive. So the PT teacher checks, is my heap correct now? He says, no, it's not correct. Why is it not correct? Because look, this is 35. This is 45. According to the rule, what should it have been? The two children whose backs the 45 kg child is standing on should have been more than 45, so 60 is fine. But the 35 is the problem. Now, what will the PT teacher do? What is the problem? What is wrong in the first instance? Look at this one, this is the problem. The rest of the heap will be correct. He will swap 45 and 35. What will a PT teacher say? 35 kg child, you go up. 45 kg chubby kid, you come down. So what will happen? It will be swapped. Look, look at how it swaps. 35 came here. 45 came here. Now look, is this part correct now? Look, this is 35 kg. What did we say? The weight of the two children he stands on must be more than 35. Yes, it is more than 35. Very good. But your pyramid is still messed up. Why is it messed up? This 35 has come here. But what about the child at the top? The child above this one. What is his weight? 40 kg. What is his weight? 40 kg. What did it say? The two we stand on must weigh more than 40. But here it is 35 kg. Still, the pyramid won't be able to sustain the 40 kg chubby kid on top of this 35 kg one. What will the PT teacher say? 35 kg one, you go up. 40 kg chubby one, you come down. What will happen? They will both swap again. They will both swap again. 35, 40. Yes, now there is no one left above 35. Now where has 35 reached? 35 has reached the top of the pyramid, which it should have, because whose weight is the lowest among all the kids? 35, so it had to reach the top, and look, it's at the top. Let's see if this pyramid is correct or not. Start from the top first. The kid who is 35, standing on the backs of two others, their weight must be more than 35. Yes, 50 is more than 35, and 40 is also more than 35. Very good. The kid who is 50, standing on the backs of two others, their weight should have been more than 50. 70, 80, very good. The kid who is 40, standing on the backs of two others, their weight should have been more than 40, and it is more than 40. What is your entire pyramid like? It is very nice. So you can insert anything into a heap. You can insert anything. What does insert mean? You will tell your PT teacher, "Hey, keep the pyramid as it is.""A new kid has arrived, please include them in the pyramid." The PT teacher will include them like this and will also fix the pyramid and keep it correct. So, when we study trees, you will understand the time complexity of this better. For now, for now, just assume that for inserting any number, or anything, any number, the time complexity is log n, where n means how many things are in the pyramid; so suppose there are seven things, then log seven. Why is that? When you study trees, I will explain it very well. What is insert? log n. What is insert? log n. Okay? Now, that was about insertion. That was about insertion. Now, suppose your pyramid looks like this. How was your pyramid looking? 35 was here. 50 and 40, 50 and 50 were here. 40 was here, and 70, 80, 60, and 45, 70. 80. This one was standing on 60. This became 45. It was looking like this because you had inserted 35. 35 was at the very top. We are talking about a min-heap. Now you feel like deleting something. Now you feel like deleting something. So in a heap, you see, you can insert anything. In insert, you can give a number, like, "insert 35," and it will be done. But in delete, you cannot give a number. In delete, you cannot provide any number; you cannot say, "Hey, do one thing, delete the child with 50." No, you cannot delete the child with 50. Deletion in a heap is just like in a stack. Remember in a stack? While popping, could you say that a particular value should be popped? No, you couldn't pop a particular value. What does delete mean? If this is a min-heap, the top child will always be deleted. The top child will always be deleted. You cannot pin-point and delete, like "delete the 40 kg one." No. Delete means the child at the very top, the smallest child, should be deleted. So, it will just get deleted. Now see how deletion happens. There is a trick involved in deletion too. Now you can't just say, "delete it," right? Okay? Who will be deleted? 35 will be. Why? Because it is at the top. You cannot pin-point and target, " brother, delete this." No, that's not possible. Only the one at the top can be deleted. Now suppose we delete 35 from here; we can't do that, right? Then the pyramid will break, right? If you send the top child home, how will it work? The pyramid will break. Okay. What does the PT teacher do? See, the PT teacher plays a very smart game. First of all, he looks at both ends; see, where did the insert happen? Remember what happened during insert? At the last, because it's easy to arrange from the last. It's easy to arrange from the last. What does the PT teacher do? First of all, he swaps. Between whom? The root one. Root means the first, the top child, and the last child, which is here. He swaps 45 and 35. See how it will be swapped. Go ahead and swap. 45 came here. 35 came here. Okay? Now what to do? Send 35 home. It is easy to delete from the last. If you cut off the head of the pyramid, then where did the top child go? Who will go to the top? It is easy to send this child home from the last. Tell him, "Yes brother, you go home." It has come to the ground, right? Go home, brother. Delete this. Delete this and make 35 run away. Make 35 run away. Now you will have to check because it is possible that your heap has been disturbed. And look, start checking. The person 45 is standing on, their weight must be more than 45. But is that the case? It is not. It is not like that. You have placed 45 on top of 40. What will you do? We will swap them. Look, all these things are not important. You will never need to do all these things. But it is necessary to know. If someone asks how it happens, then it is necessary to know. What to do? Swap them. How? Check 40 and 45 again. Now what came from the top? 45, what? Is the weight of the person 45 is standing on more than 45? Yes, there is no one else besides 60, so it is fine. 60 is more than 45. And now check again. 40, 50, and 45 will work. 50, 70, and 80 will work. See, your pyramid is intact again and your 40kg kid is back on top once you deleted the 35kg one. So this happens. This is the game. So remember one thing, in delete, you will never target and delete like, "Hey, delete the 50 one." No, no. So, what is the time complexity of delete? log n. Okay? So, what did you learn about the heap now? Especially in a min-heap, you can do three things. One, you can ask who is at the top. One, you can ask what is at the top. What is it? If it is a min-heap, you will know that the smallest kid is at the top. Second, its time complexity is order of one. Why? Because you can look and tell that the topmost one will be at the top. Very good. You can insert any number. Insert anything, anything means any number, if it is an integer heap, then you can do anything. Its time complexity is order of log n, and you can delete. You can delete. Its time complexity is order of log n. Remember, you cannot delete any particular number. You cannot say, "Hey, delete 60." No. No, no, it is not possible. Only the one on top will be deleted. You keep deleting. It depends on your luck what you get. Apart from these three things, you cannot do anything else. You cannot search. You cannot determine if something is in the heap or not, it's not possible to find out. You cannot perform targeted deletions. I mean, you cannot perform a targeted delete. All these things are not allowed. Nothing is allowed apart from these three things. Nothing is allowed. Whose talk was this? Min-heap's. Min-heap's. Min-heap. Max-heap is just the opposite of this. Max-heap is just the opposite of this. Take an example of an office. What is the highest post in an office? CEO. This is the highest one. The CEO has two, uh, subordinates. One is their CFO and one is their COO. This is how it is. There will be many things under the CFO. One will be some director. One will be some senior director. There will also be a lot under the COO. One will be their VP. And one will be an AVP. Now look, what has this become? This has become a max-heap of a company. Now, the same thing applies here. If someone asks you what the biggest post in the company is? Which is the biggest post? Where is it? What will you say? The one sitting at the very top is the biggest. Because this is a max-heap. What is its condition? The two people the CEO stands upon must be lower than them. What was it in a min-heap? They had to be greater than 40. Those children had to be bigger/heavier than that. The people below must be lower than them. Only then will this person come to the very top, right? The most powerful person will come to the top only when everyone below them is lower than them. Similarly, the posts of the two people the CFO is above must be lower than them. Yes, the posts of both people the CEO is above must be lower than them. So what can you ask? Which is the biggest post? What will you always find out? The CEO is the biggest post and you can insert any post. You insert HR. The company itself will take care of what happens when you insert HR. The third thing is that you can delete. I mean, and who can you delete? You can only delete the one who is currently at the very top. You cannot delete anything else. For these two, it's log n; for this, it's order of one. So, what did this become? Max-heap. Max-heap means there will be two types of heaps. First, min-heap and max-heap. First, min-heap and max-heap. What is the difference between min-heap and both of them? In this, when you do the top one, you will get the smallest. Because this is a min-heap. In this, when you ask for the top one, you will get the biggest answer. And everything else is the same. Both can perform insertions. Both can perform deletions. So, these are two types of heaps. And remember both in this way. The first example is a pyramid where the smallest child is at the top and heavier children are below. The second example is a company where the CEO is at the top. Below them are their subordinates. Below them are their own subordinates. If you remember it this way, you won't need to memorize it. So that was the introduction to heaps; let's move forward. Now let's see how to write this in a program. Now the question arises, how is a heap written in C ++, Java, or Python? So, you don't really need to implement a heap like that. Heaps are already inbuilt. You can just use the heap. In Java, what is this heap generally called? Priority Queue. Remember this term. Priority Queue. Okay? Priority Queue. This heap is called a Priority Queue. So look, what did we say? How many types of heaps are there? Is there a max heap or min heap in Java? In Java, when you write a Priority Queue, you can create it like this. Suppose you want to create a heap where you want to store integers, you can do it like this: Priority Queue—the syntax is a bit difficult, you will remember it gradually. int, What did this create? Remember, you have to keep in mind that by default, what is created is a max heap. Meaning, whatever things you keep inserting into it, what will you get at the top? You will get the largest element. This is a max heap. If you want to create a min heap, the syntax is a bit longer. Take a look at this. Priority—even I don't remember this by heart yet. You might also take some time to remember it. That is no problem. If you forget this syntax, there is nothing to be embarrassed about. Right? Even I forget it. Even I have to look it up sometimes. What do you have to write in this? int in. I don't know why it is like that. But that is what you have to write. After that, you have to write vector int. After that, you have to write greater greater int. This is your pq. What is this? Min-heap. Min-heap of integers. How do we know? Because there is an integer here. See, this is its data type. And you will have to write all these extra things in it. To make it a min-heap. So, this is how you can create it in C ++. Now, what are the general functions? You want to insert something. Suppose you want to insert something. How will you do it? PQ dot push. What to push? Anything, any number n. You want to delete something. How will you do it? PQ dot pop. You want to see the topmost element. You want to see what the largest element is. What will you do? PQ dot top. Three functions: push, pop, top, just like a stack, and a few more functions. PQ empty. This tells you whether it is empty or not. It tells you empty in yes or no. PQ dot size, this tells you how many elements are in your heap. How many elements there are. Other than these, you don't need to remember any functions. Are there any other functions? PQ dot search, that doesn't exist. PQ dot iterate, that doesn't exist. PQ dot delete a particular number, that doesn't exist. See, in PQ dot pop, we haven't given any input. Pop means the top one, it surely knows that. Let's move on. So, this was for C ++. You will learn the syntax once you write it a couple of times. Okay? We will learn it anyway when we write the code. Let's come to Java. Let's come to Java. What is there in Java? I don't remember the Java syntax that well either. Come to Java, remember, by default in C ++, what is it? Max-heap. In Java, by default, it is a min-heap. In Java, by default, it is a min-heap. How do you write this? PriorityQueue, look, its P and Q are capital here. In C ++, P and Q were not capital. What kind do you want? You want an integer type. Okay? PQ = new PriorityQueue, let's do it like this. New PriorityQueue, doing it like this. What did this create? Min-heap. What did this create? By default, it is a min-heap. If you want a max-heap, what will you have to write? Write the same thing. Priority. Queue, there is no space in between, sorry, I made a mistake. There should be no space, there is no space in between, okay? This is a mistake, no space, it is written together. You can also check the syntax from ChatGPT, alright. In this, I don't know why its integer syntax is so difficult. Integer pq = New PriorityQueue, do it like this, and inside here, where there was an empty bracket, you need to write Collections.reverseOrder, alright. That's how it's done in Java. Uh, what are its functions? If you want to insert, if this, wait, what happened here? This became a max heap. Remember, in Java by default you get a min heap, in C ++ by default you get a max heap, you have to work hard to make a min heap. So in this, if you want to insert, do pq.add, pq.add some number, okay. Uh, if you want to remove the top, meaning to delete, then what will you do? pq.poll, pq.poll, it will be removed with poll. If you want to see it, if you want to look at it, pq.peek. So these are the three functions for what? Inserting, deleting, and viewing. And there are other functions like pq.isEmpty, pq.isEmpty, and there is also pq.size. Similarly, besides these five functions, there is no need to remember anything else. Let's see in Python. Now look, in Python, by default, it is a min heap. First of all, what is it by default? A min heap. So what will you have to do? You need to import heapq, okay, so how will you make a min heap? First, you will make a heap equal to this, and in this, what is heappush? So you will do it like, heapq.heappush some. In this, you will pass the heap and some number. What is this? Insert? What is this? Insert? If you want to see, if you want to see, to view, what will you do? heapq.heappop heap, it will do both things. It will do both things. It will view it as well. I mean, you can do this. You can do C = this. It will view it, and it will also remove it. It will do both at once. It will also delete it. Until now, what we saw was, when you wanted to view, you could only view. There was no need to pop. Like in stacks, what happened? stack.top. This will view it and also remove it. Then the next time you look, you will get a new answer. So keep that in mind. Now, there is no max heap in this. That is why I keep saying that Python is not a good language to study DSA. Because look, there is no max heap in it at all. Now, there is no max-heap. So, you will have to use a trick for this. Whatever you want to store, you will have to store it negatively. Okay? That's why we don't like Python for DSA, especially if you have to study a max-heap, meaning write a max-heap. You will have to store negative values. Will the syntax for negative values be the same? The heap will look the same, but you have to store it negatively. What do I mean? Let me explain. Suppose you have to store three numbers. 1, 2, 3; now you can't store these because you need a max-heap, so you need 3 at the top. But this will create a min-heap. So, store -1, -2, and -3 instead. What will happen with this? When you create a min-heap, it will look something like this. -3 will be here, -2 will be here. -1 will be here. Now, when you extract it, suppose you look at the top, you will get -3. Don't just use -3. Multiply it by -1, and your answer will be 3. So, by using this trick, you can turn a min-heap into a max-heap. I don't know why it is like this, but it is. So, whenever you need to build a max-heap, you have to use negative values. Okay? Now, let's move on to the most important part. If you have been watching until now, you must have understood what a heap is. Now, let's come to pattern recognition and templates. What to do? Don't worry about that; we will talk about it in great detail later. But let me just tell you what it is. If you see these things in a question. First of all, see, you have to understand the heap. I always say don't memorize that you will only solve it if you see this specific English in the question. No. What is a heap? See, try to understand what a heap offers; it can tell you at any time what the minimum is or what the maximum is; the heap has no other power. If you ask how many times something has appeared, it cannot tell you. It cannot tell you which element is where. What can it tell you? Out of everything seen so far, either what the minimum is. If you are building a min-heap. Or what the maximum is if you are building a max-heap. What was the power of a stack? The stack tells you which is the most recent one that was placed. What is the power of a heap? Out of all we have seen so far, which one is the maximum or minimum? So, this is the power of a heap. This is what a heap offers you. A heap can only do this for you. There is nothing else for which you will get help from a heap. That is why the first thing is if the question says k-th smallest or largest. We will look at all the questions. There is no need to worry about memorizing this right now. Just make a note and write it down somewhere. Top k elements, closest to this. Look, what is this? Min-max at every step, what is this? Of all the ones seen so far, which one is the minimum or which one is the maximum? Merge sorted things. Now you might say, no, you said merge array is for two pointers. Yes, what was two pointers for? Merging two sorted arrays. Suppose you are told to merge 10 sorted arrays, then what will you do? Then you won't be able to do anything, right? You aren't going to write 10 pointers, are you? I, J, K, L, M, N, O, P, then you would just keep doing i ++ and j ++. So, merge two arrays, yes, that was in two pointers. But suppose you are told to merge 10 sorted arrays, then a heap will be used. Stream of data, stream of data means continuous stream of data. Meaning, every time you are getting data continuously. You have to handle that data and tell who the min and max is so far. So, what does a heap do? There was a pyramid built. Remember, a pyramid was built. A 35 kg child arrived. The pyramid was rebuilt and again you found out who the smallest child was. 35 kg. So, stream of data, rearrange while keeping best elements. Again, where was rearrange? In two pointers. But what was that? Rearrange what? Into categories. Unique ones on one side, duplicates on the other. What does this rearrange say? Rearrange while keeping best elements. So, you will find out as we do the questions. Overall, there are three types of things. One is the top k. One type of pattern is where two heaps are used. One heap is not enough, two heaps are used. And the third is where you have to merge. So, watch all the upcoming videos. In almost six or seven videos, your heap concept will be completely clear. You will be able to solve 90%of heap questions, which is very important and will become a great strength of yours. Heap is a very powerful data structure. You might be looking at this and wondering, what does it actually do? It finds the min and max. No, a heap is a very powerful data structure and it will be very useful for you later on. All right? If you understand heaps well, you'll see that a heap is a very advanced topic. Understanding heaps is a very good thing. Please do not miss the upcoming lectures. Sit down and study heaps, and then we'll meet tomorrow. Right? Let's go. Yeah.
+
+
+[00:00] If someone asks us, what are the most
+[00:02] important topics for interviews these
+[00:04] days? Many would think, okay, the most
+[00:06] important must be the hardest ones,
+[00:08] like Graphs or DP. Many people have
+[00:09] been commenting to just leave
+[00:10] everything else. And just teach DP
+[00:12] directly. No. The most important topics
+[00:14] are Binary Search and Heaps. Why are
+[00:16] they important? Because look, only 10%
+[00:19] or 5%of companies ask about DP and
+[00:22] Graphs. The very simple topics you have
+[00:23] been studying, like patterns. Two
+[00:25] pointers, sliding window, Kadane's—
+[00:27] these can be kept in the easy-to-medium
+[00:29] category, but these topics, Stack,
+[00:31] Binary Search, and Heap, are in the
+[00:33] middle. They are the foundation of the
+[00:35] entire DSA. They come right in the
+[00:37] middle, after you have studied all the
+[00:38] easy stuff. After that, you reached the
+[00:40] middle, and now you will move on to the
+[00:41] hard stuff. After Heaps, you go
+[00:43] directly into hard levels like Trees,
+[00:45] Graphs, DP, and Recursion. This is the
+[00:47] central part. In 60 to 70%of interviews
+[00:49] , Binary Search, Heaps, and Stacks are
+[00:52] asked. So it is very important that you
+[00:54] study the Heap data structure and study
+[00:56] it carefully. I don't want you to just
+[00:58] memorize what a heap is, no. I will
+[01:00] tell you exactly what we will cover in
+[01:02] this lecture. At the end, I will teach
+[01:04] you pattern recognition. But before
+[01:05] that, you need to understand what a
+[01:07] heap is. What is a heap in the real
+[01:08] world? Everyone must have had a pyramid
+[01:10] in school. I will explain using that
+[01:12] example. Why? Why is it important to
+[01:13] understand? Because although heaps
+[01:15] exist in Python, C ++, and Java, and
+[01:18] are already built-in. But you need to
+[01:20] understand how a heap actually works.
+[01:21] They ask, okay, you are using a heap.
+[01:24] How does the heap work? What is a heap?
+[01:26] Why does it exist? Why is it used? What
+[01:28] is the power of a heap? So, we will
+[01:30] discuss all of that in this. So, watch
+[01:32] the video until the end. At the end, I
+[01:33] will teach you the pattern recognition.
+[01:36] And in the next five or six lectures, I
+[01:37] will try to ensure you can solve all
+[01:39] heap questions and recognize, "Okay,
+[01:41] this was asked in this question." This
+[01:43] is what a heap offers us. That is why a
+[01:45] heap was used here. It's not that the
+[01:47] topic title says "Heap," so we just
+[01:48] applied a heap. No. Why apply a heap?
+[01:51] And you will realize how powerful a
+[01:52] data structure the heap is. So, let's
+[01:54] get started. Right? You must have all
+[01:56] seen those pyramids in your schools,
+[01:58] right? Pyramids were made in PT class
+[01:59] or in groups where people would form a
+[02:01] pyramid with four people at the bottom.
+[02:03] Two people above them, and one at the
+[02:05] very top. In that, what used to happen
+[02:07] was that the lightest child in the
+[02:09] class. The child who remained a bit
+[02:10] small, whose development didn't happen
+[02:12] much. Who didn't get enough to eat.
+[02:14] That child would stay at the very top.
+[02:15] The lightest, smallest child at the top
+[02:17] . And where would the fattest,
+[02:19] chubbiest kids stay? At the bottom,
+[02:21] they would form a base with their backs
+[02:23] . So how was it formed? See, who would
+[02:26] be at the top? The lightest child.
+[02:28] Let's assume the lightest child in the
+[02:29] class, whose weight is the least. His
+[02:31] weight would be, let's say, 40 kilos.
+[02:33] So this child is at the top. Okay.
+[02:35] Below him, below him, whose back would
+[02:37] he be standing on? He would be standing
+[02:39] on the backs of two children. So let's
+[02:40] assume he is standing on their backs.
+[02:43] Now, it is obvious that those whose
+[02:45] backs he is standing on must weigh more
+[02:48] than 40. If their weight was 20, then
+[02:49] he would have been sent to the top
+[02:51] instead. The lightest child in the
+[02:53] class weighs 40. Let's assume their
+[02:56] weights are 45 and 50. Right? He is
+[02:58] standing on their backs. Whose backs
+[03:00] are those two on? Those two would also
+[03:01] be standing on the backs of two boys,
+[03:03] and those boys would be the fattest in
+[03:05] the class. So, let's assume this one
+[03:07] fat kid weighs 70 kilos, and he is
+[03:09] standing on the back of another who
+[03:11] weighs, say, 80 kilos. Similarly, this
+[03:14] 50-kilo child would be standing on the
+[03:15] backs of two. So those two must also be
+[03:17] bigger than him. If the two children
+[03:19] the 50-kilo child was standing on
+[03:21] weighed less than 50, then that child
+[03:23] would have been sent to the top. So
+[03:25] let's assume he is standing on their
+[03:27] backs. His weight would be, let's say,
+[03:29] 60 kilos. It could be anything, but it
+[03:31] must be more than 50, right? And his
+[03:32] weight should be, let's say, 90 kilos.
+[03:35] Right? So the pyramid was formed like
+[03:37] this, and we would say that this child
+[03:38] at the top is the lightest, and the
+[03:40] pyramid would be complete. This is what
+[03:43] "cheap" is. Now look. You are sitting
+[03:45] in the audience. Suppose you are
+[03:47] sitting here in the audience, far away.
+[03:50] Right? You are sitting here as an
+[03:52] audience. Okay? Now, you have no idea
+[03:55] how this pyramid was built. This
+[03:57] pyramid was built by the PE teacher.
+[03:58] Okay? The PE teacher made them build it
+[03:59] by force, saying, "Come on, you four,
+[04:01] stand here.""You stay there, and you
+[04:03] stay there." You don't know anything.
+[04:05] If I were to ask you one question, tell
+[04:07] me one thing. Just look at the pyramid
+[04:10] and tell me
+[04:11] which is the lightest kid in the class?
+[04:14] Which is the lightest or the smallest
+[04:16] kid? Which is the smallest kid? Which
+[04:18] is the lightest kid? Well, it's very
+[04:20] easy for you to say. Why? Because you
+[04:22] know that this pyramid is built in such
+[04:24] a way that the light kid stands on the
+[04:26] backs of the heavier kids. So, the
+[04:28] lightest kid will be at the very top of
+[04:30] the pyramid. So you will say, "Yeah,
+[04:32] the lightest kid is this one, the 40-
+[04:33] kilo one." Very good, you can tell
+[04:35] immediately. Okay? But if I ask you to
+[04:39] tell me, who is the heaviest kid in the
+[04:41] class? Heaviest, meaning which kid is
+[04:44] the fattest? You won't be able to tell.
+[04:46] Why won't
+[04:48] you be able to tell? See, how is this
+[04:49] pyramid built? The light kid stays on
+[04:52] top. Each light kid stands on the backs
+[04:54] of two kids. Right. But look at this
+[04:58] kid, the 40-kilo one. He is standing on
+[05:00] the backs of these two. Obviously. It
+[05:03] is also obvious that the weight of
+[05:05] these two is less than this one. Only
+[05:07] then is this kid on top; otherwise,
+[05:08] they would have swapped places. Right.
+[05:10] But, but, but, I have written 45 here.
+[05:13] I have written 50 here. If we even
+[05:15] reverse these two like this. Suppose
+[05:17] you see the 45-kilo kid on the left
+[05:19] side. And you see the 50-kilo kid on
+[05:21] the right side. If we were to reverse
+[05:23] them. What does reversing mean? Suppose
+[05:26] I say, no, no, do one thing, send the
+[05:29] 50-kilo kid here and the 45-kilo kid
+[05:32] there. Then see, there is no difference
+[05:34] in the pyramid. The pyramid will still
+[05:35] stand; it won't collapse. It still
+[05:37] won't fall. It's still a very good
+[05:38] pyramid. So, whether 50 and 45—is 50
+[05:41] on the left or is 50 on the right? It
+[05:44] doesn't matter. What matters? That both
+[05:49] 50 and 45 must be less than the kid
+[05:52] above them, the one standing on their
+[05:55] backs with both feet. That's how it
+[05:58] works in a pyramid, right? There aren't
+[06:00] any other rules. Similarly, look at the
+[06:02] end; the heaviest kids in the class are
+[06:04] at the bottom. 70, 80, 60, 90—even if
+[06:07] we swap their positions. Suppose we
+[06:09] write 60 here, 70 here, 80 here, and 90
+[06:12] here. It won't make any difference. Why
+[06:14] won't it make a difference? Because
+[06:16] this 50-kilo kid is standing on the
+[06:18] backs of these two. So, what matters?
+[06:21] That the weight of these two kids must
+[06:23] be more than this one. Meaning, it must
+[06:26] be greater than 50. See, it is greater
+[06:27] than 50. Similarly, the 45-kilo kid is
+[06:29] standing on the backs of these two. So,
+[06:32] their combined weight must be more than
+[06:34] 45, which it is. Now, if we write 90
+[06:36] here and 60 here, what difference would
+[06:38] it make? Well, your right foot is here
+[06:40] and your left foot is there. Does it
+[06:42] matter to anyone if the 60-kilo kid is
+[06:44] on this side or that side? In a pyramid
+[06:46] , the two kids you are standing on must
+[06:48] weigh more than you. That’s all that
+[06:50] matters. So, if I ask you who the
+[06:53] heaviest kid in the class is? You won't
+[06:55] be able to tell. You see, you might
+[06:57] have an intuition that the heaviest
+[06:59] means the biggest kid. So the biggest
+[07:02] kid will be in the last layer. This
+[07:04] last layer, meaning those on the ground
+[07:06] . These four kids, look, they aren't
+[07:08] standing on anyone's back. They aren't
+[07:10] standing on anyone's back. They are on
+[07:12] the ground. So, in a way, you'd know
+[07:14] that yes, the biggest kid will be at
+[07:15] the bottom. But which one is the
+[07:18] biggest among them? For that, you'd
+[07:20] have to weigh them to find out. You
+[07:21] can't just say, "Yes, that third kid
+[07:23] looks the heaviest." You can't say, why
+[07:26] ? Because you don't know how it was set
+[07:27] up, right? I might be the PE teacher. I
+[07:29] can arrange them however I want. I
+[07:31] could write 80 here. And write 90 here,
+[07:33] so what would happen? Then you wouldn't
+[07:35] be able to answer this question. But
+[07:37] who is the lightest kid in the class?
+[07:40] Anyone can answer that. Why? Because
+[07:42] everyone knows which is the lightest
+[07:44] kid in this pyramid. The one visible at
+[07:46] the very top. Since this kid is visible
+[07:48] at the very top, you'll immediately say
+[07:50] , "Yeah, the 40-kilo kid is the
+[07:51] lightest." If I ask you the question,
+[07:54] who is the second smallest? Second
+[07:57] smallest means, after 40, what is the
+[08:01] smallest one? You'll have an intuition
+[08:04] that after 40, the smallest is either
+[08:06] 50 or 45. But whether 50 is on the
+[08:09] right or 50 is on the left, you don't
+[08:12] know. You cannot answer this question
+[08:14] either. Which one is the third smallest
+[08:16] ? Can't say. You will know that it is
+[08:18] here. But which one is here? Between 50
+[08:21] and 45, which child is where? Can't
+[08:24] tell. You can only answer one question:
+[08:26] who is the lightest, meaning the
+[08:28] smallest child? The one at the top. You
+[08:31] can say that yes, the child visible at
+[08:33] the top of the pyramid is the lightest
+[08:35] child. Everyone in the world can answer
+[08:36] this. But other than that, any question
+[08:39] like which is the second smallest?
+[08:40] Which is the third smallest? Heaviest,
+[08:42] no, no, it's not possible. It is not
+[08:44] possible without looking at them one by
+[08:46] one. What kind of questions are you
+[08:49] able to answer here with this? The
+[08:52] lightest, smallest child in the class
+[08:55] —this is what we call a Min Heap.
+[08:57] This is a Min Heap. What does a Min
+[09:00] Heap say? Min Heap. I haven't taught
+[09:03] you trees yet. That is why I am giving
+[09:04] you the example of a pyramid. When I
+[09:06] teach trees, all these things will
+[09:07] become clear. A Min Heap is a data
+[09:09] structure, a Min Heap is a data
+[09:11] structure in which you can insert
+[09:14] things. You will insert. We will tell
+[09:16] you how this pyramid will do it later.
+[09:17] But you can put things into it. You can
+[09:20] say, "Hey, I have these seven children.
+[09:22] " Their weights are this much. Insert
+[09:24] them all and make a Min Heap. Meaning,
+[09:26] build a pyramid. That pyramid will be
+[09:28] built. After that, if you ask it which
+[09:31] one is the smallest? Which one is the
+[09:34] smallest? Then it will tell you
+[09:35] immediately. Just like you, an audience
+[09:37] member, can see it immediately. The top
+[09:39] one is the smallest. It will tell you
+[09:41] immediately. Besides this, if you ask
+[09:44] any question like, tell me which one is
+[09:46] the biggest? Don't know. It could be
+[09:48] anyone. Any one of the ones at the
+[09:50] bottom. Which is the second smallest?
+[09:52] Don't know. Third smallest? Don't know.
+[09:54] Second biggest? Any other question is
+[09:56] useless. It cannot tell you that. Does
+[09:58] this make sense? So what is this? This
+[10:00] is a Min Heap. Why is it a Min Heap?
+[10:02] Because this pyramid is such that we
+[10:03] will discuss Max Heap right now. But
+[10:05] this is a Min Heap. So, there are two
+[10:07] types of heaps. Min and Max. There is
+[10:09] Min and there is also Max. In Max, you
+[10:10] must have guessed it. Which is the
+[10:12] biggest child? You can tell that
+[10:13] immediately. In Min, which is the
+[10:15] smallest child? You can tell that
+[10:16] immediately. Okay. Now, that’s just
+[10:19] what you can tell. But what all can you
+[10:21] do in a heap? You can do three types of
+[10:23] things in a heap. First, one is asking
+[10:25] which is the smallest; we are
+[10:27] talking about Min Heap, don't worry
+[10:28] about Max Heap. I will explain Max Heap
+[10:30] later. One is that you can ask. You can
+[10:33] ask which one is the smallest. It will
+[10:35] be told immediately, meaning in order
+[10:37] of one. Now, can you also insert
+[10:40] something? Suppose a new child arrives.
+[10:42] For
+[10:44] example, if in this pyramid we assume
+[10:46] that this 90 kg child wasn't there at
+[10:49] all. It wasn't there; a PT teacher was
+[10:51] just creating it. Your pyramid was
+[10:53] looking like this. Okay, you need to
+[10:55] insert a child whose weight is 35 kilos
+[10:58] . Is it possible? If a 35 kg child
+[11:00] comes at the end saying "I also want to
+[11:02] join the pyramid," then how will it be
+[11:03] inserted? Look, first of all, look at
+[11:06] how the insertion happens. What will
+[11:08] the PT teacher do? The space empty at
+[11:10] the end of the pyramid; which space is
+[11:12] empty in the pyramid? You can see in
+[11:14] the pyramid that this spot is empty.
+[11:15] The last one, this is the last spot,
+[11:17] everything else is filled. What does
+[11:20] the last mean? It starts from here.
+[11:22] This will be one, then two, three, four
+[11:24] , five, six, seven, the seventh
+[11:26] position is empty. The last position is
+[11:28] empty. So what will the PT teacher do?
+[11:30] First, he will make the 35 kg child
+[11:32] stand at the end. What does standing at
+[11:34] the end mean? He will tell him to come
+[11:36] here. He will tell him to come here. So
+[11:38] he has arrived. Now the 35 kg child is
+[11:40] in the pyramid. But now your pyramid
+[11:42] will break. Why will it break? Because
+[11:44] this is a 35 kg child. Above him, you
+[11:46] have a 45 kg person standing. Above
+[11:48] that, there were 40 kilos, so the 35
+[11:49] one will gradually get crushed. Okay.
+[11:51] So the PT teacher feels that the heap,
+[11:53] your pyramid hasn't become interesting
+[11:56] yet. Now, what will the PT teacher do?
+[11:57] Look, there's a rule for this pyramid,
+[11:59] what is the rule? What is the rule for
+[12:00] this pyramid? That if a child is here
+[12:04] and stands on the backs of two people,
+[12:06] then if their weight is, say, 40 kg,
+[12:09] the child standing on top of any two
+[12:12] children. Both these children, on whose
+[12:15] backs he is standing. Their weight
+[12:18] should be more than 40. Their weight
+[12:20] should be more than 40. Otherwise, this
+[12:22] pyramid will collapse. If you have a 40
+[12:23] kg child and you put him on top of, say
+[12:25] , a 20 kg child, then the 20 kg child
+[12:27] will get crushed and won't survive. So
+[12:30] the PT teacher checks, is my heap
+[12:32] correct now? He says, no, it's not
+[12:34] correct. Why is it not correct? Because
+[12:36] look, this is 35. This is 45. According
+[12:39] to the rule, what should it have been?
+[12:40] The two children whose backs the 45 kg
+[12:42] child is standing on should have been
+[12:44] more than 45, so 60 is fine. But the 35
+[12:47] is the problem. Now, what will the PT
+[12:48] teacher do? What is the problem? What
+[12:50] is wrong in the first instance? Look at
+[12:52] this one, this is the problem. The rest
+[12:54] of the heap will be correct. He will
+[12:56] swap 45 and 35. What will a PT teacher
+[12:59] say? 35 kg child, you go up. 45 kg
+[13:01] chubby kid, you come down. So what will
+[13:02] happen? It will be swapped. Look, look
+[13:05] at how it swaps. 35 came here. 45 came
+[13:08] here. Now look, is this part correct
+[13:10] now? Look, this is 35 kg. What did we
+[13:12] say? The weight of the two children he
+[13:15] stands on must be more than 35. Yes, it
+[13:17] is more than 35. Very good. But your
+[13:19] pyramid is still messed up. Why is it
+[13:21] messed up? This 35 has come here. But
+[13:24] what about the child at the top? The
+[13:25] child above this one. What is his
+[13:27] weight? 40 kg. What is his weight? 40
+[13:29] kg. What did it say? The two we stand
+[13:32] on must weigh more than 40. But here it
+[13:35] is 35 kg. Still, the pyramid won't be
+[13:37] able to sustain the 40 kg chubby kid on
+[13:38] top of this 35 kg one. What will the PT
+[13:40] teacher say? 35 kg one, you go up. 40
+[13:42] kg chubby one, you come down. What will
+[13:44] happen? They will both swap again. They
+[13:46] will both swap again. 35, 40. Yes, now
+[13:49] there is no one left above 35. Now
+[13:52] where has 35 reached? 35 has reached
+[13:54] the top of the pyramid, which it should
+[13:56] have, because whose weight is the
+[13:57] lowest among all the kids? 35, so it
+[13:59] had to reach the top, and look, it's at
+[14:01] the top. Let's see if this pyramid is
+[14:03] correct or not. Start from the top
+[14:05] first. The kid who is 35, standing on
+[14:07] the backs of two others, their weight
+[14:09] must be more than 35. Yes, 50 is more
+[14:11] than 35, and 40 is also more than 35.
+[14:13] Very good. The kid who is 50, standing
+[14:15] on the backs of two others, their
+[14:17] weight should have been more than 50.
+[14:19] 70, 80, very good. The kid who is 40,
+[14:21] standing on the backs of two others,
+[14:23] their weight should have been more than
+[14:25] 40, and it is more than 40. What is
+[14:26] your entire pyramid like? It is very
+[14:28] nice. So you can insert anything into a
+[14:30] heap. You can insert anything. What
+[14:32] does insert mean? You will tell your PT
+[14:35] teacher, "Hey, keep the pyramid as it
+[14:37] is.""A new kid has arrived, please
+[14:39] include them in the pyramid." The PT
+[14:41] teacher will include them like this and
+[14:43] will also fix the pyramid and keep it
+[14:45] correct. So, when we study trees, you
+[14:48] will understand the time complexity of
+[14:50] this better. For now, for now, just
+[14:52] assume that for inserting any number,
+[14:54] or anything, any number, the time
+[14:56] complexity is log n, where n means how
+[14:59] many things are in the pyramid; so
+[15:01] suppose there are seven things, then
+[15:03] log seven. Why is that? When you study
+[15:05] trees, I will explain it very well.
+[15:07] What is insert? log n. What is insert?
+[15:10] log n. Okay? Now, that was about
+[15:13] insertion. That was about insertion.
+[15:15] Now, suppose your pyramid looks like
+[15:16] this. How was your pyramid looking? 35
+[15:19] was here. 50 and 40, 50 and 50 were
+[15:24] here. 40 was here, and 70, 80, 60, and
+[15:30] 45, 70. 80. This one was standing on 60
+[15:36] . This became 45. It was looking like
+[15:38] this because you had inserted 35. 35
+[15:40] was at the very top. We are talking
+[15:42] about a min-heap. Now you feel like
+[15:44] deleting something. Now you feel like
+[15:46] deleting something. So in a heap, you
+[15:49] see, you can insert anything. In insert
+[15:52] , you can give a number, like, "insert
+[15:54] 35," and it will be done. But in delete
+[15:56] , you cannot give a number. In delete,
+[15:59] you cannot provide any number; you
+[16:01] cannot say, "Hey, do one thing, delete
+[16:03] the child with 50." No, you cannot
+[16:05] delete the child with 50. Deletion in a
+[16:08] heap is just like in a stack. Remember
+[16:10] in a stack? While popping, could you
+[16:12] say that a particular value should be
+[16:15] popped? No, you couldn't pop a
+[16:17] particular value. What does delete mean
+[16:19] ? If this is a min-heap, the top child
+[16:22] will always be deleted. The top child
+[16:26] will always be deleted. You cannot
+[16:28] pin-point and delete, like "delete the
+[16:31] 40 kg one." No. Delete means the child
+[16:34] at the very top, the smallest child,
+[16:37] should be deleted. So, it will just get
+[16:39] deleted. Now see how deletion happens.
+[16:41] There is a trick involved in deletion
+[16:42] too. Now you can't just say, "delete it
+[16:44] ," right? Okay? Who will be deleted? 35
+[16:47] will be. Why? Because it is at the top.
+[16:49] You cannot pin-point and target, "
+[16:51] brother, delete this." No, that's not
+[16:53] possible. Only the one at the top can
+[16:54] be deleted. Now suppose we delete 35
+[16:56] from here; we can't do that, right?
+[16:57] Then the pyramid will break, right? If
+[16:59] you send the top child home, how will
+[17:01] it work? The pyramid will break. Okay.
+[17:04] What does the PT teacher do? See, the
+[17:05] PT teacher plays a very smart game.
+[17:08] First of all, he looks at both ends;
+[17:10] see, where did the insert happen?
+[17:12] Remember what happened during insert?
+[17:13] At the last, because it's easy to
+[17:15] arrange from the last. It's easy to
+[17:16] arrange from the last. What does the PT
+[17:18] teacher do? First of all, he swaps.
+[17:20] Between whom? The root one. Root means
+[17:23] the first, the top child, and the last
+[17:25] child, which is here. He swaps 45 and
+[17:28] 35. See how it will be swapped. Go
+[17:30] ahead and swap. 45 came here. 35 came
+[17:34] here. Okay? Now what to do? Send 35
+[17:37] home. It is easy to delete from the
+[17:39] last. If you cut off the head of the
+[17:40] pyramid, then where did the top child
+[17:42] go? Who will go to the top? It is easy
+[17:44] to send this child home from the last.
+[17:45] Tell him, "Yes brother, you go home."
+[17:47] It has come to the ground, right? Go
+[17:48] home, brother. Delete this. Delete this
+[17:51] and make 35 run away. Make 35 run away.
+[17:54] Now you will have to check because it
+[17:56] is possible that your heap has been
+[17:58] disturbed. And look, start checking.
+[18:02] The person 45 is standing on, their
+[18:04] weight must be more than 45. But is
+[18:07] that the case? It is not. It is not
+[18:09] like that. You have placed 45 on top of
+[18:12] 40. What will you do? We will swap them
+[18:14] . Look, all these things are not
+[18:16] important. You will never need to do
+[18:18] all these things. But it is necessary
+[18:19] to know. If someone asks how it happens
+[18:21] , then it is necessary to know. What to
+[18:23] do? Swap them. How? Check 40 and 45
+[18:27] again. Now what came from the top? 45,
+[18:30] what? Is the weight of the person 45 is
+[18:33] standing on more than 45? Yes, there is
+[18:34] no one else besides 60, so it is fine.
+[18:36] 60 is more than 45. And now check again
+[18:39] . 40, 50, and 45 will work. 50, 70, and
+[18:42] 80 will work. See, your pyramid is
+[18:45] intact again and your 40kg kid is back
+[18:47] on top once you deleted the 35kg one.
+[18:49] So this happens. This is the game. So
+[18:52] remember one thing, in delete, you will
+[18:54] never target and delete like, "Hey,
+[18:56] delete the 50 one." No, no. So, what is
+[18:59] the time complexity of delete? log n.
+[19:02] Okay? So, what did you learn
+[19:04] about the heap now? Especially in a
+[19:06] min-heap, you can do three things. One,
+[19:09] you can ask who is at the top. One, you
+[19:12] can ask what is at the top. What is it?
+[19:15] If it is a min-heap, you will know that
+[19:17] the smallest kid is at the top. Second,
+[19:19] its time complexity is order of one.
+[19:21] Why? Because you can look and tell that
+[19:22] the topmost one will be at the top.
+[19:24] Very good. You can insert any number.
+[19:26] Insert anything, anything means any
+[19:28] number, if it is an integer heap, then
+[19:31] you can do anything. Its time
+[19:33] complexity is order of log n, and you
+[19:36] can delete. You can delete. Its time
+[19:39] complexity is order of log n. Remember,
+[19:41] you cannot delete any particular number
+[19:43] . You cannot say, "Hey, delete 60." No.
+[19:45] No, no, it is not possible. Only the
+[19:47] one on top will be deleted. You keep
+[19:49] deleting. It depends on your luck what
+[19:51] you get. Apart from these three things,
+[19:54] you cannot do anything else. You cannot
+[19:57] search. You cannot determine if
+[19:58] something is in the heap or not, it's
+[20:00] not possible to find out. You cannot
+[20:02] perform targeted deletions. I mean, you
+[20:04] cannot perform a targeted delete. All
+[20:06] these things are not allowed. Nothing
+[20:08] is allowed apart from these three
+[20:10] things. Nothing is allowed. Whose talk
+[20:13] was this? Min-heap's. Min-heap's.
+[20:16] Min-heap. Max-heap is just the opposite
+[20:18] of this. Max-heap is just the opposite
+[20:20] of this. Take an example of an office.
+[20:22] What is the highest post in an office?
+[20:25] CEO. This is the highest one. The CEO
+[20:28] has two, uh, subordinates. One is their
+[20:31] CFO and one is their COO. This is how
+[20:34] it is. There will be many things under
+[20:36] the CFO. One will be some director. One
+[20:39] will be some senior director. There
+[20:43] will also be a lot under the COO. One
+[20:45] will be their VP. And one will be an
+[20:48] AVP. Now look, what has this become?
+[20:51] This has become a max-heap of a company
+[20:54] . Now, the same thing applies here. If
+[20:56] someone asks you what the biggest post
+[20:58] in the company is? Which is the biggest
+[21:01] post? Where is it? What will you say?
+[21:03] The one sitting at the very top is the
+[21:04] biggest. Because this is a max-heap.
+[21:06] What is its condition? The two people
+[21:09] the CEO stands upon must be lower than
+[21:12] them. What was it in a min-heap? They
+[21:14] had to be greater than 40. Those
+[21:15] children had to be bigger/heavier than
+[21:17] that. The people below must be lower
+[21:19] than them. Only then will this person
+[21:20] come to the very top, right? The most
+[21:22] powerful person will come to the top
+[21:24] only when everyone below them is lower
+[21:26] than them. Similarly, the posts of the
+[21:29] two people the CFO is above must be
+[21:31] lower than them. Yes, the posts of both
+[21:33] people the CEO is above must be lower
+[21:35] than them. So what can you ask? Which
+[21:37] is the biggest post? What will you
+[21:38] always find out? The CEO is the biggest
+[21:41] post and you can insert any post. You
+[21:44] insert HR. The
+[21:47] company itself will take care of what
+[21:49] happens when you insert HR. The third
+[21:51] thing is that you can delete. I mean,
+[21:53] and who can you delete? You can only
+[21:55] delete the one who is currently at the
+[21:56] very top. You cannot delete anything
+[21:58] else. For these two, it's log n; for
+[22:00] this, it's order of one. So, what did
+[22:02] this become? Max-heap. Max-heap means
+[22:05] there will be two types of heaps. First
+[22:09] , min-heap and max-heap. First,
+[22:13] min-heap and max-heap. What is the
+[22:15] difference between min-heap and both of
+[22:17] them? In this, when you do the top one,
+[22:19] you will get the smallest. Because this
+[22:21] is a min-heap. In this, when you ask
+[22:23] for the top one, you will get the
+[22:25] biggest answer. And everything else is
+[22:27] the same. Both can perform insertions.
+[22:28] Both can perform deletions. So, these
+[22:30] are two types of heaps. And remember
+[22:32] both in this way. The first example is
+[22:33] a pyramid where the smallest child is
+[22:35] at the top and heavier children are
+[22:36] below. The second example is a company
+[22:38] where the CEO is at the top. Below them
+[22:40] are their subordinates. Below them are
+[22:42] their own subordinates. If you remember
+[22:43] it this way, you won't need to memorize
+[22:46] it. So that was the introduction to
+[22:48] heaps; let's move forward. Now let's
+[22:49] see how to write this in a program. Now
+[22:51] the question arises, how is a heap
+[22:53] written in C ++, Java, or Python? So,
+[22:55] you don't really need to implement a
+[22:57] heap like that. Heaps are already
+[22:58] inbuilt. You can just use the heap. In
+[23:01] Java, what is this heap generally
+[23:03] called? Priority Queue. Remember this
+[23:05] term. Priority Queue. Okay? Priority
+[23:10] Queue. This heap is called a Priority
+[23:12] Queue. So look, what did we say? How
+[23:14] many types of heaps are there? Is there
+[23:15] a max heap or min heap in Java? In Java
+[23:18] , when you write a Priority Queue, you
+[23:19] can create it like this. Suppose you
+[23:22] want to create a heap where you want to
+[23:24] store integers, you can do it like this
+[23:27] : Priority Queue—the syntax is a bit
+[23:30] difficult, you will remember it
+[23:32] gradually. int, What did this create?
+[23:36] Remember, you have to keep in mind that
+[23:39] by default, what is created is a max
+[23:41] heap. Meaning, whatever things you keep
+[23:43] inserting into it, what will you get at
+[23:45] the top? You will get the largest
+[23:47] element. This is a max heap. If you
+[23:49] want to create a min heap, the syntax
+[23:51] is a bit longer. Take a look at this.
+[23:53] Priority—even I don't remember this
+[23:56] by heart yet. You might also take some
+[23:58] time to remember it. That is no problem
+[24:00] . If you forget this syntax, there is
+[24:01] nothing to be embarrassed about. Right?
+[24:03] Even I forget it. Even I have to look
+[24:06] it up sometimes. What do you have to
+[24:08] write in this? int in. I don't know why
+[24:10] it is like that. But that is what you
+[24:11] have to write. After that, you have to
+[24:14] write vector int. After that, you have
+[24:18] to write greater greater int. This is
+[24:23] your pq. What is this? Min-heap.
+[24:26] Min-heap of integers. How do we know?
+[24:28] Because there is an integer here. See,
+[24:30] this is its data type. And you will
+[24:31] have to write all these extra things in
+[24:33] it. To make it a min-heap. So, this is
+[24:35] how you can create it in C ++. Now,
+[24:37] what are the general functions? You
+[24:40] want to insert something. Suppose you
+[24:42] want to insert something. How will you
+[24:44] do it? PQ dot push. What to push?
+[24:47] Anything, any number n. You want to
+[24:50] delete something. How will you do it?
+[24:52] PQ dot pop. You want to see the topmost
+[24:56] element. You want to see what the
+[24:58] largest element is. What will you do?
+[24:59] PQ dot top. Three functions: push, pop,
+[25:03] top, just like a stack, and a few more
+[25:05] functions. PQ empty. This tells you
+[25:11] whether it is empty or not. It tells
+[25:13] you empty in yes or no. PQ dot size,
+[25:15] this tells you how many elements are in
+[25:17] your heap. How many elements there are.
+[25:19] Other than these, you don't need to
+[25:20] remember any functions. Are there any
+[25:22] other functions? PQ dot search, that
+[25:23] doesn't exist. PQ dot iterate, that
+[25:25] doesn't exist. PQ dot delete a
+[25:27] particular number, that doesn't exist.
+[25:29] See, in PQ dot pop, we haven't given
+[25:31] any input. Pop means the top one, it
+[25:33] surely knows that. Let's move on. So,
+[25:35] this was for C ++. You will learn the
+[25:37] syntax once you write it a couple of
+[25:38] times. Okay? We will learn it anyway
+[25:40] when we write the code. Let's come to
+[25:42] Java. Let's come to Java. What is there
+[25:44] in Java? I don't remember the Java
+[25:46] syntax that well either. Come to Java,
+[25:49] remember, by default in C ++, what is
+[25:52] it? Max-heap. In Java, by default, it
+[25:54] is a min-heap. In Java, by default, it
+[25:56] is a min-heap. How do you write this?
+[25:59] PriorityQueue, look, its P and Q are
+[26:03] capital here. In C ++, P and Q were not
+[26:06] capital. What kind do you want? You
+[26:09] want an integer type. Okay? PQ = new
+[26:14] PriorityQueue, let's do it like this.
+[26:22] New PriorityQueue, doing it like this.
+[26:25] What did this create? Min-heap. What
+[26:27] did this create? By default, it is a
+[26:29] min-heap. If you want a max-heap, what
+[26:32] will you have to write? Write the same
+[26:34] thing. Priority. Queue, there is no
+[26:39] space in between, sorry, I made a
+[26:40] mistake. There should be no space,
+[26:43] there is no space in between, okay?
+[26:45] This is a mistake, no space, it is
+[26:47] written together. You can also check
+[26:48] the syntax from ChatGPT, alright. In
+[26:50] this, I don't know why its integer
+[26:53] syntax is so difficult. Integer pq =
+[27:00] New PriorityQueue, do it like this, and
+[27:05] inside here, where there was an empty
+[27:10] bracket, you need to write
+[27:14] Collections.reverseOrder, alright.
+[27:19] That's how it's done in Java. Uh, what
+[27:22] are its functions? If you want to
+[27:25] insert, if this, wait, what happened
+[27:27] here? This became a max heap. Remember,
+[27:30] in Java by default you get a min heap,
+[27:32] in C ++ by default you get a max heap,
+[27:34] you have to work hard to make a min
+[27:36] heap. So in this, if you want to insert
+[27:42] , do pq.add, pq.add some number, okay.
+[27:49] Uh, if you want to remove the top,
+[27:52] meaning to delete, then what will you
+[27:54] do? pq.poll, pq.poll, it will be
+[27:57] removed with poll. If you want to see
+[28:00] it, if you want to look at it, pq.peek.
+[28:04] So these are the three
+[28:07] functions for what? Inserting, deleting
+[28:09] , and viewing. And there are other
+[28:11] functions like pq.isEmpty, pq.isEmpty,
+[28:14] and there is also pq.size. Similarly,
+[28:17] besides these five functions, there is
+[28:19] no need to remember anything else.
+[28:21] Let's see in Python. Now look, in
+[28:26] Python, by default, it is a min heap.
+[28:29] First of all, what is it by default? A
+[28:31] min heap. So what will you have to do?
+[28:33] You need to import heapq, okay, so how
+[28:37] will you make a min heap? First, you
+[28:42] will make a heap equal to this, and in
+[28:44] this, what is heappush? So you will do
+[28:49] it like, heapq.heappush some. In this,
+[28:54] you will pass the heap and some number.
+[28:56] What is this? Insert? What is this?
+[29:00] Insert? If you want to see, if you want
+[29:03] to see, to view, what will you do?
+[29:06] heapq.heappop heap, it will do both
+[29:13] things. It will do both things. It will
+[29:17] view it as well. I mean, you can do
+[29:19] this. You can do C = this. It will view
+[29:24] it, and it will also remove it. It will
+[29:27] do both at once. It will also delete it
+[29:29] . Until now, what we saw was, when you
+[29:31] wanted to view, you could only view.
+[29:32] There was no need to pop. Like in
+[29:34] stacks, what happened? stack.top. This
+[29:36] will view it and also remove it. Then
+[29:37] the next time you look, you will get a
+[29:39] new answer. So keep that in mind. Now,
+[29:42] there is no max heap in this. That is
+[29:44] why I keep saying that Python is not a
+[29:46] good language to study DSA. Because
+[29:48] look, there is no max heap in it at all
+[29:49] . Now, there is no max-heap. So, you
+[29:51] will have to use a trick for this.
+[29:52] Whatever you want to store, you will
+[29:55] have to store it negatively. Okay?
+[29:57] That's why we don't like Python for DSA
+[30:01] , especially if you have to study a
+[30:04] max-heap, meaning write a max-heap. You
+[30:08] will have to store negative values.
+[30:09] Will the syntax for negative values be
+[30:11] the same? The heap will look the same,
+[30:13] but you have to store it negatively.
+[30:14] What do I mean? Let me explain. Suppose
+[30:16] you have to store three numbers. 1, 2,
+[30:19] 3; now you can't store these because
+[30:21] you need a max-heap, so you need 3 at
+[30:23] the top. But this will create a
+[30:25] min-heap. So, store -1, -2, and -3
+[30:28] instead. What will happen with this?
+[30:31] When you create a min-heap, it will
+[30:32] look something like this. -3 will be
+[30:34] here, -2 will be here. -1 will be here.
+[30:37] Now, when you extract it, suppose you
+[30:39] look at the top, you will get -3. Don't
+[30:42] just use -3. Multiply it by -1, and
+[30:44] your answer will be 3. So, by using
+[30:47] this trick, you can turn a min-heap
+[30:48] into a max-heap. I don't know why it is
+[30:50] like this, but it is. So, whenever you
+[30:52] need to build a max-heap, you have to
+[30:53] use negative values. Okay? Now, let's
+[30:56] move on to the most important part. If
+[30:57] you have been watching until now, you
+[30:58] must have understood what a heap is.
+[31:00] Now, let's come to pattern recognition
+[31:02] and templates. What to do? Don't worry
+[31:05] about that; we will talk about it in
+[31:06] great detail later. But let me just
+[31:09] tell you what it is. If you see these
+[31:12] things in a question. First of all, see
+[31:14] , you have to understand the heap. I
+[31:16] always say don't memorize that you will
+[31:18] only solve it if you see this specific
+[31:19] English in the question. No. What is a
+[31:21] heap? See, try to understand what a
+[31:24] heap offers; it can tell you at any
+[31:27] time what the minimum is or what the
+[31:29] maximum is; the heap has no other power
+[31:31] . If you ask how many times something
+[31:34] has appeared, it cannot tell you. It
+[31:36] cannot tell you which element is where.
+[31:38] What can it tell you? Out of everything
+[31:41] seen so far, either what the minimum is
+[31:43] . If you are building a min-heap. Or
+[31:45] what the maximum is if you are building
+[31:47] a max-heap. What was the power of a
+[31:49] stack? The stack tells you which is the
+[31:50] most recent one that was placed. What
+[31:52] is the power of a heap? Out of all we
+[31:54] have seen so far, which one is the
+[31:55] maximum or minimum? So, this is the
+[31:57] power of a heap. This is what a heap
+[31:58] offers you. A heap can only do this for
+[32:01] you. There is nothing else for which
+[32:03] you will get help from a heap. That is
+[32:05] why the first thing is if the question
+[32:07] says k-th smallest or largest. We will
+[32:09] look at all the questions. There is no
+[32:10] need to worry about memorizing this
+[32:11] right now. Just make a note and write
+[32:13] it down somewhere. Top k elements,
+[32:15] closest to this. Look, what is this?
+[32:17] Min-max at every step, what is this? Of
+[32:20] all the ones seen so far, which one is
+[32:21] the minimum or which one is the maximum
+[32:23] ? Merge sorted things. Now you might
+[32:25] say, no, you said merge array is for
+[32:27] two pointers. Yes, what was two
+[32:28] pointers for? Merging two sorted arrays
+[32:31] . Suppose you are told to merge 10
+[32:32] sorted arrays, then what will you do?
+[32:33] Then you won't be able to do anything,
+[32:34] right? You aren't going to write 10
+[32:36] pointers, are you? I, J, K, L, M, N, O,
+[32:37] P, then you would just keep doing i ++
+[32:40] and j ++. So, merge two arrays, yes,
+[32:42] that was in two pointers. But suppose
+[32:44] you are told to merge 10 sorted arrays,
+[32:46] then a heap will be used. Stream of
+[32:48] data, stream of data means continuous
+[32:50] stream of data. Meaning, every time you
+[32:51] are getting data continuously. You have
+[32:53] to handle that data and tell who the
+[32:55] min and max is so far. So, what does a
+[32:57] heap do? There was a pyramid built.
+[32:58] Remember, a pyramid was built. A 35 kg
+[33:00] child arrived. The pyramid was rebuilt
+[33:02] and again you found out who the
+[33:04] smallest child was. 35 kg. So, stream
+[33:06] of data, rearrange while keeping best
+[33:09] elements. Again, where was rearrange?
+[33:11] In two pointers. But what was that?
+[33:13] Rearrange what? Into categories. Unique
+[33:15] ones on one side, duplicates on the
+[33:17] other. What does this rearrange say?
+[33:19] Rearrange while keeping best elements.
+[33:21] So, you will find out as we do the
+[33:22] questions. Overall, there are three
+[33:24] types of things. One is the top k. One
+[33:27] type of pattern is where two heaps are
+[33:29] used. One heap is not enough, two heaps
+[33:31] are used. And the third is where you
+[33:33] have to merge. So, watch all the
+[33:36] upcoming videos. In almost six or seven
+[33:38] videos, your heap concept will be
+[33:40] completely clear. You will be able to
+[33:42] solve 90%of heap questions, which is
+[33:43] very important and will become a great
+[33:45] strength of yours. Heap is a very
+[33:47] powerful data structure. You might be
+[33:48] looking at this and wondering, what
+[33:49] does it actually do? It finds the min
+[33:51] and max. No, a heap is a very powerful
+[33:52] data structure and it will be very
+[33:54] useful for you later on. All right? If
+[33:56] you understand heaps well, you'll see
+[33:58] that a heap is a very advanced topic.
+[33:59] Understanding heaps is a very good
+[34:01] thing. Please do not miss the upcoming
+[34:03] lectures. Sit down and study heaps, and
+[34:04] then we'll meet tomorrow. Right? Let's
+[34:07] go. Yeah.

@@ -1,0 +1,1865 @@
+# DSA PATTERNS Episode 11 Sliding Window Pattern: Easy & Medium Questions
+# https://www.youtube.com/watch?v=DL8LSXUsfWE
+
+The two questions today are, in my opinion, the only two questions you need to study for sliding window. I mean, if I had to teach anyone sliding window in my life and explain it with only two questions, I would choose these two, using the hiring and firing analogy I explained. Work starts getting done. They start firing. The same concept is used in sliding window. You won't find this kind of example or intuition anywhere on the internet. You will find the code. Code is available everywhere. Keep copying that if you want. But if you want to understand the intuition, watch both questions. If you are watching this video, whether you're new or whoever you are. Don't watch one and skip the second one. Either don't watch either. Close it right now. It’s only been 30 seconds. Close it. If you are watching, watch both. If you aren't, don't watch either. If you go to an interview having watched only one, you won't be able to solve the other. They are linked. Okay? So, it was simple, and let's get started. It’s going to be a great video. It’s going to be a detailed video. Please watch it. Yes, it’s been a long break. From today, everything will run properly. From today, the video will be on, and you won't hear any stuttering or glitches. Okay? For those coming to the channel for the first time, today is Day 2 of the sliding window pattern. You will find the sheet in the description. And today we are going to do two questions. I will tell you in a while. You will find the iPad notes in the description. Links to Insta and LinkedIn are also in the description. And the code links in C ++, Java, and Python are also in the description. Those were all the points. The two questions we are doing today, first of all, the first question—these aren't my words. They are written exactly like this in the question. Okay? Let's see the wording of the first question, and then we'll see how the pattern applies to it. Why does it apply? What do you need to do to apply it? How to apply it? What do you have to do? You are given an array. What do you need to do? Find the maximum sum of any subarray—not subsequence, subarray—of size k. That is your question. What happened last time? Let's quickly recap that because many people have forgotten. When does the sliding window pattern apply? First of all, it has to be an array question. It should be a question about either arrays, lists, or linked lists. The question must mention either subarray or substring. The array list also includes strings. A string is also a type of array. Okay? It must be a subarray or substring question. And if both of these are true. If both of these are true. Then what are we trying to return? I mean, you are told here to find this, right? Do this thing. So what are we finding? We are trying to find the max, min of something, the longest or shortest of something, or we are doing a sum, count, average, or at most K, at least K, or exactly K. Okay? We are trying to find a combination of all these things. If both are not true, we shouldn't reach this step. If both are true, then look at this list to see if we are trying to find a combination of these. So let's check this question. Is it an array question? Yes, it is an array question. So this is true. Does it involve working with subarrays or substrings? Yes. You have to do something with a subarray. This is also true. Now let's check the second list. What do we need to find? Maximum sum, meaning the maximum sum, so this combination also fits. If these three things fit, then it will never be the case that it is not a sliding window question. You could do it in some other way. But the best optimal way for this will be sliding window. So see how reading just two lines of the question made it clear that sliding window should be used. So 50%of your work is done. The interviewer is already 50% happy just by knowing that you understand what type of question this is. Now, in this, some people start applying graphs, trees, or DP. Some people start doing other things. No. We won't do all that because we study patterns. So, just by reading the question, we understood that it is a sliding window pattern. Okay? That's good. Now, first of all, what is the sliding window pattern? This is in the introduction video. Go check the playlist. What is the slight addition to it? For any sliding window question, there are three steps. What is it? There are three steps. Okay? The first step is to identify the pattern. The first step is to identify the pattern. Meaning, is this a sliding window question or not? So, we have already done this. Very good. The second step is the window type. Find out the window type. What does window type mean? Is it a fixed window or a variable window? Is it a fixed window or a variable window? I mean, remember what we said in the previous intro? We said, what does a window mean in any array or list? Window means this is a window. Now this window moves. Meaning it slides. You must have seen sliding doors, right? We slide them with our hands. So, just like that, the window is here first. Then this window comes here. Then this window comes here, so it keeps sliding. Okay? Now, as it slides, is a window of the same size sliding every time? Meaning, if this window is of size three, are we just taking this window and sliding it one or two steps every time? Meaning, earlier this window was here, the same size, size three, we placed the three here. Then we took this three-size window and placed it here, then here, so this is a fixed window. Meaning the size of the window is not changing. If the window is of size three, then it remains size three, you are just sliding it from one side to the other. That is called a fixed window. What is a variable window? Meaning, if this window is like this, then variable means the size of the window is also changing. The position of the window definitely changes. The window is definitely sliding. From here to there, or from there to here, or anywhere. The window's size is also, meaning it is decreasing from the back. It is increasing from the front. Sometimes it decreases from the back, so the window becomes smaller. Sometimes it increases from the front, so the window becomes longer. Meaning, earlier the window was like this. Then we cut it, and now the window looks like this. Then we expanded it, and the window looks like this again. That is called a variable window. The second step is to find out if this question involves a fixed window or a variable window. Right? How will you do that? I will also explain how to do that. What is the third step? What is the third step, where did it go? Oh, where did it go, brother? Okay. What is the third step? Once you have determined the fixed or variable window task. Once you understand whether it is fixed or variable. Whatever window you are starting with, starting from any window. When you start, it will have a size. It will have a position. For example, you say my window starts from the beginning and is of size three. So this becomes your starting point for the program. So what is the next step? Find out its data. Its data or its information. This window, any window represents something. It represents some information. It could be that the window represents the elements inside it, if this window is of three elements. It might be telling what the sum is. Or it might be telling who the max is. Or it might be telling who the min is. This is called the information of the window. What is the meaning of that window? When a computer sees that window, it only understands zeros and ones. When you see that window, what do you understand? That is called information. Meaningful data is called information. A window has three elements: 10, 20, 30. This is data. It is just data that the window is of size three. It contains 10, 20, 30. But what information is derived from this? It could be that the information you are getting is that the sum of 10, 20, and 30 is 60. This is the information of that window. Right? First, find out the information of that window. In any way, just start in any way. We will discuss all of this further. This is just the approach, these are the four steps to solve any sliding window pattern. No question is asked anywhere that deviates from these steps. Right? Now what is the fourth step? You have already found one initial window. It must be starting somewhere and have some size, which is great. Now slide the window. Slide it or change its size. Whatever the question asks, whatever your need, just slide the window or resize it, as required. Now for the new window created, slide it; your window was this, now it is this. Now, find the data for the new window. Maybe the previous window’s information was that its sum was 60. The new window that was created, perhaps one more element was added to it, so its sum might have increased, decreased, changed, or stayed the same. Find the information for that new window, find the information for the new window. Just find it out. Okay? Keep repeating this process until you reach the end of the array, or until you get your answer, or until your window runs out. There could be any ending condition. In short, there are four steps. Every sliding window pattern has only four steps. Look at it again. First of all, identify whether it is a sliding window or not, my friend. Done. Is it fixed or variable? Is it a fixed window or a variable window? Determine whether the window size will keep changing or stay the same. Find the information for the window you are starting with. Store that information somehow. That is the third step. The fourth step is that now, as the window slides and a new window is formed next time. You must also find and keep the information for that. Only then can a comparison be made. After all, what does sliding mean? That you keep sliding and looking at different parts of the array, right? That is the meaning, isn't it? Suppose there are 10 houses. You can look at two houses at a time. So you looked at two houses at once. You found out which of the two houses is more beautiful. That is very good. Now you are looking at the next two houses. You have to find the information for those as well. Only then will you be able to look at all 10 houses and compare which is the most beautiful one, right? So, this is how it is. So you just do this. Your program will be solved in four steps. Okay? Now we will solve your question using these four steps. What is your question? You are given an array. Well, what is the question in Hindi? What is the question trying to tell you in Hindi? Arrays have subarrays. Okay? What is a subarray? It's if you have an array, any continuous part of it is called a subarray. For example, this is a subarray of it. An array is also a subarray of itself. You studied subsets, right, where you had a set? What was its subset? It's just a small part of it, that's what it is. Now, what the question is telling you is that you are given an input K, and for every subarray of size K in that array, okay? You have to find their sums. Find the sum of all of them. You have to return the maximum sum among those. You have to return it. That is the meaning of the question in Hindi. Okay? This is what the question says: there is an array, and we are giving you a number K. Take all subarrays of that size K; if k is two, keep all subarrays of size two. Find the sum of all of them. Return whichever sum is the maximum among them. For example, if we try to look at an example of this, it has 100, 200 300, and 400, okay? 0, 1, 2, 3, what were you told? Its K is 2. K is 2. Now you are asked for the answer. So, for all subarrays of size two, one subarray of size two is 100 and 200. The second subarray is this. The second subarray is 200 and 300. What is the third one? 300 and 400. You have three subarrays. Right? One here, one here, and one here. You need to calculate the sum of all three subarrays. Meaning, calculate the sum of all elements in those subarrays. So, it could be s1, s2, and s3. Return whichever is the maximum among them. So, if we look according to this question, what will be the sum of the first subarray? 100 + 200, the second one 200 + 300, the third one 300 + 400; its sum will be 300. Its sum will be 500, its sum will be 700. Which one is the highest among the three? 700. Your answer should be 700. Is that correct? Understood? Okay. Now, why is sliding window used here? If you look at the pattern, you have already memorized that if these things are written in the question, it's a sliding window. So that's a good thing. But even if you didn't know the pattern, and even if you didn't understand the question, what is happening here? What are we doing? We are looking at subarrays of size two. Meaning, we looked at this first. Okay. Then we looked at this? What happened when we looked at this? In the first subarray, we saw 100 and 200. After that, we removed 100. 200 is still there, and we added 300. Meaning we were taking two. We did something with those two and got an answer. After that, we left the previous one behind. We left the previous 100 here. And brought the next 300 inside. We took the next 300 into our array. We calculated its sum. Then the same thing that happened with 100, now happened with 200. Earlier we were looking at this. After that, we crossed out 200 as well, saying "you go too." And we took 400 inside, so now you are looking at 300 and 400. Now, if you try to do with 300 what was done with 100 and 200, then remove 300 as well. Now 400, but there is no one left in the array to bring in. The array has ended. That is why we are only able to make three subarrays. Do you understand? Do you understand what I'm saying? What are we doing every time? We are removing one element from the back. We are taking one element from the front. So the size of the subarray is being maintained. It is being maintained, right? Because what were you told in the question? It's a subarray of size K only. You haven't been asked to just find a subarray of any size, brother. No. K = 2. You have to look at a subarray of size two only. Every time you have to look at a two-sized subarray and tell the sum from it. So, in our step two, is our window fixed or is our window variable? Our window is fixed. Our window is fixed. Why? Because the question is telling you to find the one with size K. Don't find it on your own. If k is two. Any subarray must be of size two only. Technically, 400 alone is also a subarray. Technically, 200, 300, 400 is also a subarray. But why are we not doing that? Why? Because its size will be different. If we take these three, its size will be three. If we take 400 alone, its size will remain one. We need two. That is why we are taking a subarray of size two every time. We are taking a window of size two, a window. Window means sliding, sliding. Earlier we had taken this window of ours. Now we have taken this window. Now we have taken this window. So the window is sliding. What does it mean to slide? Leave the one behind. Take the one ahead. Then leave the one behind. Take the one ahead. The window is sliding properly. But its size remains the same every time. The size remains the same. We are not changing the size. We are not doing it in a way that we leave one behind and take two instead. Because that would increase the size. We are also not doing it such that we don't leave the one behind and just take the one ahead. That would shrink the window. Right? So we are never altering the size. The size is just two. So this tells us that the window is fixed. The task for step two is done. Step one was to identify the pattern. We found out it is sliding. Step two was whether it is fixed or variable, that is also found out. Now let's come to step three. Now let's come to step three. What did step three say? Step three said, whenever you start the window, extract information from your starting point. Extract the information from it. Okay? Now, what is the starting point, brother? The starting point isn't written in the question as to where you have to start. See, the starting point isn't written because the starting point is very simple. It asks you to perform some work on the subarray of the array. So, where will the array's subarray start from? It will start from the beginning; it won't be that you start from the middle. If you start from the middle, where will you go? Starting from the middle, you would either go left or right. Whichever way you go, the other side will be left out. So it is intuitive, it is natural that you will start from here. So this becomes your starting point. Now this is your starting point. What will be the window size? The window size is already known to be two. So what is your starting window? Your starting window is 100 and 200. So, did you find your starting point? Good. Do you know the starting point? Good. What is its information? What did we mean by information? What are we trying to understand from that window? Or what are we trying to do in the question? We are not trying to find the name of the subarray, any subarray, that we don't know. We are trying to find its sum, that's why we got 700. We are, oh man! What are we trying to do with it over and over? We are trying to find its sum, only then can we find the maximum sum. So, what is its information? The sum of that window, the sum of everything in that window. So, extracting information from that window means we calculate the sum of that window. That is its information. Okay? Now, how will you calculate the sum? What is a subarray, anyway? A subarray is also just an array. A subarray is just a small array within that array, right? How will you calculate its sum? We will calculate its sum properly, wait, one minute. Yes. So, how will you calculate its sum? To calculate its sum, you will iterate. How do you calculate the sum of an array? In an array, you go from zero to n-1. How will you calculate the sum of a subarray? You will calculate the sum from zero to where that subarray ends. Okay? We calculated its sum as 300, which is 100 + 200. Step three is complete. We aren't thinking about code right now. We are just thinking about how to perform this step. It is very important that whenever you solve a DSA program, a DSA problem, don't think like a computer. You should think like a human. It makes things much easier. Why? Because many people start thinking as soon as they read the question: which loop will run here? Which algorithm will we use here? Which graph here? Hey, you shouldn't think like that. Let the computer think about all that. You are a human, right? Think like a human. Whatever AI, etc., is being built today, what is Its goal is to make computers think like humans. All that image processing, what is that? If a computer sees with eyes, what is it? That is the computer thinking like a human. And you, being a human, are trying to think in loops, but you shouldn't do that. We will write the loops later. Think like a human. You need to find the sum of these two, so how would you do it? You'll see 100 + 200. That's exactly what you do. Write down 300. Okay. Come to step four. What was step four? Whenever your current window is at 100 and 200, what will the next window be? Your next window will be 200 and 300. Because the window is sliding. 100 is going to be removed. 300 is going to be added. Right? Now you need to find its information too. You need to find its information as well. Right? Its information will also be the sum. If this is the information, we have already established that the information of any subarray is its sum. It is the sum of those elements. Right? Now, how will you find its sum? One very good way is to find it just like the sum of 100 and 200 was found. Just like the sum of 100 and 200 was found, the sum of 200 and 300 should be found too. That's good. So, you iterate from here. You run 'i' from here to here and you would get 500. Very good. How will the sum of 300 and 400 be found? Just like the sum of 200 and 300 was found. You run from here to here and the sum would be found. But this is a ridiculous way. Why is this a ridiculous way? Why? I will tell you. Now, what are you saying about how to find the sum of the new window? Just like we found it For the old window, we found it by doing 100 + 200. Equal to 300. For the new window, we will add 200 + 300. So we will get 500. For the next window, we will add 300 and 400. So we will get 700. That is how we will find it. Okay, so there is nothing wrong with this. But this is not a good way. Why? Just imagine. Here, that human element will come in. I keep telling you, think like a human. Because it's a window of two, you aren't understanding it. For example, you have five people. Right? You have five people. They have come to your house. Right? That's a good thing. Every person is giving you money. Every person is giving you some money as they please. This one is giving 5 rupees. This one is giving 4 rupees. This one is giving 2 rupees. He is giving ₹ 10. He is also giving ₹ 5. You have now taken the money from all five and counted it. You have 5, 4, 9, 11, 21, 26; you have ₹ 26. You counted it and sat down. You sat comfortably in your seat. Now, now, now, this man here, this man in the middle, he says, "Sir, I won't be able to pay.""I am going home with my money.""Give me my ₹ 2 back; my brother will come in my place, he will give you one rupee instead of two." What happened? Five people came to you and gave money. You counted and kept ₹ 26, good, but the middle one says, "Sir, I'm going home, I'll take my money back.""I won't be able to pay. ""I'll send my brother, he won't give ₹ 2, he will give only one rupee." Okay, all right? His brother will come in his place. His brother will come in his place. How much will the brother give? The brother will give ₹ 1. And this man will go home with his ₹ 2. Now you will return his ₹ 2. And take his brother's ₹ 1. Now, how much money do you have? You had ₹ 26 before, but since one man left, you gave back his ₹ 2. You gave his ₹ 2. And you kept his brother's ₹ 1. Now how much money do you have? One way to do this is to return everyone's money to them. You become empty-handed. Okay? And then say, "Give me the money again, I will count it again." Then you will spend time on that and then you will know how much money you have. But you have already counted their money. You have already counted these four people's money. Yes. Are these four going anywhere? No. Are these four asking you for their money? They are not asking. What is changing? What is changing? You have to return this ₹ 2, so you returned ₹ 2 and took this man's ₹ 1. The man came and gave ₹ 1. You had ₹ 26 before. Now you will have 26-2 = 24 + 1 = ₹ 25 left. A person does exactly this if you already have it and someone says, "Give me mine.""Give me my money back." So you gave it back. Look, someone else gave me money to hold. You took it, calculated the change, and realized I now have 25 rupees, whereas I had 26 before. The point is, this calculation of 26 required you to talk to all five people to see how much they were giving because you were just starting. Before this, you had nothing. There was no reference point. But now that you know I have 26 rupees. You give the money to whoever you need to. Subtract that from the total. Take from whoever you need to. This is how a bank account works, right? If you have 1 lakh rupees, you buy a cold drink for 100, and someone gives you 50, does the bank tell you to empty the account and recount everything from scratch? What does the bank do? It does 1 lakh minus 100. It adds 50 and updates your bank balance. The bank does exactly this. Humans do exactly this. So why are we doing that useless work of counting everything repeatedly? What will we do? Look again, look again. Create an array: 100, 200, 300, 400. That’s our array, right? Now we will work like humans, not like monkeys. For the first window, the very first window, you do have to calculate the sum. Why? Because you had money, you had five people, and you had no reference; you didn't even know what was happening. You have to calculate its sum, so our S1 will be 100 + 200 = 300. Very good, we have that information. Now, what is happening in the next window? In the next window, we are trying to remove 100. We are telling 100 to leave, and what are we doing after that? What are we doing after that? The window is sliding, right? What is the next window? Your next window is this. 200 and 300, what are we doing there? We are removing 100. We are bringing 300 in. The same process is happening as before. One person said, "I'm going home, to the village," and, "my brother is arriving." So 100 is going to its village, 300 is coming back. Now for the S2 that will come, why are we calculating when we don't even need to add 200 and 300 again? What is happening with you? Your previous sum was 300. The previous sum was 300, what is happening in this? What is happening in this? -100 is going out. Who is coming in? Plus + 300 + 300, is this what is happening? Now what will be the answer to this? 200 + 300 = 500, check and match it. The sum of 200 and 300 is 500. Is this what is happening? Very good. Your S2 is formed. How quickly was your S2 formed? What did you have to do for S2? Earlier, for S2, you had to look at the whole subarray, see 200 and 300, and do the work of adding them. Now what are you doing? You are removing 100 and adding 300. Do the same thing. Do the same thing. Whose was S3? What does S3 mean? S3 means this window. This window. What is happening in this? 200 is saying I will go home. 400 is saying I will come in. So come on in. Come on in, write 500. After that, 200 says I will go home. Go, and 400 says I will come in. What is the answer to this? 700. Check and match it. The sum of 300 and 400 is 700. Now do you understand how the window works? How you are doing less work in less time. Very good. Now you have received all the information like this. Let me revise it once again. What all did we do? We did fixed window and variable window. To extract the first piece of information, you have to do the work. Looking at 100 and 200, it is 300. You don't need to do the same work for the next info; that is the beauty of the sliding window. That is why we are studying the sliding window. You would have to do this again and again. If our thinking was just to look at everything repeatedly. Then take all the subarrays, take all the subarrays. You know how to extract all subarrays of an array, right? Take them all, keep them in different places, and then create them all. So you could have done it that way. But why are we studying these patterns? Are we studying just to do this? We are studying to think like this. Okay? Did you understand? Now, how do we write this? Now we will come to the computer part. Once you have thought like a human. Now let's see how to translate this into computer language. Okay? Now, how will we do this? Okay? 100, 200, 300 and 400; 0, 1, 2, 3 in a sliding window, whenever we write a sliding window program, it has two window pointers. How a window? What does window mean? Window means a part, meaning a subarray. For an array, you need at least two things, brother, a start and an end. Hey, for any line or any window, if someone says it's a piece, it must have a start and an end to be a piece, otherwise it will just spread out. So there are always two pointers. Different teachers call these pointers by different names, but in my opinion, low and high. These are the standard names for both. Low means where it starts, high means where it ends. Very good. So when we are starting, when we are starting. When we are starting, then where are we starting from? We have to take a subarray of size two from the beginning of the array. Meaning the first window is this. Okay? So in array problems, low is always at the index where your window starts. So your low will be at zero because the window is starting from the zero-th index. Where does the window end? The window ends at the first index because we have to take size two, so taking zero and one makes it size two. If we took three, where would it end? At index number two. What format are we understanding from this? That when k = 2 and k is your window size, your high will always be at k-1. Wait, didn't understand this. k = 2 means we have to take size two. Your start is at zero. So where will your high go? High is always at the block or the thing where the window ends. So high will be at one. High will generally speaking be at k-1 in 90%of cases. Okay? When K is your size and it becomes something else, don't do it like that. Okay? Now, what did we say? To find the first sum, you will have to do that craftsmanship, you have to look. How will we look? How will we look? Simply set i equal to low. Run it until i reaches high. Not less than high. Not less than high. Array size usually goes up to less than n. Why? Because the last index is at n-1. We are placing high at the index where it ends. So, less than or equal to, and take a sum variable. Set sum equal to 0. And if you do sum = sum plus array of i, you will get the sum of 100 and 200. By now, 300 is registered in your sum. Okay? Your low = 0. High = 1. Okay? This is generally the standard process for any sliding window. Okay? Here we are calculating the sum. If it were an average question, we would calculate the average. Or frequency, we would do whatever was needed. But the thing is, to get information from the first window, you have to iterate from low to high. Done. Very good. Now, we also need to shift the window. We need to slide the window. While sliding it every time, we have to keep updating its information. Okay? How do we slide the window? How do we slide the window? For that, the first thing is, how long do we slide the window? Currently, your low is here, and high is here. What does sliding the window mean? It means the window that was here will now come here. That's exactly it. So currently, your low is here, and high is here. When this window slides, your low will come here and high will come here. That’s what will happen, right? Low and high. Low is where it starts, high is where it ends. To slide, you will have to increase the low. You will have to increase the high. If you slide one more time, your low will come here. And high will come here. That’s how it works. Now if you slide one more time, your low will come here. But your high has moved outside the array. That’s when you realize your work is done. What is high? High points to that index. Once your high goes outside the array, there are no more indices. The last high can go up to here. If high goes outside the array, your window is finished. Your program is finished. Okay? So, what to do to slide this window? The standard way to slide is to use a while loop. While, where can the high go up to? We always check where the end is, right? We'll see the start. Look at the start, wherever it is, if the start is fixed, it will stay behind the high. Meaning, if this window is fixed. In any case, the low will be behind the high. The start will always be behind the end, right brother? Even if you take a size of one, it will stay there. If you take a sub-array of size one, then both low and high will be right here. So, low will always be either less than or equal to high. Okay? So, we check the high, and when high goes out of the array, we finish. So, while high is less than n, what is it? What is the size of your array n here? In this case, n = 4. So, high can go up to three. High can come up to the last position here. As soon as high goes to four, it's over. The program ends. Okay? Very good. Come here. Now, which window are you on right now? During this time, when the computer came here, which window are you on? You are on the first window. Low and high are equal to one. You are on the first window. Do you know the current result right now? Do you have this information? Yes, I do. Why do I know? Because we have already calculated it and are sitting comfortably with it. That is why I know. Now, whatever you need to do here, what do you need to do with that result? We need to find the maximum of this result. Find the maximum sum of every sub-array. So, your information is the sum, and you need to find its maximum. So, how will we find it? We will do it. How do you find the maximum of an array? We will find it the same way. So, we will take another variable. The result, whatever our final result is supposed to be. And now, what does the result need? The result needs the maximum sum. So, just like we find the maximum of an array, we will do the same here. So, res = maximum of res and sum. Okay? What does this mean? It means if the current result is less than the current sum...what is in sum? Sum contains the sum of this window. So, if our result is currently less than this window's sum, then update the result. Set the result equal to the sum of this window. Very good. So, what has come into your result? 300 has come into your result as well. Why? Because you should initialize the result to zero or something accordingly. Okay? This is done. Now, now, now we will slide the window. We will slide the window. How will we slide the window? If it is a fixed size. If it is a fixed size. Right now your size is fixed, right? The window is of size two only. How will we slide it? To slide it, first of all, what is this? Low plus plus. Okay? We did low plus plus. Very good. And high plus plus. As soon as you do this, your window slides. Your window has slid, right? See where the array was. As soon as you do this, your low was here, high was here. As soon as you did low plus plus and high plus plus, your low came here. High came here. Automatically, see, your window has slid. Your window has slid. Okay? Very good. What was the next step? We need the sum of this window, this window. Why? Because when we are coming here, when we are reaching here, when we are at the beginning of the while loop, we already need to use the sum. We need that result to be there. Why? Because the sum of every window is being used immediately. It is being used beforehand. Okay? So you have to find the result of this window. Meaning, you have to find the sum of this window. How will we do it? Just like we did last time, just like we did last time. What has happened? What has happened here? Low plus plus has happened here, so it means where low was earlier, low was somewhere behind, it has come here, so the person at low minus one has gone home, has gone to the village. And now where high is, where high is now, suppose high was at two earlier, now high has come to three, so this person has been added. See, these are very simple things, all these are very simple things. Understand carefully, this plus plus, minus minus can be difficult, you might be asking why I wrote low minus, but didn't write high minus one. Why? Think about it once, you will understand. Low was here, high was here. Okay? There is no confusion in this. We knew its result at the start. Now low came here and high came here. What happened? What happened? In layman's terms, what happened? Now low is here. So low -1. This guy has gone back home. That's what happened, right? That's what happened, right? And where high is right now. Where high is right now. So 300 got added to the window. Earlier 300 wasn't there, earlier it was 100 and 200. Now 100 came out and 300 got added. From this we understand that if low is here, then we have to remove low -1 and add where high is right now. Did you understand this? Remove 100, add 300. In terms of index, we will write it like this. So first of all, remove the low minus one element. First of all, sum = sum minus array of low-1 is removed. Your 100 is removed. From your 300, 100 has been removed. Very good. Now what? We have to add the high one. But, but, but it is possible. It is possible that sometimes in some cases your high might be here. Your high might be here. It might be three. You did low plus plus so low also moved forward. There is no problem with that. Low minus one is removed. High plus comes, so high becomes equal to 4. That can happen, right? In while, we checked that while high < n, so when high was checked, high was three. So we entered the while loop and did its work. But, but now you did high plus plus, high came here. Now if you try to do sum = sum + a high, high is four. There is no index four in the array. So your program will mess up. You will get a segmentation error. So before adding, to check if we are still in the array or not. If high equals equal to n, break. Did you understand? Why did we check? Because when high was checked, it was three, that was very good. We did its work. As soon as high plus plus happens, high will become four. So now you have no window left. Now low is there and high is outside the array, so check if high has become n, if it has after adding, then break. Break what? Break the while loop. We will end the program. Okay? If that hasn't happened, then you have a window, so you do it. So whatever you understand, you do it. Very good. Now do it. a Do high. Now what happened? 300 minus 100 happened. Plus 300 got added. Plus a of high, which would have reached high two. Is it fine now? What is the state of your program right now? Your low = 1 has happened. High has become 2. And sum has become 500. After what? After this statement, this is your program's condition. Just close the while loop. Let's take a look at it briefly. What did we do? What did we do? First, we found the sum of the starting part. By iterating. You will have to do it by iterating every time. There is no other way. After that, what did we do? Ran a loop for i less than n. Very good. As soon as we entered this window, we processed it. We stored the sum of this window—maximum or minimum, whatever you want—in the result and processed it. Then we shifted the window. This part is the shift. These two lines are the shift part. We incremented low as well. We incremented high as well. So, the starting point also increased. The starting point increased by one, and the ending point also increased by one. So the size remained the same. Okay? Now, we found the information for the new window here. And this will continue. Now, when will this information of the new window, 500, be useful? 500 will be useful now. The next time this runs, 500 will be updated here. So your result will be updated to 500. Next time, if you do some calculations, your sum will become 700. Your result will be updated to 700. Now, after that, your high will become 4. The program will break. After that, you come out. In my opinion, there could be an edge case if k is 1. In my opinion, this condition here, this condition, you should write this before this line. Write this here, okay? This condition here, write it here, okay? Bring this line below this one, swap them. Why? Because if k = 1, it will break. Now, check how this program breaks by running it for k = 1, it will fault, okay? That was a mistake. So, move this up. Move the sum below it so that we stay completely safe. We need to stay completely safe, right? No risks to be taken. This is done. Now, once you have done all this, your result must have been updated automatically. Right? Because we have seen 100, 200, 200, 300, 300, 400, we've seen all the sums. Its maximum is stored in the result. That's it, it's done. Now, simply return the result. Return the result. Okay? We returned the result. Did everyone understand that this is how any sliding window works? Right now it's very simple, but the format will remain the same. This is the format. This format, this pattern, whatever you want to call it, look at this template. This is its template. Okay? Now the result is returned. What is Its time complexity is order of n. Why? Because you are traversing the array only once, right? You are traversing the array just once. What happens every time? Low was 0 and high was 1. Next time, you set low = 1. You set high = 2. Then you set low = 2. You set high = 3. How long will this run? Until high becomes equal to n. So, how many times did it run? From one to n. It ran n times. If you haven't watched the time complexity video, go watch it now. It's a very important video, otherwise you won't understand all this. Then you'll just complain in the comments that you didn't understand. Go watch that. It ran n times. Every n times, we are talking about this loop, this while loop, the while loop ran n times. What are you doing every time? You aren't doing any work that depends on the input. Every task is independent of the input, meaning it's a simple operation. You're just doing addition and subtraction, right? So it can be said that it is constant. Therefore, the overall time complexity is order of n. What is the overall space? Are we taking any space? You aren't taking any space that depends on the input. Order of one. This is your space and this is your time. That's right. So you have learned the solution to the fixed window problem. Very good. You have learned this. You will find the code link. We will do one more question. The video hasn't ended yet. You will get the code link now. Go and code it. Okay? Let's go. Okay? Come to the next question. Do the fixed one. Or just watch both. Watch both fixed and variable. If you understand these two questions, 70%of sliding window is done, brother. Okay? What is the next question? Minimum Size Subarray Sum. That's a good question name. What is written in the question? What the question tells you is that you are given an array with positive integers. That is very good. And you are given a target. You are given a target variable. Right? You have a target variable. Okay. What do you need to find? What do you need to return? Minimum length of a subarray, the minimum length of any subarray. A subarray can be of any size like 2, 3, 4, 5; find the minimum length subarray whose sum is either equal to or greater than the target. Okay, this is what we need to find. Meaning, there can be many subarrays in an array. Some subarrays could be of size two, some could be of three, and some could even be of four. Of any length; these subarrays have length two, these have three. This one has four. In this, there could be many such subarrays that have a length of two. Okay, whichever length subarray has a sum greater than or equal to the target, you have to return that length. Meaning if any two-sized subarray or window has a sum greater than the target, you must return two. This is your question. First of all, come to the flowchart. Is it an array question? Yes. Is there talk of a subarray or substring? Yes, absolutely there is. Do you need to find a combination of them? Minimum, maximum, and sum or greater than or equal to something, yes, we need to find that. Combining all these keywords, it says there is an 80%chance that this is a sliding window question. Right? It is not a graph question. It is not a tree or some DP question. It is not greedy. Based on everything we have studied so far, yes, it could be sliding window. Right? So let's assume it might be. Step one, if you are watching the video from here, then please don't. Go and watch from the beginning. And for those who haven't reached here yet, that is very good. What was step one? Identify the pattern. The identification has been done. It has been identified. It was done after reading the question. Right? Step two, look, you might think the two questions in this video are the same. Let's do one. Not skip one. These questions are very different from each other. One question is easy, one question is medium. So one is a whole level higher. This question is difficult, to be honest. If you are a new student, if you are new to DSA, then if you only study that question, you won't be able to solve this at all. Okay? Why? There is only one reason, that this is a variable-size window. This is a variable-size window. How did we figure this out? It is not written anywhere in the question that it's a variable-size window. It isn't written, right? Yes. It is also not written in the question that there is a subarray of size K. Try looking for a subarray of size K. I am not lying. It is not written in the question that there is a subarray of size K. It is also not written in the question whether it is a subarray of size two, three, or four. No, nothing is written. It just says subarray. Minimum length subarray. So whenever it is not written in the question what the size of the subarray is. Or if you can't figure it out, or you feel that the answer could be of any length. It is possible that the answer is of length two. It could be of length three, or length four. Whenever it's like this. It is a variable-size window question. It is not fixed. It is variable. Okay? This is what makes this question difficult. And that is why it is important to do this question. That is why it is necessary to understand this question in a different way. Okay? Okay. Now let's come to the question. What is the question telling you? What is the question saying? Suppose you are given an array 1 2 4 and 4 0 1 2 3. Good. You are given a target of four. A target of four is given. You have to look at all the subarrays. You have to find the minimum length subarray whose elements 'sum is greater than the target. So one thing is that the information about the subarray, what was step three? The information about the subarray, what is it? Sum, the sum of its elements. Very good. Now see, what is a naive solution for this? What were we doing In the previous question, we had a fixed subarray of length k. We used to start from here and slide it along. Every time, we would adjust its sum. By adding and subtracting, we would find the sum. This question is not like that. What does this question say? You take it, consider all the subarrays as you like. Check all subarrays of length one, check length two, three, four, or any length. For any category of subarray whose sum is greater than target four, return that answer, return that length. Okay? So this is variable. Now, it always has a different format. In a variable-length subarray, you cannot just set low to zero and high to something else, like two or three or somewhere else. Why? Where did we keep high last time? If you remember, we kept it at k-1. Because if it's a subarray of length two, then zero and one together form a subarray. One and two form one. Two and three form one. That is why whenever there is a variable-size question, a variable sliding window question, you must always start with low = 0 and high = 0. Why? Because no matter how small a subarray gets, it will at least be of length one. An empty subarray doesn't exist; it's not like an empty set, not here at least. It’s not possible for a subarray to have zero elements. There is at least one element in the subarray. There must be one, only then will a subarray be formed. That is why we start small and then see what needs to be done next. Always, in variable size, we will keep low at zero. We will also keep high at zero. With this, the length of our current subarray will be one. So you have found your starting position and starting index. This is your window too. Your window is of size one. Your low is also right here. High is also right here. This window starts from here. It also ends right here. Very good. Right? Now what to do? Now what is in the question? Now think like a human again. Do not think like a computer. Let’s think like humans. Oh, look. In the array, you were told to find the subarray and find the minimum length whose sum matches the target. So, it's a question like this: you know, you have a company. A company. A company. How is logic built? Let me tell you. The company is Amazon. Now, Amazon needs to get work done. What does Amazon do? You might have heard that just two or three days ago, there were layoffs at Amazon. Why did the layoffs happen? The layoffs happened for this reason. Amazon needs to get work done. So Amazon hires people. Amazon doesn't know how many people are needed to finish the work. They have no idea. Right? Amazon hired a person. Hired one person. The work didn't get done. One person couldn't do it. It’s a very large company. Hired another person. They kept hiring like that. Right? The boss didn't pay attention. HR just kept hiring people. That's how six people were hired. Right? Now the work started getting done. As soon as those six people were hired, the work began. Very good. So Amazon could have said that they need six people to get the work done. We need six people to get the work done. But the six people hired might include some who are very fast and some who are quite dull. That’s possible, right? Not everyone works the same way. Maybe this person can do the work of three people alone. They are that fast. This one is dull. They don't do anyone's work. They just add to the workload, requiring more people to be hired. Right? Now, how will Amazon filter them? Because they are already hired. For example, there is a policy that you have to fire them in the same order you hired them. Meaning, you hired this one first. Then this one, then this one. You hired them like that. You have to fire them the same way too. You can't just pick someone from the middle to fire. No. You have to fire this one, then this one; that's how it has to be done. Now Amazon feels that the work is getting done, but maybe six people aren't needed. Maybe four are enough, right? Maybe the last person who joined has the strength to do the work of six people alone. So how will they find out? Only by firing them will they know. For example, six men were hired; it is possible this job didn't need six, maybe it could be done by four, or even three. How will you find out? You'll only know when you fire someone. What will Amazon do? What does Amazon even do? Amazon will remove this person. They will say, "Go, you're fired." Fired. Now there are only four or five people in the company. Now Amazon sees the work is still getting done. The work is still happening. Earlier it was being done by six. Now it's being done by five. Amazon will get even greedier. Amazon will think, " Oh, it's working with five." Maybe it can be done by four, so save one more salary. What will they say? "You get out too.""You get out." Now the work is being done by four. Now the work is being done by four. Very good. Amazon will think, "Alright.""Do one thing, you get out too." Now the work started happening with three. The work is still getting done. The work is still getting done. Previously, it was being done by six, now it's done by three. But as soon as Amazon fires this person. When they fire this person, only two are left in total. Now it realizes, "Oh, the work isn't getting done now." The work isn't getting done now. Now, the work started getting stuck. It’s not happening now. But now you can't re-hire the one you already fired. So what will Amazon do now? Amazon will do the same thing. They will go back to college. They will hire people again. Hired one person, the work didn't happen. Hired one more. Still, the work is not getting done. Hired one more person. Now the work started happening. Now Amazon sat back completely comfortably. Now Amazon sat back comfortably. How many people are working in the company now? Now only five people are working in the company. Do you understand what is happening? It's a window, right? Doesn't the window look like this? Six people were hired. Then slowly, slowly, they were fired. Until the work stopped. As soon as the work stopped, they hired more. Then the work started happening again. Then what will they do? "Now go.""You get out too.""You go too." The work is still getting done. "Go, you get out too." As soon as they fired this one, the work stopped again. The work stopped again. What will they do? They will go and hire again. This is what Amazon does. This is what we have to do. We have to do this exact same work. We have to do the same work like Amazon. Are you understanding it or not? If you are not, I will explain it now. Do you understand it now? What is the logic, what is the intuition? Now look, what was the array? What was it, man? 1 2 4 4 2 4 4 0 1, forget everything. Forget all for loops and while loops. We will do it by hand. We will see what happens. The target is four. What is the target? It is four. Good. First of all, let’s see, you have no one in your company right now. Right now your low = 0. High = 0. No one is working right now. Okay, so let’s hire slowly. Hire this person. What became your sum? Add this up. Earlier it was zero. Earlier there was zero work. Add this to it. It became one. Is one greater than your target? Meaning, is the work happening now? The work is not happening. We will hire more. Hire more. Hire this person. Sum = 1 + 2 = 3. Is three greater than four? It is not. No problem. Hire again. Come. Sum = 3 + 4 = 7, which is greater than your four. The work started happening. When did the work happen? When you hired three people, no matter what earthquake or disaster hits the world, three will definitely be an answer. Maybe the answer could be two, or one, but three it will be. There is no need to go to four, five, or six. You found three, right? Suppose if there was an answer of four, three is smaller than that. You have to take the minimum. Minimal length. Remember, minimal. Three is my answer. Write down three comfortably in one place. Good. What used to Amazon do? Remember. As soon as the work started, they would start firing, thinking maybe one person could do the whole job, so we fire everyone else. Maybe some fool might have come. Good, fire them, right? Fire this person. Fire this person. Come, update your sum. What happened when you fired them? They left with their work and their computer. Six, six, six, it is still more than four. Yes, it is more. That is exactly what was happening. Even after firing, the work was getting done. The work was getting done even at six. It was happening with five as well. With four too, and with three as well. So as the work keeps happening, now see, how many is it working with? Who is in the company now? Only this one is in the company. What happened? Earlier there were so many people in the company, so work started happening. Work started happening, now you started firing. Come here. As soon as the work started, you started firing. Come, come here. What is the window length? Two length. Two is smaller than three, right? Now no matter what happens in the world, two will be the answer, your earlier answer was three. It is smaller than two, isn't it? Two is definitely smaller than three. Write two here. Write two here. Good. Work is still happening, so fire more, fire more, fire the guy. Fire him. Remove him. Update the sum. 6-2 = 4. Is 4 > = your target = 4? Yes, it is, work is still happening. Why? Because this guy four was doing the work alone. The same thing was happening there, that one person was doing the work of six people. Very good. Now what is your length? Now what is your window? Took this out. This is all that's left. This single one is left, son. Do this one too. Now what is your length? one. No matter what happens in the world. One will be my answer. Write one here, now it's comfortable. Very good. Now what was it doing? Amazon is foolish anyway. Now it doesn't realize that there is only one person here. Fire him too. Fire him too. So do it. Fire him too. Come on. Sum = 4-4 = 0, fired him. Now it became zero. Finally, it became zero. 0 is greater than 4, right? Now the work is stuck. The work is stuck. What will we do? We will hire. The work is stuck. Come here. Hired him. Hire him. Sum = 0 + 4 = 4. Greater than four, yes it is. Where is your window? How many people are hired right now? Only this one is hired. Only this one is hired. One is already written. Okay? No problem. One was there before too. It is there now as well. Now the work started happening. Fire him. Fire him, the jerk. Get rid of him. Fire him. Fire him. 4-4 = 0 work, right? The work isn't getting done. You will have to hire. But who will you hire? Yes. Now it's all over. All the kids in that college are finished. The array is finished. Your program is finished. This was yours. What is in this? The smallest number is one. Return one. Its answer is one. Why is its answer one? Because only one man was working. I don't think you need to understand anything else after the Amazon example. Initially, you have nothing. Keep hiring. Keep firing. Until when do you have to hire? Hire once. Hire as long as the work is not getting done. Hire until the work is not done. Once the work starts, note it down and start firing from one end. Okay? Very good. Now come on. Now that you have thought about it, let's start thinking in computer language about what will happen. Good. Low is equal to zero, high is equal to...yes, it is also written that if suppose there is no such subarray whose sum is greater than or equal to the target. It could also be that your target is 100,000, right? None of your men are able to do the work. You hired the whole college, and it couldn't get the work done. So, in that case, return zero. In that case, if you return zero, that will be your result. Take something for the result. Take INT_MAX. One more thing, whenever you have to return the minimum of anything—not just in a sliding window, but anywhere in programming. If you have to return a minimum value, then your starting value for the result is INT_MAX. Meaning, infinity. If you ever have to return a maximum in your life, the value of your result is INT_MIN; it’s the opposite. Okay? If you have to return the minimum, start your result with infinity. If you have to return the maximum, start your result with minus infinity. Why? Because any first value of yours will come. Suppose your first value came as 10. Then what will you do? When you have to return the minimum. You will do this, right? Min of your current answer which came as 10 and res. So, what will happen is that when your result is already infinity, anything that comes will be better than infinity, so you will take it. Similarly, when you want the maximum, you do this, right? You do this for the answer. So, if anything comes, say 10, then 10 is better than minus infinity, so 10 will be taken. That is why we do this. Okay? Remember that. Okay? So, let's come back again. Low = 0, high = 0, res = since we need to return the minimum, INT_MAX, which you can understand as infinity in computer language. Okay? INT_MAX means the maximum value an integer can hold. Okay? Now, what is the information of each window? What is the window's information? Sum. Initially, how much do you have? Meaning, how much sum, or how many people, or how many things? It's zero. There is nothing. Absolutely nothing, haven't hired anyone yet. Okay? Now, let's talk about the hiring and firing. Now, how will this hiring and firing happen? In which direction did the hiring happen? In which direction is the hiring? Hiring was happening in this direction. It was, right? We were hiring one by one towards the right side. How did the firing happen? Firing also happened in this same direction. Meaning, the window is here first. When this window expanded. Expanding the window means we are making the company bigger. So, the window used to grow like this, it kept growing. When the window shrank, it started shrinking from this side. Whoever was hired first, they are fired first, okay? It started shrinking from this side, like this. Meaning, meaning, meaning, What does hiring mean? What does it mean to hire an element? Adding that element's value to the sum. What does it mean to fire an element? Subtracting the element's value from the sum. Meaning, and who will we add? We will add the new element. The new element that comes into the window, we will add that. The old element will be removed, and the window will be adjusted from that side. We did that In the previous question, we removed 100 and added 300. We removed 200 and added 400. So, the task of adding, the task of hiring, or the task of increasing, is always done by high. Only when high increases will it come. And whatever firing happens, or whatever task involves decreasing, the element you want to send home is done from the' low 'side. The same thing happened in the previous one too. In that, the order was' high 'plus plus, and we used to do something with' array of high '. We would sum it or take it inside our window. In this, we first removed' array of low 'and then did' low 'plus plus. Both of these are opposites of each other. This is what is happening. This is the hiring process. This is the firing process. That's how we will do it, right brother? To hire someone, we will increase' high '. We will hire them. If we have to fire, then we fire this one first. After that, we increase' low 'so they are not in the company. The company size decreased. Okay? So what can we do in this? How will we write the code? Writing its code is a bit tricky. Its code is very beautiful. You might not understand the code at first, even if the logic is clear. Even now, if I tell you to write the code for this, you won't be able to write it, okay? I didn't know how to either. So' low 'is zero,' high 'is zero, let's create the array: 1 2 4 4. The same task we did last time, we proceed on' high '. As soon as' high 'goes out, the program ends,' high 'less than' n '. Okay, right now your sum is zero, your sum is zero, you have nothing, and your target constraint given is from one. So in the beginning, there is nothing at all. So you can't fire anyone. So you have to hire. Go ahead and hire. Sum = plus array of' high '. Okay? Now what is happening? Now once you have hired. The process was to check if work is happening; if work is happening, if work is not happening, then there is no discussion. If work is not happening, then there is no chance of firing. Right now the company is not stable. If work is not happening, then you have to hire more, so increase' high 'and do all the work. But, if work is happening, then keep reducing the company to find the minimum where work is happening. Work is happening at six, very good. Write six in the answer. Maybe it works for five too, so try five. It works for five too, so write down five. It works for four, so write down four. It doesn't work for three, so stop there. Now we hire. That's how it is, right? We can write it like this. While, while, another while, while inside a while—what does' sum 'mean?' Sum is ', look here. What does it mean for work to be done? That your sum is equal to or greater than the target. If that happens, if you come here, it means work is getting done. Some work is definitely getting done somewhere. No matter how many, the work of 100 people is getting done. So, how many people are working together right now? At this point, at this point, how many people are working together? At this point, how many people are working together? Where is your' high '? Your' high 'is here. That's why we added it. Every time we are adding the high one, we are hiring. Your' low 'is also right here.' Low 'is also right here, isn't it?' Low 'is at zero. So low = 0, high = 0, meaning someone is telling you my start = 0, my end is also at zero. Tell me its length. And how will its length be calculated? Its length will be calculated by doing end minus start plus one. Didn't understand? There is a subarray from 0 to 2. Tell me its length. So which elements are in this? 0, 1, and 2. By looking at it, you might think to do 2 minus 0. 2 minus 0 is 2. Its length is three. How does that happen? 2 minus 0 plus 1 equals 3. This is simple math. We aren't thinking about this right now. It's just simple math, right? So first of all, calculate this. How many people are in the company? High minus low plus one. Very good. As many people as there are, that much work is being done. Result equals minimum of result and length. So the result was infinity before. Now it must have realized that this many people can do the work. Very good. This is done. You have seen it. Amazon saw that six people can do the work. It wrote six in its diary. Now fire them. How do we fire? How do we fire? How do we fire? How to fire? We fire them. Subtract the' low 'first. Sum equals sum minus array of low. What do we do after subtracting? We increase the' low '. The one we fired, we no longer need. Okay? Okay? Okay? That much is done. Did you understand this much? What did we do? I will explain it again. Don't worry. The code is somewhat done. Close the file. Close the while loop. What happened in this file? First, we came to' high '. I will explain from here. Came here. We had nothing here. We don't know how the company is running right now. Added' high '. Hired the one at' high '. If the work is being done. This section means this. As long as the work is being done. The work is going on. This is a while loop. It's not just one loop. This is not' if '. It is a loop, as long as work is done. While sum is greater than or equal to target. What to do until then? We will find the length one by one. We will keep writing it in the answer. Write it in the answer. And keep firing too. One by one. This firing happened here. When will this firing stop? It's possible that after firing one person, the sum is still greater than or equal to the target. That is exactly what was happening. Your window was built up to here. Remember the example? The window was built up to here, so you wrote three in your answer. Very good. You fired one. You saw that two and four are still working. So it's fine, right? So keep firing, why do it again and again? Do a mass firing all at once. You saw that two and four are also doing it. Write two in your answer. And keep firing. Remove two as well. Do this too. This is also working. Okay. So do this too. Write one in your answer. Fire this one too. Now your' low 'will come here.' Low 'will come here. Now you have nothing left. Everyone you hired, you fired them all. Now you realize that there is nothing left. Okay? When there is nothing. When there is nothing left, your' while ' will break. It will break automatically. As soon as the work stops, you cannot fire. As long as you have the power to fire and work is being done, keep firing. Keep shrinking, shrink, shrink the window. As soon as work stops, firing stops. And we have moved all its answers here and there. Now that you have come here, what happened? You had hired up to a certain high. You had hired up to a specific high. Now who is to be hired? The next high. Pay attention to the next high. The high was here. The low was here. Suppose your high ever reaches here. What does its arrival here mean? That high has already been hired. It is possible that it has been fired as well. We do not know. You had brought the high up to here. You had brought the high. This high has definitely been hired. It is possible that it has been fired as well. It makes no difference. That will be handled by this, this thing. The firing manager will look after it. Now why high plus plus? Because you will hire the next high, right? You have already hired one high. You have done your work with it. Now who is to be hired? The next kid from the college. The next college kid, so high plus plus, we increased the high. Take a look at this. This is a simple program. It is very simple, very short, but very beautiful and tricky. Listen carefully. Watch it again carefully. If possible, slow down the speed a bit. Listen again once or twice. How the code is written and what the code means? I have explained as much as possible. But still, if you have any doubts, ask in the comments. Right? And try writing it in a different way too. The simple logic is just this. Hire. Check the work. As long as the work is happening, fire, and increment the hire pointer so that the next hiring can happen. Okay? Once you come here, you just have to do nothing. Return result, the result we have been calculating here. We will return this one. When will we return it? When this while loop breaks. When will this while loop break? When high becomes equal to n. High equals to n means no kid is left to hire. Your high, your high has entered here. As soon as your high went out of the array, your window broke, right? A window needs a start and an end, the end is gone. The end is broken, so what window, there is no window. Just return it. That was it. Its time complexity is also just like the previous question. Order of N time. Taking no space. Order of one space. This is the beauty of sliding window. Two questions, very important questions in my opinion, very solid questions in my opinion, and both questions have been created with a lot of time. Go and submit the code. The link to my submission is in the description. First, look at it yourself. First, try to write the complete code by reading the pseudo-code. If you don't understand, then look at mine. There is not much benefit in watching mine. I will be the one who understands from it. You won't learn anything. Okay? Two questions. Sliding window is wiped clean. We will proceed by increasing the speed like this and keep studying. Maintain consistency daily and keep studying every day. If you have doubts, ask. I will try to reply. Okay?
+
+
+[00:00] The two questions today are, in my
+[00:01] opinion, the only two questions you
+[00:03] need to study for sliding window. I
+[00:07] mean, if I had to teach anyone sliding
+[00:09] window in my life and explain it with
+[00:11] only two questions, I would choose
+[00:12] these two, using the hiring and firing
+[00:14] analogy I explained. Work starts
+[00:17] getting done. They start firing. The
+[00:19] same concept is used in sliding window.
+[00:21] You won't find this kind of example or
+[00:23] intuition anywhere on the internet. You
+[00:25] will find the code. Code is available
+[00:26] everywhere. Keep copying that if you
+[00:28] want. But if you want to understand the
+[00:30] intuition, watch both questions. If you
+[00:32] are watching this video, whether you're
+[00:33] new or whoever you are. Don't watch one
+[00:35] and skip the second one. Either don't
+[00:36] watch either. Close it right now.
+[00:38] It’s only been 30 seconds. Close it.
+[00:40] If you are watching, watch both. If you
+[00:42] aren't, don't watch either. If you go
+[00:43] to an interview having watched only one
+[00:45] , you won't be able to solve the other.
+[00:46] They are linked. Okay? So, it was
+[00:48] simple, and let's get started. It’s
+[00:50] going to be a great video. It’s going
+[00:52] to be a detailed video. Please watch it
+[00:53] . Yes, it’s been a long break. From
+[00:56] today, everything will run properly.
+[00:58] From today, the video will be on, and
+[00:59] you won't hear any stuttering or
+[01:01] glitches. Okay? For those coming to the
+[01:03] channel for the first time, today is
+[01:05] Day 2 of the sliding window pattern.
+[01:06] You will find the sheet in the
+[01:08] description. And today we are going to
+[01:10] do two questions. I will tell you in a
+[01:13] while. You will find the iPad notes in
+[01:15] the description. Links to Insta and
+[01:18] LinkedIn are also in the description.
+[01:21] And the code links in C ++, Java, and
+[01:23] Python are also in the description.
+[01:26] Those were all the points. The two
+[01:30] questions we are doing today, first of
+[01:32] all, the first question—these aren't
+[01:34] my words. They are written exactly like
+[01:37] this in the question. Okay? Let's see
+[01:38] the wording of the first question, and
+[01:40] then we'll see how the pattern applies
+[01:42] to it. Why does it apply? What do you
+[01:43] need to do to apply it? How to apply it
+[01:45] ? What do you have to do? You are given
+[01:47] an array. What do you need to do? Find
+[01:52] the maximum sum of any subarray—not
+[01:55] subsequence, subarray—of size k. That
+[02:02] is your question. What happened last
+[02:04] time? Let's quickly recap that because
+[02:06] many people have forgotten. When does
+[02:08] the sliding window pattern apply? First
+[02:10] of all, it has to be an array question.
+[02:12] It should be a question about either
+[02:14] arrays, lists, or linked lists. The
+[02:18] question must mention either subarray
+[02:19] or substring. The array list also
+[02:22] includes strings. A string is also a
+[02:24] type of array. Okay? It must be a
+[02:26] subarray or substring question. And if
+[02:28] both of these are true. If both of
+[02:30] these are true. Then what are we trying
+[02:32] to return? I mean, you are told here to
+[02:35] find this, right? Do this thing. So
+[02:37] what are we finding? We are trying to
+[02:47] find the max, min of something, the
+[02:49] longest or shortest of something, or we
+[02:52] are doing a sum, count, average, or at
+[02:54] most K, at least K, or exactly K. Okay?
+[03:07] We are trying to find a combination of
+[03:09] all these things. If both are not true,
+[03:12] we shouldn't reach this step. If both
+[03:15] are true, then look at this list to see
+[03:16] if we are trying to find a combination
+[03:18] of these. So let's check this question.
+[03:21] Is it an array question? Yes, it is an
+[03:23] array question. So this is true. Does
+[03:26] it involve working with subarrays or
+[03:28] substrings? Yes. You have to do
+[03:30] something with a subarray. This is also
+[03:32] true. Now let's check the second list.
+[03:34] What do we need to find? Maximum sum,
+[03:38] meaning the maximum sum, so this
+[03:40] combination also fits. If these three
+[03:44] things fit, then it will never be the
+[03:46] case that it is not a sliding window
+[03:48] question. You could do it in some other
+[03:50] way. But the best optimal way for this
+[03:53] will be sliding window. So see how
+[03:55] reading just two lines of the question
+[03:57] made it clear that sliding window
+[03:59] should be used. So 50%of your work is
+[04:02] done. The interviewer is already 50%
+[04:05] happy just by knowing that you
+[04:06] understand what type of question this
+[04:08] is. Now, in this, some people start
+[04:10] applying graphs, trees, or DP. Some
+[04:13] people start doing other things. No. We
+[04:15] won't do all that because we study
+[04:16] patterns. So, just by reading the
+[04:18] question, we understood that it is a
+[04:20] sliding window pattern. Okay? That's
+[04:22] good. Now, first of all, what is the
+[04:25] sliding window pattern? This is in the
+[04:27] introduction video. Go check the
+[04:29] playlist. What is the slight addition
+[04:31] to it? For any sliding window question,
+[04:34] there
+[04:36] are three steps. What is it? There are
+[04:39] three steps. Okay? The first step is to
+[04:42] identify the pattern. The first step is
+[04:45] to identify the pattern. Meaning, is
+[04:48] this a sliding window question or not?
+[04:50] So, we have already done this. Very
+[04:53] good. The second step is the window
+[04:55] type. Find out the window type. What
+[04:58] does window type mean? Is it a fixed
+[05:02] window or a variable window? Is it a
+[05:05] fixed window or a variable window? I
+[05:07] mean, remember what we said in the
+[05:09] previous intro? We said, what does a
+[05:11] window mean in any array or list?
+[05:13] Window means this is a window. Now this
+[05:16] window moves. Meaning it slides. You
+[05:18] must have seen sliding doors, right? We
+[05:19] slide them with our hands. So, just
+[05:21] like that, the window is here first.
+[05:23] Then this window comes here. Then this
+[05:25] window comes here, so it keeps sliding.
+[05:27] Okay? Now, as it slides, is a window of
+[05:30] the same size sliding every time?
+[05:33] Meaning, if this window is of size
+[05:35] three, are we just taking this window
+[05:37] and sliding it one or two steps every
+[05:39] time? Meaning, earlier this window was
+[05:41] here, the same size, size three, we
+[05:43] placed the three here. Then we took
+[05:44] this three-size window and placed it
+[05:46] here, then here, so this is a fixed
+[05:48] window. Meaning the size of the window
+[05:49] is not changing. If the window is of
+[05:51] size three, then it remains size three,
+[05:53] you are just sliding it from one side
+[05:55] to the other. That is called a fixed
+[05:56] window. What is a variable window?
+[05:58] Meaning, if this window is like this,
+[06:00] then variable means the size of the
+[06:02] window is also changing. The position
+[06:03] of the window definitely changes. The
+[06:05] window is definitely sliding. From here
+[06:06] to there, or from there to here, or
+[06:08] anywhere. The window's size is also,
+[06:09] meaning it is decreasing from the back.
+[06:11] It is increasing from the front.
+[06:12] Sometimes it decreases from the back,
+[06:13] so the window becomes smaller.
+[06:15] Sometimes it increases from the front,
+[06:16] so the window becomes longer. Meaning,
+[06:17] earlier the window was like this. Then
+[06:19] we cut it, and now the window looks
+[06:21] like this. Then we expanded it, and the
+[06:23] window looks like this again. That is
+[06:25] called a variable window. The second
+[06:27] step is to find out if this question
+[06:29] involves a fixed window or a variable
+[06:31] window. Right? How will you do that? I
+[06:33] will also explain how to do that. What
+[06:35] is the third step? What is the third
+[06:38] step, where did it go? Oh, where did it
+[06:41] go, brother? Okay. What is the third
+[06:45] step? Once you have determined the
+[06:46] fixed or variable window task. Once you
+[06:48] understand whether it is fixed or
+[06:50] variable. Whatever window you are
+[06:52] starting with, starting from any window
+[06:54] . When you start, it will have a size.
+[06:56] It will have a position. For example,
+[06:58] you say my window starts from the
+[07:00] beginning and is of size three. So this
+[07:02] becomes your starting point for the
+[07:04] program. So what is the next step? Find
+[07:07] out its data. Its data or its
+[07:10] information. This window, any window
+[07:13] represents something. It represents
+[07:16] some information. It could be that the
+[07:19] window represents the elements inside
+[07:21] it, if this window is of three elements
+[07:23] . It might be telling what the sum is.
+[07:27] Or it might be telling who the max is.
+[07:29] Or it might be telling who the min is.
+[07:31] This is called the information of the
+[07:33] window. What is the meaning of that
+[07:35] window? When a computer sees that
+[07:37] window, it only understands zeros and
+[07:39] ones. When you see that window, what do
+[07:41] you understand? That is called
+[07:42] information. Meaningful data is called
+[07:44] information. A window has three
+[07:46] elements: 10, 20, 30. This is data. It
+[07:49] is just data that the window is of size
+[07:51] three. It contains 10, 20, 30. But what
+[07:54] information is derived from this? It
+[07:55] could be that the information you are
+[07:57] getting is that the sum of 10, 20, and
+[07:59] 30 is 60. This is the information of
+[08:01] that window. Right? First, find out the
+[08:04] information of that window. In any way,
+[08:07] just start in any way. We will discuss
+[08:09] all of this further. This is just the
+[08:11] approach, these are the four steps to
+[08:13] solve any sliding window pattern. No
+[08:15] question is asked anywhere that
+[08:16] deviates from these steps. Right? Now
+[08:19] what is the fourth step? You have
+[08:22] already found one initial window. It
+[08:23] must be starting somewhere and have
+[08:25] some size, which is great. Now slide
+[08:27] the window. Slide it or change its size
+[08:30] . Whatever the question asks, whatever
+[08:33] your need, just slide the window or
+[08:35] resize it, as required. Now for the new
+[08:39] window created, slide it; your window
+[08:41] was this, now it is this. Now, find the
+[08:44] data for the new window. Maybe the
+[08:46] previous window’s information was
+[08:48] that its sum was 60. The new window
+[08:50] that was created, perhaps one more
+[08:52] element was added to it, so its sum
+[08:54] might have increased, decreased,
+[08:56] changed, or stayed the same. Find the
+[09:00] information for that new window, find
+[09:02] the information for the new window.
+[09:07] Just find it out. Okay? Keep repeating
+[09:11] this process until you reach the end of
+[09:12] the array, or until you get your answer
+[09:14] , or until your window runs out. There
+[09:17] could be any ending condition. In short
+[09:20] , there are four steps. Every sliding
+[09:22] window pattern has only four steps.
+[09:24] Look at it again. First of all,
+[09:26] identify whether it is a sliding window
+[09:28] or not, my friend. Done. Is it fixed or
+[09:31] variable? Is it a fixed window or a
+[09:32] variable window? Determine whether the
+[09:35] window size will keep changing or stay
+[09:37] the same. Find the information for the
+[09:40] window you are starting with. Store
+[09:43] that information somehow. That is the
+[09:45] third step. The fourth step is that now
+[09:47] , as the window slides and a new window
+[09:49] is formed next time. You must also find
+[09:50] and keep the information for that. Only
+[09:52] then can a comparison be made. After
+[09:54] all, what does sliding mean? That you
+[09:56] keep sliding and looking at different
+[09:57] parts of the array, right? That is the
+[09:59] meaning, isn't it? Suppose there are 10
+[10:01] houses. You can look at two houses at a
+[10:03] time. So you looked at two houses at
+[10:05] once. You found out which of the two
+[10:06] houses is more beautiful. That is very
+[10:08] good. Now you are looking at the next
+[10:10] two houses. You have to find the
+[10:11] information for those as well. Only
+[10:13] then will you be able to look at all 10
+[10:14] houses and compare which is the most
+[10:16] beautiful one, right? So, this is how
+[10:18] it is. So you just do this. Your
+[10:19] program will be solved in four steps.
+[10:22] Okay? Now we will solve your question
+[10:24] using these four steps. What is your
+[10:26] question? You are given an array. Well,
+[10:29] what is the question in Hindi? What is
+[10:32] the question trying to tell you in
+[10:33] Hindi? Arrays have subarrays. Okay?
+[10:36] What is a subarray? It's if you have an
+[10:39] array, any continuous part of it is
+[10:40] called a subarray. For example, this is
+[10:44] a subarray of it. An array is also a
+[10:45] subarray of itself. You studied subsets
+[10:48] , right, where you had a set? What was
+[10:50] its subset? It's just a small part of
+[10:52] it, that's what it is. Now, what the
+[10:56] question is telling you is that you are
+[10:58] given an input K, and for every
+[10:59] subarray of size K in that array, okay?
+[11:04] You have to find their sums. Find the
+[11:06] sum of all of them. You have to return
+[11:09] the maximum sum among those. You have
+[11:12] to return it. That is the meaning of
+[11:15] the question in Hindi. Okay? This is
+[11:17] what the question says: there is an
+[11:18] array, and we are giving you a number
+[11:20] K. Take all subarrays of that size K;
+[11:22] if k is two, keep all subarrays of size
+[11:24] two. Find the sum of all of them.
+[11:26] Return whichever sum is the maximum
+[11:28] among them. For example, if we try to
+[11:32] look at an example of this, it has 100,
+[11:35] 200 300, and 400, okay? 0, 1, 2, 3,
+[11:41] what were you told? Its K is 2. K is 2.
+[11:45] Now you are asked for the answer. So,
+[11:47] for all subarrays of size two, one
+[11:50] subarray of size two is 100 and 200.
+[11:52] The second subarray is this. The second
+[11:55] subarray is 200 and 300. What is the
+[11:57] third one? 300 and 400. You have three
+[12:00] subarrays. Right? One here, one here,
+[12:03] and one here. You need to calculate the
+[12:05] sum of all three subarrays. Meaning,
+[12:07] calculate the sum of all elements in
+[12:09] those subarrays. So, it could be s1, s2
+[12:12] , and s3. Return whichever is the
+[12:15] maximum among them. So, if we look
+[12:17] according to this question, what will
+[12:19] be the sum of the first subarray? 100 +
+[12:22] 200, the second one 200 + 300, the
+[12:25] third one 300 + 400; its sum will be
+[12:29] 300. Its sum will be 500, its sum will
+[12:33] be 700. Which one is the highest among
+[12:35] the three? 700. Your answer should be
+[12:38] 700. Is that correct? Understood? Okay.
+[12:41] Now, why is sliding window used here?
+[12:43] If you look at the pattern, you have
+[12:45] already memorized that if these things
+[12:46] are written in the question, it's a
+[12:48] sliding window. So that's a good thing.
+[12:51] But even if you didn't know the pattern
+[12:52] , and even if you didn't understand the
+[12:54] question, what is happening here? What
+[12:57] are we doing? We are looking at
+[12:58] subarrays of size two. Meaning, we
+[13:01] looked at this first. Okay. Then we
+[13:04] looked at this? What happened when we
+[13:08] looked at this? In the first subarray,
+[13:10] we saw 100 and 200. After that, we
+[13:12] removed 100. 200 is still there, and we
+[13:15] added 300. Meaning we were taking two.
+[13:17] We did something with those two and got
+[13:19] an answer. After that, we left the
+[13:21] previous one behind. We left the
+[13:22] previous 100 here. And brought the next
+[13:25] 300 inside. We took the next 300 into
+[13:27] our array. We calculated its sum. Then
+[13:29] the same thing that happened with 100,
+[13:31] now happened with 200. Earlier we were
+[13:33] looking at this. After that, we crossed
+[13:35] out 200 as well, saying "you go too."
+[13:37] And we took 400 inside, so now you are
+[13:39] looking at 300 and 400. Now, if you try
+[13:42] to do with 300 what was done with 100
+[13:44] and 200, then remove 300 as well. Now
+[13:47] 400, but there is no one left in the
+[13:48] array to bring in. The array has ended.
+[13:51] That is why we are only able to make
+[13:52] three subarrays. Do you understand? Do
+[13:54] you understand what I'm saying? What
+[13:56] are we doing every time? We are
+[13:57] removing one element from the back. We
+[13:59] are taking one element from the front.
+[14:00] So the size of the subarray is being
+[14:02] maintained. It is being maintained,
+[14:03] right? Because what were you told in
+[14:05] the question? It's a subarray of size K
+[14:07] only. You haven't been asked to just
+[14:08] find a subarray of any size, brother.
+[14:10] No. K = 2. You have to look at a
+[14:13] subarray of size two only. Every time
+[14:15] you have to look at a two-sized
+[14:16] subarray and tell the sum from it. So,
+[14:19] in our step two, is our window fixed or
+[14:21] is our window variable? Our window is
+[14:24] fixed. Our window is fixed. Why?
+[14:27] Because the question is telling you to
+[14:28] find the one with size K. Don't find it
+[14:30] on your own. If k is two. Any subarray
+[14:32] must be of size two only. Technically,
+[14:35] 400 alone is also a subarray.
+[14:36] Technically, 200, 300, 400 is also a
+[14:39] subarray. But why are we not doing that
+[14:40] ? Why? Because its size will be
+[14:42] different. If we take these three, its
+[14:44] size will be three. If we take 400
+[14:46] alone, its size will remain one. We
+[14:48] need two. That is why we are taking a
+[14:50] subarray of size two every time. We are
+[14:52] taking a window of size two, a window.
+[14:54] Window means sliding, sliding. Earlier
+[14:57] we had taken this window of ours. Now
+[14:58] we have taken this window. Now we have
+[15:00] taken this window. So the window is
+[15:02] sliding. What does it mean to slide?
+[15:03] Leave the one behind. Take the one
+[15:05] ahead. Then leave the one behind. Take
+[15:07] the one ahead. The window is sliding
+[15:09] properly. But its size remains the same
+[15:10] every time. The size remains the same.
+[15:12] We are not changing the size. We are
+[15:14] not doing it in a way that we leave one
+[15:15] behind and take two instead. Because
+[15:17] that would increase the size. We are
+[15:18] also not doing it such that we don't
+[15:20] leave the one behind and just take the
+[15:21] one ahead. That would shrink the window
+[15:23] . Right? So we are never altering the
+[15:26] size. The size is just two. So this
+[15:29] tells us that the window is fixed. The
+[15:32] task for step two
+[15:35] is done. Step one was to identify the
+[15:37] pattern. We found out it is sliding.
+[15:38] Step two was whether it is fixed or
+[15:40] variable, that is also found out. Now
+[15:42] let's come to step three. Now let's
+[15:43] come to step three. What did step three
+[15:45] say? Step three said, whenever you
+[15:48] start the window, extract information
+[15:50] from your starting point. Extract the
+[15:53] information from it. Okay? Now, what is
+[15:56] the starting point, brother? The
+[15:58] starting point isn't written in the
+[15:59] question as to where you have to start.
+[16:01] See, the starting point isn't written
+[16:03] because the starting point is very
+[16:04] simple. It asks you to perform some
+[16:06] work on the subarray of the array. So,
+[16:07] where will the array's subarray start
+[16:09] from? It will start from the beginning;
+[16:10] it won't be that you start from the
+[16:12] middle. If you start from the middle,
+[16:13] where will you go? Starting from the
+[16:14] middle, you would either go left or
+[16:16] right. Whichever way you go, the other
+[16:18] side will be left out. So it is
+[16:19] intuitive, it is natural that you will
+[16:21] start from here. So this becomes your
+[16:23] starting point. Now this is your
+[16:25] starting point. What will be the window
+[16:27] size? The window size is already known
+[16:29] to be two. So what is your starting
+[16:30] window? Your starting window is 100 and
+[16:33] 200. So, did you find your starting
+[16:35] point? Good. Do you know the starting
+[16:37] point? Good. What is its information?
+[16:39] What did we mean by information? What
+[16:41] are we trying to understand from that
+[16:43] window? Or what are we trying to do in
+[16:45] the question? We are not trying to find
+[16:49] the name of the subarray, any subarray,
+[16:51] that we don't know. We are trying to
+[16:55] find its sum, that's why we got 700. We
+[16:58] are, oh man! What are we trying to do
+[17:00] with it over and over? We are trying to
+[17:03] find its sum, only then can we find the
+[17:05] maximum sum. So, what is its
+[17:07] information? The sum of that window,
+[17:09] the sum of everything in that window.
+[17:12] So, extracting information from that
+[17:14] window means we calculate the sum of
+[17:16] that window. That is its information.
+[17:19] Okay? Now, how will you calculate the
+[17:21] sum? What is a subarray, anyway? A
+[17:23] subarray is also just an array. A
+[17:25] subarray is just a small array within
+[17:27] that array, right? How will you
+[17:29] calculate its sum? We will calculate
+[17:31] its sum properly, wait, one minute. Yes
+[17:35] . So, how will you calculate its sum?
+[17:37] To calculate its sum, you will iterate.
+[17:39] How do you calculate the sum of an
+[17:41] array? In an array, you go from zero to
+[17:43] n-1. How will you calculate the sum of
+[17:45] a subarray? You will calculate the sum
+[17:47] from zero to where that subarray ends.
+[17:49] Okay? We calculated its sum as 300,
+[17:52] which is 100 + 200. Step three is
+[17:54] complete. We aren't thinking about code
+[17:56] right now. We are just thinking about
+[17:57] how to perform this step. It is very
+[17:59] important that whenever you solve a DSA
+[18:02] program, a DSA problem, don't think
+[18:04] like a computer. You should think like
+[18:06] a human. It makes things much easier.
+[18:08] Why? Because many people start thinking
+[18:10] as soon as they read the question:
+[18:12] which loop will run here? Which
+[18:14] algorithm will we use here? Which graph
+[18:16] here? Hey, you shouldn't think like
+[18:17] that. Let the computer think about all
+[18:19] that. You are a human, right? Think
+[18:21] like a human. Whatever AI, etc., is
+[18:23] being built today, what is Its goal
+[18:25] is to make computers think
+[18:27] like humans. All that image processing,
+[18:29] what is that? If a computer sees with
+[18:31] eyes, what is it? That is the computer
+[18:33] thinking like a human. And you, being a
+[18:35] human, are trying to think in loops,
+[18:37] but you shouldn't do that. We will
+[18:39] write the loops later. Think like a
+[18:41] human. You need to find the sum of
+[18:42] these two, so how would you do it?
+[18:44] You'll see 100 + 200. That's exactly
+[18:46] what you do. Write down 300. Okay. Come
+[18:49] to step four. What was step four?
+[18:51] Whenever your current window is at 100
+[18:53] and 200, what will the next window be?
+[18:55] Your next window will be 200 and 300.
+[18:57] Because the window is sliding. 100 is
+[18:58] going to be removed. 300 is going to be
+[19:01] added. Right? Now you need to find its
+[19:02] information too. You need to find its
+[19:04] information as well. Right? Its
+[19:07] information will also be the sum. If
+[19:09] this is the information, we have
+[19:10] already established that the
+[19:12] information of any subarray is its sum.
+[19:13] It is the sum of those elements. Right?
+[19:15] Now, how will you find its sum? One
+[19:18] very good way is to find it just like
+[19:20] the sum of 100 and 200 was found. Just
+[19:22] like the sum of 100 and 200 was found,
+[19:24] the sum of 200 and 300 should be found
+[19:26] too. That's good. So, you iterate from
+[19:29] here. You run 'i' from here to here and
+[19:31] you would get 500. Very good. How will
+[19:34] the sum of 300 and 400 be found? Just
+[19:36] like the sum of 200 and 300 was found.
+[19:38] You run from here to here and the sum
+[19:40] would be found. But this is a
+[19:42] ridiculous way. Why is this a
+[19:43] ridiculous way? Why? I will tell you.
+[19:48] Now, what are you saying about how to
+[19:49] find the sum of the new window? Just
+[19:51] like we found it For the old window,
+[19:53] we found it by
+[19:55] doing 100 + 200. Equal to 300. For the
+[19:58] new window, we will add 200 + 300. So
+[20:02] we will get 500. For the next window,
+[20:05] we will add 300 and 400. So we will get
+[20:07] 700. That is how we will find it. Okay,
+[20:09] so there is nothing wrong with this.
+[20:11] But this is not a good way. Why? Just
+[20:13] imagine. Here, that human element will
+[20:15] come in. I keep telling you, think like
+[20:17] a human. Because it's a window of two,
+[20:20] you aren't understanding it. For
+[20:22] example, you have five people. Right?
+[20:26] You have five people. They have come to
+[20:29] your house. Right? That's a good thing.
+[20:33] Every person is giving you money. Every
+[20:34] person is giving you some money as they
+[20:36] please. This one is giving 5 rupees.
+[20:38] This one is giving 4 rupees. This one
+[20:40] is giving 2 rupees. He is giving ₹ 10
+[20:42] . He is also giving ₹ 5. You have now
+[20:45] taken the money from all five and
+[20:46] counted it. You have 5, 4, 9, 11, 21,
+[20:49] 26; you have ₹ 26. You counted it and
+[20:53] sat down. You sat comfortably in your
+[20:54] seat. Now, now, now, this man here,
+[20:57] this man in the middle, he says, "Sir,
+[21:00] I won't be able to pay.""I am going
+[21:03] home with my money.""Give me my ₹ 2
+[21:05] back; my brother will come in my place,
+[21:07] he will give you one rupee instead of
+[21:09] two." What happened? Five people came
+[21:11] to you and gave money. You counted and
+[21:13] kept ₹ 26, good, but the middle one
+[21:16] says, "Sir, I'm going home, I'll take
+[21:18] my money back.""I won't be able to pay.
+[21:20] ""I'll send my brother, he won't give
+[21:22] ₹ 2, he will give only one rupee."
+[21:23] Okay, all right? His brother will come
+[21:25] in his place. His brother will come in
+[21:27] his place. How much will the brother
+[21:29] give? The brother will give ₹ 1. And
+[21:31] this man will go home with his ₹ 2.
+[21:33] Now you will return his ₹ 2. And take
+[21:36] his brother's ₹ 1. Now, how much
+[21:39] money do you have? You had ₹ 26
+[21:41] before, but since one man left, you
+[21:43] gave back his ₹ 2. You gave his ₹ 2
+[21:46] . And you kept his brother's ₹ 1. Now
+[21:48] how much money do you have? One way to
+[21:51] do this is to return everyone's money
+[21:53] to them. You become empty-handed. Okay?
+[21:56] And then say, "Give me the money again,
+[21:58] I will count it again." Then you will
+[22:00] spend time on that and then you will
+[22:01] know how much money you have. But you
+[22:04] have already counted their money. You
+[22:06] have already counted these four
+[22:07] people's money. Yes. Are these four
+[22:09] going anywhere? No. Are these four
+[22:10] asking you for their money? They are
+[22:12] not asking. What is changing? What is
+[22:14] changing? You have to
+[22:16] return this ₹ 2, so you returned ₹
+[22:18] 2 and took this man's ₹ 1. The man
+[22:21] came and gave ₹ 1. You had ₹ 26
+[22:23] before. Now you will have 26-2 = 24 + 1
+[22:27] = ₹ 25 left. A person does exactly
+[22:30] this if you already have it and someone
+[22:32] says, "Give me mine.""Give me my money
+[22:34] back." So you gave it back. Look,
+[22:36] someone else gave me money to hold. You
+[22:38] took it, calculated the change, and
+[22:41] realized I now have 25 rupees, whereas
+[22:43] I had 26 before. The point is, this
+[22:46] calculation of 26 required you to talk
+[22:48] to all five people to see how much they
+[22:50] were giving because you were just
+[22:52] starting. Before this, you had nothing.
+[22:55] There was no reference point. But now
+[22:57] that you know I have 26 rupees. You
+[22:59] give the money to whoever you need to.
+[23:01] Subtract that from the total. Take from
+[23:03] whoever you need to. This is how a bank
+[23:05] account works, right? If you have 1
+[23:07] lakh rupees, you buy a cold drink for
+[23:09] 100, and someone gives you 50, does the
+[23:11] bank tell you to empty the account and
+[23:13] recount everything from scratch? What
+[23:16] does the bank do? It does 1 lakh minus
+[23:19] 100. It adds 50 and updates your bank
+[23:22] balance. The bank does exactly this.
+[23:24] Humans do exactly this. So why are we
+[23:26] doing that useless work of counting
+[23:28] everything repeatedly? What will we do?
+[23:30] Look again, look again
+[23:32] . Create an array: 100, 200, 300, 400.
+[23:37] That’s our array, right? Now we will
+[23:42] work like humans, not like monkeys. For
+[23:47] the first window, the very first window
+[23:49] , you do have to calculate the sum. Why
+[23:52] ? Because you had money, you had five
+[23:54] people, and you had no reference; you
+[23:56] didn't even know what was happening.
+[23:59] You have to calculate its sum, so our
+[24:01] S1 will be 100 + 200 = 300. Very good,
+[24:04] we have that information. Now, what is
+[24:08] happening in the next window? In the
+[24:10] next window, we are trying to remove
+[24:13] 100. We are telling 100 to leave, and
+[24:16] what are we doing after that? What are
+[24:18] we doing after that? The window is
+[24:20] sliding, right? What is the next window
+[24:21] ? Your next window is this. 200 and 300
+[24:23] , what are we doing there? We are
+[24:26] removing 100. We are bringing 300 in.
+[24:28] The same process is happening as before
+[24:29] . One person said, "I'm going home, to
+[24:31] the village," and, "my brother is
+[24:32] arriving." So 100 is going to its
+[24:34] village, 300 is coming back. Now for
+[24:36] the S2 that will come, why are we
+[24:38] calculating when we don't even need to
+[24:40] add 200 and 300 again? What is
+[24:42] happening with you? Your previous sum
+[24:44] was 300. The previous sum was 300, what
+[24:47] is happening in this? What is happening
+[24:48] in this? -100 is going out. Who is
+[24:53] coming in? Plus + 300 + 300, is this
+[24:56] what is happening? Now what will be the
+[24:59] answer to this? 200 + 300 = 500, check
+[25:02] and match it. The sum of 200 and 300 is
+[25:05] 500. Is this what is happening? Very
+[25:06] good. Your S2 is formed. How quickly
+[25:08] was your S2 formed? What did you have
+[25:10] to do for S2? Earlier, for S2, you had
+[25:12] to look at the whole subarray, see 200
+[25:13] and 300, and do the work of adding them
+[25:15] . Now what are you doing? You are
+[25:17] removing 100 and adding 300. Do the
+[25:19] same thing. Do the same thing. Whose
+[25:21] was S3? What does S3 mean? S3 means
+[25:24] this window. This window. What is
+[25:26] happening in this? 200 is saying I will
+[25:28] go home. 400 is saying I will come in.
+[25:30] So come on in. Come on in, write 500.
+[25:33] After that, 200 says I will go home. Go
+[25:35] , and 400 says I will come in. What is
+[25:38] the answer to this? 700. Check and
+[25:41] match it. The sum of 300 and 400 is 700
+[25:43] . Now do you understand how the window
+[25:45] works? How you are doing less work in
+[25:47] less time. Very good. Now you have
+[25:49] received all the information like this.
+[25:51] Let me revise it once again. What all
+[25:53] did we do? We did fixed window and
+[25:54] variable window. To extract the first
+[25:56] piece of information, you have to do
+[25:58] the work. Looking at 100 and 200, it is
+[26:00] 300. You don't need to do the same work
+[26:02] for the next info; that is the beauty
+[26:03] of the sliding window. That is why we
+[26:05] are studying the sliding window. You
+[26:06] would have to do this again and again.
+[26:08] If our thinking was just to look at
+[26:09] everything repeatedly. Then take all
+[26:11] the subarrays, take all the subarrays.
+[26:13] You know how to extract all subarrays
+[26:15] of an array, right? Take them all, keep
+[26:16] them in different places, and then
+[26:18] create them all. So you could have done
+[26:19] it that way. But why are we studying
+[26:21] these patterns? Are we studying just to
+[26:22] do this? We are studying to think like
+[26:24] this. Okay? Did you understand? Now,
+[26:26] how do we write this? Now we will come
+[26:28] to the computer part. Once you have
+[26:29] thought like a human. Now let's see how
+[26:31] to translate this into computer
+[26:33] language. Okay? Now, how will we do
+[26:36] this? Okay? 100, 200, 300 and 400; 0, 1
+[26:41] , 2, 3 in a sliding window, whenever we
+[26:44] write a sliding window program, it has
+[26:47] two window pointers. How a window? What
+[26:51] does window mean? Window means a part,
+[26:53] meaning a subarray. For an array, you
+[26:55] need at least two things, brother, a
+[26:57] start and an end. Hey, for any line or
+[26:59] any window, if someone says it's a
+[27:01] piece, it must have a start and an end
+[27:03] to be a piece, otherwise it will just
+[27:05] spread out. So there are always two
+[27:07] pointers. Different teachers call these
+[27:10] pointers by different names, but in my
+[27:12] opinion, low and high. These are the
+[27:15] standard names for both. Low means
+[27:17] where it starts, high means where it
+[27:19] ends. Very good. So when we are
+[27:21] starting, when we are starting. When we
+[27:23] are starting, then where are we
+[27:25] starting from? We have to take a
+[27:27] subarray of size two from the beginning
+[27:28] of the array. Meaning the first window
+[27:31] is this. Okay? So in array problems,
+[27:36] low is always at the index where your
+[27:38] window starts. So your low will be at
+[27:41] zero because the window is starting
+[27:43] from the zero-th index. Where does the
+[27:45] window end? The window ends at the
+[27:47] first index because we have to take
+[27:48] size two, so taking zero and one makes
+[27:50] it size two. If we took three, where
+[27:52] would it end? At index number two. What
+[27:55] format are we understanding from this?
+[27:58] That when k = 2 and k is your window
+[28:00] size, your high will always be at k-1.
+[28:04] Wait, didn't understand this. k = 2
+[28:07] means we have to take size two. Your
+[28:09] start is at zero. So where will your
+[28:11] high go? High is always at the block or
+[28:13] the thing where the window ends. So
+[28:15] high will be at one. High will
+[28:17] generally speaking be at k-1 in 90%of
+[28:19] cases. Okay? When K is your size and it
+[28:22] becomes something else, don't do it
+[28:24] like that. Okay? Now, what did we say?
+[28:27] To find the first sum, you will have to
+[28:29] do that craftsmanship, you have to look
+[28:30] . How will we look? How will we look?
+[28:34] Simply set i equal to low. Run it until
+[28:37] i reaches high. Not less than high. Not
+[28:39] less than high. Array size usually goes
+[28:41] up to less than n. Why? Because the
+[28:43] last index is at n-1. We are placing
+[28:45] high at the index where it ends. So,
+[28:48] less than or equal to, and take a sum
+[28:50] variable. Set sum equal to 0. And if
+[28:57] you do sum = sum plus array of i, you
+[28:59] will get the sum of 100 and 200. By now
+[29:05] , 300 is registered in your sum. Okay?
+[29:09] Your low = 0. High = 1. Okay? This is
+[29:15] generally the standard process for any
+[29:17] sliding window. Okay? Here we are
+[29:19] calculating the sum. If it were an
+[29:21] average question, we would calculate
+[29:23] the average. Or frequency, we would do
+[29:24] whatever was needed. But the thing is,
+[29:26] to get information from the first
+[29:28] window, you have to iterate from low to
+[29:30] high. Done. Very good. Now, we also
+[29:33] need to shift the window. We need to
+[29:35] slide the window. While sliding it
+[29:37] every time, we have to keep updating
+[29:39] its information. Okay? How do we slide
+[29:41] the window? How do we slide the window?
+[29:44] For that, the first thing is, how long
+[29:46] do we slide the window? Currently, your
+[29:49] low is here, and high is here. What
+[29:51] does sliding the window mean? It means
+[29:54] the window that was here will now come
+[29:55] here. That's exactly it. So currently,
+[29:58] your low is here, and high is here.
+[30:01] When this window slides, your low will
+[30:02] come here and high will come here.
+[30:04] That’s what will happen, right? Low
+[30:06] and high. Low is where it starts, high
+[30:08] is where it ends. To slide, you will
+[30:09] have to increase the low. You will have
+[30:11] to increase the high. If you slide one
+[30:13] more time, your low will come here. And
+[30:15] high will come here. That’s how it
+[30:16] works. Now if you slide one more time,
+[30:18] your low will come here. But your high
+[30:21] has moved outside the array. That’s
+[30:24] when you realize your work is done.
+[30:26] What is high? High points to that index
+[30:28] . Once your high goes outside the array
+[30:31] , there are no more indices. The last
+[30:34] high can go up to here. If high goes
+[30:36] outside the array, your window is
+[30:37] finished. Your program is finished.
+[30:39] Okay? So, what to do to slide this
+[30:43] window? The standard way to slide is to
+[30:46] use a while loop. While, where can the
+[30:50] high go up to? We always check where
+[30:53] the end is, right? We'll see the start.
+[30:55] Look at the start, wherever it is, if
+[30:57] the start is fixed, it will stay behind
+[30:59] the high. Meaning, if this window is
+[31:02] fixed. In any case, the low will be
+[31:03] behind the high. The start will always
+[31:05] be behind the end, right brother? Even
+[31:07] if you take a size of one, it will stay
+[31:09] there. If you take a sub-array of size
+[31:11] one, then both low and high will be
+[31:12] right here. So, low will always be
+[31:15] either less than or equal to high. Okay
+[31:17] ? So, we check the high, and when high
+[31:20] goes out of the array, we finish. So,
+[31:24] while high is less than n, what is it?
+[31:27] What is the size of your array n here?
+[31:29] In this case, n = 4. So, high can go up
+[31:32] to three. High can come up to the last
+[31:34] position here. As soon as high goes to
+[31:36] four, it's over. The program ends. Okay
+[31:38] ? Very good. Come here. Now, which
+[31:41] window are you on right now? During
+[31:43] this time, when the computer came here,
+[31:45] which window are you on? You are on the
+[31:47] first window. Low and high are equal to
+[31:50] one. You are on the first window. Do
+[31:52] you know the current result right now?
+[31:54] Do you have this information? Yes, I do
+[31:56] . Why do I know? Because we have
+[31:57] already calculated it and are sitting
+[31:59] comfortably with it. That is why I know
+[32:00] . Now, whatever you need to do here,
+[32:02] what do you need to do with that result
+[32:04] ? We need to find the maximum of this
+[32:07] result. Find the maximum sum of every
+[32:09] sub-array. So, your information is the
+[32:12] sum, and you need to find its maximum.
+[32:15] So, how will we find it? We will do it.
+[32:17] How do you find the maximum of an array
+[32:18] ? We will find it the same way. So, we
+[32:20] will take another variable. The result,
+[32:22] whatever our final result is supposed
+[32:24] to be. And now, what does the result
+[32:25] need? The result needs the maximum sum.
+[32:27] So, just like we find the maximum of an
+[32:29] array, we will do the same here. So,
+[32:33] res = maximum of res and sum. Okay?
+[32:38] What does this mean? It means if the
+[32:39] current result is less than the current
+[32:41] sum...what is in sum? Sum contains the
+[32:43] sum of this window. So, if our result
+[32:45] is currently less than this window's
+[32:46] sum, then update the result. Set the
+[32:48] result equal to the sum of this window.
+[32:50] Very good. So, what has come into your
+[32:52] result? 300 has come into your result
+[32:54] as well. Why? Because you should
+[32:55] initialize the result to zero or
+[32:57] something accordingly. Okay? This is
+[32:59] done. Now, now, now we will slide the
+[33:01] window. We will slide the window. How
+[33:03] will we slide the window? If it is a
+[33:05] fixed size. If it is a fixed size.
+[33:07] Right now your size is fixed, right?
+[33:08] The window is of size two only. How
+[33:10] will we slide it? To slide it, first of
+[33:12] all, what is this? Low plus plus. Okay?
+[33:19] We did low plus plus. Very good. And
+[33:23] high plus plus. As soon as you do this,
+[33:26] your window slides. Your window has
+[33:28] slid, right? See where the array was.
+[33:32] As soon as you do this, your low was
+[33:34] here, high was here. As soon as you did
+[33:36] low plus plus and high plus plus, your
+[33:38] low came here. High came here.
+[33:40] Automatically, see, your window has
+[33:42] slid. Your window has slid. Okay? Very
+[33:46] good. What was the next step? We need
+[33:49] the sum of this window, this window.
+[33:51] Why? Because when we are coming here,
+[33:53] when we are reaching here, when we are
+[33:55] at the beginning of the while loop, we
+[33:57] already need to use the sum. We need
+[33:59] that result to be there. Why? Because
+[34:01] the sum of every window is being used
+[34:02] immediately. It is being used
+[34:04] beforehand. Okay? So you have to find
+[34:06] the result of this window. Meaning, you
+[34:07] have to find the sum of this window.
+[34:09] How will we do
+[34:11] it? Just like we did last time, just
+[34:13] like we did last time. What has
+[34:14] happened? What has happened here? Low
+[34:17] plus plus has happened here, so it
+[34:19] means where low was earlier, low was
+[34:21] somewhere behind, it has come here, so
+[34:23] the person at low minus one has gone
+[34:25] home, has gone to the village. And now
+[34:28] where high is, where high is now,
+[34:30] suppose high was at two earlier, now
+[34:32] high has come to three, so this person
+[34:34] has been added. See, these are very
+[34:37] simple things, all these are very
+[34:39] simple things. Understand carefully,
+[34:41] this plus plus, minus minus can be
+[34:42] difficult, you might be asking why I
+[34:44] wrote low minus, but didn't write high
+[34:46] minus one. Why? Think about it once,
+[34:48] you will understand. Low was here, high
+[34:51] was here. Okay? There is no confusion
+[34:53] in this. We knew its result at the
+[34:55] start. Now low came here and high came
+[34:58] here. What happened? What happened?
+[34:59] In layman's terms, what
+[35:01] happened? Now low is here. So low -1.
+[35:05] This guy has gone back home. That's
+[35:07] what happened, right? That's what
+[35:09] happened, right? And where high is
+[35:10] right now. Where high is right now. So
+[35:12] 300 got added to the window. Earlier
+[35:14] 300 wasn't there, earlier it was 100
+[35:17] and 200. Now 100 came out and 300 got
+[35:19] added. From this we understand that if
+[35:23] low is here, then we have to remove low
+[35:25] -1 and add where high is right now. Did
+[35:28] you understand this? Remove 100, add
+[35:31] 300. In terms of index, we will write
+[35:33] it like this. So first of all, remove
+[35:35] the low minus one element. First of all
+[35:40] , sum = sum minus array of low-1 is
+[35:42] removed. Your 100 is removed. From your
+[35:47] 300, 100 has been removed. Very good.
+[35:49] Now what? We have to add the high one.
+[35:51] But, but, but it is possible. It is
+[35:55] possible that sometimes in some cases
+[35:57] your high might be here. Your high
+[35:59] might be here. It might be three. You
+[36:01] did low plus plus so low also moved
+[36:03] forward. There is no problem with that.
+[36:05] Low minus one is removed. High plus
+[36:07] comes, so high becomes equal to 4.
+[36:10] That can happen, right? In while, we
+[36:12] checked that while high < n, so when
+[36:15] high was checked, high was three. So we
+[36:17] entered the while loop and did its work
+[36:19] . But, but now you did high plus plus,
+[36:22] high came here. Now if you try to do
+[36:25] sum = sum + a high, high is four. There
+[36:28] is no index four in the array. So your
+[36:31] program will mess up. You will get a
+[36:33] segmentation error. So before adding,
+[36:36] to check if we are still in the array
+[36:37] or not. If high equals equal to n,
+[36:43] break. Did you understand? Why did we
+[36:47] check? Because when high was checked,
+[36:49] it was three, that was very good. We
+[36:50] did its work. As soon as high plus plus
+[36:52] happens, high will become four. So now
+[36:54] you have no window left. Now low is
+[36:55] there and high is outside the array, so
+[36:57] check if high has become n, if it has
+[36:59] after adding, then break. Break what?
+[37:01] Break the while loop. We will end the
+[37:03] program. Okay? If that hasn't happened,
+[37:05] then you have a window, so you do it.
+[37:07] So whatever you understand, you do it.
+[37:09] Very good. Now do it. a Do high. Now
+[37:14] what happened? 300 minus 100 happened.
+[37:17] Plus 300 got added. Plus a of high,
+[37:20] which would have reached high two. Is
+[37:21] it fine now? What is the state of your
+[37:23] program right now? Your low = 1 has
+[37:26] happened. High has become 2. And sum
+[37:29] has become 500. After what? After this
+[37:32] statement, this is your program's
+[37:34] condition. Just close the while loop.
+[37:37] Let's take a look at it briefly. What
+[37:40] did we do? What did we do? First, we
+[37:44] found the sum of the starting part. By
+[37:48] iterating. You will have to do it by
+[37:49] iterating every time. There is no other
+[37:51] way. After that, what did we do? Ran a
+[37:54] loop for i less than n. Very good. As
+[37:56] soon as we entered this window, we
+[37:58] processed it. We stored the sum of this
+[38:01] window—maximum or minimum, whatever
+[38:03] you want—in the result and processed
+[38:05] it. Then we shifted the window. This
+[38:08] part is the shift. These two lines are
+[38:10] the shift part. We incremented low as
+[38:12] well. We incremented high as well. So,
+[38:14] the starting point also increased. The
+[38:16] starting point increased by one, and
+[38:17] the ending point also increased by one.
+[38:19] So the size remained the same. Okay?
+[38:22] Now, we found the information for the
+[38:24] new window here. And this will continue
+[38:28] . Now, when will this information of
+[38:30] the new window, 500, be useful? 500
+[38:31] will be useful now. The next time this
+[38:33] runs, 500 will be updated here. So your
+[38:36] result will be updated to 500. Next
+[38:38] time, if you do some calculations, your
+[38:40] sum will become 700. Your result will
+[38:42] be updated to 700. Now, after that,
+[38:44] your high will become 4. The program
+[38:46] will break. After that, you come out.
+[38:48] In my opinion
+[38:52] , there could be an edge case if k is 1
+[38:54] . In my opinion, this condition here,
+[38:58] this condition, you should write this
+[39:00] before this line. Write this here, okay
+[39:04] ? This condition here, write it here,
+[39:06] okay? Bring this line below this one,
+[39:10] swap them. Why? Because if k = 1, it
+[39:13] will break. Now, check how this program
+[39:16] breaks by running it for k = 1, it will
+[39:19] fault, okay? That was a mistake. So,
+[39:21] move this up. Move the sum below it so
+[39:23] that we stay completely safe. We need
+[39:25] to stay completely safe, right? No
+[39:27] risks to be taken. This is done. Now,
+[39:29] once you have done all this, your
+[39:30] result must have been updated
+[39:32] automatically. Right? Because we have
+[39:34] seen 100, 200, 200, 300, 300, 400,
+[39:36] we've seen all the sums. Its maximum is
+[39:38] stored in the result. That's it, it's
+[39:40] done. Now, simply return the result.
+[39:44] Return the result. Okay? We returned
+[39:47] the result. Did everyone understand
+[39:50] that this is how any sliding window
+[39:52] works? Right now it's very simple, but
+[39:54] the format will remain the same. This
+[39:56] is the format. This format, this
+[39:58] pattern, whatever you want to call it,
+[40:00] look at this template. This is its
+[40:02] template. Okay? Now the result is
+[40:04] returned. What is Its time complexity
+[40:07] is order of n. Why?
+[40:11] Because you are traversing the array
+[40:12] only once, right? You are traversing
+[40:14] the array just once. What happens every
+[40:16] time? Low was 0 and high was 1. Next
+[40:21] time, you set low = 1. You set high = 2
+[40:24] . Then you set low = 2. You set high =
+[40:28] 3. How long will this run? Until high
+[40:31] becomes equal to n. So, how many times
+[40:33] did it run? From one to n. It ran n
+[40:36] times. If you haven't watched the time
+[40:39] complexity video, go watch it now. It's
+[40:41] a very important video, otherwise you
+[40:42] won't understand all this. Then you'll
+[40:44] just complain in the comments that you
+[40:45] didn't understand. Go watch that. It
+[40:47] ran n times. Every n times, we are
+[40:50] talking about this loop, this while
+[40:51] loop, the while loop ran n times. What
+[40:53] are you doing every time? You aren't
+[40:55] doing any work that depends on the
+[40:56] input. Every task is independent of the
+[40:58] input, meaning it's a simple operation.
+[41:00] You're just doing addition and
+[41:01] subtraction, right? So it can be said
+[41:02] that it is constant. Therefore, the
+[41:04] overall time complexity is order of n.
+[41:06] What is the overall space? Are we
+[41:08] taking any space? You aren't taking any
+[41:09] space that depends on the input. Order
+[41:11] of one. This is your space and this is
+[41:15] your time. That's right. So you have
+[41:21] learned the solution to the fixed
+[41:23] window problem. Very good. You have
+[41:27] learned this. You will find the code
+[41:28] link. We will do one more question. The
+[41:30] video hasn't ended yet. You will get
+[41:32] the code link now. Go and code it. Okay
+[41:34] ? Let's go. Okay? Come to the next
+[41:37] question. Do the fixed one. Or just
+[41:39] watch both. Watch both fixed and
+[41:41] variable. If you understand these two
+[41:43] questions, 70%of sliding window is done
+[41:45] , brother. Okay? What is the next
+[41:47] question? Minimum Size Subarray Sum.
+[41:50] That's a good question name. What is
+[41:52] written in the question? What the
+[41:54] question tells you is that you are
+[41:56] given an array with positive integers.
+[41:58] That is very good. And you are given a
+[42:01] target. You are given a target variable
+[42:04] . Right? You have a target variable.
+[42:07] Okay. What do you need to find? What do
+[42:10] you need to return? Minimum length of a
+[42:12] subarray, the minimum length of any
+[42:14] subarray. A subarray can be of any size
+[42:18] like 2, 3, 4, 5; find the minimum
+[42:20] length subarray whose sum is either
+[42:22] equal to or greater than the target.
+[42:25] Okay, this is what we need to find.
+[42:27] Meaning, there can be many subarrays in
+[42:29] an array. Some subarrays could be of
+[42:32] size two, some could be of three, and
+[42:34] some could even be of four. Of any
+[42:37] length; these subarrays have length two
+[42:39] , these have three. This one has four.
+[42:41] In this, there could be many such
+[42:43] subarrays that have a length of two.
+[42:46] Okay, whichever length subarray has a
+[42:47] sum greater than or equal to the target
+[42:49] , you have to return that length.
+[42:53] Meaning if any two-sized subarray or
+[42:55] window has a sum greater than the
+[42:57] target, you must return two. This is
+[43:00] your question. First of all, come to
+[43:03] the flowchart. Is it an array question?
+[43:05] Yes. Is there talk of a subarray or
+[43:08] substring? Yes, absolutely there is. Do
+[43:11] you need to find a combination of them?
+[43:15] Minimum, maximum, and sum or greater
+[43:17] than or equal to something, yes, we
+[43:19] need to find that. Combining all these
+[43:23] keywords, it says there is an 80%chance
+[43:25] that this is a sliding window question.
+[43:28] Right? It is not a graph question. It
+[43:30] is not a tree or some DP question. It
+[43:32] is not greedy. Based on everything we
+[43:34] have studied so far, yes, it could be
+[43:35] sliding window. Right? So let's assume
+[43:38] it might be. Step one, if you are
+[43:40] watching the video from here, then
+[43:42] please don't. Go and watch from the
+[43:43] beginning. And for those who haven't
+[43:45] reached here yet, that is very good.
+[43:47] What was step one? Identify the pattern
+[43:49] . The identification has been done. It
+[43:52] has been identified. It was done after
+[43:54] reading the question. Right? Step two,
+[43:57] look, you might think the two questions
+[43:59] in this video are the same. Let's do
+[44:02] one. Not skip one. These questions are
+[44:04] very different from each other. One
+[44:05] question is easy, one question is
+[44:07] medium. So one is a whole level higher.
+[44:09] This question is difficult, to be
+[44:11] honest. If you are a new student, if
+[44:14] you are new to DSA, then if you only
+[44:16] study that question, you won't be able
+[44:17] to solve this at all. Okay? Why? There
+[44:20] is only one reason, that this is a
+[44:22] variable-size window. This is a
+[44:24] variable-size window. How did we figure
+[44:26] this out? It is not written anywhere in
+[44:28] the question that it's a variable-size
+[44:29] window. It isn't written, right? Yes.
+[44:32] It is also not written in the question
+[44:34] that there is a subarray of size K. Try
+[44:36] looking for a subarray of size K. I am
+[44:38] not lying. It is not written in the
+[44:40] question that there is a subarray of
+[44:42] size K. It is also not written in the
+[44:43] question whether it is a subarray of
+[44:45] size two, three, or four. No, nothing
+[44:47] is written. It just says subarray.
+[44:49] Minimum length subarray. So whenever it
+[44:51] is not written in the question what the
+[44:53] size of the subarray is. Or if you
+[44:55] can't figure it out, or you feel that
+[44:57] the answer could be of any length. It
+[44:59] is possible that the answer is of
+[45:00] length two. It could be of length three
+[45:02] , or length four. Whenever it's like
+[45:04] this. It is a variable-size window
+[45:06] question. It is not fixed. It is
+[45:07] variable. Okay? This is what makes this
+[45:09] question difficult. And that is why it
+[45:11] is important to do this question. That
+[45:13] is why it is necessary to understand
+[45:14] this question in a different way. Okay?
+[45:16] Okay. Now let's come to the question.
+[45:19] What is the question telling you? What
+[45:20] is the question saying? Suppose you are
+[45:24] given an array 1 2 4 and 4 0 1 2 3.
+[45:28] Good. You are given a target of four. A
+[45:33] target of four is given. You have to
+[45:35] look at all the subarrays. You have to
+[45:38] find the minimum length subarray whose
+[45:40] elements 'sum is greater than the
+[45:41] target. So one thing is that the
+[45:44] information about the subarray, what
+[45:46] was step three? The information about
+[45:48] the subarray, what is it? Sum, the sum
+[45:50] of its elements. Very good. Now see,
+[45:54] what is a naive solution for this? What
+[45:57] were we doing In the previous question,
+[45:59] we had a
+[46:00] fixed subarray of length k. We used to
+[46:03] start from here and slide it along.
+[46:05] Every time, we would adjust its sum. By
+[46:07] adding and subtracting, we would find
+[46:09] the sum. This question is not like that
+[46:10] . What does this question say? You take
+[46:12] it, consider all the subarrays as you
+[46:14] like. Check all subarrays of length one
+[46:16] , check length two, three, four, or any
+[46:19] length. For any category of subarray
+[46:21] whose sum is greater than target four,
+[46:23] return that answer, return that length.
+[46:26] Okay? So this is variable. Now, it
+[46:29] always has a different format. In a
+[46:34] variable-length subarray, you cannot
+[46:35] just set low to zero and high to
+[46:37] something else, like two or three or
+[46:39] somewhere else. Why? Where did we keep
+[46:43] high last time? If you remember, we
+[46:46] kept it at k-1. Because if it's a
+[46:48] subarray of length two, then zero and
+[46:50] one together form a subarray. One and
+[46:52] two form one. Two and three form one.
+[46:55] That is why whenever there is a
+[46:57] variable-size question, a variable
+[46:59] sliding window question, you must
+[47:01] always start with low = 0 and high = 0.
+[47:05] Why? Because no matter how small a
+[47:07] subarray gets, it will at least be of
+[47:09] length one. An empty subarray doesn't
+[47:11] exist; it's not like an empty set, not
+[47:13] here at least. It’s not possible for
+[47:14] a subarray to have zero elements. There
+[47:16] is at least one element in the subarray
+[47:18] . There must be one, only then will a
+[47:19] subarray be formed. That is why we
+[47:22] start small and then see what needs to
+[47:23] be done next. Always, in variable size,
+[47:29] we will keep low at zero. We will also
+[47:34] keep high at zero. With this, the
+[47:37] length of our current subarray will be
+[47:39] one. So you have found your starting
+[47:42] position and starting index. This is
+[47:44] your window too. Your window is of size
+[47:47] one. Your low is also right here. High
+[47:49] is also right here. This window starts
+[47:51] from here. It also ends right here.
+[47:52] Very good. Right? Now what to do? Now
+[47:56] what is in the question? Now think like
+[47:59] a human again. Do not think like a
+[48:01] computer. Let’s think like humans. Oh
+[48:04] , look. In the array, you were told to
+[48:07] find the subarray and find the minimum
+[48:09] length whose sum matches the target. So
+[48:12] , it's a question like this: you know,
+[48:14] you have a company. A company. A
+[48:18] company. How is logic built? Let me
+[48:20] tell you. The company is Amazon. Now,
+[48:23] Amazon needs to get work done. What
+[48:25] does Amazon do? You might have heard
+[48:27] that just two or three days ago, there
+[48:28] were layoffs at Amazon. Why did the
+[48:29] layoffs happen? The layoffs happened
+[48:30] for this reason. Amazon needs to get
+[48:32] work done. So Amazon hires people.
+[48:34] Amazon doesn't know how many people are
+[48:36] needed to finish the work. They have no
+[48:38] idea. Right? Amazon hired a person.
+[48:40] Hired one person. The work didn't get
+[48:42] done. One person couldn't do it. It’s
+[48:44] a very large company. Hired another
+[48:46] person. They kept hiring like that.
+[48:48] Right? The boss didn't pay attention.
+[48:51] HR just kept hiring people. That's how
+[48:53] six people were hired. Right? Now the
+[48:55] work started getting done. As soon as
+[48:57] those six people were hired, the work
+[48:59] began. Very good. So Amazon could have
+[49:02] said that they need six people to get
+[49:04] the work done. We need six people to
+[49:08] get the work done. But the six people
+[49:12] hired might include some who are very
+[49:14] fast and some who are quite dull.
+[49:16] That’s possible, right? Not everyone
+[49:18] works the same way. Maybe this person
+[49:20] can do the work of three people alone.
+[49:22] They are that fast. This one is dull.
+[49:24] They don't do anyone's work. They just
+[49:26] add to the workload, requiring more
+[49:28] people to be hired. Right? Now, how
+[49:30] will Amazon filter them? Because they
+[49:32] are already hired. For example, there
+[49:35] is a policy that you have to fire them
+[49:37] in the same order you hired them.
+[49:39] Meaning, you hired this one first. Then
+[49:41] this one, then this one. You hired them
+[49:43] like that. You have to fire them the
+[49:44] same way too. You can't just pick
+[49:46] someone from the middle to fire. No.
+[49:47] You have to fire this one, then this
+[49:49] one; that's how it has
+[49:51] to be done. Now Amazon feels that the
+[49:54] work is getting done, but maybe six
+[49:55] people aren't needed. Maybe four are
+[49:59] enough, right? Maybe the last person
+[50:01] who joined has the strength to do the
+[50:03] work of six people alone. So how will
+[50:05] they find out? Only by firing them will
+[50:07] they know. For example, six men were
+[50:10] hired; it is possible this job didn't
+[50:12] need six, maybe it could be done by
+[50:14] four, or even three. How will you find
+[50:16] out? You'll only know when you fire
+[50:19] someone. What will Amazon do? What does
+[50:21] Amazon even do? Amazon will remove this
+[50:24] person. They will say, "Go, you're
+[50:26] fired." Fired. Now there are only four
+[50:28] or five people in the company. Now
+[50:29] Amazon sees the work is still getting
+[50:31] done. The work is still happening.
+[50:32] Earlier it was being done by six. Now
+[50:34] it's being done by five. Amazon will
+[50:36] get even greedier. Amazon will think, "
+[50:37] Oh, it's working with five." Maybe it
+[50:39] can be done by four, so save one more
+[50:41] salary. What will they say? "You get
+[50:42] out too.""You get out." Now the work is
+[50:44] being done by four. Now the work is
+[50:45] being done by four. Very good. Amazon
+[50:47] will think, "Alright.""Do one thing,
+[50:49] you get out too." Now the work started
+[50:50] happening with three. The work is still
+[50:52] getting done. The work is still getting
+[50:53] done. Previously, it was being done by
+[50:55] six, now it's done by three. But as
+[50:57] soon as Amazon fires this person. When
+[50:59] they fire this person, only two are
+[51:01] left in total. Now it realizes, "Oh,
+[51:03] the work isn't getting done now." The
+[51:04] work isn't getting done now. Now, the
+[51:06] work started getting stuck. It’s not
+[51:08] happening now. But now you can't
+[51:09] re-hire the one you already fired. So
+[51:11] what will Amazon do now? Amazon will do
+[51:13] the same thing. They will go back to
+[51:15] college. They will hire people again.
+[51:17] Hired one person, the work didn't
+[51:18] happen. Hired one more. Still, the work
+[51:21] is not getting done. Hired one more
+[51:22] person. Now the work started happening.
+[51:24] Now Amazon sat back completely
+[51:26] comfortably. Now Amazon sat back
+[51:28] comfortably. How many people are
+[51:29] working in the company now? Now only
+[51:31] five people are working in the company.
+[51:33] Do you understand what is happening?
+[51:34] It's a window, right? Doesn't the
+[51:36] window look like this? Six people were
+[51:37] hired. Then slowly, slowly, they were
+[51:39] fired. Until the work stopped. As soon
+[51:41] as the work stopped, they hired more.
+[51:43] Then the work started happening again.
+[51:44] Then what will they do? "Now go.""You
+[51:46] get out too.""You go too." The work is
+[51:48] still getting done. "Go, you get out
+[51:49] too." As soon as they fired this one,
+[51:51] the work stopped again. The work
+[51:52] stopped again.
+[51:54] What will they do? They will go and
+[51:56] hire again. This is what Amazon does.
+[51:58] This is what we have to do. We have to
+[52:00] do this exact same work. We have to do
+[52:02] the same work like Amazon. Are you
+[52:04] understanding it or not? If you are not
+[52:06] , I will explain it now. Do you
+[52:08] understand it now? What is the logic,
+[52:09] what is the intuition? Now look, what
+[52:11] was the array? What was it, man? 1 2 4
+[52:14] 4 2 4 4 0 1, forget everything. Forget
+[52:18] all for loops and while loops. We will
+[52:20] do it by hand. We will see what happens
+[52:22] . The target is four. What is the
+[52:24] target? It is four. Good. First of all,
+[52:27] let’s see, you have no one in your
+[52:29] company right now. Right now your low =
+[52:32] 0. High = 0. No one is working right
+[52:36] now. Okay, so let’s hire slowly. Hire
+[52:39] this person. What became your sum? Add
+[52:43] this up. Earlier it was zero. Earlier
+[52:45] there was zero work. Add this to it. It
+[52:48] became one. Is one greater than your
+[52:50] target? Meaning, is the work happening
+[52:52] now? The work is not happening. We will
+[52:53] hire more. Hire more. Hire this person.
+[52:56] Sum = 1 + 2 = 3. Is three greater than
+[53:00] four? It is not. No problem. Hire again
+[53:03] . Come. Sum = 3 + 4 = 7, which is
+[53:07] greater than your four. The work
+[53:09] started happening. When did the work
+[53:11] happen? When you hired three people, no
+[53:14] matter what earthquake or disaster hits
+[53:16] the world, three will definitely be an
+[53:17] answer. Maybe the answer could be two,
+[53:20] or one, but three it will be. There is
+[53:22] no need to go to four, five, or six.
+[53:25] You found three, right? Suppose if
+[53:26] there was an answer of four, three is
+[53:28] smaller than that. You have to take the
+[53:30] minimum. Minimal length. Remember,
+[53:32] minimal. Three is my answer. Write down
+[53:34] three comfortably in one place. Good.
+[53:37] What used to Amazon do? Remember. As
+[53:40] soon as the work started, they would
+[53:41] start firing, thinking maybe one person
+[53:43] could do the whole job, so we fire
+[53:45] everyone else. Maybe some fool might
+[53:47] have come. Good, fire them, right? Fire
+[53:49] this person. Fire
+[53:52] this person. Come, update your sum.
+[53:55] What happened when you fired them? They
+[53:57] left with their work and their computer
+[53:58] . Six, six, six, it is still more than
+[54:01] four. Yes, it is more. That is exactly
+[54:03] what was happening. Even after firing,
+[54:05] the work was getting done. The work was
+[54:06] getting done even at six. It was
+[54:07] happening with five as well. With four
+[54:08] too, and with three as well. So as the
+[54:10] work keeps happening, now see, how many
+[54:12] is it working with? Who is in the
+[54:14] company now? Only this one is in the
+[54:15] company. What happened? Earlier there
+[54:18] were so many people in the company, so
+[54:19] work started happening. Work started
+[54:21] happening, now you started firing. Come
+[54:23] here. As soon as the work started, you
+[54:25] started firing. Come, come here. What
+[54:28] is the window length? Two length. Two
+[54:30] is smaller than three,
+[54:31] right? Now no matter what happens in
+[54:33] the world, two will be the answer, your
+[54:34] earlier answer was three. It is smaller
+[54:36] than two, isn't it? Two is definitely
+[54:38] smaller than three. Write two here.
+[54:41] Write two here. Good. Work is still
+[54:44] happening, so fire more, fire more,
+[54:47] fire the guy. Fire him. Remove him.
+[54:50] Update the sum. 6-2 = 4. Is 4 > = your
+[54:55] target = 4? Yes, it is, work is still
+[54:58] happening. Why? Because this guy four
+[55:01] was doing the work alone. The same
+[55:02] thing was happening there, that one
+[55:04] person was doing the work of six people
+[55:05] . Very good. Now what is your length?
+[55:07] Now what is your window? Took this out.
+[55:09] This is all that's left.
+[55:11] This single one is left, son. Do this
+[55:13] one too. Now what is your length? one.
+[55:15] No matter what happens in the
+[55:17] world. One will be my answer. Write one
+[55:19] here, now it's comfortable. Very good.
+[55:22] Now what was it doing? Amazon is
+[55:24] foolish anyway. Now it doesn't realize
+[55:26] that there is only one person here.
+[55:27] Fire him too. Fire him too. So do it.
+[55:31] Fire him too. Come on. Sum = 4-4 = 0,
+[55:37] fired him. Now it became zero. Finally,
+[55:40] it became zero. 0 is greater than 4,
+[55:43] right? Now the work is stuck. The work
+[55:45] is stuck. What will we do? We will hire
+[55:47] . The work is stuck. Come here. Hired
+[55:50] him. Hire him. Sum = 0 + 4 = 4. Greater
+[55:56] than four, yes it is. Where is your
+[55:58] window? How many people are hired right
+[55:59] now? Only this one is hired. Only this
+[56:01] one is hired. One is already written.
+[56:03] Okay? No problem. One was there before
+[56:06] too. It is there now as well. Now the
+[56:07] work started happening. Fire him. Fire
+[56:10] him, the jerk. Get rid of him
+[56:12] . Fire him. Fire him. 4-4 = 0 work,
+[56:17] right? The work isn't getting done. You
+[56:19] will have to hire. But who will you
+[56:21] hire? Yes. Now it's all over. All the
+[56:23] kids in that college are finished. The
+[56:25] array is finished. Your program is
+[56:26] finished. This was yours. What is in
+[56:28] this? The smallest number is one.
+[56:31] Return one. Its answer is one. Why is
+[56:33] its answer one? Because only one man
+[56:36] was working. I don't think you need to
+[56:38] understand anything else after the
+[56:40] Amazon example. Initially, you have
+[56:42] nothing. Keep hiring. Keep firing.
+[56:46] Until when do you have to hire? Hire
+[56:47] once. Hire as long as the work is not
+[56:49] getting done. Hire until the work is
+[56:51] not done. Once the work starts, note it
+[56:53] down and start firing from one end.
+[56:55] Okay? Very good. Now come on. Now that
+[56:59] you have thought about it, let's start
+[57:00] thinking in computer language about
+[57:02] what will happen. Good. Low is equal to
+[57:07] zero, high is equal to...yes, it is
+[57:08] also written that if suppose there is
+[57:10] no such subarray whose sum is greater
+[57:12] than or equal to the target. It could
+[57:15] also be that your target is 100,000,
+[57:17] right? None of your men are able to do
+[57:18] the work. You hired the whole college,
+[57:20] and it couldn't get the work done. So,
+[57:22] in that case, return zero. In that case
+[57:25] , if you return zero, that will be your
+[57:27] result. Take something for the result.
+[57:30] Take INT_MAX. One more thing, whenever
+[57:34] you have to return the minimum of
+[57:35] anything—not just in a sliding window
+[57:37] , but anywhere in programming. If you
+[57:39] have to return a minimum value, then
+[57:41] your starting value for the result is
+[57:43] INT_MAX. Meaning, infinity. If you ever
+[57:48] have to return a maximum in your life,
+[57:50] the value of your result is INT_MIN;
+[57:52] it’s the opposite. Okay? If you have
+[57:55] to return the minimum, start your
+[57:57] result with infinity. If you have to
+[57:59] return the maximum, start your result
+[58:00] with minus infinity. Why? Because any
+[58:03] first value of yours will come. Suppose
+[58:05] your first value came as 10. Then what
+[58:07] will you do? When you have to return
+[58:08] the minimum. You will do this, right?
+[58:11] Min of your current answer which came
+[58:12] as 10 and res. So, what will happen is
+[58:15] that when your result is already
+[58:17] infinity, anything that comes will be
+[58:18] better than infinity, so you will take
+[58:20] it. Similarly, when you want the
+[58:22] maximum, you do this, right? You do
+[58:25] this for the answer. So, if anything
+[58:28] comes, say 10, then 10 is better than
+[58:30] minus infinity, so 10 will be taken.
+[58:32] That is why we do this. Okay? Remember
+[58:34] that. Okay? So, let's come back again.
+[58:37] Low = 0, high = 0, res = since we need
+[58:39] to return the minimum, INT_MAX, which
+[58:42] you can understand as infinity in
+[58:44] computer language. Okay? INT_MAX means
+[58:47] the maximum value an integer can hold.
+[58:50] Okay? Now, what is the information of
+[58:52] each window? What is the window's
+[58:54] information? Sum. Initially, how much
+[58:56] do you have? Meaning, how much sum, or
+[58:58] how many people, or how many things?
+[59:00] It's zero. There is nothing. Absolutely
+[59:02] nothing, haven't hired anyone yet. Okay
+[59:04] ? Now, let's talk about the hiring and
+[59:06] firing. Now, how will this hiring and
+[59:09] firing happen? In which direction did
+[59:11] the hiring happen? In which direction
+[59:12] is the hiring? Hiring was happening in
+[59:14] this direction. It was, right? We were
+[59:16] hiring one by one towards the right
+[59:17] side. How did the firing happen? Firing
+[59:19] also happened in this same direction.
+[59:21] Meaning, the window is here first. When
+[59:23] this window expanded. Expanding the
+[59:25] window means we are making the company
+[59:26] bigger. So, the window used to grow
+[59:28] like this, it kept growing. When the
+[59:31] window shrank, it started shrinking
+[59:33] from this side. Whoever was hired first
+[59:36] , they are fired first, okay? It
+[59:38] started shrinking from this side, like
+[59:40] this. Meaning, meaning, meaning, What
+[59:45] does hiring mean? What does it mean to
+[59:47] hire an element? Adding that element's
+[59:49] value to the sum. What does it mean to
+[59:50] fire an element? Subtracting the
+[59:53] element's value from the sum. Meaning,
+[59:56] and who will we add? We will add the
+[59:58] new element. The new element that comes
+[01:00:00] into the window, we will add that. The
+[01:00:01] old element will be removed, and the
+[01:00:03] window will be adjusted from that side.
+[01:00:04] We did that In the previous question,
+[01:00:06] we removed
+[01:00:08] 100 and added 300. We removed 200 and
+[01:00:11] added 400. So, the task of adding, the
+[01:00:15] task of hiring, or the task of
+[01:00:16] increasing, is always done by high.
+[01:00:20] Only when high increases will it come.
+[01:00:23] And whatever firing happens, or
+[01:00:25] whatever task involves decreasing, the
+[01:00:27] element you want to send home is done
+[01:00:29] from the' low 'side. The same thing
+[01:00:31] happened in the previous one too. In
+[01:00:35] that, the order was' high 'plus plus,
+[01:00:37] and we used to do something with' array
+[01:00:39] of high '. We would sum it or take it
+[01:00:44] inside our window. In this, we first
+[01:00:47] removed' array of low 'and then did'
+[01:00:49] low 'plus plus. Both of these are
+[01:00:52] opposites of each other. This is what
+[01:00:54] is happening. This is the hiring
+[01:00:55] process. This is the firing process.
+[01:00:57] That's how we will do it, right brother
+[01:00:59] ? To hire someone, we will increase'
+[01:01:00] high '. We will hire them. If we have
+[01:01:02] to fire, then we fire this one first.
+[01:01:04] After that, we increase' low 'so they
+[01:01:05] are not in the company. The company
+[01:01:07] size decreased. Okay? So what can we do
+[01:01:09] in this? How will we write the code?
+[01:01:11] Writing its code is a bit tricky. Its
+[01:01:13] code is very beautiful. You might not
+[01:01:15] understand the code at first, even if
+[01:01:16] the logic is clear. Even now, if I tell
+[01:01:18] you to write the code for this, you
+[01:01:20] won't be able to write it, okay? I
+[01:01:22] didn't know how to either. So' low 'is
+[01:01:25] zero,' high 'is zero, let's create the
+[01:01:28] array: 1 2 4 4. The same task we did
+[01:01:34] last time, we proceed on' high '. As
+[01:01:36] soon as' high 'goes out, the program
+[01:01:38] ends,' high 'less than' n '. Okay,
+[01:01:43] right now your sum is zero, your sum is
+[01:01:45] zero, you have nothing, and your target
+[01:01:47] constraint given is from one. So in the
+[01:01:51] beginning, there is nothing at all. So
+[01:01:53] you can't fire anyone. So you have to
+[01:01:55] hire. Go ahead and hire. Sum = plus
+[01:02:00] array of' high '. Okay? Now what is
+[01:02:05] happening? Now once you have hired. The
+[01:02:09] process was to check if work is
+[01:02:10] happening; if work is happening, if
+[01:02:12] work is not happening, then there is no
+[01:02:14] discussion. If work is not happening,
+[01:02:16] then there is no chance of firing.
+[01:02:18] Right now the company is not stable. If
+[01:02:20] work is not happening, then you have to
+[01:02:22] hire more, so increase' high 'and do
+[01:02:23] all the work. But, if work is happening
+[01:02:25] , then keep reducing the company to
+[01:02:27] find the minimum where work is
+[01:02:29] happening. Work is happening at six,
+[01:02:31] very good. Write six in the answer.
+[01:02:32] Maybe it works for five too, so try
+[01:02:34] five. It works for five too, so write
+[01:02:36] down five. It works for four, so write
+[01:02:38] down four. It doesn't work for three,
+[01:02:39] so stop there. Now we hire. That's how
+[01:02:41] it is, right? We can write it like this
+[01:02:43] . While, while, another while, while
+[01:02:46] inside a while—what does' sum 'mean?'
+[01:02:51] Sum is ', look here. What does it mean
+[01:02:53] for work to be done? That your sum is
+[01:02:55] equal to or greater than the target. If
+[01:02:56] that happens, if you come here, it
+[01:02:58] means work is getting done. Some work
+[01:02:59] is definitely getting done somewhere.
+[01:03:00] No matter how many, the work of 100
+[01:03:02] people is getting done. So, how many
+[01:03:03] people are working together right now?
+[01:03:05] At this point, at this point, how many
+[01:03:07] people are working together? At this
+[01:03:10] point, how many people are working
+[01:03:12] together? Where is your' high '? Your'
+[01:03:15] high 'is here. That's why we added it.
+[01:03:17] Every time we are adding the high one,
+[01:03:19] we are hiring. Your' low 'is also right
+[01:03:21] here.' Low 'is also right here, isn't
+[01:03:23] it?' Low 'is at zero. So low = 0, high
+[01:03:26] = 0, meaning someone is telling you my
+[01:03:29] start = 0, my end is also at zero. Tell
+[01:03:33] me its length. And how will its length
+[01:03:35] be calculated? Its length will be
+[01:03:37] calculated by doing end minus start
+[01:03:39] plus one. Didn't understand? There is a
+[01:03:43] subarray from 0 to 2. Tell me its
+[01:03:45] length. So which elements are in this?
+[01:03:46] 0, 1, and 2. By looking at it, you
+[01:03:49] might think to do 2 minus 0. 2 minus 0
+[01:03:51] is 2. Its length is three. How does
+[01:03:53] that happen? 2 minus 0 plus 1 equals 3.
+[01:03:56] This is simple math. We aren't thinking
+[01:03:58] about this right now. It's just simple
+[01:04:00] math, right? So first of all, calculate
+[01:04:02] this. How many people are in the
+[01:04:04] company? High minus low plus one. Very
+[01:04:08] good. As many people as there are, that
+[01:04:10] much work is being done. Result equals
+[01:04:13] minimum of result and length. So the
+[01:04:16] result was infinity before. Now it must
+[01:04:18] have realized that this many people can
+[01:04:20] do the work. Very good. This is done.
+[01:04:22] You have seen it. Amazon
+[01:04:24] saw that six people can do the work. It
+[01:04:26] wrote six in its diary. Now fire them.
+[01:04:28] How do we fire? How do we fire? How do
+[01:04:31] we fire? How to fire? We fire them.
+[01:04:34] Subtract the' low 'first. Sum equals
+[01:04:38] sum minus array of low. What do we do
+[01:04:42] after subtracting? We increase the' low
+[01:04:44] '. The one we fired, we no longer need.
+[01:04:47] Okay? Okay? Okay? That much is done.
+[01:04:49] Did you understand this much? What did
+[01:04:51] we do? I will explain it again. Don't
+[01:04:53] worry. The code is somewhat done. Close
+[01:04:55] the file. Close the while loop. What
+[01:04:58] happened in this file? First, we came
+[01:05:01] to' high '. I will explain from here.
+[01:05:04] Came here. We had nothing here. We
+[01:05:07] don't know how the company is running
+[01:05:09] right now. Added' high '. Hired the one
+[01:05:12] at' high '. If the work is being done.
+[01:05:15] This section means this. As long as the
+[01:05:20] work is being done. The work is going
+[01:05:23] on. This is a while loop. It's not just
+[01:05:25] one loop. This is not' if '. It is a
+[01:05:27] loop, as long as work is done. While
+[01:05:29] sum is greater than or equal to target.
+[01:05:32] What to do until then? We will find the
+[01:05:34] length one by one. We will keep writing
+[01:05:37] it in the answer. Write it in the
+[01:05:38] answer. And keep firing too. One by one
+[01:05:42] . This firing happened here. When will
+[01:05:44] this firing stop? It's possible that
+[01:05:46] after firing one person, the sum is
+[01:05:48] still greater than or equal to the
+[01:05:50] target. That is exactly what was
+[01:05:51] happening. Your window was built up to
+[01:05:53] here. Remember the example? The window
+[01:05:55] was built up to here, so you wrote
+[01:05:57] three in your answer. Very good. You
+[01:05:59] fired one. You saw that two and four
+[01:06:01] are still working. So it's fine, right?
+[01:06:03] So keep firing, why do it again and
+[01:06:05] again? Do a mass firing all at once.
+[01:06:07] You saw that two and four are also
+[01:06:08] doing it. Write two in your answer. And
+[01:06:10] keep firing. Remove two as well. Do
+[01:06:12] this too. This is also working. Okay.
+[01:06:15] So do this too. Write one in your
+[01:06:16] answer. Fire this one too. Now your'
+[01:06:19] low 'will come here.' Low 'will come
+[01:06:21] here. Now you have nothing left.
+[01:06:23] Everyone you hired, you fired them all.
+[01:06:26] Now you realize that there is nothing
+[01:06:28] left. Okay? When there is nothing. When
+[01:06:30] there is nothing left, your' while '
+[01:06:32] will break. It will break automatically
+[01:06:34] . As soon as the work stops, you cannot
+[01:06:36] fire. As long as you have the power to
+[01:06:38] fire and work is being done, keep
+[01:06:40] firing. Keep shrinking, shrink, shrink
+[01:06:42] the window. As soon as work stops,
+[01:06:44] firing stops. And we have moved all its
+[01:06:46] answers here and there. Now that you
+[01:06:49] have come here, what happened? You had
+[01:06:52] hired up to a certain high. You had
+[01:06:54] hired up to a specific high. Now who is
+[01:06:56] to be hired? The next high. Pay
+[01:06:59] attention to the next high. The high
+[01:07:01] was here. The low was here. Suppose
+[01:07:06] your high ever reaches here. What does
+[01:07:09] its arrival here mean? That high has
+[01:07:12] already been hired. It is possible that
+[01:07:14] it has been fired as well. We do not
+[01:07:16] know. You had brought the high up to
+[01:07:18] here. You had brought the high. This
+[01:07:21] high has definitely been hired. It is
+[01:07:22] possible that it has been fired as well
+[01:07:24] . It makes no difference. That will be
+[01:07:26] handled by this, this thing. The firing
+[01:07:28] manager will look after it. Now why
+[01:07:32] high plus plus? Because you will hire
+[01:07:35] the next high, right? You have already
+[01:07:37] hired one high. You have done your work
+[01:07:38] with it. Now who is to be hired? The
+[01:07:40] next kid from the college. The next
+[01:07:42] college kid, so high plus plus, we
+[01:07:43] increased the high. Take a look at this
+[01:07:45] . This is a simple program. It is very
+[01:07:47] simple, very short, but very beautiful
+[01:07:50] and tricky. Listen carefully. Watch it
+[01:07:52] again carefully. If possible, slow down
+[01:07:54] the speed a bit. Listen again once or
+[01:07:56] twice. How the code is written and what
+[01:07:58] the code means? I have explained as
+[01:08:00] much as possible. But still, if you
+[01:08:02] have any doubts, ask in the comments.
+[01:08:04] Right? And try writing it in a
+[01:08:06] different way too. The simple logic is
+[01:08:08] just this. Hire. Check the work. As
+[01:08:14] long as the work is happening, fire,
+[01:08:16] and increment the hire pointer so that
+[01:08:18] the next hiring can happen. Okay? Once
+[01:08:24] you come here, you just have to do
+[01:08:26] nothing. Return result, the result we
+[01:08:29] have been calculating here. We will
+[01:08:33] return this one. When will we return it
+[01:08:35] ? When this while loop breaks. When
+[01:08:37] will this while loop break? When high
+[01:08:40] becomes equal to n. High equals to n
+[01:08:42] means no kid is left to hire. Your high
+[01:08:45] , your high has entered here. As soon
+[01:08:47] as your high went out of the array,
+[01:08:49] your window broke, right? A window
+[01:08:51] needs a start and an end, the end is
+[01:08:52] gone. The end is broken, so what window
+[01:08:55] , there is no window. Just return it.
+[01:08:57] That was it. Its time complexity is
+[01:08:59] also just like the previous question.
+[01:09:02] Order of N time. Taking no space. Order
+[01:09:06] of one space. This is the beauty of
+[01:09:08] sliding window. Two questions, very
+[01:09:10] important questions in my opinion, very
+[01:09:11] solid questions in my opinion, and both
+[01:09:13] questions have been created with a lot
+[01:09:15] of time. Go and submit the code. The
+[01:09:17] link to my submission is in the
+[01:09:18] description. First, look at it yourself
+[01:09:20] . First, try to write the complete code
+[01:09:21] by reading the pseudo-code. If you
+[01:09:23] don't understand, then look at mine.
+[01:09:24] There is not much benefit in watching
+[01:09:26] mine. I will be the one who understands
+[01:09:27] from it. You won't learn anything. Okay
+[01:09:29] ? Two questions. Sliding window is
+[01:09:31] wiped clean. We will proceed by
+[01:09:33] increasing the speed like this and keep
+[01:09:34] studying. Maintain consistency daily
+[01:09:36] and keep studying every day. If you
+[01:09:38] have doubts, ask. I will try to reply.
+[01:09:40] Okay?

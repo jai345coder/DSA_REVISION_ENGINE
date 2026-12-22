@@ -1,0 +1,564 @@
+# The Best and Fastest Way To Learn DSA in 2026 | DSA Patterns by IITian
+# https://www.youtube.com/watch?v=qH2VQY48mg4
+
+Hello, I know many of you must have come here from Instagram and already know me, but for those who don't, let me tell you my name is Pratyush. I work at Akamai, which you can call the world's largest CDN or networking company. Why am I telling you all this? Because I want to show off. No, I am telling you this so that you listen to me carefully. I am not some random guy from a shady company who just bought a camera today. And decided that he wants to start a YouTube channel today. No, and I have completed my education from IIT Dhanbad. I have a good grasp of DSA. It's been perhaps three or four years that I have been doing DSA. So, I have a fairly good understanding of this subject. That is why it is even more important that you listen to what I say. The first doubt people have is whether DSA is still necessary or if development alone is enough? So, whoever is telling you that DSA is no longer necessary. They are lying to you. If you don't believe me, go ahead and do as much development as you want. Build a long, impressive resume and take the first round of any company interview, and you will be asked about DSA. You will get rejected. So yes, studying DSA is absolutely essential and will remain so for the next 10 years. But why is there a problem? Now, why have I created this channel? Why are we suddenly talking about DSA patterns today? Why you should waste your time on this, let me tell you that. I have shared this logic in an Instagram reel as well. So, how did we learn English? We learned English by first learning the alphabets, A to Z. Right? After that, we made small words. Cat, Tom, Apple, Pat, Tree, we made all these. After that, we formed small sentences. Like, I am a boy, I am a good boy. Then we made more complex sentences. Like, Me and Pratyush are very good friends. I have recently started a YouTube channel. This is how we learned English, right? It is possible that while doing this, you might not remember some of the alphabets. For example, you might not remember what comes after Q. You might not remember what comes before G. But that doesn't matter. If you are making small words, if you are writing 'cat', you only need three alphabets. If you are writing 'apple', you only need four alphabets for it. Similarly, it is not possible for you to know every English word. If you start counting all the words in English, they would reach millions or billions. So, it’s not that I know every word in English, or that you would know them. Yet, we are able to speak decent English. I can speak English. I can understand English. I can read English. Now, imagine if you learned English in a different way instead of this one. Someone tells you to first learn every single alphabet in English. You said, "Okay, that's fine, one should learn that." After that, you learn all the words in English. It doesn't matter how many millions or billions of words there are. Memorize the spellings of all of them. Memorize the meanings of all of them. Write them all down in a notebook. Memorize them. After that, you read all the sentences. Read every possible sentence that exists in English. Memorize all of them. Only then would you be able to form the sentence "I am a boy." If you had learned this way, you would keep learning for 10 to 20 years and still know nothing. Right? Why are we not applying the same logic to DSA? In the last five years, what has happened is that every creator and every YouTuber has released a sheet. I also studied from those when I was preparing. Now, those sheets have questions arranged topic-wise. Their main concept is that we will study DSA topic-wise. We will study arrays first. We will master arrays. After that, we will come to linked lists. Once linked lists are mastered, then we will come to strings. This approach is the same as memorizing all the words in English. No person can solve all the array questions in their lifetime. If any of you think that you know arrays completely, then schedule a one-on-one with me. I will ask you one question about arrays only. It will not have any advanced concepts. You will realize where you are and where you stand. So, it's not like if you study topic-wise—if you study arrays, you cannot move forward until you master arrays. Because an array is just one data structure. If you look at LeetCode alone, there are thousands of questions just on arrays. Simple array questions. That is the problem with doing DSA topic-wise. That’s why many of you will relate to me that you’ve started studying DSA many times. I also started studying it at least five or six times during my college days. You start. You start from the beginning? From Arrays. Everyone starts with Arrays. You keep doing only Array questions. After 6 months, you feel like, "Man, Arrays aren't even ending." How will the rest end? The rest of the syllabus is so huge. I'm not even able to finish the initial Array topics. Then you quit. That is the mistake here. That is why DSA patterns come into play. What are patterns? In any question, there is an algorithm that needs to be applied. You either have to understand what the question is asking. Because the question is in English, right? What needs to be done in that question? Which algorithm will solve that question? Which data structure will solve it? The pattern of that question decides this. There are some examples of patterns. Two-pointer pattern, backtracking, or slow and fast pointer pattern. There are a total of 28 such patterns in DSA. Now, DSA questions are infinite. If you start doing questions one by one, you will never finish. Then you will never reach the interview stage. Patterns are finite. How many patterns are there? Just 28. Take any DSA question, and it will fall into one of these patterns. Once you master that pattern, you will understand which algorithm to apply and which data structure to use. After this, you can move ahead. At the very least, you can tell the interviewer what is coming to your mind. That is why it is necessary to study DSA patterns. Why? Because it takes less time. These things are finite. You can understand more by doing fewer questions. You don't need to do 500, 600, 1000, or 2000 questions. Nor do you have that much time, as I understand your situation. So, on this channel, we will shift phase-wise. Some people might already know what I am going to teach over the next 10 days. Some people might not know. Never mind, since you have waited this long, I am talking to those who already know, just wait 10 more days. Even if you feel like you already know what I am going to teach in these 10 days, I would still recommend that you watch those classes. You will definitely find something or other that you don't know or might have forgotten. You will find something helpful. Okay? So we will start this in phases. First will be Phase One. Okay? What is my goal in Phase One? My hope is that I can teach you basic data structures. Just like the alphabet A to Z in English, it is very important to learn the basics or syntax before starting anything. So, in my opinion, I think I can teach you a pretty good amount of basic DSA in 10 to 12 days. Okay? This won't be enough for you to go and crack an interview just from these 10 days of study. But it is more than enough for what we are going to cover next. You will never face difficulties in understanding things later on. That is my promise. So, in 10 to 12 days, I will try to hold one-hour classes where I will teach you some topics that we will discuss later. I will give you some questions related to those topics, and I will explain some in class. I will ask you to do some questions on GeeksforGeeks. If you do those basic questions, you will have a good grasp of DSA. Alright? The second phase, we will start with patterns. For those who haven't received the pattern sheet yet, there is an Instagram link in the description. Go there and comment anything, it will arrive in your DMs. It comes via automation. I don't send it to you personally. Another thing clarified. Alright? In Phase Two, we will move on to patterns. Now, Phase Two is a matter for later. First, let's decide on Phase One—what will it be, what language will it be in, and how will it happen? So, let's look at that once. Now, what are we going to do in Phase One? We are going to do the basics. Okay? The thing with basics is that if you want to learn any language, if in the future you feel like learning a new language —JavaScript, Rust, Go, Python, or anything—you must do these things. What are these things? First of all, you should know its input/output. Input /output means how to take input and how to print it. You need this in any language you choose. Alright? The second thing you need is variables or data types. What are variables or data types? If you want to store a number or if you want to store your name, how would you store it? How would you declare it? How would you write it? If I tell you to create an array, how would you create that array? How is an array written? You must know this. Okay? The third thing is loops. What does loops mean? Loops mean doing the same task over and over again. So if a program comes to print "Hello World", you will write "print Hello World" in one line, very nice. If a program comes to print "Hello World" 10 times, will you write it 10 times? No, we will do this using loops. So a loop is a very basic, very integral part of any language. You must know loops. Okay? You must know the syntax of loops. You should understand what happens when you write a loop. What is an infinite loop? What is a finite loop? And so on. Okay? The next thing is functions. Okay? Why do functions become so important? Because all the DSA we do, either on LeetCode or GFG, you don't have to write the entire program there. You don't have to take input there, nor do you have to handle output. You just have to write a function there. You are given a function. You just have to write the logic of the function. That is why writing functions and understanding functions is very important. Okay? I don't think functions will ever leave you alone. Whichever language you learn. You must know how to write functions. Okay? The next thing is related to functions. Now that you have learned to write functions, you should also know recursion. Okay? What is recursion? Recursion is when a function calls itself. Whoever among you knows functions, a function simply means that there is a thing. Okay? You pass input into it, and it gives you an output. That is a function. A function means a box. Input goes into the box. Output comes out of the box. Now, what recursion is, is that one function, for example, a 'fun' function. It is calling itself. Instead of calling some other function, it is calling itself again and again. This is called recursion, in short. Okay? So these are the five topics. Apart from this, we have looked at data types here a little bit. By these data types, I meant basic data types. Like integer, character, and string. All right? Next, we will learn slightly advanced data types. Meaning arrays, or vectors, pairs. Uh, apart from this, hashmaps. Yes, believe it or not, a hashmap is also a data structure. A bit of an advanced data structure, hashmaps, yes. So, six topics, uh, six topics in 10 or 12 days. Giving two days to each topic, I don't think it will take many more days. If you study everything on time, with discipline, and consistently, it's not a game of more than 10 days. This will prepare you for the journey ahead. Now, which language will this be in? I keep getting very important DMs about my language being this or that. So look, honestly, my language is C. I only know C. Believe it or not, I have been working for two or three years. And because I work in networking. So, it is very important to write things fast in networking. So, we write in C. But for your convenience, I know that no one wants to learn C these days. So, for your convenience, my main language will be C ++. C ++ is still one of the best languages today. If you do competitive programming, learn DSA, or do anything like that, it runs very fast. Uh, it is not very easy to understand, but it is relatively easy to understand. All right? Now, I know that many people are not interested in C ++ either. So, no problem. I studied Java in class nine or class ten. But I remember that Java and C ++ are almost the same. Okay? If you look at the syntax, at least for the basics, 70 to 80%of the syntax is the same. All right? There is just a slight difference of one or two letters here and there. Otherwise, if you write 'int A' in C ++, you write 'int A' in Java as well. So, it is very much the same. So, it will be easy for me to teach. And it will be easy for you to learn as well. The next language, uh, Python, I have done a little bit of Python in college. Although, I don't recommend it if you are just starting out. Yes, we will talk about that later. So, C ++, Java, and I also have a good amount of knowledge of Python. Python is a bit shorter to write, which is why people like it, and for those who want to get into AI or data science, Python is also a great choice. C ++ and Java are somewhat similar, while Python is different. Python is a bit distinct. Python has quite a few things that are different from those two. Now, what is my recommendation? If you don't know either of them, I would suggest you start with C ++. Why should you start with that? It’s to your benefit because C ++ is a very versatile language. If you tell someone that you know C or C ++, it shows you can learn anything since these languages have been around for a long time. So, if you don't know anything and are starting from scratch, begin with C ++. If you already know one of the three, stick with the one you know. I will definitely teach the basics in all three. That is my promise. Regarding the upcoming patterns. When we move to patterns, the main goal is for me to explain the logic and teach you how to think. I am not here just to conduct a computer language class. So, whatever I explain regarding patterns, it will be in a general sense. How to write the code? For example, if there's a graph or a tree, how do you code it? I will explain that using C ++. If possible, I'll explain it in Java as well. It’s possible I might not explain it in Python. I am not sure about that yet. I will decide that later. It depends on the response and the students who join. So, my personal recommendation to you is that if you don't know anything, start with C ++. Even if you do know something and are willing to switch, still start with C ++ because it is my strongest language. So, if you face any issues in C ++, even if the code isn't compiling, I can help you with everything. I know C ++ very well, so the things I excel at, you will also learn. Now, there is another question: you might have noticed that in Phase 1, I did not include trees, graphs, or DP (Dynamic Programming). Yes, sorry, one thing was left out of Phase 1. Yes, when we arrive here, linked lists. Yes, you cannot work without Linked Lists, my friend; you must learn Linked Lists. People find them very intimidating, but you cannot get any work done without Linked Lists, okay? So, a Linked List has been added. Now, you might notice that trees, graphs, DP, or stacks are not there. They are not included because I want to avoid that topic-wise DSA approach. If I include everything in this, then this basic course will turn into a topic-wise course. It would drag on for two to three months, which I do not want. So, these are all very advanced data structures. Okay? In C ++ or Java, there is a data structure called a stack. But internally, stacks use arrays or linked lists. Okay? Internally, you won't find trees, graphs, or stacks as different data structures in any language. Under the hood, they are written using either arrays or linked lists. They are packaged up so you can just use the stack to insert or pop as you like. Whatever you do, arrays are running under the hood. So, as their patterns and related concepts come up, I will teach you a little bit about them. I don't think there is any need to stress your brain over that right now. Whatever we have right now is sufficient. Okay? So, that was it. This was just a short introduction video. So yes, what will I need from you in this session? The first thing I will need from you is consistency. I really don't like it when, say, 10,000 people watch day one, and then 5,000 watch day two. And then, as it goes on, only five people are left by day 30. I absolutely do not like that. If that happens, I won't enjoy teaching, and you won't benefit from it either. So, if you have that kind of mindset. If you think that you will study a little and then quit, then it is my earnest wish that you don't even start. Don't waste time, neither yours nor mine. Unsubscribe and move on. If you are joining, make sure that you remain consistent. I will stay consistent. I promise you that. And if you take one step, I will take nine steps to meet you halfway. But you will have to take that one step. I won't come to your house, sit you on my lap, and teach you, because I am not your tuition teacher. If I am taking nine steps for you, you take just one step for me, and we will meet halfway. Okay? So the one thing I need from you is to remain consistent. If anyone feels that they are not understanding, please comment that "Brother, this lecture you taught is completely useless." Okay? There is no need for any hesitation or holding back. You comment that it was a very bad lecture. "I didn't understand anything.""Teach it again." I will teach it again myself. I will upload the next 10 videos. It doesn't cost money to upload videos. Okay? I don't get them edited. These are raw videos. So I just upload them. It doesn't cost me any money. It takes about 30 minutes of my time. I have plenty of time. You should definitely comment if you are not understanding. "Teach it again." I will teach it again. But you have to remain consistent. If you skip five days in between, obviously you will face some difficulties on the sixth day. So the second thing is that these will be recorded. I asked on my story whether you wanted live or recorded, but with live, many people might not be available, or I might not be available. So that is why these will be recorded. I will try to upload a video every day. What will be the length of the everyday video? Around one hour—one hour, one topic, and a few questions. When will the video come out every day? I think between 8:00 to 9:00 PM, but there is no hard-coded time. But I will try to ensure the video comes out between 8:00 and 9:00 PM. What will be in The video will discuss three languages. First, I will explain the topic to you —what today's topic is. Once you have understood the topic. After that, C ++, Java, Python, because this is a basic class. So, I would recommend that you choose one language. Watch only that part. Don't waste your time. For example, if the video is one hour long, some part will be for C ++, some part for Java. Right? So, the video has playable cards. Right? When you do this on the video, a player appears where the time is written. So there, you will see a section that will be for C ++. You will see the next section that will be for Java. So go and watch your respective section. It is important for everyone to watch the topic. Don't miss the topic, otherwise you won't understand what follows. Okay? And one more thing I need from you is that you shouldn't just watch this. First of all, you must have a notebook. Yes, I know everything has gone online now. It's a bit old-fashioned, but bro, learn DSA, learn math. Anything that requires hard work. You need to learn any one skill. You will have to sit down with a pen and notebook. Okay? You should have a notebook. You should have a pen. If you have, yes sorry, you should also have a laptop. It doesn't matter how bad the laptop is. Okay? You need a laptop where you can open GFG. Go to GFG and create an account. Create an account on LeetCode. And where will you run the code? Run the code that I will teach you. Don't just keep it written in your notebook. If you have VS Code to run the code, that's great. Otherwise, you can use any online compiler. Okay? So when I teach you the code. When I code, I will also use an online compiler. Okay? I don't want to use any fancy software that makes you feel like I'm using paid tools. That's why it's fast. Right? So these are the things you will need. I will try to get the next video out soon, either now or tomorrow. Meanwhile, subscribe to the channel. If you have stayed till here, then those who haven't have a very short attention span. These are the requirements, and let's hope your Phase 1 is complete within 10 days. By New Year, you should have a deep knowledge of patterns. That was today's video, if you liked it then please like, comment for your brother, and keep subscribing. Thank you.
+
+
+[00:01] Hello, I know many of you must have
+[00:03] come here from Instagram and already
+[00:05] know me, but for those who don't, let
+[00:07] me tell you my name is Pratyush. I work
+[00:10] at Akamai, which you can call the
+[00:12] world's largest CDN or networking
+[00:13] company. Why am I telling you all this?
+[00:15] Because I want to show off. No, I am
+[00:17] telling you this so that you listen to
+[00:19] me carefully. I am not some random guy
+[00:22] from a shady company who just bought a
+[00:24] camera today. And decided that he wants
+[00:26] to start a YouTube channel today. No,
+[00:28] and I have completed my education from
+[00:30] IIT Dhanbad. I have a good grasp of DSA
+[00:32] . It's been perhaps three or four years
+[00:34] that I have been doing DSA. So, I have
+[00:35] a fairly good understanding of this
+[00:37] subject. That is why it is even more
+[00:38] important that you listen to what I say
+[00:40] . The first doubt people have is
+[00:42] whether DSA is still necessary or if
+[00:43] development alone is enough? So,
+[00:45] whoever is telling you that DSA is no
+[00:47] longer necessary. They are lying to you
+[00:49] . If you don't believe me, go ahead and
+[00:51] do as much development as you want.
+[00:52] Build a long, impressive resume and
+[00:54] take the first round of any company
+[00:56] interview, and you will be asked about
+[00:58] DSA. You will get rejected. So yes,
+[00:59] studying DSA is absolutely essential
+[01:01] and will remain so for the next 10
+[01:03] years. But why is there a problem? Now,
+[01:05] why have I created this channel? Why
+[01:07] are we suddenly talking about DSA
+[01:08] patterns today? Why you should waste
+[01:11] your time on this, let me tell you that
+[01:13] . I have shared this logic in an
+[01:15] Instagram reel as well. So, how did we
+[01:17] learn English? We learned English by
+[01:20] first learning the alphabets, A to Z.
+[01:22] Right? After that, we made small words.
+[01:24] Cat, Tom, Apple, Pat, Tree, we made all
+[01:28] these. After that, we formed small
+[01:30] sentences. Like, I am a boy, I am a
+[01:32] good boy. Then we made more complex
+[01:34] sentences. Like, Me and Pratyush are
+[01:36] very good friends. I have recently
+[01:38] started a YouTube channel. This is how
+[01:40] we learned English, right? It is
+[01:42] possible that while doing this, you
+[01:44] might not remember some of the
+[01:45] alphabets. For example, you might not
+[01:47] remember what comes after Q. You might
+[01:49] not remember what comes before G. But
+[01:51] that doesn't matter. If you are making
+[01:53] small words, if you are writing 'cat',
+[01:55] you only need three alphabets. If you
+[01:57] are writing 'apple', you only need four
+[01:59] alphabets for it. Similarly, it is not
+[02:01] possible for you to know every English
+[02:03] word. If you start counting all the
+[02:04] words in English, they would reach
+[02:06] millions or billions. So, it’s not
+[02:08] that I know every word in English, or
+[02:09] that you would know them. Yet, we are
+[02:11] able to speak decent English. I can
+[02:13] speak English. I can understand English
+[02:15] . I can read English. Now, imagine if
+[02:18] you learned English in a different way
+[02:19] instead of this one. Someone tells you
+[02:22] to first learn every single alphabet in
+[02:24] English. You said, "Okay, that's fine,
+[02:26] one should learn that." After that, you
+[02:28] learn all the words in English. It
+[02:29] doesn't matter how many millions or
+[02:30] billions of words there are. Memorize
+[02:31] the spellings of all of them. Memorize
+[02:33] the meanings of all of them. Write them
+[02:34] all down in a notebook. Memorize them.
+[02:36] After that, you read all the sentences.
+[02:38] Read every possible sentence that
+[02:40] exists in English. Memorize all of them
+[02:42] . Only then would you be able to form
+[02:43] the sentence "I am a boy." If you had
+[02:45] learned this way, you would keep
+[02:47] learning for 10 to 20 years and still
+[02:49] know nothing. Right? Why are we not
+[02:51] applying the same logic to DSA? In the
+[02:54] last five years, what has happened is
+[02:56] that every creator and every YouTuber
+[02:58] has released a sheet. I also studied
+[03:01] from those when I was preparing. Now,
+[03:02] those sheets have questions arranged
+[03:04] topic-wise. Their main concept is that
+[03:06] we will study DSA topic-wise. We will
+[03:08] study arrays first. We will master
+[03:10] arrays. After that, we will come to
+[03:12] linked lists. Once linked lists are
+[03:14] mastered, then we will come to strings.
+[03:16] This approach is the same as memorizing
+[03:17] all the words in English. No person can
+[03:20] solve all the array questions in their
+[03:22] lifetime. If any of you think that you
+[03:24] know arrays completely, then schedule a
+[03:26] one-on-one with me. I will ask you one
+[03:28] question about arrays only. It will not
+[03:29] have any advanced concepts. You will
+[03:32] realize where you are and where you
+[03:33] stand. So, it's not like if you study
+[03:36] topic-wise—if you study arrays, you
+[03:38] cannot move forward until you master
+[03:40] arrays. Because an array is just one
+[03:42] data structure. If you look at LeetCode
+[03:44] alone, there are thousands of questions
+[03:46] just on arrays. Simple array questions.
+[03:48] That is the problem with doing DSA
+[03:50] topic-wise. That’s why many of you
+[03:53] will relate to me that you’ve started
+[03:55] studying DSA many times. I also started
+[03:57] studying it at least five or six times
+[03:59] during my college days. You start. You
+[04:01] start from the beginning? From Arrays.
+[04:03] Everyone starts with Arrays. You keep
+[04:05] doing only Array questions. After 6
+[04:06] months, you feel like, "Man, Arrays
+[04:08] aren't even ending." How will the rest
+[04:09] end? The rest of the syllabus is so
+[04:11] huge. I'm not even able to finish the
+[04:13] initial Array topics. Then you quit.
+[04:15] That is the mistake here. That is why
+[04:17] DSA patterns come into play. What are
+[04:19] patterns? In any question, there is an
+[04:21] algorithm that needs to be applied. You
+[04:23] either have to understand what the
+[04:25] question is asking. Because the
+[04:26] question is in English, right? What
+[04:28] needs to be done in that question?
+[04:29] Which algorithm will solve that
+[04:31] question? Which data structure will
+[04:32] solve it? The pattern of that question
+[04:34] decides this. There are some examples
+[04:36] of patterns. Two-pointer pattern,
+[04:38] backtracking, or slow and fast pointer
+[04:41] pattern. There are a total of 28 such
+[04:43] patterns in DSA. Now, DSA questions are
+[04:46] infinite. If you start doing questions
+[04:48] one by one, you will never finish. Then
+[04:50] you will never reach the interview
+[04:51] stage. Patterns are finite. How many
+[04:53] patterns are there? Just 28. Take any
+[04:55] DSA question, and it will fall into one
+[04:57] of these patterns. Once you master that
+[05:01] pattern, you will understand which
+[05:03] algorithm to apply and which data
+[05:04] structure to use. After this, you can
+[05:07] move ahead. At the very least, you can
+[05:09] tell the interviewer what is coming to
+[05:11] your mind. That is why it is necessary
+[05:13] to study DSA patterns. Why? Because it
+[05:15] takes less time. These things are
+[05:16] finite. You can understand more by
+[05:18] doing fewer questions. You don't need
+[05:20] to do 500, 600, 1000, or 2000 questions
+[05:23] . Nor do you have that much time, as I
+[05:25] understand your situation. So, on this
+[05:28] channel, we will shift phase-wise. Some
+[05:31] people might already know what I am
+[05:33] going to teach over the next 10 days.
+[05:35] Some people might not know. Never mind,
+[05:37] since you have waited this long, I am
+[05:39] talking to those who already know, just
+[05:41] wait 10 more days. Even if you feel
+[05:43] like you already know what I am going
+[05:45] to teach in these 10 days, I would
+[05:47] still recommend that you watch those
+[05:48] classes. You will definitely find
+[05:50] something or other that you don't know
+[05:51] or might have forgotten. You will find
+[05:53] something helpful. Okay? So we will
+[05:56] start this in phases. First will be
+[05:58] Phase One. Okay? What is my goal in
+[06:00] Phase One? My hope is that I can teach
+[06:03] you basic data structures. Just like
+[06:06] the alphabet A to Z in English, it is
+[06:08] very important to learn the basics or
+[06:10] syntax before starting anything. So, in
+[06:14] my opinion, I think I can teach you a
+[06:17] pretty good amount of basic DSA in 10
+[06:19] to 12 days. Okay? This won't be enough
+[06:23] for you to go and crack an interview
+[06:25] just from these 10 days of study. But
+[06:28] it is more than enough for what we are
+[06:29] going to cover next. You will never
+[06:31] face difficulties in understanding
+[06:33] things later on. That is my promise. So
+[06:36] , in 10 to 12 days, I will try to hold
+[06:38] one-hour classes where I will teach you
+[06:40] some topics that we will discuss later.
+[06:43] I will give you some questions related
+[06:45] to those topics, and I will explain
+[06:47] some in class. I will ask you to do
+[06:49] some questions on GeeksforGeeks. If you
+[06:51] do those basic questions, you will have
+[06:53] a good grasp of DSA. Alright? The
+[06:55] second phase, we will start with
+[06:57] patterns. For those who haven't
+[06:58] received the pattern sheet yet, there
+[06:59] is an Instagram link in the description
+[07:01] . Go there and comment anything, it
+[07:02] will arrive in your DMs. It comes via
+[07:04] automation. I don't send it to you
+[07:06] personally. Another thing clarified.
+[07:07] Alright? In Phase Two, we will move on
+[07:09] to patterns. Now, Phase Two is a matter
+[07:11] for later. First, let's decide on Phase
+[07:13] One—what will it be, what language
+[07:15] will it be in, and how will it happen?
+[07:17] So, let's look at that once. Now, what
+[07:20] are we going to do in Phase One? We are
+[07:22] going to do the basics. Okay? The thing
+[07:25] with basics is that if you want to
+[07:27] learn any language, if in the future
+[07:29] you feel like learning a new language
+[07:31] —JavaScript, Rust, Go, Python, or
+[07:33] anything—you must do these things.
+[07:36] What are these things? First of all,
+[07:38] you should know its input/output. Input
+[07:41] /output means how to take input and how
+[07:43] to print it. You need this in any
+[07:45] language you choose. Alright? The
+[07:48] second thing you need is variables or
+[07:50] data types. What are variables or data
+[07:53] types? If you want to store a number or
+[07:56] if you want to store your name, how
+[07:58] would you store it? How would you
+[08:01] declare it? How would you write it? If
+[08:03] I tell you to create an array, how
+[08:04] would you create that array? How is an
+[08:06] array written? You must know this. Okay
+[08:08] ? The third thing is loops. What does
+[08:12] loops mean? Loops mean doing the same
+[08:13] task over and over again. So if a
+[08:15] program comes to print "Hello World",
+[08:17] you will write "print Hello World" in
+[08:19] one line, very nice. If a program comes
+[08:21] to print "Hello World" 10 times, will
+[08:23] you write it 10 times? No, we will do
+[08:25] this using loops. So a loop is a very
+[08:27] basic, very integral part of any
+[08:28] language. You must know loops. Okay?
+[08:30] You must know the syntax of loops. You
+[08:33] should understand what happens when you
+[08:34] write a loop. What is an infinite loop?
+[08:36] What is a finite loop? And so on. Okay?
+[08:39] The next thing is functions. Okay? Why
+[08:42] do functions become so important?
+[08:43] Because all the DSA we do, either on
+[08:45] LeetCode or GFG, you don't have to
+[08:47] write the entire program there. You
+[08:49] don't have to take input there, nor do
+[08:50] you have to handle output. You just
+[08:52] have to write a function there. You are
+[08:53] given a function. You just have to
+[08:55] write the logic of the function. That
+[08:57] is why writing functions and
+[08:58] understanding functions is very
+[08:59] important. Okay? I don't think
+[09:01] functions will ever leave you alone.
+[09:03] Whichever language you learn. You must
+[09:05] know how to write functions. Okay? The
+[09:07] next thing is related to functions. Now
+[09:09] that you have learned to write
+[09:10] functions, you should also know
+[09:11] recursion. Okay? What is recursion?
+[09:13] Recursion is when a function calls
+[09:15] itself. Whoever among you knows
+[09:19] functions, a function simply means that
+[09:20] there is a thing. Okay? You pass input
+[09:23] into it, and it gives you an output.
+[09:25] That is a function. A function means a
+[09:27] box. Input goes into the box. Output
+[09:29] comes out of the box. Now, what
+[09:31] recursion is, is that one function, for
+[09:33] example, a 'fun' function. It is
+[09:36] calling itself. Instead of calling some
+[09:38] other function, it is calling itself
+[09:40] again and again. This is called
+[09:42] recursion, in short. Okay? So these are
+[09:45] the five topics. Apart from this, we
+[09:48] have looked at data types here a little
+[09:49] bit. By these data types, I meant basic
+[09:52] data types. Like integer, character,
+[09:55] and string. All right? Next, we will
+[09:59] learn slightly advanced data types.
+[10:02] Meaning arrays, or vectors, pairs. Uh,
+[10:07] apart from this, hashmaps. Yes, believe
+[10:10] it or not, a hashmap is also a data
+[10:12] structure. A bit of an advanced data
+[10:14] structure, hashmaps, yes. So, six
+[10:16] topics, uh, six topics in 10 or 12 days
+[10:19] . Giving two days to each topic, I
+[10:21] don't think it will take many more days
+[10:23] . If you study everything on time, with
+[10:25] discipline, and consistently, it's not
+[10:27] a game of more than 10 days. This will
+[10:30] prepare you for the journey ahead. Now,
+[10:32] which language will this be in? I keep
+[10:34] getting very important DMs about my
+[10:36] language being this or that. So look,
+[10:38] honestly, my language is C. I only know
+[10:41] C. Believe it or not, I have been
+[10:42] working for two or three years. And
+[10:45] because I work in networking. So, it is
+[10:47] very important to write things fast in
+[10:49] networking. So, we write in C. But for
+[10:52] your convenience, I know that no one
+[10:54] wants to learn C these days. So, for
+[10:56] your convenience, my main language will
+[10:58] be C ++. C ++ is still one of the best
+[11:01] languages today. If you do competitive
+[11:04] programming, learn DSA, or do anything
+[11:06] like that, it runs very fast. Uh, it is
+[11:08] not very easy to understand, but it is
+[11:10] relatively easy to understand. All
+[11:12] right? Now, I know that many people are
+[11:15] not interested in C ++ either. So, no
+[11:17] problem. I studied Java in class nine
+[11:20] or class ten. But I remember that Java
+[11:22] and C ++ are almost the same. Okay? If
+[11:25] you look at the syntax, at least for
+[11:27] the basics, 70 to 80%of the syntax is
+[11:29] the same. All right? There is just a
+[11:31] slight difference of one or two letters
+[11:33] here and there. Otherwise, if you write
+[11:35] 'int A' in C ++, you write 'int A' in
+[11:37] Java as well. So, it is very much the
+[11:40] same. So, it will be easy for me to
+[11:41] teach. And it will be easy for you to
+[11:43] learn as well. The next language, uh,
+[11:45] Python, I have done a little bit of
+[11:47] Python in college. Although, I don't
+[11:49] recommend it if you are just starting
+[11:50] out. Yes, we will talk about that later
+[11:52] . So, C ++, Java, and I also have a
+[11:54] good amount of knowledge of Python.
+[11:56] Python is a bit shorter to write, which
+[11:58] is why people like it, and for those
+[12:00] who want to get into AI or data science
+[12:02] , Python is also a great choice. C ++
+[12:04] and Java are somewhat similar, while
+[12:07] Python is different. Python is a bit
+[12:09] distinct. Python has quite a few things
+[12:11] that are different from those two. Now,
+[12:12] what is my recommendation? If you don't
+[12:15] know either of them, I would suggest
+[12:17] you start with C ++. Why should you
+[12:19] start with that? It’s to your benefit
+[12:21] because C ++ is a very versatile
+[12:23] language. If you tell someone that you
+[12:25] know C or C ++, it shows you can learn
+[12:27] anything since these languages have
+[12:29] been around for a long time. So, if you
+[12:31] don't know anything and are starting
+[12:34] from scratch, begin with C ++. If you
+[12:36] already know one of the three, stick
+[12:37] with the one you know. I will
+[12:39] definitely teach the basics in all
+[12:40] three. That is my promise. Regarding
+[12:42] the upcoming patterns. When we move to
+[12:46] patterns, the main goal is for me to
+[12:47] explain the logic and teach you how to
+[12:49] think. I am not here just to conduct a
+[12:53] computer language class. So, whatever I
+[12:55] explain regarding patterns, it will be
+[12:57] in a general sense. How to write the
+[12:58] code? For example, if there's a graph
+[13:00] or a tree, how do you code it? I will
+[13:02] explain that using C ++. If possible,
+[13:04] I'll explain it in Java as well. It’s
+[13:06] possible I might not explain it in
+[13:07] Python. I am not sure about that yet. I
+[13:09] will decide that later. It depends on
+[13:10] the response and the students who join.
+[13:12] So, my personal recommendation to you
+[13:14] is that if you don't know anything,
+[13:16] start with C ++. Even if you do know
+[13:18] something and are willing to switch,
+[13:19] still start with C ++ because it is my
+[13:21] strongest language. So, if you face any
+[13:24] issues in C ++, even if the code isn't
+[13:27] compiling, I can help you with
+[13:28] everything. I know C ++ very well, so
+[13:32] the things I excel at, you will also
+[13:34] learn. Now, there is another question:
+[13:39] you might have noticed that in Phase 1,
+[13:41] I did not include trees, graphs, or DP
+[13:43] (Dynamic Programming). Yes, sorry, one
+[13:47] thing was left out of Phase 1. Yes,
+[13:49] when we arrive here, linked lists. Yes,
+[13:52] you cannot work without Linked Lists,
+[13:53] my friend; you must learn Linked Lists.
+[13:55] People find them very intimidating, but
+[13:57] you cannot get any work done without
+[13:59] Linked Lists, okay? So, a Linked List
+[14:01] has been added. Now, you might notice
+[14:03] that trees, graphs, DP, or stacks are
+[14:06] not there. They are not included
+[14:07] because I want to avoid that topic-wise
+[14:09] DSA approach. If I include everything
+[14:11] in this, then this basic course will
+[14:12] turn into a topic-wise course. It would
+[14:14] drag on for two to three months, which
+[14:16] I do not want. So, these are all very
+[14:18] advanced data structures. Okay? In C ++
+[14:21] or Java, there is a data structure
+[14:23] called a stack. But internally, stacks
+[14:26] use arrays or linked lists. Okay?
+[14:28] Internally, you won't find trees,
+[14:30] graphs, or stacks as different data
+[14:32] structures in any language. Under the
+[14:35] hood, they are written using either
+[14:37] arrays or linked lists. They are
+[14:40] packaged up so you can just use the
+[14:41] stack to insert or pop as you like.
+[14:44] Whatever you do, arrays are running
+[14:45] under the hood. So, as their patterns
+[14:47] and related concepts come up, I will
+[14:49] teach you a little bit about them. I
+[14:51] don't think there is any need to stress
+[14:52] your brain over that right now.
+[14:53] Whatever we have right now is
+[14:55] sufficient. Okay? So, that was it. This
+[14:57] was just a short introduction video. So
+[14:59] yes, what will I need from you in this
+[15:01] session? The first thing I will need
+[15:02] from you is consistency. I really don't
+[15:05] like it when, say, 10,000 people watch
+[15:07] day one, and then 5,000 watch day two.
+[15:10] And then, as it goes on, only five
+[15:12] people are left by day 30. I absolutely
+[15:14] do not like that. If that happens, I
+[15:16] won't enjoy teaching, and you won't
+[15:18] benefit from it either. So, if you have
+[15:21] that kind of mindset. If you think that
+[15:23] you will study a little and then quit,
+[15:25] then it is my earnest wish that you
+[15:26] don't even start. Don't waste time,
+[15:29] neither yours nor mine. Unsubscribe and
+[15:31] move on. If you are joining, make sure
+[15:34] that you remain consistent. I will stay
+[15:36] consistent. I promise you that. And if
+[15:39] you take one step, I will take nine
+[15:41] steps to meet you halfway. But you will
+[15:43] have to take that one step. I won't
+[15:45] come to your house, sit you on my lap,
+[15:47] and teach you, because I am not your
+[15:48] tuition teacher. If I am taking nine
+[15:50] steps for you, you take just one step
+[15:52] for me, and we will meet halfway. Okay?
+[15:54] So the one thing I need from you is to
+[15:56] remain consistent. If anyone feels that
+[15:58] they are not understanding, please
+[16:00] comment that "Brother, this lecture you
+[16:01] taught is completely useless." Okay?
+[16:03] There is no need for any hesitation or
+[16:05] holding back. You comment that it was a
+[16:06] very bad lecture. "I didn't understand
+[16:08] anything.""Teach it again." I will
+[16:09] teach it again myself. I will upload
+[16:11] the next 10 videos. It doesn't cost
+[16:12] money to upload videos. Okay? I don't
+[16:14] get them edited. These are raw videos.
+[16:16] So I just upload them. It doesn't cost
+[16:17] me any money. It takes about 30 minutes
+[16:19] of my time. I have plenty of time. You
+[16:21] should definitely comment if you are
+[16:22] not understanding. "Teach it again." I
+[16:24] will teach it again. But you have to
+[16:26] remain consistent. If you skip five
+[16:27] days in between, obviously you will
+[16:29] face some difficulties on the sixth day
+[16:31] . So the second thing is that these
+[16:33] will be recorded. I asked on my story
+[16:34] whether you wanted live or recorded,
+[16:36] but with live, many people might not be
+[16:38] available, or I might not be available.
+[16:40] So that is why these will be recorded.
+[16:43] I will try to upload a video every day.
+[16:45] What will be the length of the everyday
+[16:47] video? Around one hour—one hour, one
+[16:50] topic, and a few questions. When will
+[16:53] the video come out every day? I think
+[16:55] between 8:00 to 9:00 PM, but there is
+[16:57] no hard-coded time. But I will try to
+[16:59] ensure the video comes out between 8:00
+[17:01] and 9:00 PM. What will be in The video
+[17:03] will discuss three languages.
+[17:05] First, I will explain the topic to you
+[17:07] —what today's topic is. Once you have
+[17:09] understood the topic. After that, C ++,
+[17:12] Java, Python, because this is a basic
+[17:15] class. So, I would recommend that you
+[17:18] choose one language. Watch only that
+[17:20] part. Don't waste your time. For
+[17:22] example, if the video is one hour long,
+[17:24] some part will be for C ++, some part
+[17:26] for Java. Right? So, the video has
+[17:30] playable cards. Right? When you do this
+[17:33] on the video, a player appears where
+[17:34] the time is written. So there, you will
+[17:36] see a section that will be for C ++.
+[17:38] You will see the next section that will
+[17:40] be for Java. So go and watch your
+[17:41] respective section. It is important for
+[17:43] everyone to watch the topic. Don't miss
+[17:44] the topic, otherwise you won't
+[17:46] understand what follows. Okay? And one
+[17:48] more thing I need from you is that you
+[17:50] shouldn't just watch this. First of all
+[17:51] , you must have a notebook. Yes, I know
+[17:54] everything has gone online now. It's a
+[17:56] bit old-fashioned, but bro, learn DSA,
+[17:58] learn math. Anything that requires hard
+[18:00] work. You need to learn any one skill.
+[18:02] You will have to sit down with a pen
+[18:03] and notebook. Okay? You should have a
+[18:05] notebook. You should have a pen. If you
+[18:09] have, yes sorry, you should also have a
+[18:11] laptop. It doesn't matter how bad the
+[18:13] laptop is. Okay? You need a laptop
+[18:16] where you can open GFG. Go to GFG and
+[18:19] create an account. Create an account on
+[18:21] LeetCode. And where will you run the
+[18:23] code? Run the code that I will teach
+[18:25] you. Don't just keep it written in your
+[18:27] notebook. If you have VS Code to run
+[18:29] the code, that's great. Otherwise, you
+[18:31] can use any online compiler. Okay? So
+[18:34] when I teach you the code. When I code,
+[18:36] I will also use an online compiler.
+[18:38] Okay? I don't want to use any fancy
+[18:40] software that makes you feel like I'm
+[18:42] using paid tools. That's why it's fast.
+[18:44] Right? So these are the things you will
+[18:47] need. I will try to get the next video
+[18:49] out soon, either now or tomorrow.
+[18:51] Meanwhile, subscribe to the channel. If
+[18:53] you have stayed till here, then those
+[18:54] who haven't have a very short attention
+[18:56] span. These are the requirements, and
+[18:59] let's hope your Phase 1 is complete
+[19:00] within 10 days. By New Year, you should
+[19:03] have a deep knowledge of patterns. That
+[19:06] was today's video, if you liked it then
+[19:08] please like, comment for your brother,
+[19:10] and keep subscribing. Thank you.

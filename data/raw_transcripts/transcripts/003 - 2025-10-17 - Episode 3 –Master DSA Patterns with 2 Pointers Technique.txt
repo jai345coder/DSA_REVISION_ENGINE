@@ -1,0 +1,1336 @@
+# Episode 3 –Master DSA Patterns with 2 Pointers Technique
+# https://www.youtube.com/watch?v=Fu7LD_mIo00
+
+My job is to teach you the patterns correctly within the 3 months, or rather 2 months, leading up to my birthday on January 13th. Your job is just to stay consistent. If you feel you won't be able to stay consistent, then don't even watch. I don't need to increase views. I am saying this repeatedly. Whatever work you do, be the best at it. There was a song in Panchayat about being a diamond or a topaz, not just metal. So if you want to be metal, be a diamond. Iron, silver, gold—that doesn't help. Okay? Stay consistent. I am repeating the same thing over and over. From now on, there will be a video every day. The entire pattern will be finished in three to four days. If you aren't consistent, you won't understand it. Okay? Today is the introduction video for the Two-Pointer pattern. Anyone who doesn't have the sheet, it's in the description, go download it. Now, first of all, patterns vs. DSA topics. All the courses on the internet right now, be it Striver's, Love Babbar's, or anyone else's, they are all teaching you DSA topic-wise. They say learn arrays first, do 100 questions on arrays, then 100 on linked lists, then stacks—that's not how it works. That's not how DSA is taught. There is no point in doing 100 array questions. If you don't understand which algorithm applies to them. Because there aren't just 100 array questions. There are 100,000 array questions. You won't achieve anything by doing 100, so whether you do 100, 1,000, or 10,000, nothing will happen. That is why learning patterns is essential. So, what is a pattern? It's about what you need to solve in an interview. You have to solve questions in an interview, right? Obviously, the question will be either about arrays or linked lists. Besides these, those are the fundamental data structures, right, brother? Arrays and linked lists are the fundamentals. Okay? Stacks, queues, graphs, trees, deques, and so on are all built from arrays and linked lists. So obviously, every question is an array question. Every question is a linked list question. How to solve it, brother? Which pattern is it? Which algorithm will be used? That is what we understand in patterns. So, what is today's pattern? Two-pointer. To understand the two-pointer pattern, let's start with a real-world example. Let's take an example of a building. Right? A building has four floors. Right? What do I tell you? There are 1, 2, 3, four floors. I ask you to do one thing: you are on the ground floor right now. Right? You are this person. I tell you to go up to the fourth floor and get some items. So, what will you do? You will go from one to two. Two to three. Three to four. You will get the items. Then descend from four to three. Three to two to one. So, how many times did you have to climb? You had to climb four flights of stairs. You had to descend four flights of stairs. So, what was the total work done? Eight. Right? Now, for example, let me explain it another way. I tell you, "Don't worry." I have another person standing on the top floor. So, do one thing: you start climbing up. Tell the person at the top to come down. So, what will you do? You will go from one to two. By then, the other person will come down here. Then you will meet somewhere in the middle, right? You will meet somewhere in between. So, what happened here? You only had to climb two flights of stairs. They had to descend two flights of stairs. Right? So, the work done is the same. Before, you were climbing four flights. Here too, net-wise, you climbed two and they descended two, so it's still four. But it took less time. Didn't the time get cut in half? Earlier, you climbed four. Now, you are climbing two. You got the same items. So, the time was halved. We reduced the time by half. This is what a two-pointer is. A two-pointer is just this small concept where, if you have an array or a linked list problem and someone asks you to perform a task that would otherwise require traversing the array two, three, or four times, we instead use two indices, two positions, or two people to reduce the time. The amount of work remains the same. Mind you, you cannot reduce the work itself. For a task, you have to climb exactly as many stairs as required. But if two people work together, the time taken is halved. If three people work together, the time becomes one-third. This is the two-pointer pattern. By now, you must have understood the gist of the pattern in simple terms. Now, how do we apply this pattern? How will you know if a DSA question requires it? You have to think about the two-pointer pattern. Whether or not to consider two-pointer? Whether it applies or not is a later discussion. Everything has an 80-90% probability, but how to start thinking if it could apply? The first thing is, the question must be about an array or a linked list. Okay? The question must be about an array or a linked list. If the question is about a tree, graph, stack, DP, or queue. In my opinion, in 99%of cases, two-pointer doesn't apply. For two-pointer to apply, the question must involve an array or a linked list. So, if it's not an array or linked list question, don't even think about two-pointer. Now, let's move forward. You have an array or linked list question. Now, the next part. If you are given sorted data, or if sorting it would make things easier. If you feel that sorted data would make it easier, or if the data is already sorted, that's the second sign to think about two-pointer. Okay? Now, let's move forward. If "merge" is mentioned in the data. You need to merge something. " Remove duplicate" is mentioned. If " remove duplicate" is mentioned anywhere. Okay? Or if "rearrange" is mentioned somewhere. For example, you are given two arrays and you have to merge them. There are some duplicates in an array and you have to remove them. There are some duplicates in a linked list and you have to remove them. You have to rearrange things, there are many items in an array. There are 0s, 1s, and 2s in the array. You need to bring all 0s to one place. Bring all 1s to one place. Bring all 2s to one place. This is called rearrangement, where the values remain the same. You have to move them around, i.e., rearrange them. Then you can definitely think about the two-pointer pattern. Next, if it's a linked list question. If "detect cycle" is mentioned anywhere, or you intuitively feel that if there were a cycle, the question would be solved. Then the two-pointer pattern applies here. So, remember this flow chart. Note this down in your notebook. Next, I will tell you how this flow chart is used. Did everyone understand the flow chart? Array, linked list, sorted, or if sorting makes it easier. Merge, remove, or rearrange is mentioned. Detect cycle in a linked list is mentioned. Or, there is one more thing. If you don't have to find a single thing. Like in most questions, it asks you to find one thing. Find an element. Find an index. If you have to find pairs, or find triplets. Or if you have to find quadruplets. Meaning, it doesn't have just one answer. Or there are two answers, three answers, four answers. It tells you to search for a pair. Pair means a couple; search for a pair or a triplet, meaning find i, j, k, three things that work together, or four things that work together; then you can think about Two Pointers. Make sure to note this flow chart in your notebook. Memorize it, and as we proceed with the questions, it will become clear to you how the flow chart is used and where. Okay? Good. Another confusion arises: are Two Pointers and Sliding Window the same? No, they are not the same. If you look at the sheet, both are different patterns. They are not mixed into one. Two Pointers and Sliding Window are almost similar. But the questions where both are used are different. That is why they are separate patterns. It is not one single pattern. Let's forget about Sliding Window for now. When the time comes for Sliding Window, we will study it. Let's focus on Two Pointers. So, what did you understand from Two Pointers? Whenever you use more than one person to do any task. What does person mean? Person doesn't mean a literal human being. Imagine there is an array. All right? 0 1 2 3 4 5. Now, if your question is to find the sum of the array. Then there is 10, 20, 30, 40, 50, 60. Now, what is your question? Sum of the array. How do you find the sum of an array? You iterate i from 0 up to n and keep adding to the sum. That's how you find the sum, right? So, how many people are you using in this? You are using one person in this. Which person? i. And there is no one else. Apart from i, i is moving in a line from zero up to n. You calculate everyone's sum. Find the product of the array. It is the same thing. You will iterate from zero to n. You will get the product. Find the maximum of the array. It's the same thing. Go from zero up to n. Store whatever is the maximum. So, you are using one person. As soon as we start using more than one index or more than one person. For example, j along with i. What this means is, if there is an array: 0, 1, 2, 3, 4, with 10, 20, 30, 40, 50. As soon as you start using more than one element. As soon as you start saying, "Let my i be here." And let's assume my j will be here. Not necessarily here, just for the example. So you say my i is here. J is here. This is my i. This is my j. Both will move together. They will move in coordination. What was happening in the building? One person was on the ground floor. One person was on the top floor. Both were moving in coordination. The ground floor person said, "Okay, I am moving up now." The top person said, " Okay, I am coming down." Then the ground floor person moved up. Then the other came down, so they met at one place and swapped items. That is why when you use more than one person in indexes or linked list pointers, that is what we call Two Pointer. Now, some people might have a doubt: why Two Pointer? Why not three pointers or four pointers? Because Two Pointer is easy to write and easy to understand. Because two people is simple. Now you might be saying to use three people. Now, put one person at the top of the building, one at the bottom, and one in the middle. Then the middle one will also move, and it will keep happening, so it becomes complex. It won't be understood, you won't be able to write the code well, nor solve the problem well. So where we need more than two, there are other ways to solve it. There are other better ways to solve it. That is why we stop at Two Pointer. Because if there is binary search, why not ternary search? Why not quaternary search? Binary doesn't work that way. Two Pointer is used because it is a balance. The complexity is decent and it is very useful. You understand the meaning of Two Pointer, which is to halve the work. If something is taking you 1 hour, it will take you half an hour. If it used to take you 2 years for something, it will take only one year. So, half is a very big, you know. Factor. Okay? That is why we say two-pointer. Not three-pointer, four-pointer, or five-pointer. There might be, uh, some questions like Three Sum. Three pointers are used in Three Sum. So that is just an extended form of two-pointer. Three-pointer is an evolved form of two-pointer. Okay? So you don't have to think like that. Everyone understood that two-pointer is using more than one person to get work done and coordinating both. Okay? Coordinating both. Not that one person walks the whole way first. And then the second person walks the whole way. Then that is the same thing. For example, if you have an array, are you saying that we think of a two-pointer where i walks from here to there and then j walks from here to there, then why are you using j? Then you should just use i. It is like one person climbing the whole building. Then the second person climbing the whole building again. So this is not two-pointer. This is one-pointer two times. Okay? It is one-pointer two times. Two-pointer means both will move together. Moving together in coordination so that your work gets done faster. The work is the same, but it will be done faster. If one person is doing a task, it takes 1 hour. If two people coordinate and work in an office or school, it takes half the time. It is the same thing. It is the same concept and there is no rocket science in it. Okay? So now we will see how questions are solved. So whenever you solve questions, I am telling you repeatedly to write this flowchart somewhere in your notebook. What is the flowchart? Is the array or linked list sorted, or does sorting help? Do you need to merge? Do you need to remove duplicates? Do you need to rearrange? Do you need to detect a cycle in a linked list? Do you need to find a pair, or a triplet, or a quadruple, or five, or anything else? If you need to find more than one thing, then you can do it. Yes, this does not mean that if someone says find a vector or tell about an array, then array could mean many things for two-pointer. It is specifically given that hey, find two things or find three things, then you should think about this. Again, this isn't a 100%guarantee. You might say, " Look, there was a question about removing duplicates, but it didn't use two pointers," and someone in the comments might point that out. So, this is not a 100%rule. It just increases the probability. Whenever a question comes up in an interview, where do you start thinking? You have to start thinking from somewhere. Maybe your first approach is wrong. Perhaps you think of two pointers first. Then you spend 5 minutes on it. You realize, "No, this isn't working with two pointers. " Then what do you think of? You think of binary search. You spend 2 minutes on binary search. You realize, "No, this won't work with binary search either." Then you think of backtracking. And you say, "Yes, this will work with backtracking." So, how do you think? You have to start thinking from somewhere, right? When a car or bike breaks down, it’s not like the mechanic knows exactly what's wrong. They start debugging it. They say, " This might be the problem." If it's not that, then maybe that's the problem. So, you proceed based on probability. Maybe the probability of it being two pointers is 70%. So, you think about that first. If that doesn't feel right, maybe the probability of it being binary search is 20%. Maybe you think of that. And if that doesn't feel right either...Maybe the probability of it being backtracking is only 10%for that question. For example, the flow chart for backtracking might have a condition or two that matches, but not everything. That's why patterns are important; they help you start thinking about where to begin and where to go, and you stop when it clicks. Okay? With enough practice, you also develop an intuition that a question might look like it's for two pointers. But in reality, it's a binary search question. So, when will that intuition come? When will that practice come? When you solve a lot of questions and when you stay with this series. Okay? I think this is enough for the two-pointer theory. Now let's move on to the questions. What is the question? The first question in the sheet, okay? What is the first question in the sheet? Two Sum. Go and read the question. Now, there are two types of Two Sum questions. Wait, one more thing —I made a mistake in the sheet. That link for Two Sum is incorrect. So let me tell you what is written in the sheet, what the real Two Pointer pattern is, and why both won't apply. Right? Now, one is Two Sum. Okay? What is the Two Sum question? It's that you are given an array and a target. You have to identify two such numbers in this array. Identify two numbers or two indices such that, for example, you say my two numbers are a and b. Their sum must be equal to the target. That is the rough idea of the question. Okay? What does this mean? Sorry. What does this mean? That if the array is, for example, the array is 2, 7, 11, and 15, and your target is given as nine. So 0, 1, 2, 3, and your target is given as nine. So which two numbers do you see that sum up to nine? The sum of 2 + 7 is nine. Okay? Okay? So you have to return these numbers. Now let's see how the flowchart works and how this question has a format with two parts. Okay? Not two parts, what should we call it? Two variations. One variation is not on Two Pointer. The second variation is on Two Pointer. How do we find out? We find out from whether it is sorted. It's a very small thing. But it is a very important thing. For example, now if you were told that this array—what was our first flowchart? Our first flowchart was, is it an array question or a linked list question? It is an array question. Yes, it is an array question. Is it given to you as sorted? It is not given as sorted. Will sorting it be beneficial? This is exactly that small thing. Watch very carefully. Understand very carefully. Now the question can ask you for two things. What has the question asked you? Give us a pair. So the pair flowchart has already clicked that, brother, it is asking for a pair. It could be Two Pointer, we don't know. It is an array question. It is asking for a pair. It is possible. If your question tells you to return the numbers. Two numbers— the number meaning if 2 + 7 sum is nine, then if the questioner says we want two and seven in the answer. This could be one variation of the question, that you have to return the numbers themselves. Otherwise, if they tell you that we want you to return the indices. Don't return the number, brother. Return the index. I mean, return zero and one. This question has two forms. Does everyone understand? I’ll explain it again. You’re asked to provide two numbers whose sum is the target. Now, two things can happen with an array. Either they ask for the actual numbers. Give two and seven. Or they ask for their indices. Give zero and one. So, numbers or indices. These are the two forms of this question. Right? Now, one can use two pointers. And one cannot use two pointers. Why can't you use them? Let me explain: if you need to provide just the numbers, you can sort the array. Understand the fundamental principle of sorting; for example, if your original array looks like 2, 7, 11, 15 (0, 1, 2, 3), see, this array is already sorted. It’s sorted by chance. The question doesn't state the array is sorted. Okay? You might think 2, 7, 11, 15 is sorted. Let's change this array. Let's change the array to 7, 11, 2, and 15. Okay? Now the array is not sorted. Suppose this array was given. Now, when you sort this array, what happens? When you sort the array, it becomes 2, 7, 11, and 15 (0, 1, 2, 3). Now look, something very interesting has happened. What numbers were in the array before? The array had 2, 7, 11, and 15. What numbers are in this array now? The same numbers. Sorting doesn't change the numbers; does sorting 2, 7, 11, 15 change them? It changes the indices. Look, at what index was 2 before? 2 was at the second index before. Now 2 has come to the zero index. 7 was at the zero index before. 7 has now come to the first index. 11 was at one before. 11 has come to two. 15 stayed the same, but three things changed. So your entire number-to-index mapping is messed up. Isn't it? 2 was here before. Now it has come here. If you were asked to just give the numbers. Give the numbers. The index wouldn't matter. Then you could have managed by sorting. Because sorting messes up the indices. The numbers remain the same. So if you were asked to give the numbers, then you could sort. I will also explain why you can sort. But you can sort, for sure. But if you are ever asked to provide the indices. Give the index. You don't need the numbers. If you need the index positions and it's already sorted, that's great. But you cannot sort it yourself. Why? If you sort, your index-to-number mapping will get messed up. You will get the wrong answer. Right? So when does this two-pointer approach apply? When will it apply? When you are asked to provide the numbers. If you need the numbers and the index doesn't matter, then in that case you can sort it. Or if you are asked for the indices and the array provided is already sorted. You don't need to sort it, so you can apply the two-pointer approach. Right? If it asks for indices and it's not sorted, then the two-pointer won't work because you cannot sort it. Sorting would make it easier. I will tell you how that would make it easier. But I hope you understood how small things make a difference. See, just changing the index and number around makes a pattern work. Or makes a pattern not work. These small little things are what you need to understand and keep in mind. Alright? Now let's come to our question. So in any DSA question, if you are a beginner. Right? If we are talking about a beginner. Don't try to think of the best approach first. People have a tendency to start thinking about the perfect approach from day one. First, write the brute force, brother. Brute force means if you don't know anything as of today. If someone asks you to solve this. Solve it in any way possible, the crudest approach that comes to your mind but solves it, is what we call brute force. Brute means someone who doesn't use their brain. Right? So first, you must think of the brute force. You don't need to write the brute force. But you should know how to do it using brute force. Now, how to do this? For example, this is your array. Right? Your target is nine. The most basic brute force approach that even a 10 th-grade student should know, what is it? We will do one thing. We will run 'i' from zero to three. 'i' will increase. As soon as i reaches seven, we will run another pointer j from the bottom. Now it is seven. Is it okay now? Now that you have reached seven, what do you need to find? When you reach seven, you need to find another number such that it equals nine, so 7 + x = 9. x should be two. So, whenever you are at seven, you search the entire array to see if two exists anywhere. If two is there, then the answer is seven and two. If two is not there, then seven is not part of the answer. Move on to the next one. If you come to two, how much more does two need to become nine? It needs seven. Search further to see if seven is there or not? If it is not there, that is great. Move on. Come to 11. How much does 11 need to become nine? 11 needs -2 to become nine. Check if there is a -2 anywhere. How much does 15 need? 15 needs -6 to become nine. Search the whole array to see if -6 is there. By searching again and again like this, you will find the answer. It is a very poor solution. Yes, it is a very poor solution. But does it work? Yes, it works. This is called brute force. What will be its time complexity? Well, first of all, you are running i from zero to n. i is going through every element. Now, since i is going through every element, for each i, you are searching the entire array. That is exactly what you are doing, right? If i is seven and you need to find two, how will you find two? You will have to search the entire array again. Right? You will have to do a linear search. So, for every i, you are already running i from 0 to n. And for every i, you are also running j from 0 to n. The time complexity that comes out is n². Meaning if the array size is five, you are doing 5 squared, which is 25 operations. If the array size is 10, you are doing 10 squared, which is 100 operations. So, do you see how much it is increasing? If the array size becomes 100,000, your computer will shut down. Right? Because if the array size becomes 100,000, you are doing 10 to the power of 12 operations. 10 to the power of 12 means 1000 GB, you are doing that much work. Your computer will shut down. Alright then. We have written the brute force. Now let's move on to our two-pointer pattern. Now what is another solution for this, what is another solution? What is one more solution? 7 11 2 15 0 1 2 3, now we always want to go towards a better solution. Something better and more optimized than brute force. Right? We have written the brute force. Now, what was happening in the brute force? In the brute force, we were looking at one element. After that, we were searching the entire array to see if the target minus this element exists or not. That is what we were doing. If it was seven, we were checking the whole array for 9-7 = 2. That is what we were trying to find. Why not make this extra searching process easier each time? What does that mean? There is a thing called a map. You must be aware of it. You should store all elements and their indices in a hashmap. What should we write in the hashmap? We need to write that 7 is at 0, 11 is at 1, 2 is at 2, and 15 is at 3. We have stored this in the hashmap. Now when you come, your i becomes 7. i = 7 arrived. What do you need to search? You need to search for 9-7 = 2. So instead of traversing the array to find two, just ask the hashmap. Do you have two? Every operation of a hashmap is order of one. Meaning it takes one unit of time, 'order of one' means constant time, practically zero time. So as soon as you come to i = 7, just ask the hashmap, "Do you have two? " The hashmap will say, "Yes, yes, I have two, it is at this index, at index two." So you go ahead and return it. What will you return? Again, whether to return the number or the index. So if you have to return the index or the number, just return seven and two. Why? Because you are already at seven in the array, seven is there, and two is also in the array, who is telling you? The map is telling you. So you will do it. The time complexity for this will come out to be order of n. Why? Because you are still running i from zero to n. Your i is still going from zero to n. You will still ask for every element. But the task of looking things up is happening in O (n). So, its time complexity is order of n. But, but, but now someone might say that this is not a two-pointer approach, brother. You are still just moving 'i' and asking the hashmap. So it is not two-pointer. Exactly, this is not two-pointer. We still haven't reached the two-pointer approach. I am explaining the nuance of the question to you; there can be 10 ways to solve one problem. Right? But you have to find the best way. For that, understand this. Now you will say this is a one-pointer approach. That is absolutely correct. This is one-pointer, not two-pointer. So why use two-pointer? It’s already done. It worked with one-pointer, didn't it, brother? We aren't here to get a PhD in two-pointers by learning useless stuff. Why learn two-pointer? What is happening here now? Now your time is already order of n. What about the space? You won't write this hashmap in your notebook, will you? It will be stored somewhere in the computer. So what are you doing? If there are four elements in the array, you are taking up space for eight. You are, aren't you? Storing every element and its index. If the array has 10 elements, you are creating a hashmap of size 20. Now, what is the problem with this? always try to avoid using extra space. Using space should be your last option in any DSA pattern. Why? Because if there are 10 elements in an array, you are storing 20 integers. You are storing 20 integers, right? 7, 0, 11, 1, 2, 15, 3. If there were 20 in the array, you'd store 40 integers. Imagine you have a company. Your company has 1 lakh elements. An array of 1 lakh is a very small number for any company. So, how much is in your element? This much. How much will you store? 2*10 to the power 4 integers. What does that mean? 2 lakh integers. An integer that takes space in the computer, for example, 8 bytes. So multiply that by eight, which is 1,600,000 bytes. So that becomes 1600 KB. Convert that as well. So that becomes 1.6 MB. So when your array length is 1 lakh, you are taking 1.6 MB of space. Right? No company uses an array length of 100,000. Now, suppose the array length is 10 to the power of 9, so multiply it by 10 to the power of 4. It gets multiplied, right? Now, what will the answer be? 16 followed by a few zeros in MB, do you know how big that number is? That is 16 GB. 16 GB. So if your program has an array length of 10 to the power of 9, you need 16 GB of memory just to store the hashmap. That's besides your Chrome running. Your program is running. Your variables are running; that is a separate issue. 16 GB of memory is needed just to store that. 16 GB of RAM, and where is that stored? Where does the program run? It runs in the RAM. What is the RAM of a laptop nowadays? 8 GB, or maybe 12 GB for some. If someone has a MacBook or a good laptop, it's 16 GB. Now, you have 16 GB of RAM. If you shove a hashmap into that 16 GB, what will happen to your laptop? It will crash. That is why you should save space. In companies, it is always said, "Don't use space, brother." If possible, take a little more time. Try to use as little space as possible. Space is expensive. Okay? That is why we cannot use space now. Now, the next point is that we cannot use space. Let me explain the pattern format of the question we have reached now. What is your exact question going to be? Why did I build up all this background? I could have come directly to this question. Building up this background is necessary because you also need to understand it. Copying me won't help. If I thought of this and you just read the same thing, then you are just copying me. You should know the whole process of why a person is doing something. Okay? Now I will write the final question, which is the sheet question. You need to find, you are given an array. An unsorted array is given. You need to find two numbers in it. Whose sum is equal to a given target. And it is written, "Do not use extra space." This is the exact LeetCode question named Two Sum II. Its link will appear. Go and check the description. Extra space. This is your question where the two-pointer pattern will be used. Now, why will it be used? Again, I could have come directly to this question, but the whole point of this long story was just this. Now let's put our flowchart to work. Yes. The first point is, an array is mentioned. Yes, an array is mentioned. The array is not sorted. It is unsorted. So, will sorting it be beneficial? We will see that ahead. Need to find two numbers. Need to find a two-number pair. Absolutely correct. And do not use extra space. If you want, add this to your flowchart now: whenever "do not use extra space" is mentioned and you need to find two or more things, a two-pointer approach will be used. Okay? What are you saying? Whenever it says "do not use extra space" and you need to find two, three, four, or five things, then a two-pointer approach will be used. So, look, This matched. This matched. I don't understand this part. What is it that you don't understand about whether sorting will make it easier or not? It definitely will. Why will it? I'll explain now. Suppose this is your array. Suppose, oh man, now suppose this is your array. 2 5 1 7 and 3 0 1 2 3 4, this is your array. What do you need to find? It is. You need to find target equals six. Need to find target equals six. Now I will show you something. Now you, yes, and you have to tell the number. Whenever you need to tell the number, you can sort. You absolutely can. The numbers don't change in sorting. If you need to tell the index, you cannot. Whenever you have to tell the index in any array question, don't even think about sorting. Everything will get messed up. Why will sorting it make it easier for us? I am telling you. Now you have to sort it. If you sort it, you get: 1, 2, 3, 5, 7, 1, 2, 3, 5, 7, 0, 1, 2, 3, 4. Now see how the two-pointer will beautifully solve this, beautifully solve this. Okay? Do one thing; earlier we were putting one person to work, one 'i' was going and searching. Now what we will do is put two people to work. In the building, keep one 'i' here, and keep one 'j' here. Why are we keeping them, how are we keeping them, I'll explain. What is your target, brother? Your target is six. Okay? Now let's see how it will increase. Sum these two. Now sum the numbers at i and j. What does the sum come to? 1 + 7 = 8. If eight is equal to the target, that's great. Return the numbers at i and j. But, but, but if it is not equal to the target. Another thing in the two-pointer pattern is that you use two pointers. But every time, after doing anything, after every iteration, you must change one of the pointers. What am I saying? If there is i, j, and two pointers. You did a small task. Now, in the next step, you have to change either i or j. If you don't change either, the program will never end. For example, one person is at the top of the building. One person is at the bottom of the building. Now we say that neither should ever change. Then both will stay in the same house and nothing will happen. Every time, either one will change, or both can change. But it is necessary to change. It is necessary to change. And why will it change? For this, you have to think about the logic. What will change? Why will it change? Where will it change? How much will it change? Will both change or just one? You have to understand this. Now what did I say? Sum these two up. It is eight. Now see, eight is...there could be three cases here. Your sum is eight, you need to find six. Now, there could be three types of possibilities in the world. Either eight would equal six. In that case, we would return the number. Or eight would be smaller than six, or eight would be greater than six. With integers, you will only have three choices in the world. Either equal, less, or greater. Apart from this, there is no other choice. If someone says there is a fourth one, there isn't. Now suppose if eight...now can you see that eight is greater than six? Now see, I said every time you have to change at least one of them. Now see that the sum of one and seven is eight, which is greater than six. Okay? The array is sorted. We sort the array. Remember, please remember. Now you have two ways. Both are moving towards each other. Right? The one at the bottom will go up. The one at the top will come down. Now, if you say that we increment one to two and keep seven as seven. Tell me one thing, one is here, two is here, the array is sorted. So, every element after one is greater than one. That is true because there are only larger elements on the right. You have already sorted it. So if you are saying that the sum of one and seven is greater, then you are saying that if we look at the sum of two and seven, it will obviously be greater than six, right? Why? Understand this again, it is a very important point. Many people do not understand this. It is a very fundamental and basic point. You are saying the sum of one and seven is greater than six. That is very good. Now, you are asking if we should try incrementing one? What, brother? So, if you increment one to the right, what is on the right? An element larger than one. Any element will be larger than one. It is a sorted array. It could be 1000, 2000, 1 lakh, or 500. But it is larger than one. So, if the sum of one and seven is greater than six, then the sum of two and seven will also be greater than six. The sum of one and seven is eight. The sum of two and seven will obviously be something greater than eight. It could be nine, 10, 11, or 12. It is still greater than six, brother. Isn't it? So, there is no point in incrementing one. If your sum, eight, is greater than six, can we decrease seven? Yes, we can decrease it. Why can we decrease it? Because the sum of one and seven is eight. It is greater than six. Where would seven go? Seven is moving this way. It is moving backwards. Seven is sitting at the top of that building. It is coming down. Seven can go here or here. It will only move in this direction. The elements in this direction of seven are smaller than seven. You know that already. They are smaller than seven. Anything smaller than seven is possible. It could be six, five, four, three, minus two, minus 100, anything. But it is guaranteed to be smaller than seven, right? So, if you say the sum of one and seven is large, then take the sum with a smaller element instead of seven. Maybe you don't know that. Maybe. The whole change depends on the 'maybe'. If you increase seven, what is the sum of one and five? Six. You get the answer immediately. Right? What did we understand from this? Now, take an example. If the sum of one and seven is eight. If your target was not six, let's take another example. It was 12. What is your target? 12. The sum of one and seven is eight, which is less than 12. So, is it wise to decrease seven in this case? No. Because seven would make the sum even smaller. If one and seven is eight, then one and five is six. So when one and seven is already less, adding one to anything else will also be less. In this case, we will increase it. The sum of two and seven is nine, which is one more than eight. Right? It is still less than 12. So, suppose you are at two and seven, which one would you increase? You would increase two, not decrease seven. Why? Because if the sum of two and seven is less than this, the sum of two and five is obviously smaller. So you try to check three and seven. What is the sum of three and seven? 10, still less than 12, so keep increasing. What is the sum of five and seven? 12, 12 = 12, you quickly got the answer 5 and 7, understood? Look at the pseudocode. First of all, what are we doing? We are sorting the array. After that, we are revising. Now let's write the pseudocode. We are keeping one element here. We are keeping one element here. What is this? This is at the start. This is at the end of the array. We are summing them every time. What are we doing? ai, aj; there are only three possibilities in the entire universe. ai + aj might be equal to your sum or target, which is great. Return it in this case. Your ai + aj might be smaller than your sum. If it is smaller, what will we do? What did we understand? What did we understand? Look here. Look, the sum of one and seven is smaller than 12, so what did we do? We increased one. We didn't decrease seven, because we need to increase and move forward, not go backward. You are already sitting with a smaller person, so if you try to sit with an even smaller person, that won't work. So if this is small, in this case, we have to do i ++, we are moving i forward. What could be the third choice? Ai + Aj is greater than the sum. What did we do when it was greater, brother? What did we do? What did we do? Why don't you speak up? It is greater; if the sum of one and seven is greater than six, then increasing one won't help; you will get even bigger, and the difference will increase further. Reduce the seven, bring the seven back, reduce it a bit. You see, all of this is like a game. You took a number, it's a bit low, you increase it a little, you increase it too much, then you decrease it a little, so you see, we are trying to bring it into balance, right? So if the sum of Ai and Aj is greater, what will we do? We will do j --. Brother, speak, speak, speak, it will happen by speaking. This is the pseudo-code, and where you find that this is i and j, you return that. We have to return the numbers here. If the array was already sorted and we had to return indices, would it still work? In which question would it work, brother? It will work for numbers. If the array is already sorted, it will work for indices too. Open your mouth and speak. Open your mind and listen. Open your ears and listen. Open your mind and understand. Did you understand the two-pointer approach? Why was it used here? After listening to the whole epic. So now, how will you think of this? Someone could say, you thought of it, but how will we think of it, brother? So, it comes with practice. Believe me, I didn't know anything earlier either. Whatever I have explained in these 40 minutes today. I didn't even have 4 seconds 'worth of knowledge about it 2 years ago. Slowly, slowly, it builds up. And it's not like I am teaching by writing a script. I am no hero that a teleprompter is running in front of me. I am reading. Everything is in my mind. I am telling you everything. Everything that is in my mind, that is why I say watch the video till the end. Something might come up in between that you don't know and that you could learn. When I was in college too, I used to watch Striver's videos. So, their videos used to be 40 minutes, an hour, or half an hour long. And I would understand it. I used to understand it within the first 10 minutes. But I would still watch the whole thing. Because in between, they would share something or write such beautiful code. They wrote code with such elegance that I would think, "Yes, this is great." So, whatever I am doing today is because of that. I have learned from many people. Learning the good things from many people is why I am teaching you today. You should also learn from me. You should also teach. You should also learn from five different people. Learn the good things from all five and move forward. Alright? Let's write the pseudocode. What will be your input in the pseudocode, brother? Yes, there's one more thing. I won't write the full code. You write the full code yourself. You have to write the full code, after all. Right? What did we say in the pseudocode? What will be your input? Your input is an array and a target sum. So, what is the very first task? Sort it. Sort the array. Now, this is written differently in C ++. Differently in Java. And differently in Python. Look up the syntax. There is no point in teaching syntax. Now, learn how to think. Learn how to think. Anyone can learn syntax. A person can learn syntax in just one day. Now, take two variables. j = n-1, what is n? It is the length of the array. If it's not provided, calculate it. Now, now there is One more thing, oh my God, I almost forgot to tell you the most important thing. Where is it? Yes, suppose a sum is given that isn't even in the array. Such a sum is also possible, right? It's not necessary that they are your friend and are giving you a sum that exists in the array. They tell you to find 20, brother. If you sum any elements, 20 won't come up. It won't come. So, how will it end in this case? One person is at the bottom of the building, one is at the top. So, both keep coming closer. But when they meet, they will realize the item isn't there. So, when will it end? When will it end? Whenever your two-pointer question has both pointers at the same position. Listen carefully, with your mind wide open. When you start, both pointers are at different positions. Someone might be ahead, someone behind, someone above, or someone below. If ever in the world both elements meet at the same array position, or, or, or...If they cross each other, either crossed or met, your program is done. Beyond that, there's nothing left for you; nothing will work, okay? After that, definitely stop. Meaning, I'm saying it again, I'm saying it again, write this down somewhere. One is here, one is here. This right is moving, where did it go? This left is moving, this right is moving, at some point...At some point, they will both meet or even cross each other. It's not necessary that they meet on one; they will cross. As soon as they meet or cross, you must stop your program. Understand how to write this in code as well. Where is it? Now look, i is 0. i is j and n-1. It is possible that your array length is five. So what will be the value of j? Four. Right? That's good. So i is 0. j = 4. i will always increase. i is always increasing, right? So i can be one. It can be two. It can be three. It can be four. j will always be decreasing. So j will either become three. Sometimes it will become two, sometimes one. Now see, is this condition valid? One and three, they still haven't crossed. One is here, one is here. Very good. Two and two, see here, they met. They arrived at one position. Stop the program. Suppose this didn't happen, if someone said, "It's four and one," then look at i, i has gone to four, j has come to one, so they crossed, man! Then there is no two-pointer left. Now one person is going ahead, one person is going behind, so what will they do? They won't be able to do anything. Your coordination is gone. So how do we write it in code? We run a' while 'loop.' While 'means as long as this condition is true. That's what we are saying, that until you cross each other or meet, only then keep doing i. Less than j, why are we not writing equals? Because they shouldn't even meet. They shouldn't even land on one box. i must be smaller than j. i will be here, j will be there. That's very good. As soon as they meet or cross, the game is over. So, what does "while i less than j" mean? As long as, brother, i is less than j. Keep doing all these tasks. As soon as it goes out, come out. Not after that. After that, it's simple. Take a sum variable. Calculate the sum of ai and aj. Now, what did I say? There can only be three conditions in the entire universe. Check all three one by one, brother. If sum is equal to the target. That's very good. Many congratulations to everyone. Return it. Return i, j, or whatever number ai, aj you need to return, return ai or else return i. You must have understood. Now, it's not like that. Yes, one more thing, as soon as you return, your function ends. Okay? If this returns, nothing else will run further. The whole function ends. If this didn't run, it means this condition isn't true. I am saying, if this didn't return, it means this condition is false. Now if this condition is false, two more things can happen. If sum is less than target. What does that mean? The sum of one and seven is eight. It is less than 12. So will you increase one or decrease seven? You will increase one. i ++ yes. Else, let's write if. There is no need to write. Sum is greater than target, meaning the sum of one and seven is eight. It's greater than six, so will you increase one more or decrease seven? We will decrease, brother. j--close this while loop. And if you ever come out of this loop. What did I say? When will this while loop close? When i and j cross each other. If they crossed and the answer wasn't found, you'll never find the answer in the world. Return something empty. Whatever is written in the question, return -1 or anything. Anything empty or error, whatever, that will be written in the question, like return -1 or something like that. In many questions, it is written that there will be an answer, still you have to write the program like this because in an interview it might not be guaranteed. Say it isn't there, brother, and if it isn't, then if we have to return -1, we will return -1. So it depends on question to question. So, we hope that this was understood. A lot of effort went into this. Explaining all this to you, and more videos will come from tomorrow. It might even come today, or tomorrow. So, all these videos will be available in a Two Pointers playlist. You can watch them. My goal is for thousands of college students to watch, understand, and learn this later on. So go ahead, it has been updated in the sheet with the link. Go and practice it. If you feel like it, practice both Two Sum and Two Sum II. Okay? What I mean by practicing both is to try both of them out. How many approaches did we learn? We learned the brute force one, it's not of much use. We learned a better approach using a hash map, you should learn that too. There is no harm in it if you feel like it. And the even better approach, the Two Pointer pattern. What is its time complexity? I forgot to mention that. See, that’s why I tell you to watch the video until the end. Sometimes I suddenly remember things and mention them. What is the time complexity? What was the time complexity of the hash map one? It was Order of N. Yes. Always keep this in mind: whenever you sort something, it takes at least n log n. It will take more than that. It won't take less than that. So, first of all, our sorting took n log n. That much is done. Now, what are you doing? I is moving from one end, J is moving from the other. So it is only running once. It is not running separately. I is covering half, and J is covering the rest. Order of N is taken by our traversal. So, whichever of the two is larger, since you feel like two independent tasks are happening. I will explain time complexity in detail very comfortably one day. But whichever is larger, n log n is larger. So, n log n is its time. How much space did it take? Nothing. No extra space. Order of one space. Zero space, yes, yes. No matter how large the array is, we won't take any space. So, even if it's a 1 billion element array, 2 billion, or a trillion, no space is needed. No RAM needed in the laptop. It will run in Order of one space. Right? You now know all three approaches. What was it in brute force? n² time, one space. In hash map, n space, n time. It's n log n time and one space. All three might be asked in interviews too. So make sure you understand these as well. Go ahead and submit it, run it. If it doesn't run, read the hints. But understand that my goal is to explain all this to you gradually. My goal isn't to be a school teacher who makes you memorize 400 questions. There's no benefit in that. I want to teach you so that even if you do 100 questions, the 101st question should come to your mind on its own, and it will. It will come with time. It happens for everyone. I'm not some highly intelligent genius. I don't even have four hands. I give this example quite often. I mean, I was born in Patna. I went to a private college. Then from there, I went to IIT. From there, I went to a startup. From the startup, I came to Akamai, and now I'm on YouTube, so everyone eventually figures it out. It might take a little more or less time for some, but everyone gets there. So, this was Day 1. Enjoy it, watch it again, make notes, solve the questions, and see you tomorrow, see you tomorrow, tomorrow.
+
+
+[00:01] My job is to teach you the patterns
+[00:02] correctly within the 3 months, or
+[00:04] rather 2 months, leading up to my
+[00:06] birthday on January 13th. Your job is
+[00:08] just to stay consistent. If you feel
+[00:09] you won't be able to stay consistent,
+[00:11] then don't even watch. I don't need to
+[00:12] increase views. I am saying this
+[00:14] repeatedly. Whatever work you do, be
+[00:16] the best at it. There was a song in
+[00:17] Panchayat about being a diamond or a
+[00:19] topaz, not just metal. So if you want
+[00:21] to be metal, be a diamond. Iron, silver
+[00:24] , gold—that doesn't help. Okay? Stay
+[00:27] consistent. I am repeating the same
+[00:28] thing over and over. From now on, there
+[00:29] will be a video every day. The entire
+[00:30] pattern will be finished in three to
+[00:32] four days. If you aren't consistent,
+[00:33] you won't understand it. Okay? Today is
+[00:35] the introduction video for the
+[00:36] Two-Pointer pattern. Anyone who doesn't
+[00:38] have the sheet, it's in the description
+[00:40] , go download it. Now, first of all,
+[00:43] patterns vs. DSA topics. All the
+[00:46] courses on the internet right now, be
+[00:48] it Striver's, Love Babbar's, or anyone
+[00:49] else's, they are all teaching you DSA
+[00:50] topic-wise. They say learn arrays first
+[00:54] , do 100 questions on arrays, then 100
+[00:55] on linked lists, then stacks—that's
+[00:57] not how it works. That's not how DSA is
+[00:59] taught. There is no point in doing 100
+[01:01] array questions. If you don't
+[01:02] understand which algorithm applies to
+[01:05] them. Because there aren't just 100
+[01:06] array questions. There are 100,000
+[01:07] array questions. You won't achieve
+[01:09] anything by doing 100, so whether you
+[01:10] do 100, 1,000, or 10,000, nothing will
+[01:12] happen. That is why learning patterns
+[01:14] is essential. So, what is a pattern?
+[01:16] It's about what you need to solve in an
+[01:18] interview. You have to solve questions
+[01:19] in an interview, right? Obviously, the
+[01:22] question will be either about arrays or
+[01:25] linked lists. Besides these, those are
+[01:27] the fundamental data structures, right,
+[01:28] brother? Arrays and linked lists are
+[01:30] the fundamentals. Okay? Stacks, queues,
+[01:32] graphs, trees, deques, and so on are
+[01:34] all built from arrays and linked lists.
+[01:37] So obviously, every question is an
+[01:38] array question. Every question is a
+[01:40] linked list question. How to solve it,
+[01:42] brother? Which pattern is it? Which
+[01:43] algorithm will be used? That is what we
+[01:45] understand in patterns. So, what is
+[01:47] today's pattern? Two-pointer. To
+[01:49] understand the two-pointer pattern,
+[01:51] let's start with a real-world example.
+[01:54] Let's take an example of a building.
+[01:56] Right? A building has four floors.
+[01:59] Right? What do I tell you? There are 1,
+[02:02] 2, 3, four floors. I ask you to do one
+[02:04] thing: you are on the ground floor
+[02:05] right now. Right? You are this person.
+[02:08] I tell you to go up to the fourth floor
+[02:10] and get some items. So, what will you
+[02:13] do? You will go from one to two. Two to
+[02:15] three. Three to four. You will get the
+[02:18] items. Then descend from four to three.
+[02:19] Three to two to one. So, how many times
+[02:21] did you have to climb? You had to climb
+[02:23] four flights of stairs. You had to
+[02:24] descend four flights of stairs. So,
+[02:25] what was the total work done? Eight.
+[02:28] Right? Now, for example, let me explain
+[02:30] it another way. I tell you, "Don't
+[02:32] worry." I have another person standing
+[02:34] on the top floor. So, do one thing: you
+[02:36] start climbing up. Tell the person at
+[02:38] the top to come down. So, what will you
+[02:40] do? You will go from one to two. By
+[02:42] then, the other person will come down
+[02:44] here. Then you will meet somewhere in
+[02:45] the middle, right? You will meet
+[02:47] somewhere in between. So, what happened
+[02:49] here? You only had to climb two flights
+[02:51] of stairs. They had to descend two
+[02:53] flights of stairs. Right? So, the work
+[02:55] done is the same. Before, you were
+[02:57] climbing four flights. Here too,
+[02:59] net-wise, you climbed two and they
+[03:01] descended two, so it's still four. But
+[03:03] it took less time. Didn't the time get
+[03:05] cut in half? Earlier, you climbed four.
+[03:07] Now, you are climbing two. You got the
+[03:09] same items. So, the time was halved. We
+[03:10] reduced the time by half. This is what
+[03:12] a two-pointer is. A two-pointer is just
+[03:15] this small concept where, if you have
+[03:17] an array or a linked list problem and
+[03:20] someone asks you to perform a task that
+[03:23] would otherwise require traversing the
+[03:26] array two, three, or four times, we
+[03:28] instead use two indices, two positions,
+[03:31] or two people to reduce the time. The
+[03:34] amount of work remains the same. Mind
+[03:35] you, you cannot reduce the work itself.
+[03:38] For a task, you have to climb exactly
+[03:40] as many stairs as required. But if two
+[03:42] people work together, the time taken is
+[03:44] halved. If three people work together,
+[03:46] the time becomes one-third. This is the
+[03:49] two-pointer pattern. By now, you must
+[03:51] have understood the gist of the pattern
+[03:53] in simple terms. Now, how do we apply
+[03:55] this pattern? How will you know if a
+[03:57] DSA question requires it? You have to
+[03:58] think about the two-pointer pattern.
+[04:00] Whether or not to consider two-pointer?
+[04:02] Whether it applies or not is a later
+[04:03] discussion. Everything has an 80-90%
+[04:06] probability, but how to start thinking
+[04:08] if it could apply? The first thing is,
+[04:11] the question must be about an array or
+[04:14] a linked list. Okay? The question must
+[04:18] be about an array or a linked list. If
+[04:20] the question is about a tree, graph,
+[04:26] stack, DP, or queue. In my opinion, in
+[04:30] 99%of cases, two-pointer doesn't apply.
+[04:33] For two-pointer to apply, the question
+[04:34] must involve an array or a linked list.
+[04:37] So, if it's not an array or linked list
+[04:39] question, don't even think about
+[04:40] two-pointer. Now, let's move forward.
+[04:42] You have an array or linked list
+[04:43] question. Now, the next part. If you
+[04:46] are given sorted data, or if sorting it
+[04:50] would make things easier. If you feel
+[04:53] that sorted data would make it easier,
+[04:55] or if the data is already sorted,
+[04:57] that's the second sign to think about
+[04:59] two-pointer. Okay? Now, let's move
+[05:03] forward. If "merge" is mentioned in the
+[05:05] data. You need to merge something. "
+[05:08] Remove duplicate" is mentioned. If "
+[05:10] remove duplicate" is mentioned anywhere
+[05:13] . Okay? Or if "rearrange" is mentioned
+[05:17] somewhere. For example, you are given
+[05:20] two arrays and you have to merge them.
+[05:22] There are some duplicates in an array
+[05:23] and you have to remove them. There are
+[05:25] some duplicates in a linked list and
+[05:26] you have to remove them. You have to
+[05:27] rearrange things, there are many items
+[05:29] in an array. There are 0s, 1s, and 2s
+[05:30] in the array. You need to bring all 0s
+[05:32] to one place. Bring all 1s to one place
+[05:33] . Bring all 2s to one place. This is
+[05:34] called rearrangement, where the values
+[05:36] remain the same. You have to move them
+[05:37] around, i.e., rearrange them. Then you
+[05:39] can definitely think about the
+[05:40] two-pointer pattern. Next, if it's a
+[05:43] linked list question. If "detect cycle"
+[05:45] is mentioned anywhere, or you
+[05:47] intuitively feel that if there were a
+[05:50] cycle, the question would be solved.
+[05:52] Then the two-pointer pattern applies
+[05:55] here. So, remember this flow chart.
+[05:57] Note this down in your notebook. Next,
+[05:59] I will tell you how this flow chart is
+[06:00] used. Did everyone understand the flow
+[06:02] chart? Array, linked list, sorted, or
+[06:05] if sorting makes it easier. Merge,
+[06:08] remove, or rearrange is mentioned.
+[06:11] Detect cycle in a linked list is
+[06:12] mentioned. Or, there is one more thing.
+[06:15] If you don't have to find a single
+[06:17] thing. Like in most questions, it asks
+[06:20] you to find one thing. Find an element.
+[06:22] Find an index. If you have to find
+[06:25] pairs, or find triplets. Or if you have
+[06:29] to find quadruplets. Meaning, it
+[06:31] doesn't have just one answer. Or there
+[06:32] are two answers, three answers, four
+[06:34] answers. It tells you to search for a
+[06:35] pair. Pair means a couple; search for a
+[06:38] pair or a triplet, meaning find i, j, k
+[06:41] , three things that work together, or
+[06:44] four things that work together; then
+[06:46] you can think about Two Pointers. Make
+[06:49] sure to note this flow chart in your
+[06:51] notebook. Memorize it, and as we
+[06:53] proceed with the questions, it will
+[06:55] become clear to you how the flow chart
+[06:57] is used and where. Okay? Good. Another
+[07:02] confusion arises: are Two Pointers and
+[07:05] Sliding Window the same? No, they are
+[07:07] not the same. If you look at the sheet,
+[07:09] both are different patterns. They are
+[07:11] not mixed into one. Two Pointers and
+[07:14] Sliding Window are almost similar. But
+[07:16] the questions where both are used are
+[07:17] different. That is why they are
+[07:18] separate patterns. It is not one single
+[07:20] pattern. Let's forget about Sliding
+[07:21] Window for now. When the time comes for
+[07:22] Sliding Window, we will study it. Let's
+[07:24] focus on Two Pointers. So, what did you
+[07:26] understand from Two Pointers? Whenever
+[07:28] you use more than one person to do any
+[07:31] task. What does person mean? Person
+[07:33] doesn't mean a literal human being.
+[07:35] Imagine there is an array. All right? 0
+[07:39] 1 2 3 4 5. Now, if your question is to
+[07:42] find the sum of the array. Then there
+[07:46] is 10, 20, 30, 40, 50, 60. Now, what is
+[07:50] your question? Sum of the array. How do
+[07:52] you find the sum of an array? You
+[07:55] iterate i from 0 up to n and keep
+[07:58] adding to the sum. That's how you find
+[08:01] the sum, right? So, how many people are
+[08:02] you using in this? You are using one
+[08:04] person in this. Which person? i. And
+[08:06] there is no one else. Apart from i, i
+[08:08] is moving in a line from zero up to n.
+[08:10] You calculate everyone's sum. Find the
+[08:12] product of the array. It is the same
+[08:13] thing. You will iterate from zero to n.
+[08:15] You will get the product. Find the
+[08:16] maximum of the array. It's the same
+[08:18] thing. Go from zero up to n. Store
+[08:19] whatever is the maximum. So, you are
+[08:21] using one person. As soon as we start
+[08:24] using more than one index or more than
+[08:26] one person. For example, j along with i
+[08:29] . What this means is, if there is an
+[08:35] array: 0, 1, 2, 3, 4, with 10, 20, 30,
+[08:39] 40, 50. As soon as you start using more
+[08:43] than one element. As soon as you start
+[08:45] saying, "Let my i be here." And let's
+[08:47] assume my j will be here. Not
+[08:48] necessarily here, just for the example.
+[08:50] So you say my i is here. J is here.
+[08:53] This is my i. This is my j. Both will
+[08:55] move together. They will move in
+[08:57] coordination. What was happening in the
+[08:58] building? One person was on the ground
+[09:00] floor. One person was on the top floor.
+[09:01] Both were moving in coordination. The
+[09:03] ground floor person said, "Okay, I am
+[09:05] moving up now." The top person said, "
+[09:06] Okay, I am coming down." Then the
+[09:08] ground floor person moved up. Then the
+[09:09] other came down, so they met at one
+[09:11] place and swapped items. That is why
+[09:14] when you use more than one person in
+[09:16] indexes or linked list pointers, that
+[09:18] is what we call Two Pointer. Now, some
+[09:21] people might have a doubt: why Two
+[09:23] Pointer? Why not three pointers or four
+[09:25] pointers? Because Two Pointer is easy
+[09:27] to write and easy to understand.
+[09:29] Because two people is simple. Now you
+[09:31] might be saying to use three people.
+[09:33] Now, put one person at the top of the
+[09:35] building, one at the bottom, and one in
+[09:37] the middle. Then the middle one will
+[09:38] also move, and it will keep happening,
+[09:40] so it becomes complex. It won't be
+[09:42] understood, you won't be able to write
+[09:45] the code well, nor solve the problem
+[09:47] well. So where we need more than two,
+[09:50] there are other ways to solve it. There
+[09:52] are other better ways to solve it. That
+[09:54] is why we stop at Two Pointer. Because
+[09:57] if there is binary search, why not
+[09:58] ternary search? Why not quaternary
+[10:00] search? Binary doesn't work that way.
+[10:03] Two Pointer is used because it is a
+[10:05] balance. The complexity is decent and
+[10:08] it is very useful. You understand the
+[10:10] meaning of Two Pointer, which is to
+[10:11] halve the work. If something is taking
+[10:13] you 1 hour, it will take you half an
+[10:14] hour. If it used to take you 2 years
+[10:16] for something, it will take only one
+[10:17] year. So, half is a very big, you know.
+[10:19] Factor. Okay? That is why we say
+[10:21] two-pointer. Not three-pointer,
+[10:23] four-pointer, or five-pointer. There
+[10:25] might be, uh, some questions like Three
+[10:27] Sum. Three pointers are used in Three
+[10:29] Sum. So that is just an extended form
+[10:30] of two-pointer. Three-pointer is an
+[10:32] evolved form of two-pointer. Okay? So
+[10:34] you don't have to think like that.
+[10:36] Everyone understood that two-pointer is
+[10:37] using more than one person to get work
+[10:39] done and coordinating both. Okay?
+[10:41] Coordinating both. Not that one person
+[10:43] walks the whole way first. And then the
+[10:45] second person walks the whole way. Then
+[10:47] that is the same thing. For example, if
+[10:49] you have an array, are you saying that
+[10:52] we think of a two-pointer where i walks
+[10:54] from here to there and then j walks
+[10:57] from here to there, then why are you
+[10:59] using j? Then you should just use i. It
+[11:01] is like one person climbing the whole
+[11:03] building. Then the second person
+[11:04] climbing the whole building again. So
+[11:05] this is not two-pointer. This is
+[11:07] one-pointer two times. Okay? It is
+[11:09] one-pointer two times. Two-pointer
+[11:11] means both will move together. Moving
+[11:13] together in coordination so that your
+[11:15] work gets done faster. The work is the
+[11:17] same, but it will be done faster. If
+[11:19] one person is doing a task, it takes 1
+[11:21] hour. If two people coordinate and work
+[11:23] in an office or school, it takes half
+[11:24] the time. It is the same thing. It is
+[11:26] the same concept and there is no rocket
+[11:28] science in it. Okay? So now we will see
+[11:31] how questions are solved. So whenever
+[11:34] you solve questions, I am telling you
+[11:35] repeatedly to write this flowchart
+[11:37] somewhere in your notebook. What is the
+[11:38] flowchart? Is the array or linked list
+[11:40] sorted, or does sorting help? Do you
+[11:42] need to merge? Do you need to remove
+[11:44] duplicates? Do you need to rearrange?
+[11:45] Do you need to detect a cycle in a
+[11:47] linked list? Do you need to find a pair
+[11:49] , or a triplet, or a quadruple, or five
+[11:50] , or anything else? If you need to find
+[11:52] more than one thing, then you can do it
+[11:54] . Yes, this does not mean that if
+[11:56] someone says find a vector or tell
+[11:58] about an array, then array could mean
+[12:00] many things for two-pointer. It is
+[12:02] specifically given that hey, find two
+[12:03] things or find three things, then you
+[12:05] should think about this. Again, this
+[12:08] isn't a 100%guarantee. You might say, "
+[12:12] Look, there was a question about
+[12:13] removing duplicates, but it didn't use
+[12:15] two pointers," and someone in the
+[12:17] comments might point that out. So, this
+[12:19] is not a 100%rule. It just increases
+[12:21] the probability. Whenever a question
+[12:23] comes up in an interview, where do you
+[12:26] start thinking? You have to start
+[12:27] thinking from somewhere. Maybe your
+[12:29] first approach is wrong. Perhaps you
+[12:30] think of two pointers first. Then you
+[12:32] spend 5 minutes on it. You realize, "No
+[12:34] , this isn't working with two pointers.
+[12:35] " Then what do you think of? You think
+[12:37] of binary search. You spend 2 minutes
+[12:39] on binary search. You realize, "No,
+[12:40] this won't work with binary search
+[12:41] either." Then you think of backtracking
+[12:43] . And you say, "Yes, this will work
+[12:44] with backtracking." So, how do you
+[12:46] think? You have to start thinking from
+[12:47] somewhere, right? When a car or bike
+[12:50] breaks down, it’s not like the
+[12:52] mechanic knows exactly what's wrong.
+[12:54] They start debugging it. They say, "
+[12:56] This might be the problem." If it's not
+[12:58] that, then maybe that's the problem. So
+[12:59] , you proceed based on probability.
+[13:01] Maybe the probability of it being two
+[13:03] pointers is 70%. So, you think about
+[13:04] that first. If that doesn't feel right,
+[13:06] maybe the probability of it being
+[13:07] binary search is 20%. Maybe you think
+[13:09] of that. And if that doesn't feel right
+[13:10] either...Maybe the probability of it
+[13:11] being backtracking is only 10%for that
+[13:13] question. For example, the flow chart
+[13:15] for backtracking might have a condition
+[13:17] or two that matches, but not everything
+[13:19] . That's why patterns are important;
+[13:22] they help you start thinking about
+[13:24] where to begin and where to go, and you
+[13:26] stop when it clicks. Okay? With enough
+[13:28] practice, you also develop an intuition
+[13:30] that a question might look like it's
+[13:32] for two pointers. But in reality, it's
+[13:34] a binary search question. So, when will
+[13:35] that intuition come? When will that
+[13:36] practice come? When you solve a lot of
+[13:38] questions and when you stay with this
+[13:40] series. Okay? I think this is enough
+[13:43] for the two-pointer theory. Now let's
+[13:46] move on to the questions. What is the
+[13:48] question? The first question in the
+[13:50] sheet, okay? What is the first question
+[13:52] in the sheet? Two Sum. Go and read the
+[13:57] question. Now, there are two types of
+[14:00] Two Sum questions. Wait, one more thing
+[14:02] —I made a mistake in the sheet. That
+[14:03] link for Two Sum is incorrect. So let
+[14:06] me tell you what is written in the
+[14:07] sheet, what the real Two Pointer
+[14:09] pattern is, and why both won't apply.
+[14:11] Right? Now, one is Two Sum. Okay? What
+[14:15] is the Two Sum question? It's that you
+[14:18] are given an array and a target. You
+[14:22] have to identify two such numbers in
+[14:24] this array. Identify two numbers or two
+[14:26] indices such that, for example, you say
+[14:29] my two numbers are a and b. Their sum
+[14:31] must be equal to the target. That is
+[14:33] the rough idea of the question. Okay?
+[14:35] What does this mean? Sorry. What does
+[14:39] this mean? That if the array is, for
+[14:42] example, the array is 2, 7, 11, and 15,
+[14:45] and your target is given as nine. So 0,
+[14:49] 1, 2, 3, and your target is given as
+[14:53] nine. So which two numbers do you see
+[14:55] that sum up to nine? The sum of 2 + 7
+[14:58] is nine. Okay? Okay? So you have to
+[15:00] return these numbers. Now let's see how
+[15:02] the flowchart works and how this
+[15:04] question has a format with two parts.
+[15:07] Okay? Not two parts, what should we
+[15:10] call it? Two variations. One variation
+[15:12] is not on Two Pointer. The second
+[15:13] variation is on Two Pointer. How do we
+[15:15] find out? We find out from whether it
+[15:16] is sorted. It's a very small thing. But
+[15:17] it is a very important thing. For
+[15:20] example, now if you were told that this
+[15:22] array—what was our first flowchart?
+[15:25] Our first flowchart was, is it an array
+[15:26] question or a linked list question? It
+[15:28] is an array question. Yes, it is an
+[15:29] array question. Is it given to you as
+[15:31] sorted? It is not given as sorted. Will
+[15:33] sorting it be beneficial? This is
+[15:35] exactly that small thing. Watch very
+[15:37] carefully. Understand very carefully.
+[15:39] Now the question can ask you for two
+[15:41] things. What has the question asked you
+[15:43] ? Give us a pair. So the pair flowchart
+[15:45] has already clicked that, brother, it
+[15:46] is asking for a pair. It could be Two
+[15:48] Pointer, we don't know. It is an array
+[15:49] question. It is asking for a pair. It
+[15:51] is possible. If your question tells you
+[15:53] to return the numbers. Two numbers—
+[15:56] the number meaning if 2 + 7 sum is nine
+[15:58] , then if the questioner says we want
+[16:01] two and seven in the answer. This could
+[16:03] be one variation of the question, that
+[16:05] you have to return the numbers
+[16:06] themselves. Otherwise, if they tell you
+[16:07] that we want you to return the indices.
+[16:08] Don't return the number, brother.
+[16:09] Return the index. I mean, return zero
+[16:12] and one. This question has two forms.
+[16:14] Does everyone understand? I’ll
+[16:15] explain it again. You’re asked to
+[16:17] provide two numbers whose sum is the
+[16:19] target. Now, two things can happen with
+[16:21] an array. Either they ask for the
+[16:23] actual numbers. Give two and seven. Or
+[16:25] they ask for their indices. Give zero
+[16:27] and one. So, numbers or indices. These
+[16:31] are the two forms of this question.
+[16:33] Right? Now, one can use two pointers.
+[16:37] And one cannot use two pointers. Why
+[16:39] can't you use them? Let me explain: if
+[16:42] you need to provide just the numbers,
+[16:44] you can sort the array. Understand the
+[16:49] fundamental principle of sorting; for
+[16:53] example, if your original array looks
+[16:57] like 2, 7, 11, 15 (0, 1, 2, 3), see,
+[17:01] this array is already sorted. It’s
+[17:04] sorted by chance. The question doesn't
+[17:06] state the array is sorted. Okay? You
+[17:07] might think 2, 7, 11, 15 is sorted.
+[17:10] Let's change this array. Let's change
+[17:13] the array to 7, 11, 2, and 15. Okay?
+[17:16] Now the array is not sorted. Suppose
+[17:18] this array was given. Now, when you
+[17:21] sort this array, what happens? When you
+[17:25] sort the array, it becomes 2, 7, 11,
+[17:29] and 15 (0, 1, 2, 3). Now look,
+[17:33] something very interesting has happened
+[17:34] . What numbers were in the array before
+[17:37] ? The array had 2, 7, 11, and 15. What
+[17:41] numbers are in this array now? The same
+[17:43] numbers. Sorting doesn't change the
+[17:45] numbers; does sorting 2, 7, 11, 15
+[17:47] change them? It changes the indices.
+[17:50] Look, at what index was 2 before? 2 was
+[17:53] at the second index before. Now 2 has
+[17:54] come to the zero index. 7 was at the
+[17:56] zero index before. 7 has now come to
+[17:58] the first index. 11 was at one before.
+[18:00] 11 has come to two. 15 stayed the same,
+[18:02] but three things changed. So your
+[18:04] entire number-to-index mapping is
+[18:06] messed up. Isn't it? 2 was here before.
+[18:09] Now it has come here. If you were asked
+[18:11] to just give the numbers. Give the
+[18:13] numbers. The index wouldn't matter.
+[18:14] Then you could have managed by sorting.
+[18:16] Because sorting messes up the indices.
+[18:18] The numbers remain the same. So if you
+[18:20] were asked to give the numbers, then
+[18:23] you could sort. I will also explain why
+[18:26] you can sort. But you can sort, for
+[18:28] sure. But if you are ever asked to
+[18:30] provide the indices. Give the index.
+[18:32] You don't need the numbers. If you need
+[18:33] the index positions and it's already
+[18:35] sorted, that's great. But you cannot
+[18:37] sort it yourself. Why? If you sort,
+[18:40] your index-to-number mapping will get
+[18:41] messed up. You will get the wrong
+[18:42] answer. Right? So when does this
+[18:44] two-pointer approach apply? When will
+[18:46] it apply? When you are asked to provide
+[18:49] the numbers. If you need the numbers
+[18:51] and the index doesn't matter, then in
+[18:53] that case you can sort it. Or if you
+[18:55] are asked for the indices and the array
+[18:58] provided is already sorted. You don't
+[19:00] need to sort it, so you can apply the
+[19:02] two-pointer approach. Right? If it asks
+[19:05] for indices and it's not sorted, then
+[19:07] the two-pointer won't work because you
+[19:08] cannot sort it. Sorting would make it
+[19:10] easier. I will tell you how that would
+[19:12] make it easier. But I hope you
+[19:13] understood how small things make a
+[19:16] difference. See, just changing the
+[19:17] index and number around makes a pattern
+[19:19] work. Or makes a pattern not work.
+[19:21] These small little things are what you
+[19:23] need to understand and keep in mind.
+[19:25] Alright? Now let's come to our question
+[19:28] . So in any DSA question, if you are a
+[19:31] beginner. Right? If we are talking
+[19:32] about a beginner. Don't try to think of
+[19:35] the best approach first. People have a
+[19:38] tendency to start thinking about the
+[19:39] perfect approach from day one. First,
+[19:41] write the brute force, brother. Brute
+[19:44] force means if you don't know anything
+[19:46] as of today. If someone asks you to
+[19:49] solve this. Solve it in any way
+[19:51] possible, the crudest approach that
+[19:52] comes to your mind but solves it, is
+[19:54] what we call brute force. Brute means
+[19:56] someone who doesn't use their brain.
+[19:57] Right? So first, you must think of the
+[20:00] brute force. You don't need to write
+[20:02] the brute force. But you should know
+[20:03] how to do it using brute force. Now,
+[20:05] how to do this? For example, this is
+[20:08] your array. Right? Your target is nine.
+[20:13] The most basic brute force approach
+[20:15] that even a 10 th-grade student should
+[20:17] know, what is it? We will do one thing.
+[20:19] We will run 'i' from zero to three. 'i'
+[20:22] will increase. As soon as i reaches
+[20:24] seven, we will run another pointer j
+[20:26] from the bottom. Now it is seven. Is it
+[20:28] okay now? Now that you have reached
+[20:30] seven, what do you need to find? When
+[20:32] you reach seven, you need to find
+[20:34] another number such that it equals nine
+[20:37] , so 7 + x = 9. x should be two. So,
+[20:40] whenever you are at seven, you search
+[20:42] the entire array to see if two exists
+[20:44] anywhere. If two is there, then the
+[20:46] answer is seven and two. If two is not
+[20:48] there, then seven is not part of the
+[20:49] answer. Move on to the next one. If you
+[20:51] come to two, how much more does two
+[20:53] need to become nine? It needs seven.
+[20:55] Search further to see if seven is there
+[20:57] or not? If it is not there, that is
+[20:58] great. Move on. Come to 11. How much
+[21:01] does 11 need to become nine? 11 needs
+[21:03] -2 to become nine. Check if there is a
+[21:05] -2 anywhere. How much does 15 need? 15
+[21:07] needs -6 to become nine. Search the
+[21:10] whole array to see if -6 is there. By
+[21:11] searching again and again like this,
+[21:13] you will find the answer. It is a very
+[21:14] poor solution. Yes, it is a very poor
+[21:16] solution. But does it work? Yes, it
+[21:18] works. This is called brute force. What
+[21:20] will be its time complexity? Well,
+[21:22] first of all, you are running i from
+[21:24] zero to n. i is going through every
+[21:26] element. Now, since i is going through
+[21:28] every element, for each i, you are
+[21:30] searching the entire array. That is
+[21:31] exactly what you are doing, right? If i
+[21:33] is seven and you need to find two, how
+[21:35] will you find two? You will have to
+[21:36] search the entire array again. Right?
+[21:37] You will have to do a linear search. So
+[21:39] , for every i, you are already running
+[21:41] i from 0 to n. And for every i, you are
+[21:44] also running j from 0 to n. The time
+[21:46] complexity that comes out is n².
+[21:48] Meaning if the array size is five, you
+[21:50] are doing 5 squared, which is 25
+[21:51] operations. If the array size is 10,
+[21:53] you are doing 10 squared, which is 100
+[21:55] operations. So, do you see how much it
+[21:56] is increasing? If the array size
+[21:58] becomes 100,000, your computer will
+[21:59] shut down. Right? Because if the array
+[22:01] size becomes 100,000, you are doing 10
+[22:03] to the power of 12 operations. 10 to
+[22:05] the power of 12 means 1000 GB, you are
+[22:08] doing that much work. Your computer
+[22:11] will shut down. Alright then. We have
+[22:12] written the brute force. Now let's move
+[22:14] on to our two-pointer pattern. Now what
+[22:17] is another solution for this, what is
+[22:19] another solution? What is one more
+[22:21] solution? 7 11 2 15 0 1 2 3, now we
+[22:26] always want to go towards a better
+[22:30] solution. Something better and more
+[22:35] optimized than brute force. Right? We
+[22:41] have written the brute force. Now, what
+[22:42] was happening in the brute force? In
+[22:44] the brute force, we were looking at one
+[22:46] element. After that, we were searching
+[22:47] the entire array to see if the target
+[22:49] minus this element exists or not. That
+[22:51] is what we were doing. If it was seven,
+[22:52] we were checking the whole array for
+[22:55] 9-7 = 2. That is what we were trying to
+[22:57] find. Why not make this extra searching
+[23:00] process easier each time? What does
+[23:03] that mean? There is a thing called a
+[23:05] map. You must be aware of it. You
+[23:08] should store all elements and their
+[23:10] indices in a hashmap. What should we
+[23:12] write in the hashmap? We need to write
+[23:15] that 7 is at 0, 11 is at 1, 2 is at 2,
+[23:18] and 15 is at 3. We have stored this in
+[23:22] the hashmap. Now when you come, your i
+[23:26] becomes 7. i = 7 arrived. What do you
+[23:29] need to search? You need to search for
+[23:31] 9-7 = 2. So instead of traversing the
+[23:33] array to find two, just ask the hashmap
+[23:35] . Do you have two? Every operation of a
+[23:38] hashmap is order of one. Meaning it
+[23:40] takes one unit of time, 'order of one'
+[23:42] means constant time, practically zero
+[23:44] time. So as soon as you come to i = 7,
+[23:46] just ask the hashmap, "Do you have two?
+[23:48] " The hashmap will say, "Yes, yes, I
+[23:51] have two, it is at this index, at index
+[23:53] two." So you go ahead and return it.
+[23:55] What will you return? Again, whether to
+[23:57] return the number or the index. So if
+[23:59] you have to return the index or the
+[24:02] number, just return seven and two. Why?
+[24:04] Because you are already at seven in the
+[24:06] array, seven is there, and two is also
+[24:07] in the array, who is telling you? The
+[24:08] map is telling you. So you will do it.
+[24:10] The time complexity for this will come
+[24:12] out to be order of n. Why? Because you
+[24:16] are still running i from zero to n.
+[24:18] Your i is still going from zero to n.
+[24:20] You will still ask for every element.
+[24:22] But the task of looking things up is
+[24:23] happening in O (n). So, its time
+[24:25] complexity is order of n. But, but, but
+[24:29] now someone might say that this is not
+[24:30] a two-pointer approach, brother. You
+[24:32] are still just moving 'i' and asking
+[24:33] the hashmap. So it is not two-pointer.
+[24:35] Exactly, this is not two-pointer. We
+[24:36] still haven't reached the two-pointer
+[24:38] approach. I am explaining the nuance of
+[24:39] the question to you; there can be 10
+[24:41] ways to solve one problem. Right? But
+[24:43] you have to find the best way. For that
+[24:45] , understand this. Now you will say
+[24:47] this is a one-pointer approach. That is
+[24:49] absolutely correct. This is one-pointer
+[24:50] , not two-pointer. So why use
+[24:52] two-pointer? It’s already done. It
+[24:53] worked with one-pointer, didn't it,
+[24:55] brother? We aren't here to get a PhD in
+[24:57] two-pointers by learning useless stuff.
+[24:59] Why learn two-pointer? What is
+[25:01] happening here now? Now your time is
+[25:03] already order of n. What about the
+[25:05] space? You won't write this hashmap in
+[25:08] your notebook, will you? It will be
+[25:10] stored somewhere in the computer. So
+[25:11] what are you doing? If there are four
+[25:13] elements in the array, you are taking
+[25:15] up space for eight. You are, aren't you
+[25:16] ? Storing every element and its index.
+[25:18] If the array has 10 elements, you are
+[25:20] creating a hashmap of size 20. Now,
+[25:21] what is the problem with this? always
+[25:24] try to avoid using extra space.
+[25:27] Using space should be your last option
+[25:29] in any DSA pattern. Why? Because if
+[25:32] there are 10 elements in an array, you
+[25:34] are storing 20 integers. You are
+[25:37] storing 20 integers, right? 7, 0, 11, 1
+[25:39] , 2, 15, 3. If there were 20 in the
+[25:42] array, you'd store 40 integers. Imagine
+[25:45] you have a company. Your company has 1
+[25:47] lakh elements. An array of 1 lakh is a
+[25:49] very small number for any company. So,
+[25:51] how much is in your element? This much.
+[25:54] How much will you store? 2*10 to the
+[25:57] power 4 integers. What does that mean?
+[26:01] 2 lakh integers. An integer that takes
+[26:07] space in the computer, for example, 8
+[26:09] bytes. So multiply that by eight, which
+[26:13] is 1,600,000 bytes. So that becomes
+[26:17] 1600 KB. Convert that as well. So that
+[26:21] becomes 1.6 MB. So when your array
+[26:25] length is 1 lakh, you are taking 1.6 MB
+[26:27] of space. Right? No company uses an
+[26:30] array length of 100,000. Now, suppose
+[26:32] the array length is 10 to the power of
+[26:34] 9, so multiply it by 10 to the power of
+[26:36] 4. It gets multiplied, right? Now, what
+[26:38] will the answer be? 16 followed by a
+[26:39] few zeros in MB, do you know how big
+[26:42] that number is? That is 16 GB. 16 GB.
+[26:47] So if your program has an array length
+[26:49] of 10 to the power of 9, you need 16 GB
+[26:51] of memory just to store the hashmap.
+[26:53] That's besides your Chrome running.
+[26:54] Your program is running. Your variables
+[26:56] are running; that is a separate issue.
+[26:58] 16 GB of memory is needed just to store
+[27:00] that. 16 GB of RAM, and where is that
+[27:02] stored? Where does the program run? It
+[27:04] runs in the RAM. What is the RAM of a
+[27:06] laptop nowadays? 8 GB, or maybe 12 GB
+[27:09] for some. If someone has a MacBook or a
+[27:12] good laptop, it's 16 GB. Now, you have
+[27:14] 16 GB of RAM. If you shove a hashmap
+[27:16] into that 16 GB, what will happen to
+[27:17] your laptop? It will crash. That is why
+[27:19] you should save space. In companies, it
+[27:22] is always said, "Don't use space,
+[27:23] brother." If possible, take a little
+[27:25] more time. Try to use as little space
+[27:27] as possible. Space is expensive. Okay?
+[27:30] That is why we cannot use space now.
+[27:33] Now, the next point is that we cannot
+[27:34] use space. Let me explain the pattern
+[27:37] format of the question we have reached
+[27:39] now. What is your exact question going
+[27:41] to be? Why did I build up all this
+[27:43] background? I could have come directly
+[27:44] to this question. Building up this
+[27:45] background is necessary because you
+[27:47] also need to understand it. Copying me
+[27:49] won't help. If I thought of this and
+[27:51] you just read the same thing, then you
+[27:54] are just copying me. You should know
+[27:56] the whole process of why a person is
+[27:58] doing something. Okay? Now I will write
+[28:01] the final question, which is the sheet
+[28:03] question. You need to find, you are
+[28:05] given an array. An unsorted array is
+[28:08] given. You need to find two numbers in
+[28:12] it. Whose sum is equal to a given
+[28:16] target. And it is written, "Do not use
+[28:19] extra space." This is the exact
+[28:21] LeetCode question named Two Sum II. Its
+[28:24] link will appear. Go and check the
+[28:26] description. Extra space. This is your
+[28:29] question where the two-pointer pattern
+[28:31] will be used. Now, why will it be used?
+[28:33] Again, I could have come directly to
+[28:35] this question, but the whole point of
+[28:37] this long story was just this. Now
+[28:39] let's put our flowchart to work. Yes.
+[28:41] The first point is, an array is
+[28:43] mentioned. Yes, an array is mentioned.
+[28:45] The array is not sorted. It is unsorted
+[28:47] . So, will sorting it be beneficial? We
+[28:49] will see that ahead. Need to find two
+[28:51] numbers. Need to find a two-number pair
+[28:53] . Absolutely correct. And do not use
+[28:55] extra space. If you want, add this to
+[28:57] your flowchart now: whenever "do not
+[28:58] use extra space" is mentioned and you
+[29:00] need to find two or more things, a
+[29:01] two-pointer approach will be used. Okay
+[29:03] ? What are you saying? Whenever it says
+[29:05] "do not use extra space" and you need
+[29:07] to find two, three, four, or five
+[29:08] things, then a two-pointer approach
+[29:10] will be used. So, look, This matched.
+[29:12] This matched. I don't
+[29:14] understand this part. What is it that
+[29:16] you don't understand about whether
+[29:18] sorting will make it easier or not? It
+[29:20] definitely will. Why will it? I'll
+[29:22] explain now. Suppose this is your array
+[29:25] . Suppose, oh man, now suppose this is
+[29:29] your array. 2 5 1 7 and 3 0 1 2 3 4,
+[29:36] this is your array. What do you need to
+[29:41] find? It is. You need to find target
+[29:43] equals six. Need to find target equals
+[29:47] six. Now I will show you something. Now
+[29:49] you, yes, and you have to tell the
+[29:51] number. Whenever you need to tell the
+[29:53] number, you can sort. You absolutely
+[29:55] can. The numbers don't change in
+[29:56] sorting. If you need to tell the index,
+[29:57] you cannot. Whenever you have to tell
+[29:59] the index in any array question, don't
+[30:00] even think about sorting. Everything
+[30:02] will get messed up. Why will sorting it
+[30:04] make it easier for us? I am telling you
+[30:07] . Now you have to sort it. If you sort
+[30:10] it, you get: 1, 2, 3, 5, 7, 1, 2, 3, 5,
+[30:14] 7, 0, 1, 2, 3, 4. Now see how the
+[30:17] two-pointer will beautifully solve this
+[30:21] , beautifully solve this. Okay? Do one
+[30:25] thing; earlier we were putting one
+[30:27] person to work, one 'i' was going and
+[30:29] searching. Now what we will do is put
+[30:30] two people to work. In the building,
+[30:33] keep one 'i' here, and keep one 'j'
+[30:35] here. Why are we keeping them, how are
+[30:37] we keeping them, I'll explain. What is
+[30:39] your target, brother? Your target is
+[30:42] six. Okay? Now let's see how it will
+[30:46] increase. Sum these two. Now sum the
+[30:49] numbers at i and j. What does the sum
+[30:51] come to? 1 + 7 = 8. If eight is equal
+[30:54] to the target, that's great. Return the
+[30:56] numbers at i and j. But, but, but if it
+[30:59] is not equal to the target. Another
+[31:03] thing in the two-pointer pattern is
+[31:05] that you use two pointers. But every
+[31:09] time, after doing anything, after every
+[31:12] iteration, you must change one of the
+[31:15] pointers. What am I saying? If there is
+[31:18] i, j, and two pointers. You did a small
+[31:21] task. Now, in the next step, you have
+[31:25] to change either i or j. If you don't
+[31:28] change either, the program will never
+[31:29] end. For example, one person is at the
+[31:31] top of the building. One person is at
+[31:32] the bottom of the building. Now we say
+[31:33] that neither should ever change. Then
+[31:35] both will stay in the same house and
+[31:37] nothing will happen. Every time, either
+[31:39] one will change, or both can change.
+[31:41] But it is necessary to change. It is
+[31:43] necessary to change. And why will it
+[31:44] change? For this, you have to think
+[31:46] about the logic. What will change? Why
+[31:47] will it change? Where will it change?
+[31:49] How much will it change? Will both
+[31:50] change or just one? You have to
+[31:52] understand this. Now what did I say?
+[31:54] Sum these two up. It is eight. Now see,
+[31:57] eight is...there could be three cases
+[31:59] here. Your sum is eight, you need to
+[32:03] find six. Now, there could be three
+[32:05] types of possibilities in the world.
+[32:07] Either eight would equal six. In that
+[32:09] case, we would return the number. Or
+[32:11] eight would be smaller than six, or
+[32:13] eight would be greater than six. With
+[32:16] integers, you will only have three
+[32:18] choices in the world. Either equal,
+[32:20] less, or greater. Apart from this,
+[32:22] there is no other choice. If someone
+[32:23] says there is a fourth one, there isn't
+[32:25] . Now suppose if eight...now can you
+[32:28] see that eight is greater than six? Now
+[32:30] see, I said every time you have to
+[32:32] change at least one of them. Now see
+[32:34] that the sum of one and seven is eight,
+[32:36] which is greater than six. Okay? The
+[32:39] array is sorted. We sort the array.
+[32:41] Remember, please remember. Now you have
+[32:43] two ways. Both are moving towards each
+[32:46] other. Right? The one at the bottom
+[32:48] will go up. The one at the top will
+[32:50] come down. Now, if you say that we
+[32:52] increment one to two and keep seven as
+[32:54] seven. Tell me one thing, one is here,
+[32:57] two is here, the array is sorted. So,
+[32:59] every element after one is greater than
+[33:02] one. That is true because there are
+[33:03] only larger elements on the right. You
+[33:05] have already sorted it. So if you are
+[33:07] saying that the sum of one and seven is
+[33:09] greater, then you are saying that if we
+[33:11] look at the sum of two and seven, it
+[33:12] will obviously be greater than six,
+[33:14] right? Why? Understand this again, it
+[33:16] is a very important point. Many people
+[33:17] do not understand this. It is a very
+[33:19] fundamental and basic point. You are
+[33:21] saying the sum of one and seven is
+[33:22] greater than six. That is very good.
+[33:24] Now, you are asking if we should try
+[33:25] incrementing one? What, brother? So, if
+[33:27] you increment one to the right, what is
+[33:29] on the right? An element larger than
+[33:31] one. Any element will be larger than
+[33:32] one. It is a sorted array. It could be
+[33:35] 1000, 2000, 1 lakh, or 500. But it is
+[33:37] larger than one. So, if the sum of one
+[33:39] and seven is greater than six, then the
+[33:41] sum of two and seven will also be
+[33:43] greater than six. The sum of one and
+[33:45] seven is eight. The sum of two and
+[33:46] seven will obviously be something
+[33:47] greater than eight. It could be nine,
+[33:50] 10, 11, or 12. It is still greater than
+[33:52] six, brother. Isn't it? So, there is no
+[33:55] point in incrementing one. If your sum,
+[33:57] eight, is greater than six, can we
+[33:59] decrease seven? Yes, we can decrease it
+[34:02] . Why can we decrease it? Because the
+[34:03] sum of one and seven is eight. It is
+[34:06] greater than six. Where would seven go?
+[34:08] Seven is moving this way. It is moving
+[34:10] backwards. Seven is sitting at the top
+[34:11] of that building. It is coming down.
+[34:13] Seven can go here or here. It will only
+[34:15] move in this direction. The elements in
+[34:17] this direction of seven are smaller
+[34:18] than seven. You know that already. They
+[34:20] are smaller than seven. Anything
+[34:21] smaller than seven is possible. It
+[34:23] could be six, five, four, three, minus
+[34:25] two, minus 100, anything. But it is
+[34:27] guaranteed to be smaller than seven,
+[34:28] right? So, if you say the sum of one
+[34:31] and seven is large, then take the sum
+[34:33] with a smaller element instead of seven
+[34:34] . Maybe you don't know that. Maybe. The
+[34:38] whole change depends on the 'maybe'. If
+[34:39] you increase seven, what is the sum of
+[34:41] one and five? Six. You get the answer
+[34:44] immediately. Right? What did we
+[34:46] understand from this? Now, take an
+[34:48] example. If the sum of one and seven is
+[34:50] eight. If your target was not six,
+[34:52] let's take another example. It was 12.
+[34:55] What is your target? 12. The sum of one
+[34:57] and seven is eight, which is less than
+[35:00] 12. So, is it wise to decrease seven in
+[35:02] this case? No. Because seven would make
+[35:04] the sum even smaller. If one and seven
+[35:07] is eight, then one and five is six. So
+[35:09] when one and seven is already less,
+[35:10] adding one to anything else will also
+[35:12] be less. In this case, we will increase
+[35:14] it. The sum of two and seven is nine,
+[35:15] which is one more than eight. Right? It
+[35:17] is still less than 12. So, suppose you
+[35:19] are at two and seven, which one would
+[35:21] you increase? You would increase two,
+[35:22] not decrease seven. Why? Because if the
+[35:24] sum of two and seven is less than this,
+[35:26] the sum of two and five is obviously
+[35:28] smaller. So you try to check three and
+[35:30] seven. What is the sum of three and
+[35:32] seven? 10, still less than 12, so keep
+[35:34] increasing. What is the sum of five and
+[35:36] seven? 12, 12 = 12, you quickly got the
+[35:39] answer 5 and 7, understood? Look at the
+[35:42] pseudocode. First of all, what are we
+[35:44] doing? We are sorting the array. After
+[35:47] that, we are revising. Now let's write
+[35:49] the pseudocode. We are keeping one
+[35:51] element here. We are keeping one
+[35:53] element here. What is this? This is at
+[35:55] the start. This is at the end of the
+[35:58] array. We are summing them every time.
+[36:01] What are we doing? ai, aj; there are
+[36:04] only three possibilities in the entire
+[36:07] universe. ai + aj might be equal to
+[36:11] your sum or target, which is great.
+[36:15] Return it in this case. Your ai + aj
+[36:18] might be smaller than your sum. If it
+[36:21] is smaller, what will we do? What did
+[36:23] we understand? What did we understand?
+[36:24] Look here. Look, the sum of one and
+[36:27] seven is smaller than 12, so what did
+[36:29] we do? We increased one. We didn't
+[36:31] decrease seven, because we need to
+[36:33] increase and move forward, not go
+[36:34] backward. You are already sitting with
+[36:37] a smaller person, so if you try to sit
+[36:38] with an even smaller person, that won't
+[36:40] work. So if this is small, in this case
+[36:44] , we have to do i ++, we are moving i
+[36:47] forward. What could be the third choice
+[36:50] ? Ai + Aj is greater than the sum. What
+[36:55] did we do when it was greater, brother?
+[36:57] What did we do? What did we do? Why
+[36:58] don't you speak up? It is greater; if
+[37:01] the sum of one and seven is greater
+[37:02] than six, then increasing one won't
+[37:04] help; you will get even bigger, and the
+[37:05] difference will increase further.
+[37:07] Reduce the seven, bring the seven back,
+[37:10] reduce it a bit. You see, all of this
+[37:13] is like a game. You took a number, it's
+[37:15] a bit low, you increase it a little,
+[37:17] you increase it too much, then you
+[37:18] decrease it a little, so you see, we
+[37:20] are trying to bring it into balance,
+[37:22] right? So if the sum of Ai and Aj is
+[37:24] greater, what will we do? We will do j
+[37:26] --. Brother, speak, speak, speak, it
+[37:28] will happen by speaking. This is the
+[37:31] pseudo-code, and where you find that
+[37:34] this is i and j, you return that. We
+[37:36] have to return the numbers here. If the
+[37:38] array was already sorted and we had to
+[37:40] return indices, would it still work? In
+[37:42] which question would it work, brother?
+[37:45] It will work for numbers. If the array
+[37:47] is already sorted, it will work for
+[37:49] indices too. Open your mouth and speak.
+[37:50] Open your mind and listen. Open your
+[37:52] ears and listen. Open your mind and
+[37:54] understand. Did you understand the
+[37:55] two-pointer approach? Why was it used
+[37:57] here? After listening to the whole epic
+[37:59] . So now, how will you think of this?
+[38:02] Someone could say, you thought of it,
+[38:03] but how will we think of it, brother?
+[38:05] So, it comes with practice. Believe me,
+[38:08] I didn't know anything earlier either.
+[38:10] Whatever I have explained in these 40
+[38:11] minutes today. I didn't even have 4
+[38:13] seconds 'worth of knowledge about it 2
+[38:15] years ago. Slowly, slowly, it builds up
+[38:17] . And it's not like I am teaching by
+[38:19] writing a script. I am no hero that a
+[38:21] teleprompter is running in front of me.
+[38:22] I am reading. Everything is in my mind.
+[38:24] I am telling you everything. Everything
+[38:26] that is in my mind, that is why I say
+[38:28] watch the video till the end. Something
+[38:30] might come up in between that you don't
+[38:31] know and that you could learn. When I
+[38:33] was in college too, I used to watch
+[38:35] Striver's videos. So, their videos used
+[38:37] to be 40 minutes, an hour, or half an
+[38:38] hour long. And I would understand it. I
+[38:40] used to understand it within the first
+[38:42] 10 minutes. But I would still watch the
+[38:43] whole thing. Because in between, they
+[38:45] would share something or write such
+[38:47] beautiful code. They wrote code with
+[38:49] such elegance that I would think, "Yes,
+[38:50] this is great." So, whatever I am doing
+[38:52] today is because of that. I have
+[38:54] learned from many people. Learning the
+[38:55] good things from many people is why I
+[38:57] am teaching you today. You should also
+[38:59] learn from me. You should also teach.
+[39:00] You should also learn from five
+[39:01] different people. Learn the good things
+[39:03] from all five and move forward. Alright
+[39:05] ? Let's write the pseudocode. What will
+[39:07] be your input in the pseudocode,
+[39:08] brother? Yes, there's one more thing. I
+[39:10] won't write the full code. You write
+[39:12] the full code yourself. You have to
+[39:13] write the full code, after all. Right?
+[39:15] What did we say in the pseudocode? What
+[39:17] will be your input? Your input is an
+[39:20] array and a target sum. So, what is the
+[39:24] very first task? Sort it. Sort the
+[39:27] array. Now, this is written differently
+[39:29] in C ++. Differently in Java. And
+[39:31] differently in Python. Look up the
+[39:33] syntax. There is no point in teaching
+[39:35] syntax. Now, learn how to think. Learn
+[39:37] how to think. Anyone can learn syntax.
+[39:39] A person can learn syntax in just one
+[39:40] day. Now, take two variables. j = n-1,
+[39:45] what is n? It is the length of the
+[39:46] array. If it's not provided, calculate
+[39:48] it. Now, now there is One more thing,
+[39:50] oh my God, I almost
+[39:52] forgot to tell you the most important
+[39:53] thing. Where is it? Yes, suppose a sum
+[39:57] is given that isn't even in the array.
+[40:00] Such a sum is also possible, right?
+[40:01] It's not necessary that they are your
+[40:02] friend and are giving you a sum that
+[40:04] exists in the array. They tell you to
+[40:05] find 20, brother. If you sum any
+[40:07] elements, 20 won't come up. It won't
+[40:09] come. So, how will it end in this case?
+[40:12] One person is at the bottom of the
+[40:13] building, one is at the top. So, both
+[40:15] keep coming closer. But when they meet,
+[40:17] they will realize the item isn't there.
+[40:18] So, when will it end? When will it end?
+[40:21] Whenever your two-pointer question has
+[40:23] both pointers at the same position.
+[40:26] Listen carefully, with your mind wide
+[40:27] open. When you start, both pointers are
+[40:30] at different positions. Someone might
+[40:31] be ahead, someone behind, someone above
+[40:33] , or someone below. If ever in the
+[40:35] world both elements meet at the same
+[40:38] array position, or, or, or...If they
+[40:43] cross each other, either crossed or met
+[40:46] , your program is done. Beyond that,
+[40:49] there's nothing left for you; nothing
+[40:51] will work, okay? After that, definitely
+[40:52] stop. Meaning, I'm saying it again, I'm
+[40:54] saying it again, write this down
+[40:56] somewhere. One is here, one is here.
+[40:58] This right is moving, where did it go?
+[41:01] This left is moving, this right is
+[41:02] moving, at some point...At some point,
+[41:04] they will both meet or even cross each
+[41:06] other. It's not necessary that they
+[41:07] meet on one; they will cross. As soon
+[41:09] as they meet or cross, you must stop
+[41:12] your program. Understand how to write
+[41:14] this in code as well. Where is it? Now
+[41:17] look, i is 0. i is j and n-1. It is
+[41:21] possible that your array length is five
+[41:23] . So what will be the value of j? Four.
+[41:26] Right? That's good. So i is 0. j = 4. i
+[41:33] will always increase. i is always
+[41:35] increasing, right? So i can be one. It
+[41:37] can be two. It can be three. It can be
+[41:39] four. j will always be decreasing. So j
+[41:41] will either become three. Sometimes it
+[41:43] will become two, sometimes one. Now see
+[41:45] , is this condition valid? One and
+[41:48] three, they still haven't crossed. One
+[41:50] is here, one is here. Very good. Two
+[41:52] and two, see here, they met. They
+[41:53] arrived at one position. Stop the
+[41:55] program. Suppose this didn't happen, if
+[41:57] someone said, "It's four and one," then
+[41:59] look at i, i has gone to four, j has
+[42:01] come to one, so they crossed, man! Then
+[42:03] there is no two-pointer left. Now one
+[42:05] person is going ahead, one person is
+[42:06] going behind, so what will they do?
+[42:08] They won't be able to do anything. Your
+[42:09] coordination is gone. So how do we
+[42:11] write it in code? We run a' while 'loop
+[42:14] .' While 'means as long as this
+[42:17] condition is true. That's what we are
+[42:20] saying, that until you cross each other
+[42:22] or meet, only then keep doing i. Less
+[42:25] than j, why are we not writing equals?
+[42:27] Because they shouldn't even meet. They
+[42:28] shouldn't even land on one box. i must
+[42:31] be smaller than j. i will be here, j
+[42:33] will be there. That's very good. As
+[42:34] soon as they meet or cross, the game is
+[42:36] over. So, what does "while i less than
+[42:38] j" mean? As long as, brother, i is less
+[42:41] than j. Keep doing all these tasks. As
+[42:43] soon as it goes out, come out. Not
+[42:45] after that. After that, it's simple.
+[42:47] Take a sum variable. Calculate the sum
+[42:51] of ai and aj. Now, what did I say?
+[42:56] There can only be three conditions in
+[42:57] the entire universe. Check all three
+[42:58] one by one, brother. If sum is equal to
+[43:01] the target. That's very good. Many
+[43:03] congratulations to everyone. Return it.
+[43:06] Return i, j, or whatever number ai, aj
+[43:08] you need to return, return ai or else
+[43:11] return i. You must have understood. Now
+[43:13] , it's not like that. Yes, one more
+[43:15] thing, as soon as you return, your
+[43:16] function ends. Okay? If this returns,
+[43:18] nothing else will run further. The
+[43:20] whole function ends. If this didn't run
+[43:22] , it means this condition isn't true. I
+[43:24] am saying, if this didn't return, it
+[43:26] means this condition is false. Now if
+[43:28] this condition is false, two more
+[43:29] things can happen. If sum is less than
+[43:33] target. What does that mean? The sum of
+[43:36] one and seven is eight. It is less than
+[43:38] 12. So will you increase one or
+[43:39] decrease seven? You will increase one.
+[43:41] i ++ yes. Else, let's write if. There
+[43:46] is no need to write. Sum is greater
+[43:48] than target, meaning the sum of one and
+[43:51] seven is eight. It's greater than six,
+[43:53] so will you increase one more or
+[43:54] decrease seven? We will decrease,
+[43:56] brother. j--close this while loop. And
+[44:01] if you ever come out of this loop. What
+[44:03] did I say? When will this while loop
+[44:05] close? When i and j cross each other.
+[44:08] If they crossed and the answer wasn't
+[44:09] found, you'll never find the answer in
+[44:11] the world. Return something empty.
+[44:13] Whatever is written in the question,
+[44:15] return -1 or anything. Anything empty
+[44:17] or error, whatever, that will be
+[44:18] written in the question, like return -1
+[44:21] or something like that. In many
+[44:23] questions, it is written that there
+[44:24] will be an answer, still you have to
+[44:25] write the program like this because in
+[44:27] an interview it might not be guaranteed
+[44:28] . Say it isn't there, brother, and if
+[44:30] it isn't, then if we have to return -1,
+[44:32] we will return -1. So it depends on
+[44:33] question to question. So, we hope that
+[44:35] this was understood. A lot of effort
+[44:38] went into this. Explaining all this to
+[44:40] you, and more videos will come from
+[44:41] tomorrow. It might even come today, or
+[44:43] tomorrow. So, all these videos will be
+[44:45] available in a Two Pointers playlist.
+[44:46] You can watch them. My goal is for
+[44:48] thousands of college students to watch,
+[44:50] understand, and learn this later on. So
+[44:52] go ahead, it has been updated in the
+[44:53] sheet with the link. Go and practice it
+[44:56] . If you feel like it, practice both
+[44:58] Two Sum and Two Sum II. Okay? What I
+[45:00] mean by practicing both is to try both
+[45:03] of them out. How many approaches did we
+[45:05] learn? We learned the brute force one,
+[45:06] it's not of much use. We learned a
+[45:08] better approach using a hash map, you
+[45:09] should learn that too. There is no harm
+[45:11] in it if you feel like it. And the even
+[45:12] better approach, the Two Pointer
+[45:14] pattern. What is its time complexity? I
+[45:16] forgot to mention that. See, that’s
+[45:17] why I tell you to watch the video until
+[45:18] the end. Sometimes I suddenly remember
+[45:20] things and mention them. What is the
+[45:22] time complexity? What was the time
+[45:24] complexity of the hash map one? It was
+[45:25] Order of N. Yes. Always keep this in
+[45:28] mind: whenever you sort something, it
+[45:30] takes at least n log n. It will take
+[45:33] more than that. It won't take less than
+[45:34] that. So, first of all, our sorting
+[45:36] took n log n. That much is done. Now,
+[45:39] what are you doing? I is moving from
+[45:40] one end, J is moving from the other. So
+[45:42] it is only running once. It is not
+[45:44] running separately. I is covering half,
+[45:46] and J is covering the rest. Order of N
+[45:48] is taken by our traversal. So,
+[45:50] whichever of the two is larger, since
+[45:52] you feel like two independent tasks are
+[45:53] happening. I will explain time
+[45:55] complexity in detail very comfortably
+[45:57] one day. But whichever is larger, n log
+[45:59] n is larger. So, n log n is its time.
+[46:01] How much space did it take? Nothing. No
+[46:03] extra space. Order of one space. Zero
+[46:05] space, yes, yes. No matter how large
+[46:08] the array is, we won't take any space.
+[46:09] So, even if it's a 1 billion element
+[46:11] array, 2 billion, or a trillion, no
+[46:12] space is needed. No RAM needed in the
+[46:14] laptop. It will run in Order of one
+[46:16] space. Right? You now know all three
+[46:18] approaches. What was it in brute force?
+[46:20] n² time, one space. In hash map, n
+[46:22] space, n time. It's n log n time and
+[46:25] one space. All three might be asked in
+[46:27] interviews too. So make sure you
+[46:28] understand these as well. Go ahead and
+[46:31] submit it, run it. If it doesn't run,
+[46:34] read the hints. But understand that my
+[46:36] goal is to explain all this to you
+[46:38] gradually. My goal isn't to be a school
+[46:40] teacher who makes you memorize 400
+[46:42] questions. There's no benefit in that.
+[46:44] I want to teach you so that even if you
+[46:46] do 100 questions, the 101st question
+[46:47] should come to your mind on its own,
+[46:49] and it will. It will come with time. It
+[46:50] happens for everyone. I'm not some
+[46:52] highly intelligent genius. I don't even
+[46:54] have four hands. I give this example
+[46:56] quite often. I mean, I was born in
+[46:59] Patna. I went to a private college.
+[47:01] Then from there, I went to IIT. From
+[47:03] there, I went to a startup. From the
+[47:04] startup, I came to Akamai, and now I'm
+[47:06] on YouTube, so everyone eventually
+[47:08] figures it out. It might take a little
+[47:10] more or less time for some, but
+[47:11] everyone gets there. So, this was Day 1
+[47:14] . Enjoy it, watch it again, make notes,
+[47:16] solve the questions, and see you
+[47:18] tomorrow, see you tomorrow, tomorrow.

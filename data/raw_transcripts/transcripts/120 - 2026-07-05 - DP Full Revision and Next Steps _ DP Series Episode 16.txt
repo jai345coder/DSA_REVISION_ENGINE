@@ -1,0 +1,585 @@
+# DP Full Revision and Next Steps | DP Series Episode 16
+# https://www.youtube.com/watch?v=dyG4JBKh6tA
+
+Hello kids, welcome to the DP revision lecture. This won't take you much time. Revision once means we'll reconcile what we've said, in English, and discuss the next steps, what's coming next. Many of you were also noticing that I'm starting an AI course. So, that will happen, as will the DSA course. There's not much left in DSA. Now, there are seven or eight lectures left in DSA. So, those will continue in parallel. Okay? So, let's revise DP first. Then we'll discuss what's coming next. Okay? So, when we started studying dynamic programming, the first thing we told you was to learn recursion. Okay? You should check out my entire playlist on recursion. DPA is based on recursion. Dynamic programming is impossible without recursion. That's right. So what we said was that you should know recursion. So you guys learned recursion. We learned recursion. What happened in recursion was that, brother, if there was a problem, let's say a problem of n times the size of a problem, then what we said was, do one thing, brother, if someone solves n-1 and gives it to us, that is, let's say you have to find the sum of 10 numbers. Okay? You have to find the sum of 1 to 10. For example, here, n is 10. So what did we say, do one thing? If someone gives us the sum of 1 to 9. If someone gives us the sum of 1 to 9. That is, if they give it to us by doing 1 + 2 + 3 + 9. By some magical means. Then what would we do? Whatever answer we get, we will add 10 to it and return our answer. The entire concept of recursion is based on the concept: "Have faith in God, trust in the Almighty, that you will find the answer to the problem. Don't worry about where you'll find it. You will find it." Now, how will you create the answer? You then have to figure out what to do with the answer you've already found to get the complete answer. So, you'd say, "Okay, I'll add 10 to it and give you my answer." The entire concept was based on this. Now, why did dynamic programming come into being? Why was there a need for dynamic programming? Because it was observed that recursion is very good in recursion. Recursion is a very good concept. But it was observed that there were some overlapping problems. What was that? Overlapping. When we were studying episode one or two of DP, we told you about overlapping subproblems. What was that overlapping subproblem? Suppose there's a tea vendor selling tea. A man came and asked him, "Brother, do one thing? Tell me the price of a cup of tea." So what the man did was, okay, he looked at his menu and said the price of a cup of tea was ₹ 10. Another man would come and say, "I want a cup of tea plus a biscuit. Tell me the price." So what would the poor man do? He would open his menu again and find out that the price of a tea was ₹ 10. The price of a biscuit was ₹ 5. So he would say, "Brother, the total will cost you ₹ 15. That's also fine." Now another man would come and say, " Brother, I want a cup of tea, a biscuit, and a fan. Fan is something that is eaten." So again, the poor man would look at the price of a cup of tea and say, "It's ₹ 10." The price of a biscuit was ₹ 5. He used to say the fan cost ₹ 15. So what was he telling you? Your total, brother, is ₹ 30. You can understand this a little bit like a calculation. Now, what mistake was the tea seller making? He had already calculated the price of one tea. Okay? He had already calculated the price of one tea plus one biscuit. That's fine too. Now, when the third person came and asked, "Brother, one tea, one biscuit, one fan," he would start doing the entire calculation again. Opening the menu, reading it, and adding it all up, it took time. If the tea seller had tried a trick, he would have made a board—what? A deli board. Initially, one board would have been blank. Suppose the first person asked him how much a tea cost? Initially, he wouldn't have remembered. So, after looking at the price of one tea, he would have told him ₹ 10. But on his board, the price of one tea was ₹ 10. He remembered it. He wrote it on his board. Okay? The second man came and asked, "Tell me the price of a tea plus a biscuit." What he did was, he didn't open the menu book to find out the price of a tea. He looked at his board to see if the price of a tea was written on his board. He said, yes, it's written on my tea board for ₹ 10." So what did he do? He took ₹ 10. He checked the price of a biscuit in the menu book and found out that the biscuit cost ₹ 5. So what did he do? He told him 10 + 5 was ₹ 15. And he also wrote on his board that the price of a tea plus a biscuit is ₹ 15. When the third man came, he did the same thing again. Did he do the same thing? He asked, "One tea, one biscuit, one fan." Now that man knows that the price of a tea and a biscuit is already written on the board. How much is it written? Its price is already written as ₹ 15. So what he did was he looked at the price of just one fan and added ₹ 15 to it and told me this. And where did he write this combination down? He wrote it down on his board. So the tea seller's brainstorming on this problem is what's called memorization in technical terms. What does memorization mean? What does memory mean? Remembering things. So, overlapping all problems is where you're solving the same thing over and over again. You're doing the same thing over and over again. So why are you doing it again and again? Once you've done something, memorize its answer somewhere. If you need it later, if you need the answer to that problem later, don't solve it again. Look it up on your board. Look it up on your board. This is what's called memorization in dynamic programming. If you're writing a recursion function and you find yourself solving the same problem over and over again, for example, if you write a recursion function like this: int fun int n. What does that mean? You pass a number n, and your fun returns an integer answer. If you discover that the answer to fun of five is 100, let's say anything. But you also discover that when you calculate fun of five, the answer is 100. So, do one thing: write down the answer to fun of five, 100, somewhere. Write it down in your diary or on your board. Later, if someone asks you to calculate fun of five again, what will you do? Don't run the fun of five calculation again. You can simply go and look it up in your diary or board. So what was this thing called? It was called memorization. In what was the best example we saw of this? In Fibonacci numbers. What was a Fibonacci number? fn = fn + 1 + fn + 2. So, Fibonacci solved the exact problem. Once you've figured out an answer, write it down somewhere. So, this was memorization. What was done in memorization? First, we wrote down the reaction. First, we wrote down the recursion. Then, we checked whether there were any overlapping problems. Overlapping means you're repeatedly finding the same value, the same variable, over and over again. If so, what did we do? We created a DP array and memorized the answers in it. After that, we would simply add a line and check: "Brother, this problem of x that you want to solve? Is x already solved? " Do you have the already solved answer for x written down? If so, we would return it directly from the DP array. If not, we would solve it completely and write it in the DP array before returning it. We would write it in the DP array so that it would be useful later. This was all memorization, on which we spent three, four, or five lectures. Is that right? Did you understand? Let's move on. We noticed one more thing. We told you something very important: don't put DP on every question. So, what does that tendency develop in people? Because DP is taught as a very difficult topic. It's a difficult topic. So people open such lead codes or GFGs. They read the question. They think for two or three minutes. They don't understand anything. So they think the question is very difficult. So they think, what can be used for a hard question? Let's use a DP for a hard question. No, don't use a DP like a crazy person for every question. When do you need a DP? Do you ever get a choice-based question? What is it? A choice-based question. For example, climbing stairs. You can climb one stair at a time, or you can climb two stairs at a time. So what is this? He's giving you a choice. House Robber. What was House Robber, brother? In House Robber, you had to choose whether you would rob this house or leave it? So, first of all, it should be choice-based. And the question should be such that you can't create a definite algorithm for it. You can't create a definitive algorithm for this. What I mean to say is that in House Robber, you couldn't either skip House Zero or rob House Zero. That wasn't possible. You saw that if you were to become rigid in both of these two definite choices, that you would do this in this type of house, there was a chance your answer would be wrong. That's why you had to consider all the options. For example, someone tells you that you're in 10th grade. You have two choices: pass or fail. Now, you see, you can't be rigid in this, saying, " Let's either fail in 10th grade or pass in 10th grade." You have to keep both options open. You have to try passing 10th grade and failing 10th grade. Whichever one yields a good answer, meaning you have to choose whichever one will lead you to success in life. So, in a question like this, where choices are involved, options are involved. You're presented with various methods: you can do this, you can do that, you can do that. And you don't know in advance what would be the right thing to do. Meaning, overall, you have to optimize your future or your results. But you don't know what action will be beneficial right now. So what should you do? Try everything. Try all the options available. Return the one that gives the best result. This type of question requires dynamic programming. And some questions don't require dynamic programming. Just because you find a question difficult doesn't mean it will be a DP. No, so remember this. Okay? Memorization is done. When does DP apply? What did we study after that? Tabulation. What did we study? Tabulation. Because we told you that even if you write a DP with recursion, you're expected to write it in tabular form. Tabulation is nothing. We also told you that any code or DSA problem in the world can be solved with recursion or iteration. Recursion, meaning it can be solved with the recursion function we write. Iteration, meaning it can be solved with a loop. This is applicable to even the simplest of programs. It's applicable even to the most complex NASA-level programs. Simplest means the sum of n numbers. You can write the sum of n numbers with recursion or a loop. You can solve any question either way. There's no question in the world that requires only recursion or only a loop. That's impossible. That's right. Now, the memorization we've been practicing until now was that it was solved by recursion. Obviously, it would be solved by recursion. The tabulation that came up was nothing but tabulation. Tabulation means writing the logic of recursion in loop form. What trick did we learn for this? Analyze the recursion. Look at the recursion. Understand the recursion. How is this DP array of yours being filled? How is it being filled or being filled? How is it being filled or being filled? So, we won't go into too much detail about what we did in tabulation because everything was already selected. I'm just reminding you what happened. In tabulation, we would first look at the base case of the reaction and then automatically fill the DP array. The DP array would automatically fill itself. For example, if the base case in Fibonacci was, as far as I remember, n = 0 and n = 1, then what we would say was return n. We would have entered this base case into the DPR. What we would have written was that the answer to dp zero would be zero, and the answer to dp one would be one. So, first, we filled in the recursion by looking at the base case. Then, we need to see what the formula for filling the dp array, or recursion, is. So, what was the formula in Fibonacci? What was the answer to fun n? fun of n-1 + fun of n-2. Write this in the loop. What would we write for this? dp of i = dp of i-1 + dp of i-2. This is the formula. How would the loop run? It would run in the same way as filling dp. If you look at this, what two things does dpi need? It needs dpi-1 and dpi-2. So how do you run the loop? You need to run the loop such that for i = 2 i > = n i + and what do you simply need to do? dp of i = dp of i-1 + dp of i-2. How do you understand how to run this loop? How is the dp array being populated? What does a dp of i need? Now, dp of i needs i-1 and i-2. This means that if you want to find dp of 4, it needs dp of 3 and dp of 2. This means that i = 2 and i = 3 must both be solved before i = 4. Isn't that what you mean? If you solve i = 4 first, where will the values for i = 2 and i = 3 come from? They won't come from anywhere. That's why the loop runs vertically. If there were a dp relation such that the dp of i needed the next one, dp of i + 1 + dp of i + 2 would be needed. How would you run it? Then you would have to run the loop in reverse. i = n i > = 2 and i minus minus. Why? Because this dp needs the next ones. This means that the dp of four needs the dp of five and the dp of six needs the next one. This means that i = 6 and i = 5 must be solved before i = 4. So, only when you solve in reverse will it be solved first. The whole concept is fundamentally rocket science, not some great concept. It's simple observation, simple math, and simple common sense. I mean, a lot of computer science is about common sense. Okay? That's tabulation. Then we saw if we could optimize space in tabulation. Can we optimize? You can also optimize space. What did that mean? What did that mean? You looked at your recursion or your loop. You learned that from Fibonacci, right? What did you learn that dp of i needs two things: dp of i- 1 and dp of i-2. So, no matter how big your dpra () is, no matter how big your dpra () is, let's say your dpr is: 0, 1, 2, 3, 4, 5, 6. Imagine what you're solving for, you're solving for five. So, if you're solving for dp of five (), you need two things. What two things? You need dp of 4 + dp of 3. To solve the DP of five, you don't need the DP of two, the DP of one, or the DP of zero—nothing. You just need these two. So, what did we do in this? Why maintain the entire DP array? We maintained two variables. Now, if the DP of five is your current DP, then the DP of four would be your previous value, the previously computed value. The DP of three would be the value behind that. So, if we just maintain two variables and keep updating them, our work would be done. We wouldn't need the entire DP array. What was this called? Space optimization. That's why tabulation is considered a superior method of memorization, because it has so many methods. For one, it doesn't require a stack. You know, this means a little OS-like knowledge, but we'll explain. We may have explained it, but let's explain it again. Whenever a recursion is run, any recursion, what happens inside the computer? Suppose your function of five runs, what will the computer do? It will create a memory for function of five. Where? In the stack. Stack does not mean a stack data structure. In OS, too, it means OS. What should we explain to you? Consider a computer. The computer that runs inside your laptop has a space called stack space. In another way, it's called stack space. There are two types of spaces. So, whenever function of five starts executing, some memory is allocated for function of five in the stack space. Let's say 10 MB of memory will be allocated. Now, suppose function of five calls function of four. What will happen? Another memory will be allocated in the stack for function of four. This too will take up 10 MB of memory. Let's say function of four calls function of three. Another memory allocation will be made on the stack. This will also be 10 MB, which will be a functor of three. So you see, when you write a recursion, your computer's memory keeps growing. What does it keep growing? It keeps growing. That's why, when you write a recursion that doesn't end, with no base case, your computer crashes with a segmentation error or an out-of-memory error. Meaning, it keeps allocating memory. Gradually, it runs out of RAM. Right? So, whenever you write a recursion, you feel some extra space. We're not talking about DPR. This extra space takes up space on your internal laptop. This doesn't happen when you write a tabulation. Because in a tabulation, You're writing a loop. No separate space is allocated for the loop. But, to run the recursion function, separate space is created. It keeps increasing. Only when this episode of three ends will the space for episode three be free. Until episode three ends, this space will remain in your memory. So, that's why we call recursion, because it requires one more space in tabulation. Because tabulation in a loop doesn't have space in a loop. That's why it's called superior, or you're told to demonstrate tabulation in the interview. So, that's the overall gist of it. Now, it obviously wasn't that short. There are a lot of lectures. There are a lot of questions. So, we hope you're watching this after watching them. This isn't your first time watching it. Okay? For those who haven't seen it, there are probably 15 episodes. 15 episodes are very short. Go watch them immediately. After that, you won't need to watch all of them. So, this concludes the revision of the DP and your DP. A, no more DP is asked. I mean, in my experience, it's not asked. Now, if you're talking about a company like Coordination, it'll obviously be asked there. It's not generally asked. In 99%of companies, no one knows more than this level of DP, and no one even asks. Okay? So, now the DP revision is over. Next steps. The next step, which you might be waiting for, has three or four different topics. The first topic is bit manipulation, which we'll teach. There's not much learning required in this either. A little bit of bit manipulation, because people don't know it. They don't understand what a byte is. You'll learn it in two or three questions. You'll learn it well enough. Bit manipulation is also a very rare topic. Meaning, it's asked very rarely. Okay? There are a lot of questions on it. Generally, bit manipulation is especially important for those who do competitive programming, because it's common there. Bit manipulation isn't a very popular topic in interviews. Okay? Generally, it asks a question like " Zarrar"(find the missing number), etc. So, we're talking about bit manipulation in two to three or two to four questions. Secondly, DQ. DQ is missing. What is DQ? We've already studied two structures: stack and queue. What was a stack? Stack was last in, first out. The last person to enter would be the first to leave. What was a queue? First in, first out, with a line with a q in it. The first person to enter would get the first ticket. DQ is the plus of these two. People think that half the problems are solved by stacks, and half are solved by q. Combine these two in some way. So, what happens in the process of combining them? DQ becomes Q. We'll do one question on DQ. You'll understand the entire DQ. One question on sliding window will explain DQ. It's a tough question, but I'll explain it. DQ comes after DQ. You'll need to do two or three questions on Greedy to get an idea of when it's used. Greedy is a very confusing topic. It's very difficult to judge what's greedy. Greedy means a greedy algorithm. What does greedy mean when you're solving a program? What was the problem with DP? You couldn't figure out which choice to make. This is what happened, greedily, is choice-based. But in that, you choose the choice that seems best to you right now. That's called greedy. For example, today you have two choices: whether you want to watch a reel or study. These are the two choices. So, what happens in DT is that you try everything. You'd make a reel and then see that it made you a beggar. You'd stop making it. You'd realize that studying would lead to a job. Later, you'd realize that studying is the right choice. What does Greedy say? What do you enjoy right now? What do you enjoy right now? Right now, watching reels feels good. Greedy says, "Take it, watch the reel, don't study." Now, do you understand what he's saying? There are two choices: eat food. Eat a lot of food and go to the gym. Or go to the gym. What does DP say? Try both. You'll find that eating food made you 100 kg, and going to the gym gave you six-pack abs. Later, DP would realize that it would be better to make six-pack abs. What does Greedy say? Do what feels good right now. So, what's good right now? Eating food feels good right now, so you'll eat and go to sleep. This concept is called greedy algorithm and I'm explaining it in simple terms. Okay. So, bit manipulation, DQ, greedy, and are there a couple of things left? What else is left, brother? Yes, okay. That's it. If I get time, I'll look at try. Let's look at a question on try as well. Try is also a very advanced concept. But try takes less time to learn. Try isn't as hard as it seems. We're not talking about try. Try try TRI. Okay? So these are the next steps. This will be completely finished in the next seven to eight days. Until then, we suggest you slowly keep revising what you've already done. Don't forget it. Okay? So, let's meet in the next lecture. See you.
+
+
+[00:00] Hello kids, welcome to the DP revision
+[00:03] lecture. This won't take you much time.
+[00:06] Revision once means we'll reconcile
+[00:10] what we've said, in English, and
+[00:12] discuss the next steps, what's coming
+[00:16] next. Many of you were also noticing
+[00:18] that I'm starting an AI course. So,
+[00:21] that will happen, as will the DSA
+[00:22] course. There's not much left in DSA.
+[00:24] Now, there are seven or eight lectures
+[00:26] left in DSA. So, those will continue in
+[00:28] parallel. Okay? So, let's revise DP
+[00:30] first. Then we'll discuss what's coming
+[00:32] next. Okay? So, when we started
+[00:34] studying dynamic programming, the first
+[00:36] thing we told you was to learn
+[00:38] recursion. Okay? You should check out
+[00:40] my entire playlist on recursion. DPA is
+[00:42] based on recursion. Dynamic programming
+[00:44] is impossible without recursion. That's
+[00:46] right. So what we said was that you
+[00:48] should know recursion. So you guys
+[00:49] learned recursion. We learned recursion
+[00:52] . What happened in recursion was that,
+[00:54] brother, if there was a problem, let's
+[00:56] say a problem of n times the size of a
+[00:58] problem, then what we said was, do one
+[01:01] thing, brother, if someone solves n-1
+[01:03] and gives it to us, that is, let's say
+[01:05] you have to find the sum of 10 numbers.
+[01:08] Okay? You have to find the sum of 1 to
+[01:10] 10. For example, here, n is 10. So what
+[01:12] did we say, do one thing? If someone
+[01:15] gives us the sum of 1 to 9. If someone
+[01:17] gives us the sum of 1 to 9. That is, if
+[01:19] they give it to us by doing 1 + 2 + 3 +
+[01:21] 9. By some magical means. Then what
+[01:23] would we do? Whatever answer we get, we
+[01:25] will add 10 to it and return our answer
+[01:27] . The entire concept of recursion is
+[01:30] based on the concept: "Have faith in
+[01:32] God, trust in the Almighty, that you
+[01:34] will find the answer to the problem.
+[01:36] Don't worry about where you'll find it.
+[01:38] You will find it." Now, how will you
+[01:39] create the answer? You then have to
+[01:41] figure out what to do with the answer
+[01:43] you've already found to get the
+[01:44] complete answer. So, you'd say, "Okay,
+[01:46] I'll add 10 to it and give you my
+[01:48] answer." The entire concept was based
+[01:50] on this. Now, why did dynamic
+[01:51] programming come into being? Why was
+[01:53] there a need for dynamic programming?
+[01:54] Because it was observed that recursion
+[01:56] is very good in recursion. Recursion is
+[01:58] a very good concept. But it was
+[01:59] observed that there were some
+[02:01] overlapping problems. What was that?
+[02:03] Overlapping. When we were studying
+[02:04] episode one or two of DP, we told you
+[02:06] about overlapping subproblems. What was
+[02:08] that overlapping subproblem? Suppose
+[02:10] there's a tea vendor selling tea. A man
+[02:12] came and asked him, "Brother, do one
+[02:14] thing? Tell me the price of a cup of
+[02:16] tea." So what the man did was, okay, he
+[02:18] looked at his menu and said the price
+[02:20] of a cup of tea was ₹ 10. Another man
+[02:23] would come and say, "I want a cup of
+[02:25] tea plus a biscuit. Tell me the price."
+[02:28] So what would the poor man do? He would
+[02:30] open his menu again and find out that
+[02:32] the price of a tea was ₹ 10. The
+[02:33] price of a biscuit was ₹ 5. So he
+[02:35] would say, "Brother, the total will
+[02:37] cost you ₹ 15. That's also fine." Now
+[02:40] another man would come and say, "
+[02:43] Brother, I want a cup of tea, a biscuit
+[02:46] , and a fan. Fan is something that is
+[02:48] eaten." So again, the poor man would
+[02:51] look at the price of a cup of tea and
+[02:52] say, "It's ₹ 10." The price of a
+[02:54] biscuit was ₹ 5. He used to say the
+[02:56] fan cost ₹ 15. So what was he telling
+[02:58] you? Your total, brother, is ₹ 30.
+[03:01] You can understand this a little bit
+[03:02] like a calculation. Now, what mistake
+[03:04] was the tea seller making? He had
+[03:06] already calculated the price of one tea
+[03:08] . Okay? He had already calculated the
+[03:10] price of one tea plus one biscuit.
+[03:12] That's fine too. Now, when the third
+[03:14] person came and asked, "Brother, one
+[03:15] tea, one biscuit, one fan," he would
+[03:17] start doing the entire calculation
+[03:18] again. Opening the menu, reading it,
+[03:20] and adding it all up, it took time. If
+[03:22] the tea seller had tried a trick, he
+[03:24] would have made a board—what? A deli
+[03:26] board. Initially, one board would have
+[03:28] been blank. Suppose the first person
+[03:30] asked him how much a tea cost?
+[03:32] Initially, he wouldn't have remembered.
+[03:33] So, after looking at the price of one
+[03:35] tea, he would have told him ₹ 10. But
+[03:36] on his board, the price of one tea was
+[03:39] ₹ 10. He remembered it. He wrote it
+[03:41] on his board. Okay? The second man came
+[03:43] and asked, "Tell me the price of a tea
+[03:45] plus a biscuit." What he did was, he
+[03:47] didn't open the menu book to find out
+[03:49] the price of a tea. He looked at his
+[03:50] board to see if the price of a tea was
+[03:52] written on his board. He said, yes,
+[03:53] it's written on my tea board for
+[03:54] ₹ 10." So what did he do? He took ₹
+[03:56] 10. He checked the price of a biscuit
+[03:58] in the menu book and found out that the
+[04:00] biscuit cost ₹ 5. So what did he do?
+[04:01] He told him 10 + 5 was ₹ 15. And he
+[04:04] also wrote on his board that the price
+[04:07] of a tea plus a biscuit is ₹ 15. When
+[04:10] the third man came, he did the same
+[04:12] thing again. Did he do the same thing?
+[04:14] He asked, "One tea, one biscuit, one
+[04:16] fan." Now that man knows that the price
+[04:18] of a tea and a biscuit is already
+[04:20] written on the board. How much is it
+[04:21] written? Its price is already written
+[04:23] as ₹ 15. So what he did was he looked
+[04:26] at the price of just one fan and added
+[04:28] ₹ 15 to it and told me this. And
+[04:30] where did he write this combination
+[04:32] down? He wrote it down on his board. So
+[04:35] the tea seller's brainstorming on this
+[04:37] problem is what's called memorization
+[04:40] in technical terms. What does
+[04:42] memorization mean? What does memory
+[04:44] mean? Remembering things. So,
+[04:46] overlapping all problems is where
+[04:47] you're solving the same thing over and
+[04:49] over again. You're doing the same thing
+[04:51] over and over again. So why are you
+[04:52] doing it again and again? Once you've
+[04:54] done something, memorize its answer
+[04:56] somewhere. If you need it later, if you
+[04:59] need the answer to that problem later,
+[05:01] don't solve it again. Look it up on
+[05:03] your board. Look it up on your board.
+[05:05] This is what's called memorization in
+[05:08] dynamic programming. If you're writing
+[05:11] a recursion function and you find
+[05:13] yourself solving the same problem over
+[05:14] and over again, for example, if you
+[05:16] write a recursion function like this:
+[05:17] int fun int n. What does that mean? You
+[05:22] pass a number n, and your fun returns
+[05:24] an integer answer. If you discover that
+[05:28] the answer to fun of five is 100, let's
+[05:30] say anything. But you also discover
+[05:34] that when you calculate fun of five,
+[05:36] the answer is 100. So, do one thing:
+[05:38] write down the answer to fun of five,
+[05:40] 100, somewhere. Write it down in your
+[05:43] diary or on your board. Later, if
+[05:46] someone asks you to calculate fun of
+[05:48] five again, what will you do? Don't run
+[05:52] the fun of five calculation again. You
+[05:54] can simply go and look it up in your
+[05:57] diary or board. So what was this thing
+[05:59] called? It was called memorization. In
+[06:02] what was the best example we saw of
+[06:04] this? In Fibonacci numbers. What was a
+[06:06] Fibonacci number? fn = fn + 1 + fn + 2.
+[06:09] So, Fibonacci solved the exact problem.
+[06:13] Once you've figured out an answer,
+[06:15] write it down somewhere. So, this was
+[06:18] memorization. What was done in
+[06:20] memorization? First, we wrote down the
+[06:23] reaction. First, we wrote down the
+[06:25] recursion. Then, we checked whether
+[06:27] there were any overlapping problems.
+[06:30] Overlapping means you're repeatedly
+[06:32] finding the same value, the same
+[06:33] variable, over and over again. If so,
+[06:36] what did we do? We created a DP array
+[06:39] and memorized the answers in it. After
+[06:44] that, we would simply add a line and
+[06:46] check: "Brother, this problem of x that
+[06:49] you want to solve? Is x already solved?
+[06:52] " Do you have the already solved answer
+[06:55] for x written down? If so, we would
+[06:58] return it directly from the DP array.
+[07:03] If not, we would solve it completely
+[07:06] and write it in the DP array before
+[07:08] returning it. We would write it in the
+[07:11] DP array so that it would be useful
+[07:13] later. This was all memorization, on
+[07:16] which we spent three, four, or five
+[07:17] lectures. Is that right? Did you
+[07:19] understand? Let's move on. We noticed
+[07:22] one more thing. We told you something
+[07:25] very important: don't put DP on every
+[07:27] question. So, what does that tendency
+[07:29] develop in people? Because DP is taught
+[07:31] as a very difficult topic. It's a
+[07:32] difficult topic. So people open such
+[07:34] lead codes or GFGs. They read the
+[07:36] question. They think for two or three
+[07:38] minutes. They don't understand anything
+[07:39] . So they think the question is very
+[07:40] difficult. So they think, what can be
+[07:42] used for a hard question? Let's use a
+[07:44] DP for a hard question. No, don't use a
+[07:46] DP like a crazy person for every
+[07:47] question. When do you need a DP? Do you
+[07:50] ever get a choice-based question? What
+[07:53] is it? A choice-based question. For
+[07:55] example, climbing stairs. You can climb
+[07:58] one stair at a time, or you can climb
+[08:01] two stairs at a time. So what is this?
+[08:03] He's giving you a choice. House Robber.
+[08:06] What was House Robber, brother? In
+[08:07] House Robber, you had to choose whether
+[08:10] you would rob this house or leave it?
+[08:13] So, first of all, it should be
+[08:14] choice-based. And the question should
+[08:17] be such that you can't create a
+[08:19] definite algorithm for it. You can't
+[08:21] create a definitive algorithm for this.
+[08:24] What I mean to say is that in House
+[08:27] Robber, you couldn't either skip House
+[08:31] Zero or rob House Zero. That wasn't
+[08:34] possible. You saw that if you were to
+[08:36] become rigid in both of these two
+[08:38] definite choices, that you would do
+[08:40] this in this type of house, there was a
+[08:41] chance your answer would be wrong.
+[08:43] That's why you had to consider all the
+[08:45] options. For example, someone tells you
+[08:48] that you're in 10th grade. You have two
+[08:51] choices: pass or fail. Now, you see,
+[08:54] you can't be rigid in this, saying, "
+[08:56] Let's either fail in 10th grade or pass
+[08:58] in 10th grade." You have to keep both
+[09:00] options open. You have to try passing
+[09:03] 10th grade and failing 10th grade.
+[09:05] Whichever one yields a good answer,
+[09:07] meaning you have to choose whichever
+[09:08] one will lead you to success in life.
+[09:11] So, in a question like this, where
+[09:12] choices are involved, options are
+[09:14] involved. You're presented with various
+[09:17] methods: you can do this, you can do
+[09:19] that, you can do that. And you don't
+[09:21] know in advance what would be the right
+[09:23] thing to do. Meaning, overall, you have
+[09:25] to optimize your future or your results
+[09:27] . But you don't know what action will
+[09:29] be beneficial right now. So what should
+[09:31] you do? Try everything. Try all the
+[09:34] options available. Return the one that
+[09:37] gives the best result. This type of
+[09:39] question requires dynamic programming.
+[09:41] And some questions don't require
+[09:43] dynamic programming. Just because you
+[09:45] find a question difficult doesn't mean
+[09:47] it will be a DP. No, so remember this.
+[09:50] Okay? Memorization is done. When does
+[09:52] DP apply? What did we study after that?
+[09:54] Tabulation. What did we study?
+[09:56] Tabulation. Because we told you that
+[09:58] even if you write a DP with recursion,
+[10:01] you're expected to write it in tabular
+[10:03] form. Tabulation is nothing. We also
+[10:05] told you that any code or DSA problem
+[10:09] in the world can be solved with
+[10:12] recursion or iteration. Recursion,
+[10:15] meaning it can be solved with the
+[10:17] recursion function we write. Iteration,
+[10:19] meaning it can be solved with a loop.
+[10:22] This is applicable to even the simplest
+[10:24] of programs. It's applicable even to
+[10:27] the most complex NASA-level programs.
+[10:29] Simplest means the sum of n numbers.
+[10:32] You can write the sum of n numbers with
+[10:35] recursion or a loop. You can solve any
+[10:38] question either way. There's no
+[10:41] question in the world that requires
+[10:42] only recursion or only a loop. That's
+[10:44] impossible. That's right. Now, the
+[10:47] memorization we've been practicing
+[10:49] until now was that it was solved by
+[10:52] recursion. Obviously, it would be
+[10:54] solved by recursion. The tabulation
+[10:56] that came up was nothing but tabulation
+[10:58] . Tabulation means writing the logic of
+[11:02] recursion in loop form. What trick did
+[11:05] we learn for this? Analyze the
+[11:07] recursion. Look at the recursion.
+[11:09] Understand the recursion. How is this
+[11:11] DP array of yours being filled? How is
+[11:16] it being filled or being filled? How is
+[11:20] it being filled or being filled? So, we
+[11:23] won't go into too much detail about
+[11:24] what we did in tabulation because
+[11:25] everything was already selected. I'm
+[11:27] just reminding you what happened. In
+[11:29] tabulation, we would first look at the
+[11:31] base case of the reaction and then
+[11:33] automatically fill the DP array. The DP
+[11:35] array would automatically fill itself.
+[11:37] For example, if the base case in
+[11:39] Fibonacci was, as far as I remember, n
+[11:43] = 0 and n = 1, then what we would say
+[11:45] was return n. We would have entered
+[11:47] this base case into the DPR. What we
+[11:50] would have written was that the answer
+[11:52] to dp zero would be zero, and the
+[11:53] answer to dp one would be one. So,
+[11:55] first, we filled in the recursion by
+[11:56] looking at the base case. Then, we need
+[11:58] to see what the formula for filling the
+[12:01] dp array, or recursion, is. So, what
+[12:03] was the formula in Fibonacci? What was
+[12:06] the answer to fun n? fun of n-1 + fun
+[12:12] of n-2. Write this in the loop. What
+[12:16] would we write for this? dp of i = dp
+[12:20] of i-1 + dp of i-2. This is the formula
+[12:25] . How would the loop run? It would run
+[12:28] in the same way as filling dp. If you
+[12:31] look at this, what two things does dpi
+[12:34] need? It needs dpi-1 and dpi-2. So how
+[12:40] do you run the loop? You need to run
+[12:43] the loop such that for i = 2 i > = n i
+[12:47] + and what do you simply need to do? dp
+[12:52] of i = dp of i-1 + dp of i-2. How do
+[12:57] you understand how to run this loop?
+[12:59] How is the dp array being populated?
+[13:01] What does a dp of i need? Now, dp of i
+[13:05] needs i-1 and i-2. This means that if
+[13:09] you want to find dp of 4, it needs dp
+[13:12] of 3 and dp of 2. This means that i = 2
+[13:16] and i = 3 must both be solved before i
+[13:20] = 4. Isn't that what you mean? If you
+[13:24] solve i = 4 first, where will the
+[13:26] values for i = 2 and i = 3 come from?
+[13:28] They won't come from anywhere. That's
+[13:30] why the loop runs vertically. If there
+[13:33] were a dp relation such that the dp of
+[13:36] i needed the next one, dp of i + 1 + dp
+[13:40] of i + 2 would be needed. How would you
+[13:43] run it? Then you would have to run the
+[13:45] loop in reverse. i = n i > = 2 and i
+[13:49] minus minus. Why? Because this dp needs
+[13:52] the next ones. This means that the dp
+[13:55] of four needs the dp of five and the dp
+[13:58] of six needs the next one. This means
+[14:01] that i = 6 and i = 5 must be solved
+[14:03] before i = 4. So, only when you solve
+[14:05] in reverse will it be solved first. The
+[14:08] whole concept is fundamentally rocket
+[14:11] science, not some great concept. It's
+[14:14] simple observation, simple math, and
+[14:16] simple common sense. I mean, a lot of
+[14:17] computer science is about common sense.
+[14:20] Okay? That's tabulation. Then we saw if
+[14:23] we could optimize space in tabulation.
+[14:26] Can we optimize? You can also optimize
+[14:29] space. What did that mean? What did
+[14:31] that mean? You looked at your recursion
+[14:34] or your loop. You learned that from
+[14:36] Fibonacci, right? What did you learn
+[14:39] that dp of i needs two things: dp of i-
+[14:42] 1 and dp of i-2. So, no matter how big
+[14:46] your dpra () is, no matter how big your
+[14:49] dpra () is, let's say your dpr is: 0, 1
+[14:51] , 2, 3, 4, 5, 6. Imagine what you're
+[14:54] solving for, you're solving for five.
+[14:56] So, if you're solving for dp of five ()
+[14:59] , you need two things. What two things?
+[15:03] You need dp of 4 + dp of 3. To solve
+[15:06] the DP of five, you don't need the DP
+[15:09] of two, the DP of one, or the DP of
+[15:13] zero—nothing. You just need these two
+[15:16] . So, what did we do in this? Why
+[15:18] maintain the entire DP array? We
+[15:20] maintained two variables. Now, if the
+[15:22] DP of five is your current DP, then the
+[15:24] DP of four would be your previous value
+[15:26] , the previously computed value. The DP
+[15:29] of three would be the value behind that
+[15:31] . So, if we just maintain two variables
+[15:33] and keep updating them, our work would
+[15:35] be done. We wouldn't need the entire DP
+[15:37] array. What was this called? Space
+[15:39] optimization. That's why tabulation is
+[15:42] considered a superior method of
+[15:44] memorization, because it has so many
+[15:46] methods. For one, it doesn't require a
+[15:49] stack. You know, this means a little
+[15:51] OS-like knowledge, but we'll explain.
+[15:54] We may have explained it, but let's
+[15:55] explain it again. Whenever a recursion
+[15:58] is run, any recursion, what happens
+[16:00] inside the computer? Suppose your
+[16:02] function of five runs, what will the
+[16:04] computer do? It will create a memory
+[16:06] for function of five. Where? In the
+[16:08] stack. Stack does not mean a stack data
+[16:10] structure. In OS, too, it means OS.
+[16:12] What should we explain to you? Consider
+[16:14] a computer. The computer that runs
+[16:16] inside your laptop has a space called
+[16:18] stack space. In another way, it's
+[16:19] called stack space. There are two types
+[16:21] of spaces. So, whenever function of
+[16:23] five starts executing, some memory is
+[16:25] allocated for function of five in the
+[16:27] stack space. Let's say 10 MB of memory
+[16:29] will be allocated. Now, suppose
+[16:32] function of five calls function of four
+[16:34] . What will happen? Another memory will
+[16:36] be allocated in the stack for function
+[16:38] of four. This too will take up 10 MB of
+[16:41] memory. Let's say function of four
+[16:43] calls function of three. Another memory
+[16:45] allocation will be made on the stack.
+[16:46] This will also be 10 MB, which will be
+[16:48] a functor of three. So you see, when
+[16:50] you write a recursion, your computer's
+[16:52] memory keeps growing. What does it keep
+[16:54] growing? It keeps growing. That's why,
+[16:57] when you write a recursion that doesn't
+[16:59] end, with no base case, your computer
+[17:02] crashes with a segmentation error or an
+[17:04] out-of-memory error. Meaning, it keeps
+[17:06] allocating memory. Gradually, it runs
+[17:09] out of RAM. Right? So, whenever you
+[17:12] write a recursion, you feel some extra
+[17:15] space. We're not talking about DPR.
+[17:18] This extra space takes up space on your
+[17:20] internal laptop. This doesn't happen
+[17:22] when you write a tabulation. Because in
+[17:24] a tabulation, You're writing a loop.
+[17:26] No separate
+[17:27] space is allocated for the loop. But,
+[17:29] to run the recursion function, separate
+[17:31] space is created. It keeps increasing.
+[17:34] Only when this episode of three ends
+[17:36] will the space for episode three be
+[17:38] free. Until episode three ends, this
+[17:40] space will remain in your memory. So,
+[17:42] that's why we call recursion, because
+[17:44] it requires one more space in
+[17:45] tabulation. Because tabulation in a
+[17:48] loop doesn't have space in a loop.
+[17:50] That's why it's called superior, or
+[17:52] you're told to demonstrate tabulation
+[17:54] in the interview. So, that's the
+[17:57] overall gist of it. Now, it obviously
+[17:59] wasn't that short. There are a lot of
+[18:00] lectures. There are a lot of questions.
+[18:02] So, we hope you're watching this after
+[18:03] watching them. This isn't your first
+[18:05] time watching it. Okay? For those who
+[18:06] haven't seen it, there are probably 15
+[18:08] episodes. 15 episodes are very short.
+[18:10] Go watch them immediately. After that,
+[18:12] you won't need to watch all of them. So
+[18:14] , this concludes the revision of the DP
+[18:16] and your DP. A, no more DP is asked. I
+[18:19] mean, in my experience, it's not asked.
+[18:21] Now, if you're talking about a company
+[18:22] like Coordination, it'll obviously be
+[18:24] asked there. It's not generally asked.
+[18:26] In 99%of companies, no one knows more
+[18:28] than this level of DP, and no one even
+[18:30] asks. Okay? So, now the DP revision is
+[18:32] over. Next steps. The next step, which
+[18:35] you might be waiting for, has three or
+[18:37] four different topics. The first topic
+[18:39] is bit manipulation, which we'll teach.
+[18:41] There's not much learning required in
+[18:42] this either. A little bit of bit
+[18:44] manipulation, because people don't know
+[18:45] it. They don't understand what a byte
+[18:47] is. You'll learn it in two or three
+[18:50] questions. You'll learn it well enough.
+[18:52] Bit manipulation is also a very rare
+[18:53] topic. Meaning, it's asked very rarely.
+[18:55] Okay? There are a lot of questions on
+[18:57] it. Generally, bit manipulation is
+[18:59] especially important for those who do
+[19:01] competitive programming, because it's
+[19:02] common there. Bit manipulation isn't a
+[19:05] very popular topic in interviews. Okay?
+[19:07] Generally, it asks a question like "
+[19:09] Zarrar"(find the missing number), etc.
+[19:10] So, we're talking about bit
+[19:12] manipulation in two to three or two to
+[19:13] four questions. Secondly, DQ. DQ is
+[19:17] missing. What is DQ? We've already
+[19:20] studied two structures: stack and queue
+[19:22] . What was a stack? Stack was last in,
+[19:24] first out. The last person to enter
+[19:25] would be the first to leave. What was a
+[19:27] queue? First in, first out, with a line
+[19:29] with a q in it. The first person to
+[19:31] enter would get the first ticket. DQ is
+[19:33] the plus of these two. People think
+[19:36] that half the problems are solved by
+[19:38] stacks, and half are solved by q.
+[19:39] Combine these two in some way. So, what
+[19:41] happens in the process of combining
+[19:43] them? DQ becomes Q. We'll do one
+[19:45] question on DQ. You'll understand the
+[19:47] entire DQ. One question on sliding
+[19:49] window will explain DQ. It's a tough
+[19:51] question, but I'll explain it. DQ comes
+[19:54] after DQ. You'll need to do two or
+[19:57] three questions on Greedy to get an
+[19:59] idea of when it's used. Greedy is a
+[20:02] very confusing topic. It's very
+[20:03] difficult to judge what's greedy.
+[20:05] Greedy means a greedy algorithm. What
+[20:08] does greedy mean when you're solving a
+[20:10] program? What was the problem with DP?
+[20:13] You couldn't figure out which choice to
+[20:14] make. This is what happened, greedily,
+[20:16] is choice-based. But in that, you
+[20:19] choose the choice that seems best to
+[20:21] you right now. That's called greedy.
+[20:25] For example, today you have two choices
+[20:27] : whether you want to watch a reel or
+[20:29] study. These are the two choices. So,
+[20:31] what happens in DT is that you try
+[20:33] everything. You'd make a reel and then
+[20:35] see that it made you a beggar. You'd
+[20:38] stop making it. You'd realize that
+[20:41] studying would lead to a job. Later,
+[20:43] you'd realize that studying is the
+[20:45] right choice. What does Greedy say?
+[20:46] What do you enjoy right now? What do
+[20:49] you enjoy right now? Right now,
+[20:50] watching reels feels good. Greedy says,
+[20:52] "Take it, watch the reel, don't study."
+[20:54] Now, do you understand what he's saying
+[20:56] ? There are two choices: eat food. Eat
+[20:59] a lot of food and go to the gym. Or go
+[21:01] to the gym. What does DP say? Try both.
+[21:04] You'll find that eating food made you
+[21:06] 100 kg, and going to the gym gave you
+[21:08] six-pack abs. Later, DP would realize
+[21:10] that it would be better to make
+[21:12] six-pack abs. What does Greedy say? Do
+[21:14] what feels good right now. So, what's
+[21:15] good right now? Eating food feels good
+[21:17] right now, so you'll eat and go to
+[21:18] sleep. This concept is called greedy
+[21:19] algorithm and I'm explaining it in
+[21:21] simple terms. Okay. So, bit
+[21:23] manipulation, DQ, greedy, and are there
+[21:25] a couple of things left? What else is
+[21:30] left, brother? Yes, okay. That's it. If
+[21:33] I get time, I'll look at try. Let's
+[21:35] look at a question on try as well. Try
+[21:36] is also a very advanced concept. But
+[21:38] try takes less time to learn. Try isn't
+[21:41] as hard as it seems. We're not talking
+[21:42] about try. Try try TRI. Okay? So these
+[21:45] are the next steps. This will be
+[21:46] completely finished in the next seven
+[21:48] to eight days. Until then, we suggest
+[21:51] you slowly keep revising what you've
+[21:54] already done. Don't forget it. Okay? So
+[21:57] , let's meet in the next lecture. See
+[21:59] you.

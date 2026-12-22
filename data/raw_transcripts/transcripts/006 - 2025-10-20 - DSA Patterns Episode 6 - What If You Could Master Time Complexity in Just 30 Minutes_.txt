@@ -1,0 +1,831 @@
+# DSA Patterns Episode 6 - What If You Could Master Time Complexity in Just 30 Minutes?
+# https://www.youtube.com/watch?v=oFwHwCkSoGw
+
+This is the most important video on my channel. If you haven't watched anything yet, haven't seen DSA patterns or basics, it doesn't matter. Don't miss this one; watch this, and your life will improve a bit. It’s my fault that while I was teaching, I assumed everyone already knew time complexity. But how would everyone know it if I didn't know it myself at the beginning? No one would. It’s my mistake. So, all the teaching I've done until now—understanding time and space complexity is essential because it tells you which algorithm to use when, and half the game lies in time complexity. There are two things. Knowing which algorithm to use when is determined partly by the patterns we are learning. If you can't figure it out from patterns, then looking at the program's input can give you a hint. You get a hint about which algorithm won't work and which one might. For this, let's start from the beginning. I will explain it like a story so it will be easy to understand. First of all, let’s go to LeetCode. Right? We submit programs on LeetCode or GFG. It’s some website like that where we do it. You can do it anywhere online. Now, first, let's understand what a simple operation is. A simple operation means something that is very easy to do. For example, a = 10 is a simple operation. Printing "hello" is a simple operation. a = 10 + 2, a = b + c, what are these? These are all simple operations. What does a simple operation mean? To put it simply, just assume this. It takes time, one unit of time. It takes one unit of time. This unit of time could be a microsecond, a millisecond, or a second, but it takes one unit. Just assume it's constant time; it will happen instantly, like this. In the snap of a finger, this task will be completed. This is what we call a simple operation. Whenever a platform like LeetCode or GFG tells you to submit a program. Sometimes you might notice that if you write a poor program, you get "Time Limit Exceeded." Why does "Time Limit Exceeded" happen? Or, how does LeetCode even know that your time limit has been exceeded? It could be that LeetCode gives a certain amount of time for the program to run. That must be how it works, right? LeetCode tells you that your program should run within one second. That’s how it would be. Or perhaps it limits the number of operations. What does that mean? If LeetCode limits the number of simple operations to just 100. Then if you try to run 101 operations, you will get a Time Limit Exceeded error. Or if your program is supposed to take one second. If you take even 1.0001 seconds, you will get a Time Limit Exceeded error. These are the only two possibilities. All right? Now, consider this as a general rule for LeetCode. There is no exact figure because we aren't software engineers at LeetCode. But generally, in 99%of cases, you can perform 10 to the power of 8 simple operations in your program. You can perform 10 to the power of 8 simple operations. Each language takes a different amount of time to accomplish this. You might have heard that C is fast. C ++ is fast. Python is slow, Java is slow. It might take C ++ one second to do this. To perform 10 to the power of 8 operations. It might take Python two seconds to do this. It might take JavaScript three seconds to do this. It doesn't matter. LeetCode tells you that you can choose any language. You choose C ++, choose Python, choose JavaScript. We will give you the time accordingly. If you use JavaScript, you get three seconds. Two for Python, one for C ++. But the number of operations remains the same for any language. So what does LeetCode tell you? Write any program, write it in any way. You can perform a maximum of 10 to the power of 8 simple operations. What does this mean? That if you write a program like this. You write print hello. Right? LeetCode says this is one simple operation. Only one thing is happening, right? A single simple print task is happening here. You can write such 10 to the power of 8 print statements in total. If you don't want to write all prints, then a = 10, b = 20, c = 30 and a = b + c, how many statements are in this? How many simple operations are in this? Here, 1, 2, 3, 4, 5, that makes five in total. So this will run on LeetCode. But the moment you perform more than 10 to the power of 8 simple operations, you will get a time limit exceeded error. That is the general rule. Now, why should we explain this to you? Let us tell you why. For example, in LeetCode, you see that for any question, the input size is mentioned. The input size is mentioned. For example, if you are given an array question. It will state the size of the array, letting you know what it will be. What will be the maximum? It tells you what the maximum size of the array will be. Sometimes it is 1,000. Sometimes it is 100,000. Meaning it is 10 to the power of 5. Sometimes it is 10 to the power of 9. In some cases, it can be even larger than 10 to the power of 9. In some cases, this number is just 20. Why is that? It is because of what I just told you. Keep this number in mind. 10 to the power of 8. Now let me explain. For example, you are told that the maximum size of n can be 10. Meaning the input your program runs on can have a maximum size of 10. So, how much complexity can you handle? This is the hint I was talking about—looking at the input helps you understand which algorithm to use. If it is 10 to the power of 10. Can you do it in order of n? What does order of n mean? I will tell you shortly. But for now, just understand this. Order of n means since this is n, you can perform 10 operations. You are opting for it. I will explain it soon. I will explain it very clearly. But for now, to understand this part, if you write an order of n program, you take n's worst possible case, which is 10. You will perform 10 operations. Did you understand the meaning of order of n? If you write an order of log n program, you will perform log base 2 of 10, which is three operations in the worst case. If you write an order of n² program, you will perform 10², meaning 100 operations in the worst case. If you write an order of n³ program, you will perform 10 cubed, meaning 1,000 operations in the worst case. Right? If you do an order of 2 to the power of n, you will perform 2 to the power of 10, meaning 1,024 operations in the worst case. Did you understand? What is meant by order of? Now look, an example with n = 10 is given. Why do we play the whole DSA game? To minimize time complexity. We have to write a program with a time complexity that will pass. Now look, if n is 10. Can you write an O (n) program? Yes, you can. Why? Because you are doing 10. What is the maximum permitted? 10 to the power of 8. Is 10 less than 10 to the power of 8? Yes. You can write O (n). Can you write O (n²)? Yes, 100 is less. Can you write n³? 1000, yes you can. Can you write O (2ⁿ)? Yes, you can, brother. That is 1024. Can you write O (n!)? n factorial means 10 factorial, which is 10*9*8*7 down to 1. It also has some value. I don't remember it. But it is less than 10 to the power of 8. Do you understand? Can you write an O (nⁿ) program? Can you write such a bad program? Its value is 10 to the power of 10, meaning you cannot write this. Why? Because 10 to the power of 10 is greater than 10 to the power of 8. So you stopped here. If you write a program with this time complexity, it will crash. Anything you write above this will work. Do you understand what I am saying? When was this working? When the input provided is n = 10, right? Here, for n = 10, how bad a program can you write? You can write up to here. You cannot write this specific program. No matter how hard you try. Let's move to the next example. n is given as 1000. In the worst case, can you write O (n)? 1000, yes, you can. Can you write O (n²)? How much would that be? 1000 squared, which is 10 to the power of 6. This is still less than 10 to the power of 8. You can write it. Can you write O (n³)? How much is that? 10 to the power of 9, you cannot write this because 10 to the power of 9 is greater than 10 to the power of 8. So if the input size n is 1000, you have to write a program faster than n³. Do you understand? Did you ever wonder why you were doing it that way? I mean, why n log n works and why n² doesn't—that is exactly why. Why? Because 10 to the power of 8 operations are allowed. n is the input size. You optimize your program accordingly. Let's move to the next example. n = 10 to the power of 5. It is given to you. Can you write order of n? You can write 10 to the power of 5. Can you write order of n²? That would be 10 to the power of 10, so you can't write that now. This is greater than 10 to the power of 8. So, this means that when the value of n is 10 to the power of 5, you cannot use n². See, you could write it above, but here you can only use n. You can only use n. There is one more thing you can do. n log n is a very famous time complexity. You can write order of n log n. How much would n log n be? What would 10 to the power of 5*log base 2 of 10 to the power of 5 be? The log of 10 to the power of 5 will come out. Doing 10...it will definitely be less than 30. It will be less than 30. By the time you reach 30, it grows very large. What will its value be? 30*10 to the power of 5 = 3* 10 to the power of 6; is this number less than 10 to the power of 8? Yes, it is less. That is why n log n works and n² does not. Did you understand? Why n log n works? Why n² doesn't, there is science behind all of this. There is no magic here. It's not just a story that it will work like this. Now move to the next example. n = 10 to the power of 8. In this case, n will work, it will pass. 10 to the power of 8 will work. Will n log n work or not? It won't work. 10 to the power of 8*log 10 to the power of 8. Now look, whatever this is, it will be some number. 3, 4, 5, 6, 30, 80 —it is already some number. If you multiply any positive number by this, it will become larger than 10 to the power of 8. That is why when the value of n is 10 to the power of 8, only order of n will work. Order of n log n will also not work. And look at one extreme example. The value of n is 10 to the power of 9. In this case, in this case, will order of n work, which will perform 10 to the power of 9 operations? No, it won't work. Why won't it work? Because this number is low. It is less than 10 to the power of 8. It is less. It is less. In this case, you will have to write log n. You need order of log n. Not n log n. Only log n, which is log 10 to the power of 9, the answer comes to 30; will this work? Yes, 30 is less than 10 to the power of 8, this will work. This is how you decide which time complexity to use in which program. Did you understand? This is available in very few places, very few people know about it, very few people teach it, don't know why, but you should know that it happens this way. Now let's come to the next part. Now we have talked so much about order of n and order of n log n. How is it calculated? Now I will tell you how it is calculated. What did I just tell you about simple operations? Okay? Simple operations. How much time do simple operations take? One. We also write this as order of one. You can assume it takes one. For example, now another thing. When we talk about order of, when we say what? What is the difference between order of one and order of n? Order of one does not mean that it takes one unit of time to run. We think so. We should think so too. But it means it takes constant time. What am I saying? Understand it again, it is a very important thing. Order of one does not mean that it takes one unit of time. It takes constant time. This means that it is not dependent on your input. It is not dependent on your input. Meaning, if you are printing hello, for example, then even if your input size n = 1, then in this order of one, meaning constant time, it can take anything. For example, it is taking 3 seconds. Just for example, it will still take 3 seconds. If your n becomes 100, it will still take 3 seconds. If your n becomes 1000, it will still take 3 seconds. So it is not dependent on the input. It is constant time. It will definitely take these 3 seconds. No matter what you do. Whatever array you bring, whatever n you bring, whatever linked list you bring, it will definitely take this much. That is why we call it a constant one. It's time complexity. Whenever you see order of one, it means constant. It is not dependent on the input. As soon as n comes inside the order of, or anything related to n, it is dependent on the input. As your input increases, as your input increases, your time will also increase along with it. This is what it means. Okay? Now let's come to how to calculate it. How do we calculate the order? How do we know the order of n? For example, write a program. Suppose your program has three lines. Your program has hello. You say int a = 10 and int b = 20 and you return it. Return a + b is your program. It's a four-line program. In this, you are also passing an array which can have n elements. n is your input. How will you calculate the time complexity of this program? First of all, you have to identify which things are simple operations. Meaning, which things are simple operations. Simple operations. Meaning, those that are not dependent on the input. I just told you, print hello is not dependent on the input. Because whenever you run it, it will take the same time. No matter the input. You have to identify simple operations and those that are dependent on the input. Dependent on the input. You have to identify these two sections. Which one looks like a simple operation to you here? Is this line dependent on the input? No. This is simple. Is this dependent on your n? Not dependent on the input. Int = 10, that will be the same, right? Whenever you run it, it will be the same. So this is simple. Is b = 20 dependent on the input? It is not. Whenever you run it, it will run the same. Return a + b is also not dependent on the input. Whatever you pass, it will run the same. So these four operations are simple operations. How much time do simple operations take? Order of one. Okay? Now, what about your program? There are four independent sections as well. What does that mean? This is one of your independent sections. This line runs right here. It ends right here. This line starts running right here and ends right here. Similar with this line and similar to this line. Meaning, these are four independent lines that the compiler starts running and stops running. So you can look at your program like this. Your program now looks like this. If we think in terms of mathematics. The first line is order of one. This is order of one. This is order of one. You have four independent sections. Four lines have become four independent sections. Now, how do you find the time complexity of the entire program? Do you add them all up, like if you multiply order of one by four times, it doesn't mean you write order of four. You cannot write order of four. Why? Because there is no meaning to order of four and order of one. There is no difference. Understand it again. What I said was, order of one doesn't mean it takes one unit of time. Order of four doesn't mean it takes four units of time. It takes constant time. Whatever it is, four, 100, 1000, anything is constant. How is the time complexity of this whole program calculated? Maximum of the time complexity of all independent sections. Read this carefully and memorize it. All independent sections. Meaning, if your program has four such small sections, order of one is taking place in this one. Order of one is taking place in this one. Order of one is taking place in this one. Order of one is taking place in this one. The time complexity of the whole program will be the maximum of these four, which is order of one. So, this will be the time complexity of your entire program. Did you understand this much about how to calculate time complexity? Maximum of all the independent sections. Look at the next example. Gradually, as we proceed, it will become clearer to you. Now, first of all, what is the complexity of this line? i < 100 i ++ is this loop, and we are just printing in it. Print hello, okay? Assume this is a section of your program. What is the time complexity of this section? Look carefully. What is happening here? I starts from zero. I is at zero. I is going up to 100. Which means this loop will run 100 times. Every time you are printing hello once. So, this loop is printing hello 100 times. Now, is it dependent on your input? Is it dependent on your input? If, for example, your program had an input that was 100. Then how much time would it take to run? It is printing hello 100 times to run this. How much time does it take to print hello once? Constant time. So, it will take 100 times to run. It will take 100 units. Okay? Even if your n is 10 to the power of 5, it will still take 100 units to run. Because it's running 100 times, right? No matter what n is, it will run 100 times. Even if n is 1, it will run 100 times. Even if you don't pass n, it will still run 100 times. So what is this? Is it dependent on the input or independent of the input? It is independent. It is independent. Did you understand? What is the difference between independent and dependent? If the time of a section increases or decreases as the input changes, then it is dependent. The section that is not affected by the input is input independent. So this is independent. Look at the next line. For i = 0, i < n, i ++ and print. Here you will understand what we are saying. Hello, and the loop ends. Now look, n is your input. n is your input. Now see, will the time complexity of this for loop change if n changes? Yes, it will change. What is this loop doing? This loop is executing n times. What is it doing n times? It's performing a simple operation. This operation has an order of one. What is this for loop doing in total? It is doing n*O (1). Meaning it is doing order of n operations. It's simple, right? If n is 10, this for loop will run 10 times. If n is 100, this for loop will run 100 times. If n is 1000, this for loop will run 1000 times. Is the number of times this for loop runs increasing or decreasing based on the input? It is dependent. It is dependent on the input. This is what we call it. Now, see, it is running n times. It is running n times. How much complexity of work is being done each time? Each time this for loop runs n times. How much complexity of work is it doing each time? It is doing an order of one work. It's just printing one thing, right? Printing takes one. So what is the total complexity of this? Now you will have to multiply by the input. n*1 = order of n. This is what we call a program taking order of n time. Meaning it's doing some work n times, and each task takes order of one. So how much total work are you doing? n*1. Did you understand? Should I explain again? The loop is running n times. Each time, a constant task is being performed. So that is why its time complexity is order of n. Any loop running from zero to n will have a time complexity of n. Did you understand? n*1. Now let's see. There is one more thing in this. Now many students get this doubt. I used to have it too. Suppose i < n is not running. n-1 is running. i ++ and it is printing. Now let me tell you. It is printing. Now look, how many times is this loop running? First of all, the very first thing is, is this an independent loop or a dependent loop? So this is a dependent loop. Why? Because due to n, the time of this loop will change. But, how many times was the first loop running? It was running from 0 to n, so it was running n times. This loop says it runs from zero to n-1, which means it runs n-1 times. That's what's happening, right? The first loop was going from zero to n. So that was n. This loop says that it is this, so it should be n-1. What is the total complexity of this loop? n-1*order of 1, so do we write it as order of n-1? No. No, no. Look, if...look, order of n -1...but one should write this. Mathematically, this is what should be written. But whenever we put this inside the order, we call it order. We call it Big O. Okay? Anything written inside this is an expression. It is an expression. Like you used to study in math, it's an expression. Meaning, you used to study quadratic expressions like ax² + bx + c; similarly, when we find the result of this expression, when we analyze how much it takes. In this, we consider the thing with the highest power of n as its complexity. Meaning, what is the power of n in this? One. How can you write one? You can write one as n to the power of 0. So instead of this one, we could write n to the power of 0, and one; there are two powers here. This one and that one. Which one is the highest? One, that is why its time complexity becomes order of n. Order of n-1, n-1, n + 2, n + 100, n-50, all of these will be discarded. Why? Because its highest power is one. That's why we write that its complexity is also order of n. It doesn't matter if it's n-1 or n-2. If someone tells you that its time complexity is this. This one. Then what would you do? They could also say that its time complexity is this, right? You have to do the same thing. What is the highest power of n? Here it is two. Here it is one. Here it is n to the power of zero. Its time complexity will be order of n². Order of n² is the reason for this. This is the reason. That is why we say watch the video till the end. This is the reason why, when we calculate time complexity, what did I say? That if you have three or four sections. This is order of one. This is order of one. So we take the maximum of these. What does taking the maximum mean? How can you write this? Total time, see, it is the sum of the program. If these three sections one, two, and three are running in your program. In reality, it should be their sum. So why is it the maximum? It is the maximum for this very reason. What will you write for this? n to the power 0 + n to the power 0 + n to the power 0. What is the highest power here? The highest power here is zero. That is why its time complexity becomes n to the power of 0 equals order of one. For this reason, we take the highest power of n as the worst complexity. We ignore the rest. That is why the maximum is taken. I hope you all have understood this much. Let's try one more thing. For example, if you write a program. There are two lines in your program. Print hello, this is one line. And this is i = 0, i < n, i ++ and this print world, this is your program. First of all, identify the sections. Section means an independent section that the compiler executes and finishes the task. What is the very first section you see? How much work is being done in this? One task is happening, it prints hello. What is its time complexity? Order of one. Now, is this a single section on its own? What am I saying? Undo the answer. Yes. Is this line a section by itself? No. No, no, it is not a standalone section. Why? Because the for loop hasn't ended. When does the for loop run? The for loop starts from here. It ends here. So, this is a whole section. You cannot say that this line is one section, this print is one section, and that is a separate section. No. For that task, when does it start and end? That small task, instead of this, if this weren't there...If this line weren't here, would it have any significance? It wouldn't. But even if this line weren't here, the for loop would still run. If this for loop weren't here, this line would still run. That is why they are separate sections. If this line is not there, the importance of that line will decrease. That is why this is a separate section. This is a separate section. Understood? What is its time complexity? We just saw it. Order of n. What is the total time complexity of the program? Just sum them all up, brother. Sum the one, sum the n. Write 1 + n, what is the highest power? It is one. Here, it's into n to the power of zero. Pick the highest one. Order of n. The total complexity of this program is calculated. Order of n. This is how we do this work. Let's look at one last example that is used a lot. For i = 0, i < n, i ++. Look. To teach this, I could speak for two hours straight, but I am telling you only what is necessary. Now look, now look, it will be a bit different, j < n. j ++. Print hello, this is your program. Now tell me, what is happening here? First, let's read it. An i loop is running. Where does it run from and to? First of all, is it input dependent or input independent? It is input dependent. This is indeed input dependent. How many times is it running? n times. It's going from zero to n, right brother? It's running n times. So let's write it down. This is running n times. When we wrote the for loop earlier, what was happening? It was printing every time. So we were doing a task every time. But this for loop starts here and ends here. In between is this for loop. This is a nested for loop. A for loop inside a for loop. Now let's look at this first. What is it doing? First of all, is it input dependent or independent? It is dependent. It is going from zero to n, will it change or decrease with n? It is running n times. What is this for loop doing? This for loop is now printing hello. It is printing hello. Let's call it one. So what is happening? When you look at it from a high level, what's happening? i is running n times. What happens every time? j is running n times. j runs n times. j is doing an order-of-one task every time. This is what is happening. What does this mean? If your N is 3. 1 2 3, your i came to one first. i will run from one to three. What is happening each time? j is also running three times. j is running three times, right? j is also running n times. Okay. i finished. What will happen in this? j will run again. j will run again three times. Okay. i came to 3. j is running three times again. j is running three times again. What is the total number of simple operations? Three, three, three, 9; if you look at it up to four. 1 2 3 4, i came to one. It's 1 2 3 4, similarly 1 2 3 4, similarly 1 2 3 4; what is the total number of operations? 4 8 12 16, do you see the pattern? What does this mean? n = 3. The number of simple operations is 3*3 = 9; n = 4. This becomes 4*4 = 16; what is its time complexity? Order of n². Why did that happen? Because, buddy, i is running n times. Every time it is doing n amount of work. In this, j is also running, which runs n times. j is doing 1 unit of work each time. So what was its total time complexity? We said we have to multiply. We did that last time too. n*n*1 = n². The time complexity of this thing is n². If there were a third for loop that also ran n times, it would be n*n*n*1 = n³; that is how time complexity grows. So if you write a nested loop, its time complexity becomes squared. That is what this means. Now the last example, you have a program, brother. You are doing this. Yes, one more thing, the time complexity of sort is n log n. Right? Now, why is that? It happens due to recursion and math, I will teach you later. For now, just remember it. Print hello. Right? For i = 0, i < n, i ++ and this is printing hello. Very good. Now, if we are sorting the array. a.begin (), a.end (), the array length is n. This is your program. You write a program like we wrote before. Remember in Two Sum. It was a similar, exact same program in that. Was it or not? Sort, loop, and the rest. Now tell me, first identify the sections. Do the first task. Is this section independent? Is this section related to anything else? No. So this is your section one. Is this a section? Are the for loop and sort related? They are not. The for loop ran and finished. It finished after printing. After that, sorting is happening. This is your section two. Is this sorting line related to anything? No, it's its own line. This became your three. Now, what did I say? Find the time complexity of every section. What is the time complexity of section one? Print hello. Print hello is nothing. Order of one. What is the complexity of section two? We just learned it. i runs n times, and each time one operation happens. Order of n. What is section three? Sort takes n log n. Remember it for now. I will explain it gradually. Now, sum the total time complexity. 1 + n + n log n. What did I say? Now, if someone asks where the power of n is here. Then n log n is written as n*n 1/2. Okay? n/2, its power is n 3/2. Those who don't know log n, n to the power...wait, isn't that how it works? Oh, I thought of a square root, no problem, it's fine for understanding. Now for this total program, the largest element, what is the largest? Is one the largest? No. n, n log n, what is the largest? n log n is the largest because this is just n, here you are multiplying something by n, n log n, so the time complexity of this total program is n log n. This is how we, should I revise it again? We took three sections, wrote all three, summed them up, and took the maximum. So, this is what time complexity is, my friend. Do you understand what it means when someone says Order of n, m, n log n, or n squared? Now you know enough about time complexity that you could teach the teacher at whatever college you are attending. None of the teachers at your college would know this much. That is my guarantee. Everyone just makes you memorize that Order of n means Big O, or Big Omega. Not the mathematical derivation or how to understand it like this. Today, you have understood time complexity. Whenever we talk about it in the future, you will understand why someone is saying n squared. If they say n squared and n log n, how the total time complexity became n squared and n log n, sometimes yes. Sometimes it might not be obvious to you just by looking which one is larger. The best example for this is to take the value of n as three. Calculate the value for both. How much is 3 squared? 9, and n log n means 3*log 3, log 3 is always base 2. The answer to this will be 3. So which one of the two is bigger? Nine is bigger. n squared is bigger. So choose n squared. Whenever you don't understand, just take a value and see. Do you understand? If you don't understand what the difference is between n and n squared? Just take a value. It's two, its value will come out to be two. Its value will come out to be four. So this one is bigger. Simply take a value and check. Did you understand? So I hope you guys liked this a lot. This was a very important video. And an announcement that tomorrow is Diwali, so I am traveling tomorrow, and the video for tomorrow might not come. I am making this video one day before Diwali. I don't know when it will go live or if it won't. But I won't make a video on the day of Diwali. However it comes, that is enough for today.
+
+
+[00:00] This is the most important video on my
+[00:01] channel. If you haven't watched
+[00:03] anything yet, haven't seen DSA patterns
+[00:05] or basics, it doesn't matter. Don't
+[00:07] miss this one; watch this, and your
+[00:09] life will improve a bit. It’s my
+[00:11] fault that while I was teaching, I
+[00:13] assumed everyone already knew time
+[00:15] complexity. But how would everyone know
+[00:16] it if I didn't know it myself at the
+[00:18] beginning? No one would. It’s my
+[00:20] mistake. So, all the teaching I've done
+[00:23] until now—understanding time and
+[00:25] space complexity is essential because
+[00:27] it tells you which algorithm to use
+[00:29] when, and half the game lies in time
+[00:30] complexity. There are two things.
+[00:34] Knowing which algorithm to use when is
+[00:36] determined partly by the patterns we
+[00:37] are learning. If you can't figure it
+[00:41] out from patterns, then looking at the
+[00:43] program's input can give you a hint.
+[00:47] You get a hint about which algorithm
+[00:49] won't work and which one might. For
+[00:51] this, let's start from the beginning. I
+[00:53] will explain it like a story so it will
+[00:55] be easy to understand. First of all,
+[00:58] let’s go to LeetCode. Right? We
+[01:00] submit programs on LeetCode or GFG.
+[01:03] It’s some website like that where we
+[01:05] do it. You can do it anywhere online.
+[01:07] Now, first, let's understand what a
+[01:09] simple operation is. A simple operation
+[01:12] means something that is very easy to do
+[01:14] . For example, a = 10 is a simple
+[01:17] operation. Printing "hello" is a simple
+[01:23] operation. a = 10 + 2, a = b + c, what
+[01:29] are these? These are all simple
+[01:31] operations. What does a simple
+[01:33] operation mean? To put it simply, just
+[01:35] assume this. It takes time, one unit of
+[01:39] time. It takes one unit of time. This
+[01:44] unit of time could be a microsecond, a
+[01:46] millisecond, or a second, but it takes
+[01:48] one unit. Just assume it's constant
+[01:50] time; it will happen instantly, like
+[01:52] this. In the snap of a finger, this
+[01:54] task will be completed. This is what we
+[01:56] call a simple operation. Whenever a
+[01:59] platform like LeetCode or GFG tells you
+[02:01] to submit a program. Sometimes you
+[02:03] might notice that if you write a poor
+[02:05] program, you get "Time Limit Exceeded."
+[02:09] Why does "Time Limit Exceeded" happen?
+[02:12] Or, how does LeetCode even know that
+[02:14] your time limit has been exceeded? It
+[02:16] could be that LeetCode gives a certain
+[02:18] amount of time for the program to run.
+[02:20] That must be how it works, right?
+[02:22] LeetCode tells you that your program
+[02:23] should run within one second. That’s
+[02:25] how it would be. Or perhaps it limits
+[02:28] the number of operations. What does
+[02:32] that mean? If LeetCode limits the
+[02:35] number of simple operations to just 100
+[02:37] . Then if you try to run 101 operations
+[02:40] , you will get a Time Limit Exceeded
+[02:42] error. Or if your program is supposed
+[02:44] to take one second. If you take even
+[02:47] 1.0001 seconds, you will get a Time
+[02:49] Limit Exceeded error. These are the
+[02:51] only two possibilities. All right? Now,
+[02:54] consider this as a general rule for
+[02:56] LeetCode. There is no exact figure
+[02:58] because we aren't software engineers at
+[03:00] LeetCode. But generally, in 99%of cases
+[03:04] , you can perform 10 to the power of 8
+[03:06] simple operations in your program. You
+[03:10] can perform 10 to the power of 8 simple
+[03:13] operations. Each language takes a
+[03:15] different amount of time to accomplish
+[03:17] this. You might have heard that C is
+[03:19] fast. C ++ is fast. Python is slow,
+[03:22] Java is slow. It might take C ++ one
+[03:24] second to do this. To perform 10 to the
+[03:26] power of 8 operations. It might take
+[03:28] Python two seconds to do this. It might
+[03:31] take JavaScript three seconds to do
+[03:32] this. It doesn't matter. LeetCode tells
+[03:35] you that you can choose any language.
+[03:37] You choose C ++, choose Python, choose
+[03:40] JavaScript. We will give you the time
+[03:42] accordingly. If you use JavaScript, you
+[03:44] get three seconds. Two for Python, one
+[03:47] for C ++. But the number of operations
+[03:49] remains the same for any language. So
+[03:51] what does LeetCode tell you? Write any
+[03:53] program, write it in any way. You can
+[03:56] perform a maximum of 10 to the power of
+[03:58] 8 simple operations. What does this
+[04:00] mean? That if you write a program like
+[04:02] this. You write print hello. Right?
+[04:07] LeetCode says this is one simple
+[04:08] operation. Only one thing is happening,
+[04:10] right? A single simple print task is
+[04:12] happening here. You can write such 10
+[04:14] to the power of 8 print statements in
+[04:16] total. If you don't want to write all
+[04:21] prints, then a = 10, b = 20, c = 30 and
+[04:24] a = b + c, how many statements are in
+[04:27] this? How many simple operations are in
+[04:30] this? Here, 1, 2, 3, 4, 5, that makes
+[04:34] five in total. So this will run on
+[04:38] LeetCode. But the moment you perform
+[04:40] more than 10 to the power of 8 simple
+[04:42] operations, you will get a time limit
+[04:44] exceeded error. That is the general
+[04:46] rule. Now, why should we explain this
+[04:49] to you? Let us tell you why. For
+[04:51] example, in LeetCode, you see that for
+[04:53] any question, the input size is
+[04:55] mentioned. The input size is mentioned.
+[04:59] For example, if you are given an array
+[05:01] question. It will state the size of the
+[05:04] array, letting you know what it will be
+[05:06] . What will be the maximum? It tells
+[05:08] you what the maximum size of the array
+[05:10] will be. Sometimes it is 1,000.
+[05:13] Sometimes it is 100,000. Meaning it is
+[05:16] 10 to the power of 5. Sometimes it is
+[05:18] 10 to the power of 9. In some cases, it
+[05:21] can be even larger than 10 to the power
+[05:23] of 9. In some cases, this number is
+[05:26] just 20. Why is that? It is because of
+[05:29] what I just told you. Keep this number
+[05:31] in mind. 10 to the power of 8. Now let
+[05:34] me explain. For example, you are told
+[05:37] that the maximum size of n can be 10.
+[05:41] Meaning the input your program runs on
+[05:43] can have a maximum size of 10. So, how
+[05:46] much complexity can you handle? This is
+[05:49] the hint I was talking about—looking
+[05:50] at the input helps you understand which
+[05:52] algorithm to use. If it is 10 to the
+[05:55] power of 10. Can you do it in order of
+[05:57] n? What does order of n mean? I will
+[05:59] tell you shortly. But for now, just
+[06:01] understand this. Order of n means since
+[06:03] this is n, you can perform 10
+[06:05] operations. You are opting for it. I
+[06:08] will explain it soon. I will explain it
+[06:10] very clearly. But for now, to
+[06:12] understand this part, if you write an
+[06:14] order of n program, you take n's worst
+[06:16] possible case, which is 10. You will
+[06:20] perform 10 operations. Did you
+[06:22] understand the meaning of order of n?
+[06:24] If you write an order of log n program,
+[06:26] you will perform log base 2 of 10,
+[06:28] which is three operations in the worst
+[06:30] case. If you write an order of n²
+[06:35] program, you will perform 10², meaning
+[06:38] 100 operations in the worst case. If
+[06:42] you write an order of n³ program, you
+[06:44] will perform 10 cubed, meaning 1,000
+[06:46] operations in the worst case. Right? If
+[06:52] you do an order of 2 to the power of n,
+[06:54] you will perform 2 to the power of 10,
+[06:57] meaning 1,024 operations in the worst
+[06:59] case. Did you understand? What is meant
+[07:03] by order of? Now look, an example with
+[07:06] n = 10 is given. Why do we play the
+[07:10] whole DSA game? To minimize time
+[07:12] complexity. We have to write a program
+[07:15] with a time complexity that will pass.
+[07:18] Now look, if n is 10. Can you write an
+[07:21] O (n) program? Yes, you can. Why?
+[07:23] Because you are doing 10. What is the
+[07:25] maximum permitted? 10 to the power of 8
+[07:27] . Is 10 less than 10 to the power of 8?
+[07:29] Yes. You can write O (n). Can you write
+[07:32] O (n²)? Yes, 100 is less. Can you
+[07:36] write n³? 1000, yes you can. Can you
+[07:40] write O (2ⁿ)? Yes, you can, brother.
+[07:43] That is 1024. Can you write O (n!)? n
+[07:47] factorial means 10 factorial, which is
+[07:51] 10*9*8*7 down to 1. It also has some
+[07:55] value. I don't remember it. But it is
+[07:57] less than 10 to the power of 8. Do you
+[07:59] understand? Can you write an O (nⁿ)
+[08:02] program? Can you write such a bad
+[08:05] program? Its value is 10 to the power
+[08:07] of 10, meaning you cannot write this.
+[08:09] Why? Because 10 to the power of 10 is
+[08:12] greater than 10 to the power of 8. So
+[08:14] you stopped here. If you write a
+[08:17] program with this time complexity, it
+[08:18] will crash. Anything you write above
+[08:21] this will work. Do you understand what
+[08:23] I am saying? When was this working?
+[08:25] When the input provided is n = 10,
+[08:27] right? Here, for n = 10, how bad a
+[08:30] program can you write? You can write up
+[08:32] to here. You cannot write this specific
+[08:34] program. No matter how hard you try.
+[08:37] Let's move to the next example. n is
+[08:39] given as 1000. In the worst case, can
+[08:43] you write O (n)? 1000, yes, you can.
+[08:47] Can you write O (n²)? How much would
+[08:49] that be? 1000 squared, which is 10 to
+[08:51] the power of 6. This is still less than
+[08:54] 10 to the power of 8. You can write it.
+[08:56] Can you write O (n³)? How much is that
+[08:59] ? 10 to the power of 9, you cannot
+[09:01] write this because 10 to the power of 9
+[09:03] is greater than 10 to the power of 8.
+[09:05] So if the input size n is 1000, you
+[09:07] have to write a program faster than n³
+[09:10] . Do you understand? Did you ever
+[09:13] wonder why you were doing it that way?
+[09:15] I mean, why n log n works and why n²
+[09:17] doesn't—that is exactly why. Why?
+[09:20] Because 10 to the power of 8 operations
+[09:22] are allowed. n is the input size. You
+[09:25] optimize your program accordingly.
+[09:27] Let's move to the next example. n = 10
+[09:30] to the power of 5. It is given to you.
+[09:34] Can you write order of n? You can write
+[09:36] 10 to the power of 5. Can you write
+[09:38] order of n²? That would be 10 to the
+[09:40] power of 10, so you can't write that
+[09:42] now. This is greater than 10 to the
+[09:44] power of 8. So, this means that when
+[09:46] the value of n is 10 to the power of 5,
+[09:49] you cannot use n². See, you could
+[09:52] write it above, but here you can only
+[09:54] use n. You can only use n. There is one
+[09:56] more thing you can do. n log n is a
+[09:58] very famous time complexity. You can
+[10:01] write order of n log n. How much would
+[10:04] n log n be? What would 10 to the power
+[10:07] of 5*log base 2 of 10 to the power of 5
+[10:10] be? The log of 10 to the power of 5
+[10:13] will come out. Doing 10...it will
+[10:15] definitely be less than 30. It will be
+[10:17] less than 30. By the time you reach 30,
+[10:19] it grows very large. What will its
+[10:21] value be? 30*10 to the power of 5 = 3*
+[10:23] 10 to the power of 6; is this number
+[10:26] less than 10 to the power of 8? Yes, it
+[10:29] is less. That is why n log n works and
+[10:32] n² does not. Did you understand? Why n
+[10:34] log n works? Why n² doesn't, there is
+[10:36] science behind all of this. There is no
+[10:38] magic here. It's not just a story that
+[10:40] it will work like this. Now move to the
+[10:41] next example. n = 10 to the power of 8.
+[10:45] In this case, n will work, it will pass
+[10:47] . 10 to the power of 8 will work. Will
+[10:50] n log n work or not? It won't work. 10
+[10:53] to the power of 8*log 10 to the power
+[10:55] of 8. Now look, whatever this is, it
+[10:57] will be some number. 3, 4, 5, 6, 30, 80
+[11:00] —it is already some number. If you
+[11:03] multiply any positive number by this,
+[11:05] it will become larger than 10 to the
+[11:06] power of 8. That is why when the value
+[11:08] of n is 10 to the power of 8, only
+[11:10] order of n will work. Order of n log n
+[11:12] will also not work. And look at one
+[11:14] extreme example. The value of n is 10
+[11:16] to the power of 9. In this case, in
+[11:19] this case, will order of n work, which
+[11:21] will perform 10 to the power of 9
+[11:22] operations? No, it won't work. Why
+[11:25] won't it work? Because this number is
+[11:27] low. It is less than 10 to the power of
+[11:28] 8. It is less. It is less. In this case
+[11:31] , you will have to write log n. You
+[11:33] need order of log n. Not n log n. Only
+[11:36] log n, which is log 10 to the power of
+[11:38] 9, the answer comes to 30; will this
+[11:41] work? Yes, 30 is less than 10 to the
+[11:43] power of 8, this will work. This is how
+[11:45] you decide which time complexity to use
+[11:47] in which program. Did you understand?
+[11:50] This is available in very few places,
+[11:52] very few people know about it, very few
+[11:54] people teach it, don't know why, but
+[11:56] you should know that it happens this
+[11:57] way. Now let's come to the next part.
+[12:01] Now we have talked so much about order
+[12:03] of n and order of n log n. How is it
+[12:06] calculated? Now I will tell you how it
+[12:08] is calculated. What did I just tell you
+[12:10] about simple operations? Okay? Simple
+[12:14] operations. How much time do simple
+[12:17] operations take? One. We also write
+[12:19] this as order of one. You can assume it
+[12:21] takes one. For example, now another
+[12:24] thing. When we talk about order of,
+[12:27] when we say what? What is the
+[12:30] difference between order of one and
+[12:31] order of n? Order of one does not mean
+[12:34] that it takes one unit of time to run.
+[12:36] We think so. We should think so too.
+[12:39] But it means it takes constant time.
+[12:42] What am I saying? Understand it again,
+[12:44] it is a very important thing. Order of
+[12:46] one does not mean that it takes one
+[12:48] unit of time. It takes constant time.
+[12:51] This means that it is not dependent on
+[12:53] your input. It is not dependent on your
+[12:57] input. Meaning, if you are printing
+[13:02] hello, for example, then even if your
+[13:04] input size n = 1, then in this order of
+[13:06] one, meaning constant time, it can take
+[13:08] anything. For example, it is taking 3
+[13:12] seconds. Just for example, it will
+[13:14] still take 3 seconds. If your n becomes
+[13:17] 100, it will still take 3 seconds. If
+[13:20] your n becomes 1000, it will still take
+[13:23] 3 seconds. So it is not dependent on
+[13:25] the input. It is constant time. It will
+[13:27] definitely take these 3 seconds. No
+[13:29] matter what you do. Whatever array you
+[13:30] bring, whatever n you bring, whatever
+[13:32] linked list you bring, it will
+[13:33] definitely take this much. That is why
+[13:35] we call it a constant one. It's time
+[13:37] complexity. Whenever you see order of
+[13:40] one, it means constant. It is not
+[13:43] dependent on the input. As soon as n
+[13:45] comes inside the order of, or anything
+[13:47] related to n, it is dependent on the
+[13:49] input. As your input increases, as your
+[13:53] input increases, your time will also
+[13:55] increase along with it. This is what it
+[13:58] means. Okay? Now let's come to how to
+[14:01] calculate it. How do we calculate the
+[14:02] order? How do we know the order of n?
+[14:05] For example, write a program. Suppose
+[14:08] your program has three lines. Your
+[14:11] program has hello. You say int a = 10
+[14:17] and int b = 20 and you return it.
+[14:22] Return a + b is your program. It's a
+[14:25] four-line program. In this, you are
+[14:27] also passing an array which can have n
+[14:29] elements. n is your input. How will you
+[14:33] calculate the time complexity of this
+[14:34] program? First of all, you have to
+[14:37] identify which things are simple
+[14:38] operations. Meaning, which things are
+[14:42] simple operations. Simple operations.
+[14:44] Meaning, those that are not dependent
+[14:46] on the input. I just told you, print
+[14:48] hello is not dependent on the input.
+[14:50] Because whenever you run it, it will
+[14:51] take the same time. No matter the input
+[14:53] . You have to identify simple
+[14:55] operations and those that are dependent
+[14:57] on the input. Dependent on the input.
+[15:01] You have to identify these two sections
+[15:03] . Which one looks like a simple
+[15:05] operation to you here? Is this line
+[15:07] dependent on the input? No. This is
+[15:09] simple. Is this dependent on your n?
+[15:11] Not dependent on the input. Int = 10,
+[15:13] that will be the same, right? Whenever
+[15:15] you run it, it will be the same. So
+[15:16] this is simple. Is b = 20 dependent on
+[15:18] the input? It is not. Whenever you run
+[15:20] it, it will run the same. Return a + b
+[15:21] is also not dependent on the input.
+[15:23] Whatever you pass, it will run the same
+[15:25] . So these four operations are simple
+[15:27] operations. How much time do simple
+[15:28] operations take? Order of one. Okay?
+[15:32] Now, what about your program? There are
+[15:34] four independent sections as well. What
+[15:36] does that mean? This is one of your
+[15:38] independent sections. This line runs
+[15:40] right here. It ends right here. This
+[15:42] line starts running right here and ends
+[15:44] right here. Similar with this line and
+[15:46] similar to this line. Meaning, these
+[15:49] are four independent lines that the
+[15:50] compiler starts running and stops
+[15:52] running. So you can look at your
+[15:54] program like this. Your program now
+[15:56] looks like this. If we think in terms
+[15:59] of mathematics. The first line is order
+[16:01] of one. This is order of one. This is
+[16:04] order of one. You
+[16:06] have four independent sections. Four
+[16:08] lines have become four independent
+[16:10] sections. Now, how do you find the time
+[16:12] complexity of the entire program? Do
+[16:16] you add them all up, like if you
+[16:17] multiply order of one by four times, it
+[16:19] doesn't mean you write order of four.
+[16:22] You cannot write order of four. Why?
+[16:25] Because there is no meaning to order of
+[16:26] four and order of one. There is no
+[16:27] difference. Understand it again. What I
+[16:29] said was, order of one doesn't mean it
+[16:31] takes one unit of time. Order of four
+[16:33] doesn't mean it takes four units of
+[16:35] time. It takes constant time. Whatever
+[16:37] it is, four, 100, 1000, anything is
+[16:39] constant. How is the time complexity of
+[16:42] this whole program calculated? Maximum
+[16:46] of the time complexity of all
+[16:48] independent sections. Read this
+[16:53] carefully and memorize it. All
+[16:55] independent sections. Meaning, if your
+[16:58] program has four such small sections,
+[17:00] order of one is taking place in this
+[17:02] one. Order of one is taking place in
+[17:04] this one. Order of one is taking place
+[17:05] in this one. Order of one is taking
+[17:07] place in this one. The time complexity
+[17:09] of the whole program will be the
+[17:10] maximum of these four, which is order
+[17:12] of one. So, this will be the time
+[17:14] complexity of your entire program. Did
+[17:17] you understand this much about how to
+[17:18] calculate time complexity? Maximum of
+[17:20] all the independent sections. Look at
+[17:22] the next example. Gradually, as we
+[17:24] proceed, it will become clearer to you.
+[17:27] Now, first of all, what is the
+[17:28] complexity of this line? i < 100 i ++
+[17:35] is this loop, and we are just printing
+[17:37] in it. Print hello, okay? Assume this
+[17:46] is a section of your program. What is
+[17:48] the time complexity of this section?
+[17:50] Look carefully. What is happening here?
+[17:52] I starts from zero. I is at zero. I is
+[17:55] going up to 100. Which means this loop
+[17:57] will run 100 times. Every time you are
+[17:59] printing hello once. So, this loop is
+[18:01] printing hello 100 times. Now, is it
+[18:04] dependent on your input? Is it
+[18:07] dependent on your input? If, for
+[18:10] example, your program had an input that
+[18:12] was 100. Then how much time would it
+[18:14] take to run? It is printing hello 100
+[18:16] times to run this. How much time does
+[18:18] it take to print hello once? Constant
+[18:20] time. So, it will take 100 times to run
+[18:22] . It will take 100 units. Okay? Even if
+[18:24] your n is 10 to the power of 5, it will
+[18:26] still take 100 units to run. Because
+[18:28] it's running 100 times, right? No
+[18:30] matter what n is, it will run 100 times
+[18:32] . Even if n is 1, it will run 100 times
+[18:34] . Even if you don't pass n, it will
+[18:35] still run 100 times. So what is this?
+[18:37] Is it dependent on the input or
+[18:39] independent of the input? It is
+[18:41] independent. It is independent. Did you
+[18:44] understand? What is the difference
+[18:45] between independent and dependent? If
+[18:47] the time of a section increases or
+[18:48] decreases as the input changes, then it
+[18:50] is dependent. The section that is not
+[18:52] affected by the input is input
+[18:54] independent. So this is independent.
+[18:57] Look at the next line. For i = 0, i < n
+[19:02] , i ++ and print. Here you will
+[19:07] understand what we are saying. Hello,
+[19:09] and the loop ends. Now look, n is your
+[19:12] input. n is your input. Now see, will
+[19:16] the time complexity of this for loop
+[19:17] change if n changes? Yes, it will
+[19:20] change. What is this loop doing? This
+[19:21] loop is executing n times. What is it
+[19:24] doing n times? It's performing a simple
+[19:26] operation. This operation has an order
+[19:28] of one. What is this for loop doing in
+[19:30] total? It is doing n*O (1). Meaning it
+[19:34] is doing order of n operations. It's
+[19:37] simple, right? If n is 10, this for
+[19:39] loop will run 10 times. If n is 100,
+[19:42] this for loop will run 100 times. If n
+[19:45] is 1000, this for loop will run 1000
+[19:48] times. Is the number of times this for
+[19:50] loop runs increasing or decreasing
+[19:52] based on the input? It is dependent. It
+[19:54] is dependent on the
+[19:57] input. This is what we call it. Now,
+[20:00] see, it is running n times. It is
+[20:03] running n times. How much complexity of
+[20:06] work is being done each time? Each time
+[20:08] this for loop runs n times. How much
+[20:09] complexity of work is it doing each
+[20:11] time? It is doing an order of one work.
+[20:13] It's just printing one thing, right?
+[20:15] Printing takes one. So what is the
+[20:16] total complexity of this? Now you will
+[20:19] have to multiply by the input. n*1 =
+[20:21] order of n. This is what we call a
+[20:24] program taking order of n time. Meaning
+[20:27] it's doing some work n times, and each
+[20:28] task takes order of one. So how much
+[20:30] total work are you doing? n*1. Did you
+[20:33] understand? Should I explain again? The
+[20:35] loop is running n times. Each time, a
+[20:37] constant task is being performed. So
+[20:39] that is why its time complexity is
+[20:41] order of n. Any loop running from zero
+[20:43] to n will have a time complexity of n.
+[20:46] Did you understand? n*1. Now let's see.
+[20:50] There is one more thing in this. Now
+[20:52] many students get this doubt. I used to
+[20:54] have it too. Suppose i < n is not
+[20:56] running. n-1 is running. i ++ and it is
+[21:00] printing. Now let me tell you. It is
+[21:05] printing. Now look, how many times is
+[21:07] this loop running? First of all, the
+[21:09] very first thing is, is this an
+[21:10] independent loop or a dependent loop?
+[21:12] So this is a dependent loop. Why?
+[21:15] Because due to n, the time of this loop
+[21:17] will change. But, how many times was
+[21:19] the first loop running? It was running
+[21:21] from 0 to n, so it was running n times.
+[21:24] This loop says it runs from zero to n-1
+[21:27] , which means it runs n-1 times. That's
+[21:29] what's happening, right? The first loop
+[21:31] was going from zero to n. So that was n
+[21:33] . This loop says that it is this, so it
+[21:36] should be n-1. What is the total
+[21:38] complexity of this loop? n-1*order of 1
+[21:41] , so do we write it as order of n-1?
+[21:44] No. No, no. Look, if...look, order of n
+[21:49] -1...but one should write this.
+[21:51] Mathematically, this is what should be
+[21:53] written. But whenever we put this
+[21:55] inside the order, we call it order. We
+[21:57] call it Big O. Okay? Anything written
+[22:00] inside this is an expression. It is an
+[22:02] expression. Like you used to study in
+[22:04] math, it's an expression. Meaning, you
+[22:07] used to study quadratic expressions
+[22:09] like ax² + bx + c; similarly, when we
+[22:12] find the result of this expression,
+[22:14] when we analyze how much it takes. In
+[22:19] this, we consider the thing with the
+[22:20] highest power of n as its complexity.
+[22:24] Meaning, what is the power of n in this
+[22:26] ? One. How can you write one? You can
+[22:29] write one as n to the power of 0. So
+[22:32] instead of this one, we could write n
+[22:34] to the power of 0, and one; there are
+[22:36] two powers here. This one and that one.
+[22:38] Which one is the highest? One, that is
+[22:40] why its time complexity becomes order
+[22:42] of n. Order of n-1, n-1, n + 2, n + 100
+[22:47] , n-50, all of these will be discarded.
+[22:52] Why? Because its highest power is one.
+[22:55] That's why we write that its complexity
+[22:57] is also order of n. It doesn't matter
+[23:00] if it's n-1 or n-2. If someone tells
+[23:02] you that its time complexity is this.
+[23:05] This one. Then what would you do? They
+[23:08] could also say that its time complexity
+[23:10] is this, right? You have to do the same
+[23:11] thing. What is the highest power of n?
+[23:13] Here it is two. Here it is one. Here it
+[23:15] is n to the power of zero. Its time
+[23:17] complexity will be order of n². Order
+[23:21] of n² is the reason for this. This is
+[23:24] the reason. That is why we say watch
+[23:25] the video till the end. This is the
+[23:27] reason why, when we calculate time
+[23:29] complexity, what did I say? That if you
+[23:32] have three or four sections. This is
+[23:35] order of one. This is order of one.
+[23:38] So we take the
+[23:40] maximum of these. What does taking the
+[23:42] maximum mean? How can you write this?
+[23:44] Total time, see, it is the sum of the
+[23:46] program. If these three sections one,
+[23:48] two, and three are running in your
+[23:50] program. In reality, it should be their
+[23:52] sum. So why is it the maximum? It is
+[23:54] the maximum for this very reason. What
+[23:55] will you write for this? n to the power
+[23:57] 0 + n to the power 0 + n to the power 0
+[24:00] . What is the highest power here? The
+[24:03] highest power here is zero. That is why
+[24:05] its time complexity becomes n to the
+[24:07] power of 0 equals order of one. For
+[24:09] this reason, we take the highest power
+[24:11] of n as the worst complexity. We ignore
+[24:13] the rest. That is why the maximum is
+[24:15] taken. I hope you all have understood
+[24:17] this much. Let's try one more thing.
+[24:20] For example, if you write a program.
+[24:22] There are two lines in your program.
+[24:24] Print hello, this is one line. And this
+[24:32] is i = 0, i < n, i ++ and this print
+[24:35] world, this is your program. First of
+[24:42] all, identify the sections. Section
+[24:44] means an independent section that the
+[24:46] compiler executes and finishes the task
+[24:48] . What is the very first section you
+[24:50] see? How much work is being done in
+[24:51] this? One task is happening, it prints
+[24:53] hello. What is its time complexity?
+[24:55] Order of one. Now, is this a single
+[24:57] section on its own? What am I saying?
+[25:01] Undo the answer. Yes. Is this line a
+[25:03] section by itself? No. No, no, it is
+[25:05] not a standalone section. Why? Because
+[25:07] the for loop hasn't ended. When does
+[25:09] the for loop run? The for loop starts
+[25:10] from here. It ends here. So, this is a
+[25:12] whole section. You cannot say that this
+[25:14] line is one section, this print is one
+[25:16] section, and that is a separate section
+[25:18] . No. For that task, when does it start
+[25:21] and end? That small task, instead of
+[25:24] this, if this weren't there...If this
+[25:26] line weren't here, would it have any
+[25:28] significance? It wouldn't. But even if
+[25:31] this line weren't here, the for loop
+[25:33] would still run. If this for loop
+[25:34] weren't here, this line would still run
+[25:36] . That is why they are separate
+[25:38] sections. If this line is not there,
+[25:39] the importance of that line will
+[25:41] decrease. That is why this is a
+[25:43] separate section. This is a separate
+[25:45] section. Understood? What is its time
+[25:47] complexity? We just saw it. Order of n.
+[25:50] What is the total time complexity of
+[25:51] the program? Just sum them all up,
+[25:53] brother. Sum the one, sum the n. Write
+[25:56] 1 + n, what is the highest power? It is
+[25:59] one. Here, it's into n to the power of
+[26:02] zero. Pick the highest one. Order of n.
+[26:04] The total complexity of this program is
+[26:06] calculated. Order of n. This is how we
+[26:09] do this work. Let's look at one last
+[26:12] example that is used a lot. For i = 0,
+[26:17] i < n, i ++. Look. To teach this, I
+[26:23] could speak for two hours straight, but
+[26:25] I am telling you only what is necessary
+[26:27] . Now look, now look, it will be a bit
+[26:30] different, j < n. j ++. Print hello,
+[26:38] this is your program. Now tell me, what
+[26:41] is happening here? First, let's read it
+[26:44] . An i loop is running. Where does it
+[26:46] run from and to? First of all, is it
+[26:47] input dependent or input independent?
+[26:50] It is input dependent. This is indeed
+[26:52] input dependent. How many times is it
+[26:54] running? n times. It's going from zero
+[26:57] to n, right brother? It's running n
+[26:59] times. So let's write it down. This is
+[27:01] running n times. When we wrote the for
+[27:04] loop earlier, what was happening? It
+[27:06] was printing every time. So we were
+[27:07] doing a task every time. But this for
+[27:10] loop starts here and ends here. In
+[27:12] between is this for loop. This is a
+[27:14] nested for loop. A for loop inside a
+[27:16] for loop. Now let's look at this first.
+[27:18] What is it doing? First of all, is it
+[27:20] input dependent or independent? It is
+[27:21] dependent. It is going from zero to n,
+[27:23] will it change or decrease with n? It
+[27:25] is running n times. What is this for
+[27:28] loop doing? This for loop is now
+[27:29] printing hello. It is printing hello.
+[27:32] Let's call it one. So what is happening
+[27:34] ? When you look at it from a high level
+[27:36] , what's happening? i is running n
+[27:38] times. What happens every time? j is
+[27:42] running n times. j runs n times. j is
+[27:46] doing an order-of-one task every time.
+[27:48] This is what is happening. What does
+[27:50] this mean? If your N is 3. 1 2 3, your
+[27:55] i came to one first. i will run from
+[28:00] one to three. What is happening each
+[28:02] time? j is also running three times. j
+[28:04] is running three times, right? j is
+[28:06] also running n times. Okay. i finished.
+[28:09] What will happen in this? j will run
+[28:10] again. j will run again three times.
+[28:13] Okay. i came to 3. j is running three
+[28:16] times again. j is running three times
+[28:18] again. What is the total number of
+[28:20] simple operations? Three, three, three,
+[28:24] 9; if you look at it up to four. 1 2 3
+[28:28] 4, i came to one. It's 1 2 3 4,
+[28:35] similarly 1 2 3 4, similarly 1 2 3 4;
+[28:38] what is the total
+[28:41] number of operations? 4 8 12 16, do you
+[28:49] see the pattern? What does this mean? n
+[28:54] = 3. The number of simple operations is
+[28:58] 3*3 = 9; n = 4. This becomes 4*4 = 16;
+[29:01] what is its time complexity? Order of
+[29:04] n². Why did that happen? Because,
+[29:09] buddy, i is running n times. Every time
+[29:13] it is doing n amount of work. In this,
+[29:15] j is also running, which runs n times.
+[29:17] j is doing 1 unit of work each time. So
+[29:20] what was its total time complexity? We
+[29:21] said we have to multiply. We did that
+[29:23] last time too. n*n*1 = n². The time
+[29:28] complexity of this thing is n². If
+[29:31] there were a third for loop that also
+[29:33] ran n times, it would be n*n*n*1 = n³;
+[29:36] that is how time complexity grows. So
+[29:38] if you write a nested loop, its time
+[29:40] complexity becomes squared. That is
+[29:43] what this means. Now the last example,
+[29:46] you have a program, brother. You are
+[29:49] doing this. Yes, one more thing, the
+[29:52] time complexity of sort is n log n.
+[29:54] Right? Now, why is that? It happens due
+[29:57] to recursion and math, I will teach you
+[29:58] later. For now, just remember it. Print
+[30:02] hello. Right? For i = 0, i < n, i ++
+[30:09] and this is printing hello. Very good.
+[30:17] Now, if we are sorting the array.
+[30:21] a.begin (), a.end (), the array length
+[30:24] is n. This is your program. You write a
+[30:28] program like we wrote before. Remember
+[30:30] in Two Sum. It was a similar, exact
+[30:32] same program in that. Was it or not?
+[30:35] Sort, loop, and the rest. Now tell me,
+[30:37] first identify the sections. Do the
+[30:40] first task. Is this section independent
+[30:42] ? Is this section related to anything
+[30:44] else? No. So this is your section one.
+[30:48] Is this a section? Are the for loop and
+[30:50] sort related? They are not. The for
+[30:52] loop ran and finished. It finished
+[30:53] after printing. After that, sorting is
+[30:55] happening. This is your section two. Is
+[30:57] this sorting line related to anything?
+[30:59] No, it's its own line. This became your
+[31:01] three. Now, what did I say? Find the
+[31:04] time complexity of every section. What
+[31:06] is the time complexity of section one?
+[31:08] Print hello. Print hello is nothing.
+[31:10] Order of one. What is the complexity of
+[31:12] section two? We just learned it. i runs
+[31:14] n times, and each time one operation
+[31:16] happens. Order of n. What is section
+[31:19] three? Sort takes n log n. Remember it
+[31:22] for now. I will explain it gradually.
+[31:24] Now, sum the total time complexity. 1 +
+[31:28] n + n log n. What did I say? Now, if
+[31:32] someone asks where the power of n is
+[31:34] here. Then n log n is written as n*n
+[31:38] 1/2. Okay? n/2, its power is n 3/2.
+[31:43] Those who don't know log n, n to the
+[31:45] power...wait, isn't that how it works?
+[31:47] Oh, I thought of a square root, no
+[31:49] problem, it's fine for understanding.
+[31:53] Now for this total program, the largest
+[31:55] element, what is the largest? Is one
+[31:58] the largest? No. n, n log n, what is
+[32:00] the largest? n log n is the largest
+[32:03] because this is just n, here you are
+[32:05] multiplying something by n, n log n, so
+[32:08] the time complexity of this total
+[32:10] program is n log n. This is how we,
+[32:13] should I revise it again? We took three
+[32:16] sections, wrote all three, summed them
+[32:18] up, and took the maximum. So, this is
+[32:21] what time complexity is, my friend. Do
+[32:25] you understand what it means when
+[32:27] someone says Order of n, m, n log n, or
+[32:30] n squared? Now you know enough about
+[32:32] time complexity that you could teach
+[32:34] the teacher at whatever college you are
+[32:35] attending. None of the teachers at your
+[32:37] college would know this much. That is
+[32:39] my guarantee. Everyone just makes you
+[32:42] memorize that Order of n means Big O,
+[32:44] or Big Omega. Not the mathematical
+[32:47] derivation or how to understand it like
+[32:49] this. Today, you have understood time
+[32:52] complexity. Whenever we talk about it
+[32:54] in the future, you will understand why
+[32:56] someone is saying n squared. If they
+[32:58] say n squared and n log n, how the
+[33:00] total time complexity became n squared
+[33:02] and n log n, sometimes yes.
+[33:06] Sometimes it might not be obvious to
+[33:07] you just by looking which one is larger
+[33:09] . The best example for this is to take
+[33:11] the value of n as three. Calculate the
+[33:13] value for both. How much is 3 squared?
+[33:16] 9, and n log n means 3*log 3, log 3 is
+[33:20] always base 2. The answer to this will
+[33:24] be 3. So which one of the two is bigger
+[33:26] ? Nine is bigger. n squared is bigger.
+[33:28] So choose n squared. Whenever you don't
+[33:30] understand, just take a value and see.
+[33:32] Do you understand? If you don't
+[33:33] understand what the difference is
+[33:34] between n and n squared? Just take a
+[33:36] value. It's two, its value will come
+[33:38] out to be two. Its value will come out
+[33:40] to be four. So this one is bigger.
+[33:41] Simply take a value and check. Did you
+[33:43] understand? So I hope you guys liked
+[33:45] this a lot. This was a very important
+[33:47] video. And an announcement that
+[33:49] tomorrow is Diwali, so I am traveling
+[33:50] tomorrow, and the video for tomorrow
+[33:52] might not come. I am making this video
+[33:54] one day before Diwali. I don't know
+[33:56] when it will go live or if it won't.
+[33:58] But I won't make a video on the day of
+[33:59] Diwali. However it comes, that is
+[34:02] enough for today.

@@ -1,0 +1,803 @@
+# Most Teachers Skip This Problem Because It is HARD | DP Series Episode 15
+# https://www.youtube.com/watch?v=wKao8Ttesqk
+
+Look, son, today's question doesn't have more than a 5 to 10%chance of appearing in any interview. How much? Not even 5%. Less than 5%. Because it's a very difficult topic. It's a difficult question. It's difficult to understand, difficult to explain. There's no intuitive way. After reading this question, you'll think, "We can never think of this. We eat anything in the world. So, it doesn't come to mind." It does come to me too. There's nothing wrong with that. It's on everyone's mind. It's a little bit. It's a different question. It seems to have a slightly different type of DP. So, if you want, we can say this very rarely, then you can skip this topic. But now we'll say that since you've already seen 14 things, then watch the 15th one too. There's no harm in it. It's not like you'll get any disease from watching it. It's your choice. You can watch it if you want. But if you look at it, you should expect it to be a little hard. Meaning, it's not that easy. Before, we weren't solving the easiest problems we've ever done. We were solving them easily, thinking, " Yes, I understand it completely." It's a little hard. Okay? So, with that expectation, let's start explaining this problem to you. Look, what's the name of the problem? The name of the problem is minimum cost to cut a stick. What? Minimum cost to cut a stick. Cut a stick. Okay, very good. But what does this problem say? If you read this problem in lead code, you won't understand it. We won't understand it either. That's why we're here to help you. What did it say? You've got a stick. What? What does "stick" mean? A stick, a rod, a line. Okay? What is its length? Its length is n. Its length is some n units. Very good. Then you'll be told to label the stick from 0 to n. What do these labels mean? I'll explain further in a moment. Let's say we label it from zero to n. Okay? Then you'll be given an array called "cuts." What would that be called? "cuts.""Cuts" will contain some points. You have to cut the stick there. For example, if you're given a stick with n = 7 and you have to make cuts in four places. "Cuts " means you have to make them. You can't stop it. Okay? What could those four places be? Those four places could be 1, 3, 4, and 5. 1, 2, 3, so this could be your stick. What could the stick be? The entire stick's length is seven. Think of it as meters. 7 meters, and you have to make cuts at the first meter mark, the third meter, the fourth meter, and the fifth meter. What would your stick look like? We'll show you. See, this is what your stick will look like. Look, this is your stick. Now, as we said, it's labeled. What's labeled? Zero to n. What does that mean? Let me explain. Look, what is zero to n? This is your zero. This is one. This is two. This is three. This is four. This is five. This is six. And this is six. So, the labeling is done from zero to seven. What is the length of the length stick? It's 7 meters. Look, which one is 7 meters? 1 meter, 2 meters, 3 meters, 4 meters, 5 meters, 6 meters, 7 meters. It's a 7-meter stick. And each meter is labeled from zero to seven. Not from one to seven, but from zero to seven. Okay? Now, what's in the cuts array you've been given? 1 3 4 5. This is where you need to make a cut. This means you need to make a cut here. This is where you need to make a cut. You need to make one cut here and one cut here. After doing this, the stick will be split into pieces. I'm telling you again. Where do You need to make cuts at the positions listed in your cuts array. Meaning, you need to make cuts here, here, and here. What do you need to do here? If you need to make a cut, you'll be told it's pretty simple. No, it's not that simple. Why isn't it that simple? Now, you can see this order of cutting. You might be thinking, okay, first we'll cut the stick at 1 meter. That means we'll cut the stick in two. This one here will become one part. This will become the second part. After that, we'll cut the stick at the third meter. So, we'll cut it again here. So how many pieces will there be? Now, the stick will be divided into three pieces. We'll keep cutting it this way. But every time we cut the stick, every time we cut it, there will be a cost. What will there be? There will be a cost. What will happen? There will be a cost. What is that cost? How is that cost explained? Whatever length of stick you're cutting, whatever length of stick you're cutting, that will be its cost. What will happen? Whatever length of stick you're cutting will be its cost. Let's explain this with a small example. It will make more sense if we explain it with a small example. Suppose you're given a 3-meter stick. How many meters? You've been given a 3- meter stick. So we've made this 3-meter stick. Now where will the numbering be on it? It will be from 0 to 3. So consider this to be zero. Consider this to be three. Then consider this to be one and this to be two. So this will be the numbering on that. You've been told to make cuts in two places. You have to make cuts in two places. One at 1 meter and one at 2 meters. So you have to make cuts in two places. Now you can make these cuts in any order. How much? You can make these cuts in any order. So, let's say you're going to cut the 1 meter first. Then you're going to cut the 2 meter. This is an order. You're going to cut the 2 meter first, then two orders are possible. In this order, we'll calculate the cost and show you why the order is important and why the cost is important. Suppose you cut the 1 meter first. You cut the 1 meter. So, initially, the stick isn't cut anywhere. Initially, the stick is a single unit. So, if you cut at 1 meter, how much length is it? How long are you cutting? You're cutting the entire 3 meter stick. You're cutting the entire 3 meter stick from one place. So, how much will it cost to cut at 1 meter? The cost will be three. Now, remember this. You've made a cut at 1 meter. This means your stick has been split in two. How many? It's been split in two. Look, your stick has been split in two. It's been split in two. Why? Because you made a cut here, at 1 meter. So your stick has been split in two. Where should you make the next cut? The next cut should be at 2 meters. Meaning you'll have to make the next cut here. But now the stick you're cutting has been split in two. What is the length of the stick you're cutting? What is its length? Its length is one and two. Its length is only 2 meters. So, when you make a cut at the second meter after 1 meter, it will cost only two. Just two. What will the total cost be? Five. What will the total cost be? Five. Are you getting this idea or not? What does cost mean? You have to make a cut on the stick. You make that cut. But the length of the part of the stick you're cutting will be added to your cost. It will be added to your cost. If you wanted, you could have done another thing: first cut at 2 meters and then cut at 1 meter. Try that too. Your cos 3 will still be the same. How will cos 3 be the same? Let me explain. How will cos 3 be the same? It will still be three. We should have used a different example. But the cost can change. The cost can change. I'll show you how. Suppose you first decide to cut at 2 meters. So we quickly make a stick. And what happens when you make the stick is that this will be your zero. This will be three. This is two, and this is one. Now you've decided to cut at 2 meters first. That means you'll make the first cut at 2 meters. When you're cutting at 2 meters, how big is the stick? The stick is originally 3 meters long. So its cost will be three. Okay? As soon as you cut the 2 meter stick, it broke in the middle. The stick broke in the middle. What happened to the stick in the middle? It broke. The stick became like this. Now what do you want? Now you want to cut the 1 meter. But what is the length of this part? The one you're cutting on. That doesn't matter anymore. The one whose cut is finished. What is its length? If it's 2 meters long, it will cost you 2 meters. Again, your total cost here will be five. But your cost could change. So this means the cost of the stick, labeling, cutting, and other costs. You can make these cuts in any order. If you want, you can cut the 5 meter first. Then you can separate the 1 meter. Then you can make three cuts. How to do it is up to you. While doing this, you have to find the minimum possible cost. What? You have to find the minimum possible cost. We need to find the minimum possible cost. This is your question. That's why we said it was a little difficult. Look, it took 8-10 minutes just to explain the question. So we hope you understood the question. If someone asks you to explain it in Hindi, you will. You might not yet know how to solve it. Don't worry. We'll teach you how to think about it. Come on, come on. Now that you understand the question, we'll delve deeper into it. Now let's start understanding its session. Imagine you've been given a big stick. How long is it? A 10-meter stick. Obviously, there will be numbers from zero to 10 on it. There will be markings at every meter. You've been asked to make five cuts. Where are they located? 1 meter, 3 meters, 5 meters, 7 meters, and 9 meters. No cuts should be left. You don't have to think about this. You don't have to think about whether you'll miss a cut. No. You have to cut everything. You have to do it the way you want. You have to do it in order. Well, remember one more thing. If you have a 10-meter stick, you'll never be asked to cut at zero or 10 meters. Why? Because it's logical, right? What's the point of cutting at zero? What if you cut at the beginning of the stick? The stick didn't even cut. If you cut at 10, you'll make the sword as sterile as possible. Nothing happened. What does it mean to cut? If you cut, you'll cut somewhere in the middle, right? Like this hand. Would cutting the hand from the middle do any good? Now they're saying we'll cut from here. Cutting from here to here is a hassle, right? You understand, right? Say we'll cut from here. This is the entire hand. So what's the point of cutting? You'll never be asked to cut at 0 or 10. Keep this in mind. Where will you be called? Anything from one to nine can be used to indicate cuts. Okay? Now, let's explain a trick or a solution. Suppose, initially, you have all the cuts available. Initially, you have to cut everything from here to here. So, what we'll do is take a variable. Now, you have to cut the cuts array. There are five cuts in the cuts array. 1, 3, 5, 7, 9, all of them have to be cut. So, what we'll say initially is, "Do one thing first. We have to find the answer from i = 0 and j = 4, from here to here." If we cut all these cuts and find the answer, the minimum cost, then my answer will be found. So, you say, " Very good." Well, from i = 0 to j = 4, the entire error is still there. Okay. Okay. The stick is still in one part. It's in a single piece. The stick isn't cut. Now it's up to you which of these five cuts, from i = 0 to j = 4, you want to make first. It's entirely your choice. Suppose you're confused. You say, "We'll make the 7-meter cut first. " We'll make the first cut at 7 meters. Okay? Someone says, "Just do it." What will happen if we cut at 7 meters? Look, first, this stick will be cut at 7 meters. It will break at 7 meters. Okay? When it breaks at 7 meters, it will be here. It will be here. That's right. Now, 7 meters was here. You've made a cut at 7 meters. You made a cut at 7 meters. Okay? Very good. You have to find the length of the part you cut. Because every cut has a cost associated with it. You have to add that cost again and again. So, you made a cut at 7 meters. Now, forget any formula. Just look at the stick and tell me what the cost will be. When you cut the stick at 7 meters, when it was initially a single piece, you cut it horizontally from 7 meters. What would be its length? What was the length of the stick initially? It was 10 meters. So, for convenience, we add 10 to the answer. We add 10. This didn't come from any formula. We're just telling you this, tell us using common sense. So everyone will tell you that brother, initially the stick was a single piece. You cut from 7 meters. When the stick was initially a single piece, whether you cut at 7 meters, 4 meters, or 9 meters, the cost will be 10. Because what is cost? Cost isn't about where you're cutting. No. What is the length of the stick you're cutting, brother? So, initially, cut anywhere you want. Cut anywhere you want. When the stick is in the middle, your cost is 10. So, your cost is 10. You wrote down 10. Okay? Now, what happened when you cut seven? One more thing. By cutting seven, your stick was cut into two parts. One became your left part, one became your right part. One became your left part and one became your right part. Now that you've cut seven. Because you've cut seven, what's left to do with the cuts array? There are two things left in the cuts array. First, there's the cuts array, i = 0 and j = 2, meaning the left part is left to cut, and the right part is i = 3 and 4 and j = 4, i = 4 and j = 4. Aren't these the only two left and right parts left to cut? Initially, you had the entire cuts array to solve. You decided to make this cut, cut at 7 meters. You cut seven at 7 meters, and the cost came to 10. What work is left in the cuts array to do? This left part and this right part. Okay? If we solve both of these and add their answers to that answer, the cost of cutting seven, which is 10, which is 10. Will that give me my final answer? Listen again. I'm sorry. I'm coughing because I spoke too loudly. Look, what were you doing initially? You said we'd solve for i = 0 and j = 4. You could have chosen anything. What did you choose? You chose this cut. This one with index three. The one with 7 meters. Okay? Cutting 7 meters cost you 10. We'll talk more about the cost. For now, common sense came up with 10. Now, what's left after doing this? What's left in the stick cuts array? The one remaining left part, i = 0 and j = 2, plus the one remaining right part, i = 4 to j = 4. We'll add these two, add 10 to it, and after adding them all, will you get your answer? Absolutely. So, it's understandable that doing this will give you the answer. Okay. Now let's talk about the left part. Which part should we talk about? The left part. The left part means 135, 135, okay. Now look, look, now the stick has broken into two parts. Now the stick is not a single piece. Now the stick is not 10 meters long. Now you have one stick left which is 1 2 3 4 5 6 7 A 7 meter stick 1 2 3 1 3 meter stick means if you cut the 10 meter stick at the seventh meter, then one side is separated by 7 meters. One side is separated by 3 meters. Okay? Concentrate on the left part. Meaning, you have to solve for i = 0 to j = 2 on this one. For this cut only, leave the rest as is. Meaning, you have to make a decision between these three. Which three? 1 3 5 Now, which one do you prefer to cut? This is the decision you have to make. Okay? Now, look, it will be revealed here. The mystery of cost will be solved here. Suppose you see. Now you cut anything from this. You can cut this stick, this stick, you can cut it at 1 meter. You can cut it at 3 meters, you can cut it at 5 meters. What is its cost? What length of stick are you cutting? You are cutting a 7 meter stick. You are cutting a 7 meter stick. How many? You are cutting 7 meter sticks. You can make a cut at one, three, five, four, six. Cut wherever you want. But what's the cost? The cost will always be your seven, because the stick you're cutting is 7 meters long. Similarly, on the right, you can make a cut at eight or nine. There's no need to make a cut at 10. There's no benefit in making a cut at 10. So, whether you make eight or nine cuts, what will the cost be? It'll be 3 meters. 3 meters. Because you're cutting a 3-meter stick. This is understandable. But this is also a matter of common sense. There hasn't been any math or formula in the program yet. You wouldn't write that common sense tells you 7 meters. Okay? Okay. Now, How does this cost come out? Look. Now you had this stick left. The 7-meter stick on the left was left. You want us to cut between 1, 3, 5, and 5 as per our requirement. We've already done this: you choose any of the three cuts, so your cost will be the same. Your cost will be the same because it's 7 meters. But how is this 7 meter coming? This 7 meter coming is based on the values of i and j that you used when you came to the left side. i = 0, j = 2. You came here. This is where you came, right? This is the part that's there. So how did you get to this side? How did you get to this side? You must have come here only when you cut at j = 3. When you cut at 7, that's when this left side was separated, right? That's when you came here. Because the main cuts array was from zero to four. You've come from zero to two. How did this division from zero to two get formed? You must have come here when you made a cut at j = 3. That's when you came here. How do you find its length? What is the length of this part? What is the length of this part? The length of this part is simple. If you are here at j = 2, whatever value is written on the cut at j + 1, what is it written? It is written as 7-0 7-0 7 meters is its length. Similarly, when you go to the right part in the reaction, you will get to i = 4 and j = 4. Now tell me one thing, how did you get here? You must have reached this place when you made a cut at idx = 3. Then you must have reached this place. Look, only when you made a cut here did you reach this part and this part. Only when you made a cut at three did you reach four. Four becomes your range. So how do you find its length? What is the total length of the stick? 10 minus minus this cut, this cut value of i-1, what is the cut value? 7 = 3 meters. Look at this. Look at this. Let's explain it again. We know it's very confusing. Understand it again. Understand it again from the beginning. Initially, the cuts array was so-and-so. Okay? Initially, the cuts array was so-and-so. Okay? You made a cut at seven. You made a cut at index number three, or at the meter number seven. By doing this, the cuts array also got divided into two parts, which you have to solve. One part became left and one part became right. Now, when you go to the left side, how many sticks are left on the left side? How many sticks are left on the left side? The left side will have the same length left as when you cut at this 7 meter mark. When you cut at this 7 meter mark, how would you have reached i = 0 and j = 2? Because you would have made a cut at j = 3. That's why you would have reached there. So how do you find its length? What's the shortest length of the stick? Zero doesn't make a cut. So what do you do? Whatever its j value is, whatever its j value is, you multiply it by j + 1, j + 1, meaning cuts of j + 1-0-0. So, your length is 7 meters. You're right. How would i = 4, j = 4 be formed? When you made cuts at the index number three. Now, how do you find its length? What is the maximum length of the stick? 10 minus cuts of i-1. Here's i-1. Are you getting it? Are you getting it? Let's understand it with a better example. We're trying our best to make it clear, so you'll have to think a little on your own, but we're trying to do as much as we can. Okay? Let's say you've made all the cuts except three. Except three. That means you've cut everything. Now, look, when you're cutting just three, it means you've already cut one, five, seven, and nine. So, let's show you all these cuts. What you're saying is, we've cut one. Cut it, and you cut five. You cut seven, and you cut nine. Put the sticks back together. 1 2 3 4 5 6 7 8 That's it. Only three are left to cut. Now, look, when you try to cut just three, your i and j will look something like this: i = 1 and j = 1, because only one cut is left in the cuts array. This is your cuts array. We're saying, assume all the cuts are done. What's the cost? Leave it. The last cut left is three. You have to make three last cuts. The last cut left is three. That means your i and j will be at the same index. That's why you'll cut at that index, right? What we've been saying all along is that you can choose any cut you want between i and j. Now we're saying that all the cuts have been made. Only three are left: i1, j1. Now you have to make this cut. See, you have to cut this stick. This stick has to be cut. Look, you have to cut this stick. This blue stick has to be cut. You have to make the cut here. What is your job? How do we find the length of this stick we're cutting? How do we find the cost? Look. You have i1, j1. Okay? Now how do we find the length? Now, when you get to three, when you get to three, you have i1 and j1. What does this mean? The cut at i = 0 has already been made. The cut at i = 0 has already been made. That's why you've reached i = 1. What does i mean? Where do we need to solve the cuts array? It tells you i and j. If you've arrived at i = 1, j = 1, then i = 0 has already been cut. One has already been cut. Okay? This also means that j = 2 has already been cut. That's why you've arrived at j = 1. What did you initially have to solve for? From i0 to j4. In doing so, you arrived at i1, j1. This means that i0 has already been cut, and j2 has also been cut. What's The trick to finding its length would be cuts of j + 1-cuts of i-1. See how? What are your i and j now? What are your i and j now? Anything is one and one. You're trying to find the cut for this, which length of stick will the three be cutting when we cut three? What are we saying? If i and j have arrived, it means i-1 has also been cut. j + 1 has also been cut. To find its length, if you make cuts j-1-i, then cut i-1, you'll get its length. How will you find it? Look, what is j + 1? What is the number of cuts of two minus i-1? Cuts of 0 = 5-1 = 4. Look, does this blue part have the same length? 1 meter, 2 meters, 3 meters, 4 meters. Is its cost four? It's exactly four. This is how its cost will be calculated. Using this logic, you can calculate the cost of any cut, which stick it's cutting. What you need for this is that if you come from i to j, it means that the cut of i-1 has been made. The cut of j + 1 has been made. The remaining one means that you can understand it like this: what can you do? Imagine You're slowly walking around the city. You're saying that we're currently looking at the distance between Ranchi and Bor. Let's say Delhi comes just one block before Ranchi. Patna comes one block after Ranchi. Okay? Someone asked you, "What's the distance between Ranchi and Bengaluru?" What's the length between Ranchi and Bengaluru in kilometers? You know that Delhi was 100 km, and Patna was 900 km. So how do you calculate its length? Simply multiply 900 by 100. You get a stretch of 800 km. That's the answer. That's the answer. So, what do you do when you reach ij? If you want to calculate the cost of any cut, what do you do simply? Cuts j- 1 minus cuts i-1 is a little difficult to understand. Please think about it a little. Please think about it in your mind. Don't get frustrated thinking, " Oh, I didn't understand this. I didn't understand this either." I've watched about 20 or more videos on this. Almost 2 hours of sitting. Look, we're not lying to you, copy. Look, we're not lying like that. We were sitting and studying this today. We were sitting and studying this today by ourselves. Okay? So if we can study for an hour, you should definitely study. Right? Now there's another problem with this. Another problem. Now there's another problem with this. 1 minute not now. What's the other problem with this? Suppose when you start. When you start cutting. Initially, i = 0, j = 4. That's what will happen. Now what did we say? Initially, you cut anything. Now, suppose its n = 10. It's a stick of length 10. What did we say? Initially, whatever you cut, its cost will be 10 meters because the stick is 10 meters. But how will that come about? Initially, your i is 0. j is 4. What have we taught you so far that you can cut anything from this. Your cost is going to be bits of j + 1-bits of i-1. This is absurd. Why is this absurd? Because i is zero and j is 4. This means you'll say bits of five minus bits of -1. What is this? -1 is not an index, nor is it an index of five. The indexes are zero to four. That would be wrong. That's why we'll do a trick and add two things to it. We told you earlier that you'll never be asked to cut 0 and 10 because they're useless. Do a simple thing. Next, add zero to the beginning and 10 to the end of the bits. Arrange the indices. Arrange the indices. Look, arrange the indices. 0 1 2 3 4 5 6. That's right. Now, what do you do at the beginning? Cut? You have to solve from here to here. We don't have to cut 0 and 10. So we don't have to solve this. So instead of passing 0 and 4 in the beginning, we'll pass 1 and 5 here. We'll pass 1 and 5. Now see if your answer to the initial problem is 10. See what happens? What? Bits j + 1-Bits i-1, what will happen? Bits five minus bits zero. Bits zero. Yes, because i is now one. Bits off zero. What is bits off five? Will it be bits off five, sorry? Will it be bits off six. It's j + 1, right? Yes. Bits off six. What is it? Bits off six. What is 10 minus bits off zero? Zero. The answer is 10. Now you'll be fine. If you didn't do this, you'd have a segmentation error. Because we're using this formula. How will you use it in the beginning? Which one should you use initially? When i, say, becomes three at some point, that's fine. i-1 can be used. j = two at some point, that's fine too. j = 3 can be used. But if i = 0 at the beginning, how do you access i -1? And if j is at the end of the bits array at the beginning, how do you access j + 1? The program will crash. So what should we add? We'll add a boundary, saying, "Brother, one boundary is zero. This will never need to be cut." One boundary is 10. This one too will never need to be cut. And we'll solve this by leaving out these two in the middle. So that's it. How do you code it? See how we code it. First, let's write a function. INT fun. What will be passed into it first? Vector int bits. Okay? And one will be i and one will be j. Okay? First, check that if i > j, it means all your cuts are finished. So, there's no need to do anything else. Return zero. What is ij? ij is a range, right? So, let's say i becomes two and j becomes one. So, two to one isn't a range. Two to one means the negative range is over. No need to do anything. Okay? After that, take a variable. res = INT max. Okay? Done. Now you can choose any cut between i and j. So choose one by one. For INT K = i k s < = J K + Okay? Now you choose it. INT First, find the cost. What cost? Cuts of j + 1 minus cuts of i-1 gives the cost of this cut. Now what do you do? Find a temporary answer. Cost plus Now, if you cut at K. You cut at K. Meaning your i was here, j was here. Suppose you choose to make cuts at K. What's left? I to K-1 and K + 1 to J, these are the two remaining, right? So just solve this. Cuts I to K-1 plus the functor of cuts K + 1 to J, solve this. Whatever answer you get, res = minimum of res and R. Close this loop. What you do is try all the cuts one by one. The cut that gives the best answer first will become your answer. Finally, press return here. That's the function. What do you need to change in the main function? The main function will give you two things. Suppose you have a function in the lead code. In the lead code, you'll first be given n, meaning the length of the stick, n = 10, and you'll be given a vector called cuts. Which is what? Cuts. Okay? What do you do first? What do you do first? Change the cuts array. Change the cuts array. What does "change" mean? Put a zero before it and then put n at the end. So we'll add one more and name it C. We'll create another vector. Vector int C. Okay? What do we do next? Int i. Then let's first add a zero to C itself. Not C here, we'll name it cuts. This is the real cuts. This is your C. First, push back one into cuts. Cuts is empty. Cuts is empty because you just created it. Push back zero. Now put the entire contents of C into cuts as it is. for i = 0 i < C dot size i + then cuts dot push back C i. Okay, that's it. Finally, push one more thing into cuts. Push what? Push n. You had to push zero and 10, right? So we pushed n. That's it. Now, sort the cuts. Sort because sorting will make it easier. Sorting is how we decide, okay? 1 3 5 7 9. Which one should we cut? Five. What's left? 1 3 left. What's its length? 5-0 5. What's the next one left? 7 9. What's its length? 10-5. So, okay? cuts dot begin. And curse dot n. We've sorted it. Now, just pass it to your function. What do you pass to the function? Let's say int s = cuts dot size. cuts dot size. Let's say the size of the cuts is six. So, your cuts would look something like this. Your cuts 0 1 3 5 7 9 and 10 are your cuts. Let's say 5 6 are your pairs. These are your pairs. What will its size be? Seven. Where do you need to solve from here to here? From one to five. So, what do you pass to your function? Pass the cuts in the return function. What should you pass for i? One. What should you pass for j? S-2. Not s-1, s-2. You have to solve till here, this five. That's it. Your work is over. Again, we keep saying that the question is hard. I understand, it was hard to explain. It was very hard. I had to think a lot. I'm still not clear whether you understood it or not, because this is a problem when we don't understand while recording. We're not live, so we can't tell. So we teach in our own style. If you don't understand, then definitely watch the video a couple of times. We'll say, if you still don't understand, try a little, or else give up. No, give up. It's not that easy to understand every question. It's not necessary to understand every question. Okay? No, let the bastard go.
+
+
+[00:00] Look, son, today's question doesn't
+[00:02] have more than a 5 to 10%chance of
+[00:04] appearing in any interview. How much?
+[00:06] Not even 5%. Less than 5%. Because it's
+[00:08] a very difficult topic. It's a
+[00:09] difficult
+[00:11] question. It's difficult to understand,
+[00:12] difficult to explain. There's no
+[00:13] intuitive way. After reading this
+[00:15] question, you'll think, "We can never
+[00:17] think of this. We eat anything in the
+[00:18] world. So, it doesn't come to mind." It
+[00:20] does come to me too. There's nothing
+[00:21] wrong with that. It's on everyone's
+[00:22] mind. It's a little bit. It's a
+[00:23] different question. It seems to have a
+[00:25] slightly different type of DP. So, if
+[00:27] you want, we can say this very rarely,
+[00:28] then you can skip this topic. But now
+[00:30] we'll say that since you've already
+[00:31] seen 14 things, then watch the 15th one
+[00:33] too. There's no harm in it. It's not
+[00:35] like you'll get any disease from
+[00:36] watching it. It's your choice. You can
+[00:37] watch it if you want. But if you look
+[00:39] at it, you should expect it to be a
+[00:41] little hard. Meaning, it's not that
+[00:43] easy. Before, we weren't solving the
+[00:45] easiest problems we've ever done. We
+[00:47] were solving them easily, thinking, "
+[00:48] Yes, I understand it completely." It's
+[00:49] a little hard. Okay? So, with that
+[00:51] expectation, let's start explaining
+[00:53] this problem to you. Look, what's the
+[00:55] name of the problem? The name of the
+[00:57] problem is minimum cost to cut a stick.
+[00:58] What? Minimum cost to cut a stick. Cut
+[01:02] a stick. Okay, very good. But what does
+[01:04] this problem say? If you read this
+[01:06] problem in lead code, you won't
+[01:07] understand it. We won't understand it
+[01:09] either. That's why we're here to help
+[01:11] you. What did it say? You've got a
+[01:13] stick. What? What does "stick" mean? A
+[01:15] stick, a rod, a line. Okay? What is its
+[01:18] length? Its length is n. Its length is
+[01:20] some n units. Very good. Then you'll be
+[01:23] told to label the stick from 0 to n.
+[01:26] What do these labels mean? I'll explain
+[01:28] further in a moment. Let's say we label
+[01:30] it from zero to n. Okay? Then you'll be
+[01:32] given an array called "cuts." What
+[01:35] would that be called? "cuts.""Cuts"
+[01:38] will contain some points. You have to
+[01:41] cut the stick there. For example, if
+[01:43] you're given a stick with n = 7 and you
+[01:47] have to make cuts in four places. "Cuts
+[01:50] " means you have to make them. You
+[01:52] can't stop it. Okay? What could those
+[01:54] four places be? Those four places could
+[01:56] be 1, 3, 4, and 5. 1, 2, 3, so this
+[01:59] could be your stick. What could the
+[02:01] stick be? The entire stick's length is
+[02:03] seven. Think of it as meters. 7 meters,
+[02:05] and you have to make cuts at the first
+[02:07] meter mark, the third meter, the fourth
+[02:10] meter, and the fifth meter. What would
+[02:12] your stick look like? We'll show you.
+[02:14] See, this is what your stick will look
+[02:15] like. Look, this is your stick. Now, as
+[02:18] we said, it's labeled. What's labeled?
+[02:21] Zero to n. What does that mean? Let me
+[02:22] explain. Look, what is zero to n? This
+[02:25] is your zero. This is one. This is two.
+[02:29] This is three. This is four. This is
+[02:31] five. This is six. And this is six. So,
+[02:37] the labeling is done from zero to seven
+[02:38] . What is the length of the length
+[02:40] stick? It's 7 meters. Look, which one
+[02:42] is 7 meters? 1 meter, 2 meters, 3
+[02:44] meters, 4 meters, 5 meters, 6 meters, 7
+[02:48] meters. It's a 7-meter stick. And each
+[02:51] meter is labeled from zero to seven.
+[02:55] Not from one to seven, but from zero to seven. Okay? Now, what's in the cuts
+[02:58] array you've been given? 1 3 4 5. This
+[03:01] is where you need to make a cut. This
+[03:04] means you need to make a cut here. This
+[03:06] is where you need to make a cut. You
+[03:07] need to make one cut here and one cut
+[03:09] here. After doing this, the stick will
+[03:11] be split into pieces. I'm telling you
+[03:14] again. Where do You need to make cuts
+[03:15] at the positions
+[03:18] listed in your cuts array. Meaning, you
+[03:20] need to make cuts here, here, and here.
+[03:27] What do you need to do here? If you
+[03:28] need to make a cut, you'll be told it's
+[03:30] pretty simple. No, it's not that simple
+[03:32] . Why isn't it that simple? Now, you
+[03:35] can see this order of cutting. You
+[03:39] might be thinking, okay, first we'll
+[03:40] cut the stick at 1 meter. That means
+[03:42] we'll cut the stick in two. This one
+[03:43] here will become one part. This will
+[03:45] become the second part. After that,
+[03:47] we'll cut the stick at the third meter.
+[03:48] So, we'll cut it again here. So how
+[03:50] many pieces will there be? Now, the
+[03:51] stick will be divided into three pieces
+[03:52] . We'll keep cutting it this way. But
+[03:55] every time we cut the stick, every time
+[03:57] we cut it, there will be a cost. What
+[04:00] will there be? There will be a cost.
+[04:01] What will happen? There will be a cost.
+[04:03] What is that cost? How is that cost
+[04:06] explained? Whatever length of stick
+[04:10] you're cutting, whatever length of
+[04:13] stick you're cutting, that will be its
+[04:17] cost. What will happen? Whatever length
+[04:21] of stick you're cutting will be its
+[04:23] cost. Let's explain this with a small
+[04:25] example. It will make more sense if we
+[04:27] explain it with a small example.
+[04:29] Suppose you're given a 3-meter stick.
+[04:32] How many meters? You've been given a 3-
+[04:33] meter stick. So we've made this 3-meter
+[04:36] stick. Now where will the numbering be
+[04:38] on it? It will be from 0 to 3. So
+[04:41] consider this to be zero. Consider this
+[04:44] to be three. Then consider this to be
+[04:46] one and this to be two. So this will be
+[04:48] the numbering on that. You've been told
+[04:50] to make cuts in two places. You have to
+[04:52] make cuts in two places. One at 1 meter
+[04:54] and one at 2 meters. So you have to
+[04:56] make cuts in two places. Now you can
+[04:58] make these cuts in any order. How much?
+[05:00] You can make these cuts in any order.
+[05:02] So, let's say you're going to cut the 1
+[05:07] meter first. Then you're going to cut
+[05:10] the 2 meter. This is an order. You're
+[05:13] going to cut the 2 meter first, then
+[05:15] two orders are possible. In this order,
+[05:17] we'll calculate the cost and show you
+[05:19] why the order is important and why the
+[05:21] cost is important. Suppose you cut the
+[05:23] 1 meter first. You cut the 1 meter. So,
+[05:26] initially, the stick isn't cut anywhere
+[05:29] . Initially, the stick is a single unit
+[05:31] . So, if you cut at 1 meter, how much
+[05:34] length is it? How long are you cutting?
+[05:37] You're cutting the entire 3 meter stick
+[05:40] . You're cutting the entire 3 meter
+[05:42] stick from one place. So, how much will
+[05:44] it cost to cut at 1 meter? The cost
+[05:47] will be three. Now, remember this.
+[05:51] You've made a cut at 1 meter. This
+[05:53] means your stick has been split in two.
+[05:56] How many? It's been split in two. Look,
+[05:59] your stick has been split in two. It's
+[06:01] been split in two. Why? Because you
+[06:03] made a cut here, at 1 meter. So your
+[06:05] stick has been split in two. Where
+[06:06] should you make the next cut? The next
+[06:08] cut should be at 2 meters. Meaning
+[06:11] you'll have to make the next cut here.
+[06:14] But now the stick you're cutting has
+[06:17] been split in two. What is the length
+[06:21] of the stick you're cutting? What is
+[06:23] its length? Its length is one and two.
+[06:27] Its length is only 2 meters. So, when
+[06:29] you make a cut at the second meter
+[06:32] after 1 meter, it will cost only two.
+[06:34] Just two. What will the total cost be?
+[06:38] Five. What will the total cost be? Five
+[06:41] . Are you getting this idea or not?
+[06:43] What does cost mean? You have to make a
+[06:45] cut on the stick. You make that cut.
+[06:47] But the length of the part of the stick
+[06:51] you're cutting will be added to your
+[06:54] cost. It will be added to your cost. If
+[06:56] you wanted, you could have done another
+[06:59] thing: first cut at 2 meters and then
+[07:02] cut at 1 meter. Try that too. Your cos
+[07:05] 3 will still be the same. How will cos
+[07:07] 3 be the same? Let me explain. How will
+[07:09] cos 3 be the same? It will still be
+[07:11] three. We should have used a different
+[07:12] example. But the cost can change. The
+[07:14] cost can change. I'll show you how.
+[07:17] Suppose you first decide to cut at 2
+[07:19] meters. So we quickly make a stick. And
+[07:22] what happens when you make the stick is
+[07:24] that this will be your zero. This will
+[07:27] be three. This is two, and this is one.
+[07:29] Now you've decided to cut at 2 meters
+[07:31] first. That means you'll make the first
+[07:34] cut at 2 meters. When you're cutting at
+[07:36] 2 meters, how big is the stick? The
+[07:37] stick is originally 3 meters long. So
+[07:39] its cost will be three. Okay? As soon
+[07:42] as you cut the 2 meter stick, it broke
+[07:44] in the middle. The stick broke in the
+[07:46] middle. What happened to the stick in
+[07:47] the middle? It broke. The stick became
+[07:49] like this. Now what do you want? Now
+[07:51] you want to cut the 1 meter. But what
+[07:53] is the length of this part? The one
+[07:56] you're cutting on. That doesn't matter
+[07:57] anymore. The one whose cut is finished.
+[07:59] What is its length? If
+[08:01] it's 2 meters long, it will cost you 2
+[08:03] meters. Again, your total cost here
+[08:05] will be five. But your cost could
+[08:07] change. So this means the cost of the
+[08:09] stick, labeling, cutting, and other
+[08:11] costs. You can make these cuts in any
+[08:16] order. If you want, you can cut the 5
+[08:18] meter first. Then you can separate the
+[08:20] 1 meter. Then you can make three cuts.
+[08:22] How to do it is up to you. While doing
+[08:25] this, you have to find the minimum
+[08:27] possible cost. What? You have to find
+[08:30] the minimum possible cost. We need to
+[08:33] find the minimum possible cost. This is
+[08:36] your question. That's why we said it
+[08:39] was a little difficult. Look, it took
+[08:40] 8-10 minutes just to explain the
+[08:41] question. So we hope you understood the
+[08:43] question. If someone asks you to
+[08:45] explain it in Hindi, you will. You
+[08:48] might not yet know how to solve it.
+[08:50] Don't worry. We'll teach you how to
+[08:52] think about it. Come on, come on. Now
+[08:55] that you understand the question, we'll
+[08:57] delve deeper into it. Now let's start
+[08:58] understanding its session. Imagine
+[09:00] you've been given a big stick. How long
+[09:02] is it? A 10-meter stick. Obviously,
+[09:05] there will be numbers from zero to 10
+[09:07] on it. There will be markings at every
+[09:09] meter. You've been asked to make five
+[09:12] cuts. Where are they located? 1 meter,
+[09:14] 3 meters, 5 meters, 7 meters, and 9
+[09:16] meters. No cuts should be left. You
+[09:18] don't have to think about this. You
+[09:19] don't have to think about whether
+[09:20] you'll miss a cut. No. You have to cut
+[09:21] everything. You have to do it the way
+[09:23] you want. You have to do it in order.
+[09:24] Well, remember one more thing. If you
+[09:28] have a 10-meter stick, you'll never be
+[09:30] asked to cut at zero or 10 meters. Why?
+[09:32] Because it's logical, right? What's the
+[09:34] point of cutting at zero? What if you
+[09:37] cut at the beginning of the stick? The
+[09:39] stick didn't even cut. If you cut at 10
+[09:40] , you'll make the sword as sterile as
+[09:41] possible. Nothing happened. What does
+[09:43] it mean to cut? If you cut, you'll cut
+[09:45] somewhere in the middle, right? Like
+[09:47] this hand. Would cutting the hand from
+[09:49] the middle do any good? Now they're
+[09:51] saying we'll cut from here. Cutting
+[09:52] from here to here is a hassle, right?
+[09:54] You understand, right? Say we'll cut
+[09:55] from here. This is the entire hand. So
+[09:57] what's the point of cutting? You'll
+[10:00] never be asked to cut at 0 or 10. Keep
+[10:02] this in mind. Where will you be called?
+[10:05] Anything from one to nine can be used
+[10:07] to indicate cuts. Okay? Now, let's
+[10:09] explain a trick or a solution. Suppose,
+[10:14] initially, you have all the cuts
+[10:15] available. Initially, you have to cut
+[10:17] everything from here to here. So, what
+[10:20] we'll do is take a variable. Now, you
+[10:22] have to cut the cuts array. There are
+[10:24] five cuts in the cuts array. 1, 3, 5, 7
+[10:26] , 9, all of them have to be cut. So,
+[10:28] what we'll say initially is, "Do one
+[10:31] thing first. We have to find the answer
+[10:33] from i = 0 and j = 4, from here to here
+[10:36] ." If we cut all these cuts and find
+[10:38] the answer, the minimum cost, then my
+[10:40] answer will be found. So, you say, "
+[10:42] Very good." Well, from i = 0 to j = 4,
+[10:44] the entire error is still there. Okay.
+[10:47] Okay. The stick is still in one part.
+[10:49] It's in a single piece. The stick isn't
+[10:50] cut. Now it's up to you which of these
+[10:53] five cuts, from i = 0 to j = 4, you
+[10:56] want to make first. It's entirely your
+[10:59] choice. Suppose you're confused. You
+[11:01] say, "We'll make the 7-meter cut first.
+[11:03] " We'll make the first cut at 7 meters.
+[11:06] Okay? Someone says, "Just do it." What
+[11:08] will happen if we cut at 7 meters? Look
+[11:10] , first, this stick will be cut at 7
+[11:13] meters. It will break at 7 meters. Okay
+[11:15] ? When it breaks at 7 meters, it will
+[11:17] be here. It will be here. That's right.
+[11:20] Now, 7 meters was here. You've made a
+[11:23] cut at 7 meters. You made a cut at 7
+[11:25] meters. Okay? Very good. You have to
+[11:28] find the length of the part you cut.
+[11:30] Because every cut has a cost associated
+[11:32] with it. You have to add that cost
+[11:34] again and again. So, you made a cut at
+[11:36] 7 meters. Now, forget any formula. Just
+[11:39] look at the stick and tell me what the
+[11:40] cost will be. When you cut the stick at
+[11:42] 7 meters, when it was initially a
+[11:43] single piece, you cut it horizontally
+[11:45] from 7 meters. What would be its length
+[11:47] ? What was the length of the stick
+[11:48] initially? It was 10 meters. So, for
+[11:50] convenience, we add 10 to the answer.
+[11:53] We add 10. This didn't come from any
+[11:55] formula. We're just telling you this,
+[11:56] tell us using common sense. So everyone
+[11:58] will tell you that brother, initially
+[11:59] the stick was a single piece. You cut
+[12:01] from 7 meters. When the stick was
+[12:03] initially a single piece, whether you
+[12:06] cut at 7 meters, 4 meters, or 9 meters,
+[12:08] the cost will be 10. Because what is
+[12:11] cost? Cost isn't about where you're
+[12:13] cutting. No. What is the length of the
+[12:15] stick you're cutting, brother? So,
+[12:18] initially, cut anywhere you want. Cut
+[12:19] anywhere you want. When the stick is in
+[12:22] the middle, your cost is 10. So, your
+[12:25] cost is 10. You wrote down 10. Okay?
+[12:27] Now, what happened when you cut seven?
+[12:30] One more thing. By cutting seven, your
+[12:33] stick was cut into two parts. One
+[12:36] became your left part, one became your
+[12:39] right part. One became your left part
+[12:42] and one became your right part. Now
+[12:45] that you've cut seven. Because you've
+[12:49] cut seven, what's left to do with the
+[12:51] cuts array? There are two things left
+[12:54] in the cuts array. First, there's the
+[12:58] cuts array, i = 0 and j = 2, meaning
+[13:02] the left part is left to cut, and the
+[13:06] right part is i = 3 and 4 and j = 4, i
+[13:10] = 4 and j = 4. Aren't these the only
+[13:14] two left and right parts left to cut?
+[13:18] Initially, you had the entire cuts
+[13:20] array to solve. You decided to make
+[13:22] this cut, cut at 7 meters. You cut
+[13:28] seven at 7 meters, and the cost came to
+[13:29] 10. What work is left in the cuts array
+[13:30] to do? This left part and this right
+[13:33] part. Okay? If we solve both of these
+[13:36] and add their
+[13:39] answers to that answer, the cost of
+[13:42] cutting seven, which is 10, which is
+[13:45] 10. Will that give me my final answer?
+[13:48] Listen again. I'm sorry. I'm coughing
+[13:55] because I spoke too loudly. Look, what
+[13:57] were you doing initially? You said we'd
+[14:00] solve for i = 0 and j = 4. You could
+[14:03] have chosen anything. What did you
+[14:05] choose? You chose this cut. This one
+[14:08] with index three. The one with 7 meters
+[14:11] . Okay? Cutting 7 meters cost you 10.
+[14:13] We'll talk more about the cost. For now
+[14:16] , common sense came up with 10. Now,
+[14:18] what's left after doing this? What's
+[14:19] left in the stick cuts array? The one
+[14:22] remaining left part, i = 0 and j = 2,
+[14:25] plus the one remaining right part, i =
+[14:28] 4 to j = 4. We'll add these two, add 10
+[14:32] to it, and after adding them all, will
+[14:35] you get your answer? Absolutely. So,
+[14:38] it's understandable that doing this
+[14:40] will give you the answer. Okay. Now
+[14:43] let's talk about the left part. Which
+[14:44] part should we talk about? The left
+[14:45] part. The left part means 135, 135,
+[14:49] okay. Now look, look, now the stick has
+[14:51] broken into two parts. Now the stick is
+[14:53] not a single piece. Now the stick is
+[14:54] not 10 meters long. Now you have one
+[14:57] stick left which is 1 2 3 4 5 6 7 A 7
+[15:00] meter stick 1 2 3 1 3 meter stick means
+[15:03] if you cut the 10 meter stick at the
+[15:06] seventh meter, then one side is
+[15:08] separated by 7 meters. One side is
+[15:11] separated by 3 meters. Okay?
+[15:13] Concentrate on the left part. Meaning,
+[15:15] you have to solve for i = 0 to j = 2 on
+[15:18] this one. For this cut only, leave the
+[15:20] rest as is. Meaning, you have to make a
+[15:22] decision between these three. Which
+[15:24] three? 1 3 5 Now, which one do you
+[15:27] prefer to cut? This is the decision you
+[15:29] have to make. Okay? Now, look, it will
+[15:31] be revealed here. The mystery of cost
+[15:33] will be solved here. Suppose you see.
+[15:36] Now you cut anything from this. You can
+[15:39] cut this stick, this stick, you can cut
+[15:42] it at 1 meter. You can cut it at 3
+[15:45] meters, you can cut it at 5 meters.
+[15:48] What is its cost? What length of stick
+[15:52] are you cutting? You are cutting a 7
+[15:55] meter stick. You are cutting a 7 meter
+[15:59] stick. How many? You are cutting 7
+[16:01] meter sticks. You can make a cut at one
+[16:06] , three, five, four, six. Cut wherever
+[16:10] you want. But what's the cost? The cost
+[16:14] will always be your seven, because the
+[16:17] stick you're cutting is 7 meters long.
+[16:20] Similarly, on the right, you can make a
+[16:24] cut at eight or nine. There's no need
+[16:27] to make a cut at 10. There's no benefit
+[16:29] in making a cut at 10. So, whether you
+[16:31] make eight or nine cuts, what will the
+[16:32] cost be? It'll be 3 meters. 3 meters.
+[16:36] Because you're cutting a 3-meter stick.
+[16:39] This is understandable. But this is
+[16:40] also a matter of common sense. There
+[16:42] hasn't been any math or formula in the
+[16:44] program yet. You wouldn't write that
+[16:46] common sense tells you 7 meters. Okay?
+[16:48] Okay. Now, How does this cost come out?
+[16:51] Look. Now
+[16:54] you had this stick left. The 7-meter
+[16:56] stick on the left was left. You want us
+[16:59] to cut between 1, 3, 5, and 5 as per
+[17:01] our requirement. We've already done
+[17:03] this: you choose any of the three cuts,
+[17:05] so your cost will be the same. Your
+[17:07] cost will be the same because it's 7
+[17:08] meters. But how is this 7 meter coming?
+[17:12] This 7
+[17:15] meter coming is based on the values of
+[17:17] i and j that you used when you came to
+[17:20] the left side. i = 0, j = 2. You came
+[17:25] here. This is where you came, right?
+[17:27] This is the part that's there. So how
+[17:29] did you get to this side? How did you
+[17:33] get to this side? You must have come
+[17:36] here only when you cut at j = 3. When
+[17:39] you cut at 7, that's when this left
+[17:42] side was separated, right? That's when
+[17:46] you came here. Because the main cuts
+[17:48] array was from zero to four. You've
+[17:51] come from zero to two. How did this
+[17:53] division from zero to two get formed?
+[17:55] You must have come here when you made a
+[17:58] cut at j = 3. That's when you came here
+[18:01] . How do you find its length? What is
+[18:05] the length of this part? What is the
+[18:08] length of this part? The length of this
+[18:11] part is simple. If you are here at j =
+[18:14] 2, whatever value is written on the cut
+[18:18] at j + 1, what is it written? It is
+[18:21] written as 7-0 7-0 7 meters is its
+[18:27] length. Similarly, when you go to the
+[18:31] right part in the reaction, you will
+[18:34] get to i = 4 and j = 4. Now tell me one
+[18:37] thing, how did you get here? You must
+[18:40] have reached this place when you made a
+[18:43] cut at idx = 3. Then you must have
+[18:46] reached this place. Look, only when you
+[18:49] made a cut here did you reach this part
+[18:52] and this part. Only when you made a cut
+[18:54] at three did you reach four. Four
+[18:57] becomes your range. So how do you find
+[19:00] its length? What is the total length of
+[19:02] the stick? 10 minus minus this cut,
+[19:06] this cut value of i-1, what
+[19:10] is the cut value? 7 = 3 meters. Look at
+[19:15] this. Look at this. Let's explain it
+[19:17] again. We know it's very confusing.
+[19:19] Understand it again. Understand it
+[19:20] again from the beginning. Initially,
+[19:22] the cuts array was so-and-so. Okay?
+[19:25] Initially, the cuts array was so-and-so
+[19:26] . Okay? You made a cut at seven. You
+[19:29] made a cut at index number three, or at
+[19:31] the meter number seven. By doing this,
+[19:33] the cuts array also got divided into
+[19:35] two parts, which you have to solve. One
+[19:37] part became left and one part became
+[19:39] right. Now, when you go to the left
+[19:41] side, how many sticks are left on the
+[19:43] left side? How many sticks are left on
+[19:45] the left side? The left side will have
+[19:48] the same length left as when you cut at
+[19:50] this 7 meter mark. When you cut at this
+[19:53] 7 meter mark, how would you have
+[19:55] reached i = 0 and j = 2? Because you
+[19:58] would have made a cut at j = 3. That's
+[20:00] why you would have reached there. So
+[20:02] how do you find its length? What's the
+[20:04] shortest length of the stick? Zero
+[20:06] doesn't make a cut. So what do you do?
+[20:09] Whatever its j value is, whatever its j
+[20:13] value is, you multiply it by j + 1, j +
+[20:17] 1, meaning cuts of j + 1-0-0. So, your
+[20:21] length is 7 meters. You're right. How
+[20:24] would i = 4, j = 4 be formed? When you
+[20:28] made cuts at the index number three.
+[20:30] Now, how do you find its length? What
+[20:34] is the maximum length of the stick? 10
+[20:36] minus cuts of i-1. Here's i-1. Are you
+[20:41] getting it? Are you getting it? Let's
+[20:46] understand it with a better example.
+[20:49] We're trying our best to make it clear,
+[20:52] so you'll have to think a little on
+[20:54] your own, but we're trying to do as
+[20:57] much as we can. Okay? Let's say you've
+[20:59] made all the cuts except three. Except
+[21:01] three. That means you've cut everything
+[21:03] . Now, look, when you're cutting just
+[21:05] three, it means you've already cut one,
+[21:07] five, seven, and nine. So, let's show
+[21:10] you all these cuts. What you're saying
+[21:12] is, we've cut one. Cut it, and you cut
+[21:15] five. You cut seven, and you cut nine.
+[21:19] Put the sticks back together. 1 2 3 4 5
+[21:23] 6 7 8 That's it. Only three are left
+[21:27] to cut. Now, look,
+[21:30] when you try to cut just three, your i
+[21:32] and j will look something like this: i
+[21:35] = 1 and j = 1, because only one cut is
+[21:38] left in the cuts array. This is your
+[21:40] cuts array. We're saying, assume all
+[21:41] the cuts are done. What's the cost?
+[21:43] Leave it. The last cut left is three.
+[21:45] You have to make three last cuts. The
+[21:47] last cut left is three. That means your
+[21:48] i and j will be at the same index.
+[21:50] That's why you'll cut at that index,
+[21:51] right? What we've been saying all along
+[21:53] is that you can choose any cut you want
+[21:55] between i and j. Now we're saying that
+[21:57] all the cuts have been made. Only three
+[21:59] are left: i1, j1. Now you have to make
+[22:01] this cut. See, you have to cut this
+[22:04] stick. This stick has to be cut. Look,
+[22:07] you have to cut this stick. This blue
+[22:09] stick has to be cut. You have to make
+[22:12] the cut here. What is your job? How do
+[22:15] we find the length of this stick we're
+[22:16] cutting? How do we find the cost? Look.
+[22:19] You have i1, j1. Okay? Now how do we
+[22:23] find the length? Now, when you get to
+[22:25] three, when you get to three, you have
+[22:28] i1 and j1. What does this mean? The cut
+[22:31] at i = 0 has already been made. The cut
+[22:34] at i = 0 has already been made. That's
+[22:37] why you've reached i = 1. What does i
+[22:39] mean? Where do we need to solve the
+[22:41] cuts array? It tells you i and j. If
+[22:44] you've arrived at i = 1, j = 1, then i
+[22:46] = 0 has already been cut. One has
+[22:48] already been cut. Okay? This also means
+[22:51] that j = 2 has already been cut. That's
+[22:54] why you've arrived at j = 1. What did
+[22:56] you initially have to solve for? From
+[22:59] i0 to j4. In doing so, you arrived at
+[23:02] i1, j1. This means that i0 has already
+[23:04] been cut, and j2 has also been cut.
+[23:07] What's The trick to finding its length
+[23:09] would
+[23:14] be cuts of j + 1-cuts of i-1. See how?
+[23:18] What are your i and j now? What are
+[23:20] your i and j now? Anything is one and
+[23:23] one. You're trying to find the cut for
+[23:25] this, which length of stick will the
+[23:28] three be cutting when we cut three?
+[23:30] What are we saying? If i and j have
+[23:32] arrived, it means i-1 has also been cut
+[23:34] . j + 1 has also been cut. To find its
+[23:37] length, if you make cuts j-1-i, then
+[23:40] cut i-1, you'll get its length. How
+[23:42] will you find it? Look, what is j + 1?
+[23:46] What is the number of cuts of two minus
+[23:49] i-1? Cuts of 0 = 5-1 = 4. Look, does
+[23:53] this blue part have the same length? 1
+[23:57] meter, 2 meters, 3 meters, 4 meters. Is
+[24:01] its cost four? It's exactly four. This
+[24:04] is how its cost will be calculated.
+[24:06] Using this logic, you can calculate the
+[24:08] cost of any cut, which stick it's
+[24:10] cutting. What you need for this is that
+[24:13] if you come from i to j, it means that
+[24:16] the cut of i-1 has been made. The cut
+[24:19] of j + 1 has been made. The remaining
+[24:22] one means that you can understand it
+[24:25] like this: what can you do? Imagine
+[24:28] You're slowly walking around the city.
+[24:33] You're saying that we're currently
+[24:35] looking at the distance between Ranchi
+[24:37] and Bor. Let's say Delhi comes just one
+[24:39] block before Ranchi. Patna comes one
+[24:42] block after Ranchi. Okay? Someone asked
+[24:44] you, "What's the distance between
+[24:45] Ranchi and Bengaluru?" What's the
+[24:47] length between Ranchi and Bengaluru in
+[24:49] kilometers? You know that Delhi was 100
+[24:52] km, and Patna was 900 km. So how do you
+[24:56] calculate its length? Simply multiply
+[24:58] 900 by 100. You get a stretch of 800 km
+[25:01] . That's the answer. That's the answer.
+[25:05] So, what do you do when you reach ij?
+[25:07] If you want to calculate the cost of
+[25:09] any cut, what do you do simply? Cuts j-
+[25:11] 1 minus cuts i-1 is a little difficult
+[25:14] to understand. Please think about it a
+[25:16] little. Please think about it in your
+[25:17] mind. Don't get frustrated thinking, "
+[25:18] Oh, I didn't understand this. I didn't
+[25:20] understand this either." I've watched
+[25:21] about 20 or more videos on this. Almost
+[25:24] 2 hours of sitting. Look, we're not
+[25:25] lying to you, copy. Look, we're not
+[25:27] lying like that. We were sitting and
+[25:28] studying this today. We were sitting
+[25:29] and studying this today by ourselves.
+[25:31] Okay? So if we can study for an hour,
+[25:33] you should definitely study. Right? Now
+[25:35] there's another problem with this.
+[25:36] Another problem. Now there's another
+[25:39] problem with this. 1 minute not now.
+[25:42] What's the other problem with this?
+[25:43] Suppose when you start. When you start
+[25:45] cutting. Initially, i = 0, j = 4.
+[25:48] That's what will happen. Now what did
+[25:52] we say? Initially, you cut anything.
+[25:54] Now, suppose its n = 10. It's a stick
+[25:56] of length 10. What did we say?
+[25:57] Initially, whatever you cut, its cost
+[25:59] will be 10 meters because the stick is
+[26:00] 10 meters. But how will that come about
+[26:02] ? Initially, your i is 0. j is 4. What
+[26:04] have we taught you so far that you can
+[26:07] cut anything from this. Your cost is
+[26:10] going to be bits of j + 1-bits of i-1.
+[26:16] This is absurd. Why is this absurd?
+[26:19] Because i is zero and j is 4. This
+[26:22] means you'll say bits of five minus
+[26:25] bits of -1. What is this? -1 is not an
+[26:28] index, nor is it an index of five. The
+[26:30] indexes are zero to four. That would be
+[26:32] wrong. That's why we'll do a trick and
+[26:35] add two things to it. We told you
+[26:38] earlier that you'll never be asked to
+[26:41] cut 0 and 10 because they're useless.
+[26:44] Do a simple thing. Next, add zero to
+[26:47] the beginning and 10 to the end of the
+[26:50] bits. Arrange the indices. Arrange the
+[26:53] indices. Look, arrange the indices. 0 1
+[26:57] 2 3 4 5 6. That's right. Now, what do
+[27:02] you do at the beginning? Cut? You have
+[27:05] to solve from here to here. We don't
+[27:08] have to cut 0 and 10. So we don't have
+[27:09] to solve this. So instead of passing 0
+[27:12] and 4 in the beginning, we'll pass 1
+[27:16] and 5 here. We'll pass 1 and 5. Now see
+[27:19] if your answer to the initial problem
+[27:21] is 10. See what happens? What? Bits j +
+[27:24] 1-Bits i-1, what will happen? Bits five
+[27:28] minus bits zero. Bits zero. Yes,
+[27:30] because i is now one. Bits off zero.
+[27:33] What is bits off five? Will it be bits
+[27:36] off five, sorry? Will it be bits off
+[27:37] six. It's j + 1, right? Yes. Bits off
+[27:39] six. What is it? Bits off six. What is
+[27:42] 10 minus bits off zero? Zero. The
+[27:45] answer is 10. Now you'll be fine. If
+[27:48] you didn't do this, you'd have a
+[27:49] segmentation error. Because we're using
+[27:51] this formula. How will you use it in
+[27:53] the beginning? Which one should you use
+[27:55] initially? When i, say, becomes three
+[27:57] at some point, that's fine. i-1 can be
+[28:00] used. j = two at some point, that's
+[28:02] fine too. j = 3 can be used. But if i =
+[28:05] 0 at the beginning, how do you access i
+[28:09] -1? And if j is at the end of the bits
+[28:11] array at the beginning, how do you
+[28:13] access j + 1? The program will crash.
+[28:15] So what should we add? We'll add a
+[28:18] boundary, saying, "Brother, one
+[28:19] boundary is zero. This will never need
+[28:21] to be cut." One boundary is 10. This
+[28:23] one too will never need to be cut. And
+[28:26] we'll solve this by leaving out these
+[28:28] two in the middle. So that's it. How do
+[28:31] you code it? See how we code it. First,
+[28:35] let's write a function. INT fun. What
+[28:39] will be passed into it first? Vector
+[28:42] int bits. Okay? And one will be i and
+[28:47] one will be j. Okay? First, check that
+[28:51] if i > j, it means all your cuts are
+[28:53] finished. So, there's no need to do
+[28:56] anything else. Return zero. What is ij?
+[28:58] ij is a range, right? So, let's say i
+[28:59] becomes two and j becomes one. So, two
+[29:01] to one isn't a range. Two to one means
+[29:03] the negative range is over. No need to
+[29:05] do anything. Okay? After that, take a
+[29:07] variable. res = INT max. Okay? Done.
+[29:12] Now you can choose any cut between i
+[29:15] and j. So choose one by one. For INT K
+[29:19] = i k s < = J K + Okay? Now you choose
+[29:26] it. INT First, find the cost. What cost
+[29:31] ? Cuts of j + 1 minus cuts of i-1 gives
+[29:36] the cost of this cut. Now what do you
+[29:40] do? Find a temporary answer. Cost plus
+[29:44] Now, if you cut at K. You cut at K.
+[29:47] Meaning your i was here, j was here.
+[29:51] Suppose you choose to make cuts at K.
+[29:54] What's left? I to K-1 and K + 1 to J,
+[29:57] these are the two remaining, right? So
+[30:00] just solve this. Cuts I to K-1 plus the
+[30:06] functor of cuts K + 1 to J, solve this.
+[30:13] Whatever answer you get, res = minimum
+[30:17] of res and R. Close this loop. What you
+[30:21] do is try all the cuts one by one. The
+[30:23] cut that gives the best answer first
+[30:25] will become your answer. Finally, press
+[30:28] return here. That's the function. What
+[30:31] do you need to change in the main
+[30:33] function? The main function will give
+[30:35] you two things. Suppose you have a
+[30:37] function in the lead code. In the lead
+[30:39] code, you'll first be given n, meaning
+[30:41] the length of the stick, n = 10, and
+[30:43] you'll be given a vector called cuts.
+[30:45] Which is what? Cuts. Okay? What do you
+[30:50] do first? What do you do first? Change
+[30:52] the cuts array. Change the cuts array.
+[30:54] What does "change" mean? Put a zero
+[30:56] before it and then put n at the end. So
+[30:58] we'll add one more and name it C. We'll
+[31:02] create another vector. Vector int C.
+[31:07] Okay? What do we do next? Int i. Then
+[31:11] let's first add a zero to C itself. Not
+[31:16] C here, we'll name it cuts. This is the
+[31:18] real cuts. This is your C. First, push
+[31:20] back one into cuts. Cuts is empty. Cuts
+[31:23] is empty because you just created it.
+[31:24] Push back zero. Now put the entire
+[31:26] contents of C into cuts as it is. for i
+[31:30] = 0 i < C dot size i + then cuts dot
+[31:39] push back C i. Okay, that's it. Finally
+[31:45] , push one more thing into cuts. Push
+[31:48] what? Push n. You had to push zero and
+[31:50] 10, right? So we pushed n. That's it.
+[31:53] Now, sort the cuts. Sort because
+[31:56] sorting will make it easier. Sorting
+[31:59] is how we
+[32:01] decide, okay? 1 3 5 7 9. Which one
+[32:04] should we cut? Five. What's left? 1 3
+[32:06] left. What's its length? 5-0 5. What's
+[32:08] the next one left? 7 9. What's its
+[32:10] length? 10-5. So, okay? cuts dot begin.
+[32:15] And curse dot n. We've sorted it. Now,
+[32:20] just pass it to your function. What do
+[32:22] you pass to the function? Let's say int
+[32:25] s = cuts dot size. cuts dot size. Let's
+[32:30] say the size of the cuts is six. So,
+[32:32] your cuts would look something like
+[32:33] this. Your cuts 0 1 3 5 7 9 and 10 are
+[32:38] your cuts. Let's say 5 6 are your pairs
+[32:43] . These are your pairs. What will its
+[32:45] size be? Seven. Where do you need to
+[32:47] solve from here to here? From one to
+[32:50] five. So, what do you pass to your
+[32:52] function? Pass the cuts in the return
+[32:55] function. What should you pass for i?
+[32:57] One. What should you pass for j? S-2.
+[32:59] Not s-1, s-2. You have to solve till
+[33:02] here, this five. That's it. Your work
+[33:06] is over. Again, we keep saying that the
+[33:09] question is hard. I understand, it was
+[33:10] hard to explain. It was very hard. I
+[33:12] had to think a lot. I'm still not clear
+[33:13] whether you understood it or not,
+[33:15] because this is a problem when we don't
+[33:17] understand while recording. We're not
+[33:19] live, so we can't tell. So we teach in
+[33:22] our own style. If you don't understand,
+[33:24] then definitely watch the video a
+[33:25] couple of times. We'll say, if you
+[33:27] still don't understand, try a little,
+[33:30] or else give up. No, give up. It's not
+[33:32] that easy to understand every question.
+[33:34] It's not necessary to understand every
+[33:35] question. Okay? No, let the bastard go.

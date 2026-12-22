@@ -1,0 +1,501 @@
+# I converted my 60 Hour DSA Playlist to a RAG!
+# https://www.youtube.com/watch?v=Z9CI_OVhXNs
+
+Hey, how's it going? So look, whoever has watched my DSA playlist, is watching the DSA pattern one, or will watch it, or whoever has watched anyone else's—Striver, Love Babbar, whoever it may be—the most common doubt I get in the comments is having trouble with revision, because you guys don't make notes. We're tired of telling you, but you still don't make notes. You watch the video once and feel like, yes, I've understood this. The problem arises when, let's say, 127 videos have piled up here. The total length becomes 60 hours. Striver's videos, he has 500, 600, even up to 1000 videos. Now you guys start solving questions. While solving, you remember, "Oh, I needed to do this specific question." You remember that someone, somewhere, had explained this question. Where was it explained? In which video was it told? Not every video states what exactly has been covered in it. Which question? If six questions are taught in one video. It's not possible to write down these six in every video. Right? So this is the biggest difficulty. Now, how to solve this problem? That's why we are studying AI, to use AI to solve it. Computers aren't just for playing games, are they? I've already taught RAG in this playlist, right? So we solved this by creating a RAG for all the videos, and here you can simply ask your query. It will tell you that this thing is here. You can even watch it right here on YouTube. There's no need to even go to YouTube. Now first, I'll tell you how to run it. For those not interested in building it. I'll tell you how to run it in just three lines. For those interested in building it themselves. You've done it for your own videos right now. I want to do it for Striver's videos. I don't want it for DSA, I want to do it for something else. I'll explain that too. So now, first of all, how to run it? It's very easy. It's three lines of code. You don't have to do anything. All the hard work, like how to transcribe it. Using the GPU and how to extract the audio. I will do all of that for you and provide it on Git. So, first of all, come over here and create a new folder. First, go ahead and create a new folder right here. Let me clear this out. All right? So, first of all, you create a new folder. Let's just open a new window for this. All right? Close this one. You don't need a new window in VS Code for anything. All right? Python is already in the window, that's enough. What will we do after that? We will open a new folder. Open any folder you like. I have created a folder named " Demo Revision". So, I will open this Demo Revision. All right? I will enlarge it so you can see it better. What do you need to do After that, you need to open its terminal. Open the terminal like this. First, you need to clone my repository. I will provide all of this in the description. First of all, go ahead and clone it. It will be cloned within a minute. Okay. After that, navigate into this directory. Which one? In "Padho with Pratyush's" AI Engineer Week 3 YT Scraper. Because this project is also a Week 3 project. We have gone into the YT Scraper. After that, just run one command: uv sync. Which one? uv sync. That is good. What will we do after that? As soon as you run uv sync, everything I have will be transferred to you. It will be on your computer. That is good. After that, you just need one thing. You need your Groq or Gemini key for the LLM. What will you do for that? You will run ` cp.env.example.env`. As soon as you do this, you will see that an.env file is ready for you. See where? Look, this.env file, where is it? Inside the YT Scraper. Here, you will paste your Groq API key. Look, I'll show you my API key. Nothing will happen because of that. All right? So, I will paste my API here. You need to paste your own API key that you have been using. That is very good. Once this is also done. After that, you need to run this command: ` uv run yt_rag load`. I will tell you later what "load " does. But basically, what "load" will do is that the data I have, which I have stored as data in text files from my videos, will be loaded onto your system. It won't take much time. The prebuilt index will load. You don't need Qdrant or a vector database here, you are using everything of mine. Just assume that you are using everything I provided. Okay? You don't need to set up anything for this. Okay? All this will appear. Let the warnings come. There is no issue with the warnings. Once this is done, let it complete. It shouldn't take more than 1 minute. See, I am showing you this project because this is what a real project looks like. Oh, I forgot to save this. Need to save it. Yes, okay. Saved it. After that, you will run ` uv run yt rag serve`. As soon as you run this, localhost will open. Now, whenever you need to revise, you don't need to do all this. Once this is done. After that, you just need to run this command. Which one? As soon as you run ` uv run yt rag serve`. Oh, what happened? Is it open somewhere else? No. Okay, let's close this. Sorry, sorry. Close this. Close it first. Then open it. Yes. Okay. Run it again. Serve, okay. As soon as you serve, a link will open. Copy this link. Either open it right here, or for convenience, open it in Chrome. Let it open first for convenience. Let's see. It will open. It will open. Let's open it on Chrome. Now you have opened it on Chrome. Now this is my video RAG. Just assume that I am sitting inside this. I will tell you exactly. You can ask anything in Hindi or English. For example, let me show you by asking something. Suppose you had to solve this problem. This one, suppose it's ' Ransom Note'. You were solving 'Ransom Note'. You forgot where 'Ransom Note' was. Where was 'Ransom Note' solved? Where was it solved? And press enter. Now see what it tells you. Where is ' Ransom Note' solved? See, it will give you a small summary here and tell you the exact video and timestamp of where it was solved very easily. These are less than three, in all four it is less than three, the return frequency is... Nowhere is the return less, it is the same. See this. It will tell you exactly. Now suppose you are asking when to use a hash map? When should a hash map be used? Look, ask when a hash map should be used and see. See what it says. Look at this. This is a basic one. Now let's come to when to use a hash map. See, it told you exactly when to use a hash map. So that is the benefit of this. So now you don't need to wander around. Whatever you are doing. If you have any doubts. Suppose you are wondering what a variable size window in a sliding window is? Anything, any doubt at all, what is a variable size window in a sliding window? Try asking it. And it will show you the choices. Now it is possible it might not be that exact. Like here, suppose you see 5:46, it might be a bit off, a minute or two off, but it will give you the range. You just have to look around there. Now see what it says here, so it is changing the fixed window. If the window See, it will work for you in 99%of cases exactly. Now suppose you ask it something that we haven't taught in the DSA playlist. Let me tell you, ask what React JS is. Watch, it might say something, it shouldn't, strictly speaking, it shouldn't answer. Look, this topic wasn't covered in these lectures, so what we haven't covered, it won't tell you. So consider this as a full RAG of my YouTube playlist sitting here, you can come here and ask anything at any time. So, did you understand this? This is the way to run it, so those who aren't interested in building it and just want to run it, go ahead, run it, you can close the video. Those interested in building it, listen to me further now. So look, why did we build this project? This project came from your problem. This is your personal problem. This project idea can never be given to you by ChatGPT, Claude, or Gemini. Because they don't know about this problem, right? This is your problem. And this project, see what a great project it is. It fulfills all three principles of a project. What, How, and Why? What? What to build? I wanted to study DSA, so I built a RAG for it to revise. How? How? I will tell you that now. Why? Because such a product does not exist. There is no such product anywhere. I needed it. I was studying. I wasn't able to revise. It was taking time, so I built it. So, build a project that makes the interviewer feel that, yes, this guy has potential. Learn problem-solving. These days, college students are crying. They are crying. Crying in the comments. "Oh brother, I have trouble with revision.""The syntax you taught me, I can't remember the syntax." Don't focus on the wrong problems. "I can't remember this syntax.""I don't know how to write a for-loop." Think about the problem. How can the problem be solved? Focus on that. Especially in today's world, where AI is everywhere. Now, look at the entire code for this. Okay? The code is not just this. Look, this is a huge amount of code. 80,000 lines of code. Including all the libraries and such. I didn't write this code myself. I had Claude write this code. But how to think? What to do? Are you applying what you are learning or not? Learn that. So look, to build this, let me tell you what you need to do. I will give you a high-level overview of the steps, and I hope you will follow them. So, first of all, what is happening here? First of all, you need a source. Now, this source here is mine. These are my YouTube lectures. Suppose you feel like building the same thing for Striver's DSA playlist. Build the same thing for Striver's DSA playlist. Oh, I see. So, first of all, you need a source. Now look, in what format is Striver's DSA playlist? It is in video format. Mine is also in video format. Okay. Does a computer understand video? No. A computer does not understand video. Very good. So, what will we do now? So first, we will pull that video. For this, there is a tool called YT-DLP, what is it called? YT-DLP. YT-DLP is an API. I will show you. Look, YT-DLP is an API. I will show you. Look, YT-DLP API. See, what is this YT-DLP? With this, you can download any YouTube video. Are we showing these lectures on our own video to claim the video is mine? You download it, use it. It makes no difference to me. It shouldn't make a difference to others either. That is why I am not showing their videos here. Okay? Because I don't care if they say something like, "This guy is overdoing it," or things like that. Okay? So that is fine. You can check it out. If you guys do it, I won't mind. So what yt-dlp does is, it downloads your YouTube videos. But don't download it in video format. You don't need the video, you care about the audio. From what? From the audio, what is being said? Because whether it's my video, Striver's, or anyone else's video. Whatever we explain, we explain it by speaking. It’s not like we are just drawing for two minutes or making graphs for two minutes, nothing like that. That never happens. We keep speaking continuously. In this video too, look, I am constantly speaking about what is happening. What do you need to download? You need to download the audio. What do you need to download? The audio. Audio of every video, that's a good thing. Now, what language will that audio generally be in? If you look at Striver's, it will be in English. Mine is in English or mostly in Hindi. I mean, say mostly in Hindi. Hinglish, meaning a mix of Hindi and English. So it will either be entirely in English or in English. Now what do you have to do? Convert that audio into text. What can you use for this? Whisper for free. Whisper is a free model that runs on your laptop. But it requires a GPU. For example, I had 127 videos in total. There were 68 hours of audio in total. How many hours? 68 hours of audio. I have an RTX 550 GPU. Okay? It took 8 hours to do this. It took 8 hours to convert all this audio into text. If you have a slightly weaker GPU, it will take you longer. So, this process, this data collection process, you can assume it will take you one to two days. Now the question is, how will you do all this? I don't know how to use yt-dlp. I don't know Whisper either, I don't know it myself. These are all frameworks. Ask Claude how to do it. How to run yt-dlp? How to run Whisper? From Claude. Now, it will take one to two days to transcribe this. Focus on things like what if the internet goes out, the power cuts off, or the laptop shuts down in the middle. Don't focus on where to memorize the command to run Whisper. No one asks for Whisper. Focus on this. Talk about all these things with Claude or ChatGPT. First of all, look at this extension you see here and download it into your VS Code. After that, talk to Claude about the tasks we need to do. Tell Claude what my GPU is. Which laptop do I have? Tell it that this might take one to two days. What should I do if my internet goes out in the middle? Continue from there. What should I do if my laptop shuts down? Claude will tell you all of this. Claude's job is to be an assistant. Leave all the syntax work to Claude. Tell it your ideas about what you want to do. Now, once you have this entire text. You shouldn't convert the entire text as it is into RAG. What should you do with it? Chunk it. What does chunking mean? Now, how did we do the chunking? One chunk every 75 seconds. What does this mean? Suppose my video is 30 minutes long. Assume a text file was created for the whole video, which is 100 lines long. For the entire 30 minutes. We won't put all 100 lines into one vector because we are focusing on different concepts. Suppose there is a video on Hash Maps. Four questions were taught in it. So, we won't create just one vector for the four questions. We will do chunking. So, what did we do? Roughly every 75 seconds, we cut the text file in the middle. Then again, after the next 75 seconds, we cut the text file in the middle. After this is done, what do you need to do with them? Embed them. How? We learned how to do embeddings using mini-LLMs, right? Meaning, what should each text chunk be converted into? Convert it into an array. After that, once this is done. Where should it be uploaded? It should be uploaded to the Qdrant vector DB. Where? Upload it to the Qdrant vector DB. Upload it. Just like we did. Once it is uploaded. What to do after that? Now, whatever query you ask, your RAG is ready. You have to convert the query into an array. After that, you have to ask Quadrant. Ask Quadrant where the similar text is for this. Where is the text similar to this? Look, Quadrant will show you five texts. You have to give that to your LLM. What will the LLM do? The LLM will give you the answer with the video. With the video. Now the question is, how is this video playing here? I have run Claude. Tell Claude. Tell Claude for every text, every audio, what to do with the audio. When you extract the audio, do it like this. Suppose you tell Claude that when you extract the audio, keep the video ID and time stamp maintained. Maintain the video ID and time stamp. So what will happen is that your chunk one will be created. The video title for chunk one will be The Best Way to Start DSA. Assume this is the first video. Now its time stamp will be the beginning time stamp. From zero zero to zero zero. After this, chunk two will be created. This will also be the same video. The Best Way to Start DSA. But its time stamp will be 0, sorry 01 and 75 seconds later, so tell Claude that we need all this so we can play our video there. Once you have done this, you can do this for anyone. What do you just need to provide? You just need to provide the link to their playlist that is available on YouTube. You have to use yt-dlp to extract the audio. Convert the audio into text. Create embeddings for everything using Whisper. Put every embedding into the RAG. After that, ask simple questions to the LLM. So, look, where is there any rocket science in this project? It's just what we have been studying for three weeks. Yes. I don't know the framework. I don't know yt-dlp. Nobody knows it. Search for it, search for it. Learn to solve problems. If you are not doing this, if you are not even thinking, I mean, a lot of people are afraid, even those who work, I am telling you, you are all very afraid that this might replace us. Then read a book. In World War I, there was a book, and it was said about the people who went to the battlefield in World War I, "They are already dead, it's just a matter of time when they actually die." So if you people don't think, if you don't do problem solving, if your mind doesn't work on what to do with what you've learned, then you have been replaced. It's just taking a little time, it will take two or three months, and it will happen. Consider that your game is over. Okay? So whatever you are studying, use it to solve a problem of your own. This is the strongest project. Because if someone asks me to explain a project, I will explain it with passion because it's my personal project. Now, building a library management system, brother. What are you doing with hospital management and all that? Whose problem are you solving with all that? Okay? So go and try this out. It doesn't have to be perfect. At least make a rough version of it. Okay? Also, I don't want to teach you everything. Showing you line-by-line code, saying, "Look, write this here." Any tutorial that shuts down your brain, telling you, "No, no, just listen to me.""Do exactly what I say." That tutorial is useless. It won't be of any benefit. It's just making you memorize. Memorizing doesn't help. So do this. Solve this problem. And for those who don't want to, run this on your laptop and use it until then. When you are done with your laptop, just close it. What do you have to do every day? Just run a uvicorn rag serve. It will open up right here in Chrome. After that, start asking it questions. You will find YouTube videos right here. Read them from here and do whatever work you need to do. Okay? Did you understand the point or not? And if you have doubts, ask in the comments. Please try to build this. If you don't do it yourself, you won't learn. No matter how many lectures I give here, it won't be of any use. Okay? Listening to lectures doesn't achieve anything. Get to work. Show me by doing the work. Learn. Learn from your mistakes. If you think, "No, this approach is wrong." If there is a better approach. Build that. Who is stopping you? So alright, let's meet in the next video.
+
+
+[00:00] Hey, how's it going? So look, whoever
+[00:02] has watched my DSA playlist, is
+[00:04] watching the DSA pattern one, or will
+[00:05] watch it, or whoever has watched anyone
+[00:07] else's—Striver, Love Babbar, whoever
+[00:09] it may be—the most common doubt I get
+[00:10] in the comments is having trouble with
+[00:12] revision, because you guys don't make
+[00:13] notes. We're tired of telling you, but
+[00:16] you still don't make notes. You watch
+[00:18] the video once and feel like, yes, I've
+[00:20] understood this. The problem arises
+[00:22] when, let's say, 127 videos have piled
+[00:23] up here. The total length becomes 60
+[00:25] hours. Striver's videos, he has 500,
+[00:27] 600, even up to 1000 videos. Now you
+[00:30] guys start solving questions. While
+[00:31] solving, you remember, "Oh, I needed to
+[00:33] do this specific question." You
+[00:35] remember that someone, somewhere, had
+[00:37] explained this question. Where was it
+[00:39] explained? In which video was it told?
+[00:40] Not every video states what exactly has
+[00:42] been covered in it. Which question? If
+[00:44] six questions are taught in one video.
+[00:46] It's not possible to write down these
+[00:47] six in every video. Right? So this is
+[00:49] the biggest difficulty. Now, how to
+[00:51] solve this problem? That's why we are
+[00:53] studying AI, to use AI to solve it.
+[00:55] Computers aren't just for playing games
+[00:56] , are they? I've already taught RAG in
+[00:58] this playlist, right? So we solved this
+[01:00] by creating a RAG for all the videos,
+[01:02] and here you can simply ask your query.
+[01:05] It will tell you that this thing is
+[01:06] here. You can even watch it right here
+[01:08] on YouTube. There's no need to even go
+[01:09] to YouTube. Now first, I'll tell you
+[01:11] how to run it. For those not interested
+[01:13] in building it. I'll tell you how to
+[01:14] run it in just three lines. For those
+[01:16] interested in building it themselves.
+[01:18] You've done it for your own videos
+[01:19] right now. I want to do it for
+[01:20] Striver's videos. I don't want it for
+[01:22] DSA, I want to do it for something else
+[01:23] . I'll explain that too. So now, first
+[01:26] of all, how to run it? It's very easy.
+[01:28] It's three lines of code. You don't
+[01:30] have to do anything. All the hard work,
+[01:33] like how to transcribe it. Using the
+[01:36] GPU and how to extract the audio. I
+[01:38] will do all of that for you and provide
+[01:39] it on Git. So, first of all, come over
+[01:42] here and create a new folder. First, go
+[01:45] ahead and create a new folder right
+[01:46] here. Let me clear this out. All right?
+[01:49] So, first of all, you create a new
+[01:51] folder. Let's just open a new window
+[01:53] for this. All right? Close this one.
+[01:55] You don't need a new window in VS Code
+[01:57] for anything. All right? Python is
+[01:59] already in the window, that's enough.
+[02:00] What will we do after that? We will
+[02:02] open a new folder. Open any folder you
+[02:04] like. I have created a folder named "
+[02:06] Demo Revision". So, I will open this
+[02:08] Demo Revision. All right? I will
+[02:10] enlarge it so you can see it better.
+[02:11] What do you need to do After that,
+[02:13] you need to open its
+[02:14] terminal. Open the terminal like this.
+[02:17] First, you need to clone my repository.
+[02:19] I will provide all of this in the
+[02:20] description. First of all, go ahead and
+[02:22] clone it. It will be cloned within a
+[02:24] minute. Okay. After that, navigate into
+[02:27] this directory. Which one? In "Padho
+[02:29] with Pratyush's" AI Engineer Week 3 YT
+[02:31] Scraper. Because this project is also a
+[02:34] Week 3 project. We have gone into the
+[02:35] YT Scraper. After that, just run one
+[02:37] command: uv sync. Which one? uv sync.
+[02:40] That is good. What will we do after
+[02:42] that? As soon as you run uv sync,
+[02:44] everything I have will be transferred
+[02:46] to you. It will be on your computer.
+[02:48] That is good. After that, you just need
+[02:50] one thing. You need your Groq or Gemini
+[02:53] key for the LLM. What will you do for
+[02:56] that? You will run ` cp.env.example
+[02:58] .env`. As soon as you do this, you will
+[03:00] see that an.env file is ready for you.
+[03:02] See where? Look, this.env file, where
+[03:05] is it? Inside the YT Scraper. Here, you
+[03:08] will paste your Groq API key. Look,
+[03:11] I'll show you my API key. Nothing will
+[03:12] happen because of that. All right? So,
+[03:14] I will paste my API here. You need to
+[03:16] paste your own API key that you have
+[03:18] been using. That is very good. Once
+[03:20] this is also done. After that, you need
+[03:22] to run this command: ` uv run yt_rag
+[03:24] load`. I will tell you later what "load
+[03:26] " does. But basically, what "load" will
+[03:29] do is that the data I have, which I
+[03:31] have stored as data in text files from
+[03:33] my videos, will be loaded onto your
+[03:35] system. It won't take much time. The
+[03:37] prebuilt index will load. You don't
+[03:39] need Qdrant or a vector database here,
+[03:40] you are using everything of mine. Just
+[03:42] assume that you are using everything I
+[03:44] provided. Okay? You don't need to set
+[03:46] up anything for this. Okay? All this
+[03:48] will appear. Let the warnings come.
+[03:49] There is no issue with the warnings.
+[03:51] Once this is done, let it complete. It
+[03:54] shouldn't take more than 1 minute. See,
+[03:56] I am showing you this project because
+[03:58] this is what a real project looks like.
+[04:00] Oh, I forgot to save this. Need to save
+[04:03] it. Yes, okay. Saved it. After that,
+[04:05] you will run ` uv run yt rag serve`. As
+[04:07] soon as you run this, localhost will
+[04:09] open. Now, whenever you need to revise,
+[04:12] you don't need to do all this. Once
+[04:14] this is done. After that, you just need
+[04:16] to run this command. Which one? As soon
+[04:18] as you run ` uv run yt rag serve`. Oh,
+[04:20] what happened? Is it open somewhere
+[04:24] else? No. Okay, let's close this. Sorry
+[04:26] , sorry. Close this. Close it first.
+[04:28] Then open it. Yes. Okay. Run it again.
+[04:30] Serve, okay. As soon as you serve, a
+[04:32] link will open. Copy this link. Either
+[04:35] open it right here, or for convenience,
+[04:37] open it in Chrome. Let it open first
+[04:39] for convenience. Let's see. It will
+[04:41] open. It will open. Let's open it on
+[04:43] Chrome. Now you have opened it on
+[04:44] Chrome. Now this is my video RAG. Just
+[04:47] assume that I am sitting inside this. I
+[04:49] will tell you exactly. You can ask
+[04:51] anything in Hindi or English. For
+[04:53] example, let me show you by asking
+[04:54] something. Suppose you had to solve
+[04:56] this problem. This one, suppose it's '
+[04:58] Ransom Note'. You were solving 'Ransom
+[05:00] Note'. You forgot where 'Ransom Note'
+[05:02] was. Where was 'Ransom Note' solved?
+[05:05] Where was it solved? And press enter.
+[05:07] Now see what it tells you. Where is '
+[05:09] Ransom Note' solved? See, it will give
+[05:12] you a small summary here and tell you
+[05:14] the exact video and timestamp of where
+[05:16] it was solved very easily. These are
+[05:18] less than three, in all four it is less
+[05:21] than three, the return frequency is...
+[05:24] Nowhere is the return less, it is the
+[05:26] same.
+[05:27] See this. It will tell you exactly. Now
+[05:29] suppose you are asking when to use a
+[05:31] hash map? When should a hash map be
+[05:33] used? Look, ask when a hash map should
+[05:35] be used and see. See what it says. Look
+[05:38] at this. This is a basic one. Now let's come to
+[05:41] when to use a hash map.
+[05:43] See, it told you exactly when to use a
+[05:45] hash map. So that is the benefit of
+[05:46] this. So now you don't need to wander
+[05:48] around. Whatever you are doing. If you
+[05:49] have any doubts. Suppose you are
+[05:51] wondering what a variable size window
+[05:53] in a sliding window is? Anything, any
+[05:54] doubt at all, what is a variable size
+[05:56] window in a sliding window? Try asking
+[05:58] it. And it will show you the choices.
+[06:00] Now it is possible it might not be that
+[06:02] exact. Like here, suppose you see 5:46,
+[06:04] it might be a bit off, a minute or two
+[06:06] off, but it will give you the range.
+[06:08] You just have to look around there. Now
+[06:10] see what it says here, so it is
+[06:13] changing the fixed window. If the
+[06:16] window
+[06:17] See, it will work for you in 99%of
+[06:19] cases exactly. Now suppose you ask it
+[06:22] something that we haven't taught in the
+[06:23] DSA playlist. Let me tell you, ask what
+[06:26] React JS is. Watch, it might say
+[06:29] something, it shouldn't, strictly
+[06:30] speaking, it shouldn't answer. Look,
+[06:33] this topic wasn't covered in these
+[06:34] lectures, so what we haven't covered,
+[06:36] it won't tell you. So consider this as
+[06:39] a full RAG of my YouTube playlist
+[06:41] sitting here, you can come here and ask
+[06:44] anything at any time. So, did you
+[06:46] understand this? This is the way to run
+[06:48] it, so those who aren't interested in
+[06:49] building it and just want to run it, go
+[06:51] ahead, run it, you can close the video.
+[06:53] Those interested in building it, listen
+[06:55] to me further now. So look, why did we
+[06:58] build this project? This project came
+[07:00] from your problem. This is your
+[07:02] personal problem. This project idea can
+[07:04] never be given to you by ChatGPT,
+[07:06] Claude, or Gemini. Because they don't
+[07:08] know about this problem, right? This is
+[07:10] your problem. And this project, see
+[07:12] what a great project it is. It fulfills
+[07:14] all three principles of a project. What
+[07:17] , How, and Why? What? What to build? I
+[07:20] wanted to study DSA, so I built a RAG
+[07:22] for it to revise. How? How? I will tell
+[07:25] you that now. Why? Because such a
+[07:27] product does not exist. There is no
+[07:29] such product anywhere. I needed it. I
+[07:31] was studying. I wasn't able to revise.
+[07:33] It was taking time, so I built it. So,
+[07:35] build a project that makes the
+[07:37] interviewer feel that, yes, this guy
+[07:39] has potential. Learn problem-solving.
+[07:41] These days, college students are crying
+[07:43] . They are crying. Crying in the
+[07:45] comments. "Oh brother, I have trouble
+[07:47] with revision.""The syntax you taught
+[07:49] me, I can't remember the syntax." Don't
+[07:51] focus on the wrong problems. "I can't
+[07:53] remember this syntax.""I don't know how
+[07:56] to write a for-loop." Think about the
+[07:58] problem. How can the problem be solved?
+[08:01] Focus on that. Especially in today's
+[08:03] world, where AI is everywhere. Now,
+[08:05] look at the entire code for this. Okay?
+[08:07] The code is not just this. Look, this
+[08:08] is a huge amount of code. 80,000 lines
+[08:10] of code. Including all the libraries
+[08:12] and such. I didn't write this code
+[08:13] myself. I had Claude write this code.
+[08:15] But how to think? What to do? Are you
+[08:18] applying what you are learning or not?
+[08:20] Learn that. So look, to build this, let
+[08:23] me tell you what you need to do. I will
+[08:25] give you a high-level overview of the
+[08:27] steps, and I hope you will follow them.
+[08:29] So, first of all, what is happening
+[08:31] here? First of all, you need a source.
+[08:33] Now,
+[08:35] this source here is mine. These are my
+[08:37] YouTube lectures. Suppose you feel like
+[08:39] building the same thing for Striver's
+[08:41] DSA playlist. Build the same thing for
+[08:43] Striver's DSA playlist. Oh, I see. So,
+[08:46] first of all, you need a source. Now
+[08:48] look, in what format is Striver's DSA
+[08:50] playlist? It is in video format. Mine
+[08:52] is also in video format. Okay. Does a
+[08:54] computer understand video? No. A
+[08:56] computer does not understand video.
+[08:58] Very good. So, what will we do now? So
+[09:00] first, we will pull that video. For
+[09:03] this, there is a tool called YT-DLP,
+[09:05] what is it called? YT-DLP. YT-DLP is an
+[09:09] API. I will show you. Look, YT-DLP is
+[09:12] an API. I will show you. Look, YT-DLP
+[09:16] API. See, what is this YT-DLP? With
+[09:20] this, you can download any YouTube
+[09:21] video. Are we showing these lectures on
+[09:23] our own video to claim the video is
+[09:25] mine? You download it, use it. It makes
+[09:27] no difference to me. It shouldn't make
+[09:29] a difference to others either. That is
+[09:30] why I am not showing their videos here.
+[09:31] Okay? Because I don't care if they say
+[09:33] something like, "This guy is overdoing
+[09:35] it," or things like that. Okay? So that
+[09:37] is fine. You can check it out. If you
+[09:39] guys do it, I won't mind. So what
+[09:41] yt-dlp does is, it downloads your
+[09:43] YouTube videos. But don't download it
+[09:46] in video format. You don't need the
+[09:47] video, you care about the audio. From
+[09:49] what? From the audio, what is being
+[09:50] said? Because whether it's my video,
+[09:52] Striver's, or anyone else's video.
+[09:54] Whatever we explain, we explain it by
+[09:56] speaking. It’s not like we are just
+[09:58] drawing for two minutes or making
+[09:59] graphs for two minutes, nothing like
+[10:00] that. That never happens. We keep
+[10:02] speaking continuously. In this video
+[10:04] too, look, I am constantly speaking
+[10:05] about what is happening. What do you
+[10:06] need to download? You need to download
+[10:08] the audio. What do you need to download
+[10:10] ? The audio. Audio of every video,
+[10:12] that's a good thing. Now, what language
+[10:14] will that audio generally be in? If you
+[10:17] look at Striver's, it will be in
+[10:19] English. Mine is in English or mostly
+[10:22] in Hindi. I mean, say mostly in Hindi.
+[10:25] Hinglish, meaning a mix of Hindi and
+[10:26] English. So it will either be entirely
+[10:28] in English or in English. Now what do
+[10:30] you have to do? Convert that audio into
+[10:33] text. What can you use for this?
+[10:36] Whisper for free. Whisper is a free
+[10:38] model that runs on your laptop. But it
+[10:41] requires a GPU. For example, I had 127
+[10:45] videos in total. There were 68 hours of
+[10:48] audio in total. How many hours? 68
+[10:50] hours of audio. I have an RTX 550 GPU.
+[10:55] Okay? It took 8 hours to do this. It
+[10:59] took 8 hours to convert all this audio
+[11:02] into text. If you have a slightly
+[11:05] weaker GPU, it will take you longer. So
+[11:08] , this process, this data collection
+[11:10] process, you can assume it will take
+[11:12] you one to two days. Now the question
+[11:14] is, how will you do all this? I don't
+[11:16] know how to use yt-dlp. I don't know
+[11:18] Whisper either, I don't know it myself.
+[11:19] These are all frameworks. Ask Claude
+[11:22] how to do it. How to run
+[11:25] yt-dlp? How to run Whisper? From Claude
+[11:28] . Now, it will take one to two days to
+[11:31] transcribe this. Focus on things like
+[11:34] what if the internet goes out, the
+[11:35] power cuts off, or the laptop shuts
+[11:37] down in the middle. Don't focus on
+[11:40] where to memorize the command to run
+[11:42] Whisper. No one asks for Whisper. Focus
+[11:45] on this. Talk about all these things
+[11:47] with Claude or ChatGPT. First of all,
+[11:50] look at this extension you see here and
+[11:52] download it into your VS Code. After
+[11:54] that, talk to Claude about the tasks we
+[11:56] need to do. Tell Claude what my GPU is.
+[11:59] Which laptop do I have? Tell it that
+[12:01] this might take one to two days. What
+[12:04] should I do if my internet goes out in
+[12:05] the middle? Continue from there. What
+[12:07] should I do if my laptop shuts down?
+[12:09] Claude will tell you all of this.
+[12:10] Claude's job is to be an assistant.
+[12:11] Leave all the syntax work to Claude.
+[12:14] Tell it your ideas about what you want
+[12:17] to do. Now, once you have this entire
+[12:20] text. You shouldn't convert the entire
+[12:22] text as it is into RAG. What should you
+[12:24] do with it? Chunk it. What does
+[12:27] chunking mean? Now, how did we do the
+[12:29] chunking? One chunk every 75 seconds.
+[12:33] What does
+[12:35] this mean? Suppose my video is 30
+[12:37] minutes long. Assume a text file was
+[12:40] created for the whole video, which is
+[12:42] 100 lines long. For the entire 30
+[12:44] minutes. We won't put all 100 lines
+[12:46] into one vector because we are focusing
+[12:48] on different concepts. Suppose there is
+[12:50] a video on Hash Maps. Four questions
+[12:52] were taught in it. So, we won't create
+[12:54] just one vector for the four questions.
+[12:56] We will do chunking. So, what did we do
+[12:57] ? Roughly every 75 seconds, we cut the
+[13:00] text file in the middle. Then again,
+[13:02] after the next 75 seconds, we cut the
+[13:04] text file in the middle. After this is
+[13:06] done, what do you need to do with them?
+[13:09] Embed them. How? We learned how to do
+[13:12] embeddings using mini-LLMs, right?
+[13:15] Meaning, what should each text chunk be
+[13:17] converted into? Convert it into an
+[13:19] array. After that, once this is done.
+[13:22] Where should it be uploaded? It should
+[13:24] be uploaded to the Qdrant vector DB.
+[13:26] Where? Upload it to the Qdrant vector
+[13:29] DB. Upload it. Just like we did. Once
+[13:32] it is uploaded. What to do after that?
+[13:36] Now, whatever query you ask, your RAG
+[13:39] is ready. You have to convert the query
+[13:41] into an array. After that, you have to
+[13:44] ask Quadrant. Ask Quadrant where the
+[13:47] similar text is for this. Where is the
+[13:51] text similar to this? Look, Quadrant
+[13:53] will show you five texts. You have to
+[13:56] give that to your LLM. What will the
+[13:59] LLM do? The LLM will give you the
+[14:01] answer with the video. With the video.
+[14:05] Now the question is, how is this video
+[14:07] playing here? I have run Claude. Tell
+[14:09] Claude. Tell Claude for
+[14:12] every text, every audio, what to do
+[14:14] with the audio. When you extract the
+[14:18] audio, do it like this. Suppose you
+[14:22] tell Claude that when you extract the
+[14:23] audio, keep the video ID and time stamp
+[14:25] maintained. Maintain the video ID and
+[14:28] time stamp. So what will happen is that
+[14:31] your chunk one will be created. The
+[14:33] video title for chunk one will be The
+[14:35] Best Way to Start DSA. Assume this is
+[14:37] the first video. Now its time stamp
+[14:38] will be the beginning time stamp. From
+[14:40] zero zero to zero zero. After this,
+[14:42] chunk two will be created. This will
+[14:44] also be the same video. The Best Way to
+[14:46] Start DSA. But its time stamp will be 0
+[14:50] , sorry 01 and 75 seconds later, so
+[14:53] tell Claude that we need all this so we
+[14:56] can play our video there. Once you have
+[14:59] done this, you can do this for anyone.
+[15:02] What do you just need to provide? You
+[15:03] just need to provide the link to their
+[15:04] playlist that is available on YouTube.
+[15:06] You have to use yt-dlp to extract the
+[15:08] audio. Convert the audio into text.
+[15:11] Create embeddings for everything using
+[15:12] Whisper. Put every embedding into the
+[15:14] RAG. After that, ask simple questions
+[15:16] to the LLM. So, look, where is there
+[15:18] any rocket science in this project?
+[15:20] It's just what we have been studying
+[15:21] for three weeks. Yes. I don't know the
+[15:23] framework. I don't know yt-dlp. Nobody
+[15:26] knows it. Search for it, search for it.
+[15:28] Learn to solve problems. If you are not
+[15:31] doing this, if you are not even
+[15:32] thinking, I mean, a lot of people are
+[15:34] afraid, even those who work, I am
+[15:35] telling you, you are all very afraid
+[15:37] that this might replace us. Then read a
+[15:39] book. In World War I, there was a book,
+[15:42] and it was said about the people who
+[15:44] went to the battlefield in World War I,
+[15:46] "They are already dead, it's just a
+[15:47] matter of time when they actually die."
+[15:51] So if you people don't think, if you
+[15:52] don't do problem solving, if your mind
+[15:54] doesn't work on what to do with what
+[15:55] you've learned, then you have been
+[15:56] replaced. It's just taking a little
+[15:59] time, it will take two or three months,
+[16:00] and it will happen. Consider that your
+[16:02] game is over. Okay? So whatever you are
+[16:04] studying, use it to solve a problem of
+[16:06] your own. This is the strongest project
+[16:08] . Because if someone asks me to explain
+[16:10] a project, I will explain it with
+[16:12] passion because it's my personal
+[16:13] project. Now, building a library
+[16:15] management system, brother. What are
+[16:16] you doing with hospital management and
+[16:17] all that? Whose problem are you solving
+[16:19] with all that? Okay? So go and try this
+[16:22] out. It doesn't have to be perfect. At
+[16:24] least make a rough version of it. Okay?
+[16:27] Also, I don't want to teach you
+[16:29] everything. Showing you line-by-line
+[16:31] code, saying, "Look, write this here."
+[16:33] Any tutorial that shuts down your brain
+[16:35] , telling you, "No, no, just listen to
+[16:36] me.""Do exactly what I say." That
+[16:38] tutorial is useless. It won't be of any
+[16:40] benefit. It's just making you memorize.
+[16:41] Memorizing doesn't help. So do this.
+[16:43] Solve this problem. And for those who
+[16:45] don't want to, run this on your laptop
+[16:47] and use it until then. When you are
+[16:48] done with your laptop, just close it.
+[16:51] What do you have to do every day? Just
+[16:52] run a uvicorn rag serve. It will open
+[16:54] up right here in Chrome. After that,
+[16:56] start asking it questions. You will
+[16:58] find YouTube videos right here. Read
+[17:00] them from here and do whatever work you
+[17:02] need to do. Okay? Did you understand
+[17:04] the point or not? And if you have
+[17:05] doubts, ask in the comments. Please try
+[17:07] to build this. If you don't do it
+[17:09] yourself, you won't learn. No matter
+[17:10] how many lectures I give here, it won't
+[17:12] be of any use. Okay? Listening to
+[17:14] lectures doesn't achieve anything. Get
+[17:15] to work. Show me by doing the work.
+[17:17] Learn. Learn from your mistakes. If you
+[17:19] think, "No, this approach is wrong." If
+[17:21] there is a better approach. Build that.
+[17:23] Who is stopping you? So alright, let's
+[17:25] meet in the next video.

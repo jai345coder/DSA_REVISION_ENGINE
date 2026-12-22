@@ -1,5 +1,5 @@
 from youtube_transcript_api import YouTubeTranscriptApi
-
+from backend.ingestion.playlist_extractor import extract_playlist
 def extract_transcript(video_id):
     # create API client
     ytt_api = YouTubeTranscriptApi();
@@ -20,3 +20,22 @@ def extract_transcript(video_id):
         "is_generated": fetched_transcript.is_generated,
         "segments": transcript_data
     }
+    
+
+
+# def extract_all_transcripts(playlist)    
+def extract_all_transcript(videos , transcript_list):
+    size = len(videos)
+    if transcript_list is None:
+        transcript_list = []
+    load =0
+    
+    for video in videos:
+        id = video["video_id"]
+        if id is not None:
+            
+            print(f" - {load-1} /{size}")
+            transcript = extract_transcript(id)
+            transcript_list.append(transcript)
+    print("transcript_list size :" ,len(transcript_list))
+    return transcript_list            

@@ -1,0 +1,822 @@
+# Took Me 2 Hours To Learn Segment Trees | You Will Need 30 Mins
+# https://www.youtube.com/watch?v=THWux-EEhaE
+
+So, how was the segment tree invented? Let me first tell you where the problem arose. The segment tree must have been invented when a problem appeared; see, initially, we just had an array, a small array of one, two, three, four, and let’s include five, right? 0 1 2 3 4 was your array. Now, in this array, we sometimes needed two things; the first thing we needed was the ability to update any index, meaning you had to update the value at any given index. For example, if someone says, what is the value of array [2] right now? It is three, then they say no, the value of array [2] should now be eight; so fine, this can be done immediately in an array, you could simply write the command array [2] equals eight, and that's it, the problem is solved, okay? The next problem that arose was that you had to compute range queries quickly. What does a range query mean? Someone would ask you a question like, tell me the sum from index number two to four. What? Tell me the sum from index number two to index number four in the array. Meaning, what would be the sum of array [2] plus array [3] plus array [4]? Now, this was difficult to do in an array because to do this in an array, You would have to write a loop something like: for i equals two, i less than or equal to four, i plus plus, and you would have to keep adding to it, so this is almost an order of N operation, and that is where people started having trouble, so they said, okay, brother, we will solve this using a prefix array. What is a prefix array? I have already taught you what a prefix array is. A prefix array is nothing; it was your normal array, the original array you called one, two, three, four, and five, at zero, one, two, three, four, so people said, create a prefix sum array of this. What is a prefix sum array? First of all, another array of the same size is created. Meaning, if the original array is of size five, then the prefix array will also be of size five. Okay, now what happens in a prefix sum array is that its first value will be the same as the array value, meaning it will be one, okay? But its second value will be the value before this prefix plus the array value, meaning if you need to find prefix of one, you will add prefix of zero, the previous value, and the value at index one of the array. That means you will add one plus what is the value at index one of the array? Two equals three, so you will write three here. Similarly, if you want to find prefix of two, you will add the previous index plus the current index of the array, meaning three plus what is array of two? It is three. You will write six here. If you want to find prefix of three, you will add the previous prefix plus the current array value, meaning six plus— array current one is zero, one, two; sorry, prefix of three, so you add the previous array value plus the current one, so prefix of two is six and current array value is four, you will write 10 here. If you want to find prefix of four, you will say we take the previous prefix, meaning 10, and take the current array value, which is 10 + 5, giving 15. In this way, once you create a prefix array, but what is the connection between creating a prefix array and range queries? It does have a meaning. Now, if someone asks you for the sum from two to four, meaning the sum of these three: 3 + 4 + 5, so the answer should be 12, there was a trick for this. What will you do? The answer will be prefix of four minus prefix of two, no, One less than two, meaning prefix of one. What was prefix of four? 15 minus prefix of one, which is three. Look, the answer came out to be 12, so this was a small trick, which we have already told you about in the prefix array. That is why the prefix array was created. Now this problem was also solved, but the real difficulty started when you have to do both these tasks together: you need to keep updating array elements and also find range queries quickly. Now there will be a problem here. The original array was great for updates, the prefix sum array was great for range queries, but now if you start doing these two tasks together, every time you update, you will have to rebuild your prefix array. For example, if someone says let's change this three to eight, now this array and this prefix array don't match anymore; you'll have to rebuild the prefix array. So, neither the array nor the prefix array could handle both these tasks in a short time. To solve this very problem, the Segment Tree was invented. A segment tree could perform both of these tasks very quickly for any problem. You can update your array and also perform range queries without much effort. This is the problem the segment tree solves. So, in any question, if you have to do both types of work simultaneously and repeatedly, meaning if someone tells you they will ask you 10 times, either to update something or to query a range. Query doesn't always mean a sum; it can be anything: multiplication, the maximum value in this range, the minimum value in this range, they can ask you for anything. So, as soon as you see these two things together in a question, that is your hint that this question will be solved by a segment tree. Do you understand why the segment tree was invented? That is why. Now, let's talk about what a segment tree is, how it is built, and how things work in it. Let's move forward quickly; so what is a segment tree, how is it built, and what do we do? So, a segment tree is a binary tree. You know what a binary tree is, right? What is a tree? This is a tree, right? This is a simple tree. A segment tree is also a tree. Well, since it has "tree" in its name, if it weren't a tree, it would be absurd to call it one. It is a tree, okay. How is it built? If you have an array, for example, let's take our original array: one, two, three, four, and five, that was your original array, right? Okay, so the segment tree starts building from its root. So, for the root, for example, assume you are building it for a sum, so you need to find the sum in a range query. You will be given two indices, like " hey, do one thing, quickly give me the sum from index number one to index number three," so you are building it for the sum, okay. So this is the root of your tree, okay, so what will this root contain? This root and everything in this tree will contain the sum of a certain segment. Why? Because the question is about the sum, obviously, okay. So we will create a sum? The root will contain the sum of all indices from zero to four. So what is the sum from zero to four? 1 + 2 + 3 + 4 + 5, how much is that? 5*6 is 30/2 is 15, so the first root will contain sum equals 15 inside it. How will we fill this 15 into it? We will see that later. Right now, let's draw what it will be, how our segment tree will look. Okay, after that, this root will have two children, like a binary tree has two children. So this one contained zero to four. Its left child will contain the sum from zero to two. Where did two come from? What is the mid-value of zero to four? It comes to two. Its left child will store the sum from zero to two, so what will the sum from zero to two be? 1 + 2 + 3, its sum will be, the value it will have is six. Its right child, the remaining, zero to four was at the root, zero to two went to the left, what is left? Three and four, so it will contain the sum from three to four, whose answer will be nine. Now, don't stop here; we have to do the same thing again. This one was containing the sum from zero to two, it will also have two children. Whose sum will this child contain? What is the mid-value of zero and two? One, so it will contain the sum from zero to one. What will be the sum from zero to one? 1 + 2, which is three. What does its right child have left? It will contain the sum from two to two. Hey, it was zero to two originally, now we sent zero to one here, what is left? Two to two, only one left, so this one, no, this will contain its sum equals to three. Now you see, you cannot break this anymore, this is finished, it is containing the sum of only one element, right? I mean, the sum from index number two to index number two, so it will contain the same value as index two. Its story is over, your tree construction is finished here. You can break this into two more parts. The left child will contain the sum from zero to zero, meaning one, and its right child will contain from one to one, so its answer will be two. Finished? Both of these are finished too, right? This one is doing zero to zero, there is no point in breaking it down. This one is doing one to one, there is no point in breaking it down. Let's move on, let's concentrate on the right side. This person was containing the sum from three to four. What will its right child contain, sorry, how much will its left child contain? From three to three. Three to three means sum is equal to four and what will its right child contain? The sum from four to four, which is sum is equal to five. Now you cannot break this down anymore, nor can you break that down. The tree that is formed this way is called a segment tree. Why is it called a segment tree? Because what value does every node contain inside it, brother? It is containing the value of some segment or another. It is containing the value of some segment or another. Look, every node has the value of some segment or some part of the array stored. This is what is called a segment tree. Now, how is this created? We will come to that in a while, but now let's talk about what the benefit is. What have we built here? So how will range queries be solved with this? How range queries will be solved with this, I will clear that up for you right now. Range query means that after building this tree, if someone asks you, " Brother, tell me the sum from index number two to index number four," then how will that be found in this segment tree and how much time will it take, let's discuss that further. Now we want to calculate its range sum, so look, listen very carefully, pay close attention to my words. Always assume you have to calculate the sum from two to four, that is, array of two plus array of three plus array of four, the answer for which should be 12. You first come and stand at the root. You have come and stood here at the root, okay. Now you know the range of this root because when you are starting, what will it be? The root was containing the sum of the entire array from zero to four. You got to know the root's range, that it is from zero to four. Okay, now the value of this root is 15. In this root, you can see that, well, 15 is written here. Now, what could this case be? That the range at the root is from zero to four. The range you wanted was from two to four. Meaning, this is a larger range, zero and four is a big range that contains two and four, right? So look, the root's value 15 cannot be your answer because this is a large range. It includes the sum of other things as well. It includes the sum of all five: zero, one, two, three, and four. You only needed the sum from two to four, so your answer cannot be 15. This is not the answer you are looking for. If you add 15 to your answer, it means you are also adding the sum of zero and one, which you shouldn't do. So then, what should we do? In this case, you need to go both left and right. Why go both left and right? Because this root is from zero to four. You need from two to four. Now, look, you will find two in The left part is from zero to two, so two is included there, and the remaining three and four you will find on the right side. You need to go both left and right, and add the answers coming from both sides to pass them forward. By doing what? By adding them and passing them forward. It will gradually become clear why we are doing this. So, suppose when you feel that my current range is larger than the range I need to find, then you go to both left and right. Suppose you come and stand on the left side while going through this. Now you are standing here, now you are standing on this one. Okay, what is the range of this one? Zero to two, and How much do you need? From two to four. Again, there is an intersection between these two ranges. This one contains zero, one, and two, and you actually need two, three, and four. There is an intersection point, but it contains some unwanted elements like zero and one whose answer you don't need, so your answer cannot simply be six. You cannot include six in your answer. Why? Because it contains zero and two, and it contains zero, one, and two, all three. If you add six to your answer, it means you are adding the sum of both zero and one, which is incorrect. You only need the sum of two, three, and four, okay. You will do the same thing; you have to go and check the left side, and you have to check the right side as well. Let's go to its left, let's go to the left of this person. Now you have come and stood here. Something interesting will happen here. What is its range? Zero and one, okay. Its range is zero and one. What do you need? Two and four. Both of these are disjoint. One contains the sum from zero to one, this contains the sum of zero and one. You need the sum from two to four. Is there any intersection or anything common between these two? There is not. As soon as you reach a node where there is nothing common in your requested range—this is the sum from zero to 50, and you wanted 100 to 150—there is nothing common. You have to return from there; there is no need to go further because if this contains zero to one, then its children will also lie under this, right? Meaning, if a person has knowledge of 10 and 12, then one child will have knowledge of 10, and one child will have knowledge of 12. It cannot be that a person has knowledge of 10 and 12, and their child suddenly gains B.Tech knowledge; that doesn't happen. So there is no specific need for you to go further from here; just go back to where you came from. It's finished. Nothing has come into your answer yet; you haven't figured anything out yet. You are just going and checking the tree to see what the scene is, okay? Now you have come back and stood here. You had already gone left from here, that possibility is over, now go and check the right side. So now go and check its right child. Now you have come and stood here. Now look, this is its range, where you are standing right now, what range do you see for it? You can see its range is two to two. Where you are standing at this spot, look, what is its range? Two to two, okay? What do you need? Two, three, four. Now, this is a good point, your root's range has become smaller than your requested range. Meaning, all the elements in this root, whatever the sum of elements is here, you need all of it. This hasn't happened until now. At the very top, it was zero to four, so you needed nothing, and you went left and right. Here it was zero to two, you needed nothing and you needed something, so you went here. Here you needed nothing, so you went nowhere, you came back. In this, you need everything, two to two. Yes, there are no unwanted elements in this at all. What simple task will you do? You will add this node's value to your answer. What is Its value is three. You will add three to your answer and go back. Do you need to go below this? There is nothing below this anyway, but do you need to go below it? No. Whatever was in this, its children would just be divisions of the same. You have taken all of it, you don't need to go down. Three has been added to your answer, go back up, okay? Now you have returned back up from here. Now you have reached here. Its entire game is over. You have seen its left child, you have seen its right child, go back up from this one too. What should you do for this one too? Go back up. Back here you have come and stood, back here you have stood. Now you have seen its entire left side. Whatever you had to do on the left, you got three from there, you kept three, thinking, yes, I need three. Its entire left side is finished. The right side is still left, right? Jump over to the right side. After this, you have come to its right side, okay? Now what is its range here? This node's range? This node's range is three and four. What do you need? Two and four. Again, it's the same thing; you need all the elements present in this. There are no unwanted elements in three and four that you wouldn't need. If by mistake there were values from three to five and you needed two to four, then we could say there is an unwanted element, a five, so we can't take it all; we'd have to go left and right. But here there are only three and four, both of which you need, so we will do the same thing here as we did before. What is its value? Nine. Write down nine in your answer, and now is there a need to go further down? No, we have already taken everything that was there. If you go further down now, you will just find the same repeated values. You have already taken the degree of 10 and the degree of 12 from this person. Now, one child has 10 and one has 12, so why go there? We have already taken them from this person, right? The game is over. Go back, go back up, and settle there. You have come and settled here. Now you are back here, and this is where you started. You have already checked the left, taken three from there, and checked the right, taken nine. There is no other work left, go back. What did you get in your answer? What is 3 + 9? It is 12. Is the sum from two to four equal to 3 + 4 + 5, which is 12? Yes, it is 12. This is how a segment tree works. Did you understand how it works? Let's understand with one more example, I will show you a small example quickly. You need the sum from zero to one, okay. First of all, you came to the root; it contains zero to four, so there are unwanted elements, right? You don't need two, three, and four, you only need zero and one. Okay, go left, go right. Actually, you don't go both left and right, but for your convenience, I am telling you to go check the left and check the right; it won't make much of a difference. Came to the left, what's in it? Zero to two; is there any unwanted element in this? Yes, definitely there is an unwanted element. You needed zero and one, this one has zero to two, you don't need that two. Okay, it is an unwanted element. Come on, come to the left. Zero and one, zero and one, are there any unwanted elements here? There are no unwanted elements. It is zero and one, you need both. Add them up and store them in your answer. What should you store in your answer? Store three, okay. Now, is there a need to go further down? No, we needed everything here, we took it all, the game is over below, come back up. Go to its right and see if it contains two. You need zero and one, this contains two. Does anything match here? No, they are completely different things. You need a BTech degree, but this one is holding a 10th or 12th grade mark sheet. There is no need to take this, nor is there a need to go below it. The game is over, its game is over too. Come back up. For convenience, go to the right and check this one too. What does this person have? Three and four, what did you need? Zero and one. You need zero and one, he has three and four. Meaning you want 10th and 12th grade marks, he has BTech and diploma marks. Is anything matching? Nothing is matching. Neither do you need to go below this, nor do you need to take this person. Come back up. What is stored in your answer? Three. The sum of zero and one, meaning the sum of one and two is what? Three. Did you understand how a segment tree works for a range query? And its time complexity is log of n. What is it? Log of n. That is how we find the sum for a range query. Did you understand? Let’s move forward quickly, right? That was a lot of fun. Now, let’s get into what happens if you need to update something. What does update mean, anyway? Suppose this was your original array and this was your segment tree, as we have seen, the sum part is fine, understood what to do, how to do it, whose sum to take and whose not to, all clear. Now someone is telling you, hey, now do one thing, quickly update array of two to eight. To what? Currently, its value is three, they are saying no, no, quickly change its value to eight and update the tree accordingly. So look, it's very simple; just like you understood 'sum', it's not even half as difficult as that, it's much easier. Okay? As always, you will start from the root. Now tell me, what is the sum in The root contains the sum of array 0, array 1, array 2, array 3, and array 4. Hey, the root has the sum of everything, so it equals 1 + 2 + 3 + 4 + 5, that's the sum, right? Now, suppose someone says, "Do one thing: array 2 was 3, change it to 8," meaning what should you do to 3? Make it 8. So this sum at the root was 15, and one element is being changed. It is changing from 3 to 8. What is the difference? There is a difference of 5 points. If we just add this difference to the sum, can we update the tree? What is the job of the segment tree root? The job of the segment tree root is to store the sum from array 0 to array 4. 15 is already stored there. You are saying to change a value from 3 to 8, meaning increase it by 5 points, so if we just add 5 to this sum, the root will be correct. The root will be updated correctly, that's exactly what we'll do. Where do you need to start? You need to stand right at the root as it is. First of all, you need to check which index you want to update; which index are you trying to update? The second index. What difference do you want to update with? A difference of 5 points. We aren't talking about the value, we are changing 3 to 8, right? What is the difference? The difference is 5, okay. First, you need to check if 2 lies within the range of this root or not. Why are we doing this? Suppose there was a different node, one that only contained the sum of array 0 plus array 1, meaning its range was 0 to 1. Now, whatever you do to index 2, does it affect this node? Someone was just holding the results of 10th and 12th grade, and you're saying the B.Tech result increased by 10%. How does that affect them? The 10th and 12th marks didn't increase, my friend. Whoever is taking this range, if someone's range is two to four, then it will matter to them that yes, array of index two changed so my sum should change. What does it matter to the person whose index is zero and one what you are doing with two? The same logic is to be applied. First of all, you have to look at the root, which has a range of zero to four. Is your index falling in this range? If the answer is yes, then what do you have to do? Increase this sum by five. Your work is done. Now you have to go to the left of the root, and also go to the right of the root. You have to go, right? You changed the root, but two must be appearing somewhere else too. Two appears in both places, right? Two appears in the range of zero and four, and two also appears in the range of zero and two. Two also appears in the range of two and four, so two must have contributed to the sum in many places, okay? What will you do? First of all, you will come and stand on the left. Use the same formula. Does two appear in this person's range of zero to two? If the answer is yes, then blindly make its sum 11. Now if you have done that, you will go left and also go right. Go left, now you have come and stood here on the left. Pay attention here. Does index two appear in this person's range? If it doesn't appear, will it make any difference to this person? It won't make any difference at all. This person's only job was to store array of zero plus array of one. Whatever you are doing in array of two, it has nothing to do with that. If it has nothing to do with it, will it make a difference to its children? Absolutely not, it is impossible for it to make a difference. If this person has a 10th and 12th marksheet, and you are talking about B.Tech, then neither he will be affected nor his children, who have 10th and 12th separately, will be affected. As soon as you find a node that is not affected, just jump back up. Now you have come back here. Now you have already gone left, go and check the right side too. Go to the right and check with its child as well. What is this person's range? Two to two. Does it matter to him because of two? It absolutely matters. What should you do to his sum? Change it from three to eight plus the difference. Wherever it makes a difference, you have to add the difference there. It doesn't matter if the difference is positive or negative. Now, if you do three minus minus three, how many points of difference is that? There is a six-point difference, so you add the difference, don't think about the value. This is a sum, right? No one is storing the exact value here. Everyone is storing the sum, like, what is the sum from here to here? One person increased in it, no problem, add that much to the sum, okay. Now you came here, pay attention that this is a leaf node, it was storing from two to two. You can't go any further below this, what would you go below this for? Come above this, is your work done? Absolutely done. You came back here, then came back here, its left is done, and its right is done too. Whoever needed to increase has already increased. You came up, now the left is finished here, go and check the right. Come here to the right. Again three and four, does two fall in this range? It does not. You were talking about BTech, this is MTech and PhD, so what does it matter to it what you are doing in BTech? It makes no difference. As soon as it doesn't matter, wave your wand and come back. You came back to the root, your work is done. Now look at this tree, is this tree still correct? Let's see, brother. Your array has changed, keep that in mind. What has your array changed into now? 1 2 8 4 and 5 0 1 2 3 4, check if my segment tree is correct or not. The root should have the sum of the entire array, check it, brother. 1 + 2 3 11 15 20, the root is correct. This person should have the sum from zero to two. 1 + 2 3 + 8 11, this is also correct. This person should have the sum of zero and one. 1 + 2 3, this is also correct. This person should have only zero, one is correct. This person should have only two, absolutely correct. This person should just have the value of array of two, absolutely correct. This person should have the sum from three to four. 4 + 5 nine, absolutely correct. This person should only have the sum from three to three, four is perfectly correct. This person should only have the sum from four to four, five is written, perfectly correct. It's finished. You also updated it in log of n. This is why a segment tree is useful. With a segment tree, you can do both tasks in log n. When we started, what did we see? Updating in an array was very easy. In prefix sum, range queries and finding range sums were very easy. In this, both things are easy. If you need to find the sum, you start from the top. You check for the intersection, if there is no intersection, the game ends right there, go back up, go back. If an intersection occurs, you don't take it entirely. You have to go down and look at its children. If you find that this falls completely within my left and right, the thing we are looking for is completely included in it, take its sum, no need to go below it. Go back up, and take the sum that remains at the end. For updating, it's the same game, start from the root, if that index falls in this range, add the difference. If you have added it, look at the left child as well, look at the right child as well. As soon as you find somewhere that no, this is not affected, it's not affected, just jump straight back up. The segment tree is finished. This is the theory of a segment tree. Now in the next lecture, I will show you by writing the code, but you have already learned the segment tree. There is nothing more to it than this. Yes, there are different variations of it, some store the sum, some store the minimum, some store the maximum, that is all fine, but as a whole, this is what a segment tree is. Alright? Clap for yourself, be happy, eat a paan, and stay cheerful. Come on, see you in the next lecture, alright?
+
+
+[00:55] So, how was the segment tree invented?
+[00:57] Let me first tell you where the problem
+[00:59] arose. The segment tree must have been
+[01:01] invented when a problem appeared; see,
+[01:03] initially, we just had an array, a small
+[01:06] array of one, two, three, four, and
+[01:08] let’s include five, right?
+[01:10] 0 1 2 3 4 was your array.
+[01:14] Now, in this array, we sometimes needed
+[01:17] two things; the first thing we needed
+[01:19] was the ability to update any index,
+[01:22] meaning you had to update the value at
+[01:24] any given index.
+[01:26] For example, if someone says, what is
+[01:28] the value of array [2] right now? It is
+[01:30] three, then they say no, the value of
+[01:32] array [2] should now be eight; so fine,
+[01:34] this can be done immediately in an array
+[01:35] , you could simply write the command
+[01:37] array [2] equals eight, and that's it,
+[01:39] the problem is solved, okay?
+[01:42] The next problem that arose was that you
+[01:44] had to compute range queries quickly.
+[01:48] What does a range query mean?
+[01:50] Someone would ask you a question like,
+[01:52] tell me the sum from index number two to
+[01:55] four.
+[01:56] What? Tell me the sum from index number
+[01:58] two to index number four in the array.
+[02:02] Meaning, what would be the sum of array
+[02:05] [2] plus array [3] plus array [4]?
+[02:09] Now, this was difficult to do in an
+[02:11] array because to do this in an array,
+[02:12] You would have to write a loop
+[02:15] something
+[02:17] like: for i equals two, i less than or
+[02:19] equal to four, i plus plus, and you
+[02:21] would have to keep adding to it, so this
+[02:23] is almost an order of N operation, and
+[02:25] that is where people started having
+[02:27] trouble, so they said, okay, brother, we
+[02:29] will solve this using a prefix array.
+[02:32] What is a prefix array? I have already
+[02:34] taught you what a prefix array is. A
+[02:36] prefix array is nothing; it was your
+[02:38] normal array, the original array you
+[02:41] called one, two, three, four, and five,
+[02:43] at zero, one, two, three, four, so
+[02:45] people said, create a prefix sum array
+[02:48] of this. What is a prefix sum array?
+[02:50] First of all, another array of the same
+[02:52] size is created. Meaning, if the
+[02:53] original array is of size five, then the
+[02:55] prefix array will also be of size five.
+[02:57] Okay, now what happens in a prefix sum
+[02:59] array is that its first value will be
+[03:02] the same as the array value, meaning it
+[03:04] will be one, okay?
+[03:06] But its second value will be the value
+[03:09] before this prefix plus the array value
+[03:12] , meaning if you need to find prefix of
+[03:15] one, you will add prefix of zero, the
+[03:17] previous value, and the value at index
+[03:20] one of the array.
+[03:22] That means you will add one plus what is
+[03:24] the value at index one of the array? Two
+[03:26] equals three, so you will write three
+[03:28] here. Similarly, if you want to find
+[03:31] prefix of two, you will add the previous
+[03:33] index plus the current index of the
+[03:36] array, meaning three plus what is array
+[03:38] of two?
+[03:39] It is three. You will write six here.
+[03:43] If you want to find prefix of three, you
+[03:45] will add the previous prefix plus the
+[03:48] current array value, meaning six plus—
+[03:50] array current one is zero, one, two;
+[03:52] sorry, prefix of three, so you add the
+[03:55] previous array value plus the current
+[03:57] one, so prefix of two is six and current
+[03:59] array value is four, you will write 10
+[04:02] here.
+[04:03] If you want to find prefix of four, you
+[04:06] will say we take the previous prefix,
+[04:09] meaning 10, and take the current array
+[04:12] value, which is 10 + 5, giving 15.
+[04:16] In this way, once you create a prefix
+[04:17] array, but what is the connection
+[04:19] between creating a prefix array and
+[04:21] range queries? It does have a meaning.
+[04:24] Now, if someone asks you for the sum
+[04:26] from two to four, meaning the sum of
+[04:29] these three: 3 + 4 + 5, so the answer
+[04:31] should be 12, there was a trick for this
+[04:34] .
+[04:36] What will you do?
+[04:38] The answer will be prefix of four minus
+[04:41] prefix of two, no, One less than two,
+[04:44] meaning prefix of one
+[04:47] . What was prefix of four? 15 minus
+[04:49] prefix of one, which is three. Look, the
+[04:52] answer came out to be 12, so this was a
+[04:54] small trick, which we have already told
+[04:56] you about in the prefix array. That is
+[04:57] why the prefix array was created.
+[05:00] Now this problem was also solved, but
+[05:03] the real difficulty started when you
+[05:06] have to do both these tasks together:
+[05:09] you need to keep updating array elements
+[05:12] and also find range queries quickly.
+[05:16] Now there will be a problem here.
+[05:20] The original array was great for updates
+[05:23] , the prefix sum array was great for
+[05:26] range queries, but now if you start
+[05:29] doing these two tasks together, every
+[05:32] time you update, you will have to
+[05:35] rebuild your prefix array.
+[05:40] For example, if someone says let's
+[05:42] change this three to eight, now this
+[05:45] array and this prefix array don't match
+[05:47] anymore; you'll have to rebuild the
+[05:50] prefix array.
+[05:54] So, neither the array nor the prefix
+[05:57] array could handle both these tasks in a
+[06:00] short time.
+[06:02] To solve this very problem, the Segment
+[06:06] Tree was invented.
+[06:09] A segment tree could perform both of
+[06:11] these tasks very quickly for any problem
+[06:14] .
+[06:16] You can update your array and also
+[06:19] perform range queries without much
+[06:21] effort.
+[06:23] This is the problem the segment tree
+[06:25] solves.
+[06:26] So, in any question, if you have to do
+[06:29] both types of work simultaneously and
+[06:32] repeatedly, meaning if someone tells you
+[06:35] they will ask you 10 times, either to
+[06:37] update something or to query a range.
+[06:41] Query doesn't always mean a sum; it can
+[06:43] be anything: multiplication, the maximum
+[06:46] value in this range, the minimum value
+[06:48] in this range, they can ask you for
+[06:50] anything. So, as soon as you see these
+[06:53] two things together in a question, that
+[06:55] is your hint that this question will be
+[06:57] solved by a segment tree.
+[07:00] Do you understand why the segment tree
+[07:01] was invented? That is why.
+[07:04] Now, let's talk about what a segment
+[07:06] tree is, how it is built, and how things
+[07:09] work in it.
+[07:10] Let's move forward quickly; so what is a
+[07:12] segment tree, how is it built, and what
+[07:14] do we do? So, a segment tree is a binary
+[07:16] tree. You know what a binary tree is,
+[07:17] right? What is a tree? This is a tree,
+[07:19] right? This is a simple tree. A segment
+[07:21] tree is also a tree. Well, since it has
+[07:23] "tree" in its name, if it weren't a tree
+[07:25] , it would be absurd to call it one. It
+[07:27] is a tree, okay. How is it built?
+[07:30] If you have an array, for example, let's
+[07:31] take our original array: one, two, three
+[07:33] , four, and five, that was your original
+[07:35] array, right?
+[07:38] Okay, so the segment tree starts
+[07:39] building from its root.
+[07:41] So, for the root, for example, assume
+[07:43] you are building it for a sum, so you
+[07:44] need to find the sum in a range query.
+[07:46] You will be given two indices, like "
+[07:48] hey, do one thing, quickly give me the
+[07:50] sum from index number one to index
+[07:51] number three," so you are building it
+[07:53] for the sum, okay. So this is the root
+[07:55] of your tree, okay, so what will this
+[07:57] root contain?
+[07:58] This root and everything in this tree
+[08:01] will contain the sum of a certain
+[08:03] segment.
+[08:04] Why? Because the question is about the
+[08:06] sum, obviously, okay. So we will create
+[08:08] a sum?
+[08:10] The root will contain the sum of all
+[08:12] indices from zero to four.
+[08:15] So what is the sum from zero to four? 1
+[08:17] + 2 + 3 + 4 + 5, how much is that?
+[08:21] 5*6 is 30/2 is 15, so the first root
+[08:23] will contain sum equals 15 inside it.
+[08:27] How will we fill this 15 into it? We
+[08:28] will see that later. Right now, let's
+[08:30] draw what it will be, how our segment
+[08:32] tree will look. Okay, after that, this
+[08:34] root will have two children, like a
+[08:36] binary tree has two children. So this
+[08:39] one contained zero to four.
+[08:42] Its left child will contain the sum from
+[08:46] zero to two.
+[08:47] Where did two come from? What is the
+[08:49] mid-value of zero to four? It comes to
+[08:51] two.
+[08:53] Its left child will store the sum from
+[08:55] zero to two, so what will the sum from
+[08:57] zero to two be?
+[08:58] 1 + 2 + 3, its sum will be, the value it
+[09:01] will have is six.
+[09:03] Its right child, the remaining, zero to
+[09:05] four was at the root, zero to two went
+[09:08] to the left, what is left?
+[09:10] Three and four, so it will contain the
+[09:12] sum from three to four, whose answer
+[09:14] will be nine.
+[09:16] Now, don't stop here; we have to do the
+[09:18] same thing again. This one was
+[09:20] containing the sum from zero to two, it
+[09:22] will also have two children. Whose sum
+[09:25] will this child contain?
+[09:27] What is the mid-value of zero and two?
+[09:30] One, so it will contain the sum from
+[09:33] zero to one. What will be the sum from
+[09:35] zero to one? 1 + 2, which is three.
+[09:38] What does its right child have left? It
+[09:41] will contain the sum from two to two.
+[09:43] Hey, it was zero to two originally, now
+[09:45] we sent zero to one here, what is left?
+[09:47] Two to two, only one left, so this one,
+[09:49] no, this will contain its sum equals to
+[09:51] three.
+[09:52] Now you see, you cannot break this
+[09:54] anymore, this is finished, it is
+[09:55] containing the sum of only one element,
+[09:57] right? I mean, the sum from index number
+[09:59] two to index number two, so it will
+[10:01] contain the same value as index two. Its
+[10:04] story is over, your tree construction is
+[10:06] finished here. You can break this into
+[10:08] two more parts.
+[10:10] The left child will contain the sum from
+[10:13] zero to zero, meaning one, and its right
+[10:16] child will contain from one to one, so
+[10:19] its answer will be two.
+[10:22] Finished? Both of these are finished too
+[10:24] , right? This one is doing zero to zero
+[10:25] , there is no point in breaking it down
+[10:26] . This one is doing one to one, there is
+[10:28] no point in breaking it down. Let's move
+[10:30] on, let's concentrate on the right side
+[10:32] . This person was containing the sum
+[10:34] from three to four.
+[10:36] What will its right child contain, sorry
+[10:38] , how much will its left child contain?
+[10:40] From three to three. Three to three
+[10:43] means sum is equal to four and what will
+[10:45] its right child contain?
+[10:48] The sum from four to four, which is sum
+[10:49] is equal to five.
+[10:51] Now you cannot break this down anymore,
+[10:53] nor can you break that down. The tree
+[10:55] that is formed this way is called a
+[10:57] segment tree. Why is it called a segment
+[11:00] tree? Because what value does every node
+[11:03] contain inside it, brother? It is
+[11:06] containing the value of some segment or
+[11:08] another. It is containing the value of
+[11:11] some segment or another.
+[11:13] Look, every node has the value of some
+[11:15] segment or some part of the array stored
+[11:18] . This is what is called a segment tree
+[11:20] .
+[11:21] Now, how is this created? We will come
+[11:24] to that in a while, but now let's talk
+[11:25] about what the benefit is. What have we
+[11:27] built here? So how will range queries be
+[11:29] solved with this? How range queries will
+[11:31] be solved with this, I will clear that
+[11:32] up for you right now.
+[11:34] Range query means that after building
+[11:36] this tree, if someone asks you, "
+[11:38] Brother, tell me the sum from index
+[11:41] number two to index number four," then
+[11:43] how will that be found in this segment
+[11:45] tree and how much time will it take,
+[11:47] let's discuss that further.
+[11:50] Now we want to calculate its range sum,
+[11:53] so look, listen very carefully, pay
+[11:55] close attention to my words. Always
+[11:58] assume you have to calculate the sum
+[11:59] from two to four, that is, array of two
+[12:01] plus array of three plus array of four,
+[12:03] the answer for which should be 12.
+[12:06] You first come and stand at the root.
+[12:09] You have come and stood here at the root
+[12:11] , okay. Now you know the range of this
+[12:13] root because when you are starting, what
+[12:14] will it be?
+[12:15] The root was containing the sum of the
+[12:17] entire array from zero to four. You got
+[12:19] to know the root's range, that it is
+[12:21] from zero to four. Okay, now the value
+[12:23] of this root is 15. In this root, you
+[12:25] can see that, well, 15 is written here.
+[12:28] Now, what could this case be?
+[12:31] That the range at the root is from zero
+[12:34] to four.
+[12:36] The range you wanted was from two to
+[12:40] four.
+[12:42] Meaning, this is a larger range, zero
+[12:45] and four is a big range that contains
+[12:48] two and four, right?
+[12:52] So look, the root's value 15 cannot be
+[12:55] your answer because this is a large
+[12:57] range.
+[12:59] It includes the sum of other things as
+[13:00] well. It includes the sum of all five:
+[13:03] zero, one, two, three, and four. You
+[13:05] only needed the sum from two to four, so
+[13:08] your answer cannot be 15.
+[13:11] This is not the answer you are looking
+[13:13] for. If you add 15 to your answer, it
+[13:15] means you are also adding the sum of
+[13:17] zero and one, which you shouldn't do. So
+[13:20] then, what should we do?
+[13:22] In this case, you need to go both left
+[13:25] and right. Why go both left and right?
+[13:28] Because this root is from zero to four.
+[13:33] You need from two to four. Now, look,
+[13:36] you will find two in The left part
+[13:40] is from zero to two, so
+[13:42] two is included there, and the remaining
+[13:44] three and four you will find on the
+[13:46] right side.
+[13:49] You need to go both left and right, and
+[13:52] add the answers coming from both sides
+[13:54] to pass them forward.
+[13:57] By doing what? By adding them and
+[13:59] passing them forward. It will gradually
+[14:01] become clear why we are doing this. So,
+[14:03] suppose when you feel that my current
+[14:07] range is larger than the range I need to
+[14:10] find, then you go to both left and right
+[14:14] .
+[14:15] Suppose you come and stand on the left
+[14:17] side while going through this. Now you
+[14:19] are standing here, now you are standing
+[14:21] on this one. Okay, what is the range of
+[14:23] this one?
+[14:25] Zero to two, and How much do you need?
+[14:28] From two to four.
+[14:31] Again, there is an intersection between
+[14:34] these two ranges.
+[14:37] This one contains zero, one, and two,
+[14:39] and you actually need two, three, and
+[14:41] four.
+[14:44] There is an intersection point, but it
+[14:46] contains some unwanted elements like
+[14:49] zero and one whose answer you don't need
+[14:51] , so your answer cannot simply be six.
+[14:55] You cannot include six in your answer.
+[14:57] Why? Because it contains zero and two,
+[15:00] and it contains zero, one, and two, all
+[15:02] three. If you add six to your answer, it
+[15:05] means you are adding the sum of both
+[15:07] zero and one, which is incorrect. You
+[15:10] only need the sum of two, three, and
+[15:12] four, okay. You will do the same thing;
+[15:14] you have to go and check the left side,
+[15:15] and you have to check the right side as
+[15:17] well. Let's go to its left, let's go to
+[15:20] the left of this person. Now you have
+[15:22] come and stood here. Something
+[15:25] interesting will happen here. What is
+[15:27] its range? Zero and one, okay.
+[15:30] Its range is zero and one. What do you
+[15:34] need? Two and four. Both of these are
+[15:38] disjoint. One contains the sum from zero
+[15:41] to one, this contains the sum of zero
+[15:44] and one.
+[15:46] You need the sum from two to four.
+[15:50] Is there any intersection or anything
+[15:52] common between these two?
+[15:56] There is not.
+[15:58] As soon as you reach a node where there
+[16:00] is nothing common in your requested
+[16:03] range—this is the sum from zero to 50,
+[16:06] and you wanted 100 to 150—there is
+[16:08] nothing common.
+[16:12] You have to return from there; there is
+[16:14] no need to go further because if this
+[16:16] contains zero to one, then its children
+[16:18] will also lie under this, right?
+[16:21] Meaning, if a person has knowledge of 10
+[16:23] and 12, then one child will have
+[16:25] knowledge of 10, and one child will have
+[16:27] knowledge of 12.
+[16:29] It cannot be that a person has knowledge
+[16:30] of 10 and 12, and their child suddenly
+[16:32] gains B.Tech knowledge; that doesn't
+[16:33] happen.
+[16:34] So there is no specific need for you to
+[16:36] go further from here; just go back to
+[16:38] where you came from.
+[16:40] It's finished. Nothing has come into
+[16:42] your answer yet; you haven't figured
+[16:43] anything out yet. You are just going and
+[16:45] checking the tree to see what the scene
+[16:47] is, okay? Now you have come back and
+[16:49] stood here.
+[16:51] You had already gone left from here,
+[16:52] that possibility is over, now go and
+[16:54] check the right side.
+[16:55] So now go and check its right child. Now
+[16:58] you have come and stood here.
+[17:01] Now look, this is its range, where you
+[17:04] are standing right now, what range do
+[17:07] you see for it?
+[17:10] You can see its range is two to two.
+[17:13] Where you are standing at this spot,
+[17:15] look, what is its range? Two to two,
+[17:18] okay?
+[17:19] What do you need? Two, three, four.
+[17:24] Now, this is a good point, your root's
+[17:27] range has become smaller than your
+[17:29] requested range.
+[17:33] Meaning, all the elements in this root,
+[17:36] whatever the sum of elements is here,
+[17:39] you need all of it.
+[17:41] This hasn't happened until now. At the
+[17:44] very top, it was zero to four, so you
+[17:46] needed nothing, and you went left and
+[17:48] right. Here it was zero to two, you
+[17:50] needed nothing and you needed something
+[17:52] , so you went here.
+[17:54] Here you needed nothing, so you went
+[17:56] nowhere, you came back. In this, you
+[17:59] need everything, two to two. Yes, there
+[18:02] are no unwanted elements in this at all
+[18:04] .
+[18:05] What simple task will you do?
+[18:08] You will add this node's value to your
+[18:11] answer. What is Its value
+[18:13] is three.
+[18:16] You will add three to your answer and go
+[18:19] back.
+[18:21] Do you need to go below this?
+[18:24] There is nothing below this anyway, but
+[18:25] do you need to go below it?
+[18:27] No. Whatever was in this, its children
+[18:29] would just be divisions of the same.
+[18:32] You have taken all of it, you don't need
+[18:34] to go down.
+[18:36] Three has been added to your answer, go
+[18:39] back up, okay?
+[18:40] Now you have returned back up from here
+[18:42] . Now you have reached here. Its entire
+[18:45] game is over.
+[18:47] You have seen its left child, you have
+[18:48] seen its right child, go back up from
+[18:50] this one too.
+[18:51] What should you do for this one too? Go
+[18:52] back up. Back here you have come and
+[18:55] stood, back here you have stood. Now you
+[18:57] have seen its entire left side. Whatever
+[19:00] you had to do on the left, you got three
+[19:01] from there, you kept three, thinking,
+[19:03] yes, I need three.
+[19:04] Its entire left side is finished. The
+[19:07] right side is still left, right? Jump
+[19:08] over to the right side. After this, you
+[19:11] have come to its right side, okay? Now
+[19:14] what is its range here? This node's
+[19:16] range? This node's range is three and
+[19:19] four. What do you need? Two and four.
+[19:23] Again, it's the same thing; you need all
+[19:25] the elements present in this.
+[19:28] There are no unwanted elements in three
+[19:30] and four that you wouldn't need.
+[19:33] If by mistake there were values from
+[19:35] three to five and you needed two to four
+[19:38] , then we could say there is an unwanted
+[19:41] element, a five, so we can't take it all
+[19:43] ; we'd have to go left and right.
+[19:47] But here there are only three and four,
+[19:50] both of which you need, so we will do
+[19:53] the same thing here as we did before.
+[19:55] What is its value?
+[19:57] Nine.
+[19:58] Write down nine in your answer, and now
+[20:01] is there a need to go further down?
+[20:04] No, we have already taken everything
+[20:06] that was there. If you go further down
+[20:07] now, you will just find the same
+[20:09] repeated values.
+[20:10] You have already taken the degree of 10
+[20:12] and the degree of 12 from this person.
+[20:14] Now, one child has 10 and one has 12, so
+[20:16] why go there? We have already taken them
+[20:18] from this person, right? The game is
+[20:19] over.
+[20:21] Go back, go back up, and settle there.
+[20:25] You have come and settled here. Now you
+[20:27] are back here, and this is where you
+[20:29] started. You have already checked the
+[20:31] left, taken three from there, and
+[20:32] checked the right, taken nine.
+[20:34] There is no other work left, go back.
+[20:37] What did you get in your answer? What is
+[20:40] 3 + 9? It is 12. Is the sum from two to
+[20:43] four equal to 3 + 4 + 5, which is 12?
+[20:45] Yes, it is 12. This is how a segment
+[20:48] tree works. Did you understand how it
+[20:50] works? Let's understand with one more
+[20:52] example, I will show you a small example
+[20:54] quickly.
+[20:55] You need the sum from zero to one, okay
+[20:57] .
+[20:59] First of all, you came to the root; it
+[21:01] contains zero to four, so there are
+[21:03] unwanted elements, right?
+[21:05] You don't need two, three, and four, you
+[21:06] only need zero and one. Okay, go left,
+[21:08] go right.
+[21:10] Actually, you don't go both left and
+[21:11] right, but for your convenience, I am
+[21:13] telling you to go check the left and
+[21:15] check the right; it won't make much of a
+[21:16] difference.
+[21:17] Came to the left, what's in it?
+[21:19] Zero to two; is there any unwanted
+[21:21] element in this? Yes, definitely there
+[21:23] is an unwanted element. You needed zero
+[21:25] and one, this one has zero to two, you
+[21:27] don't need that two. Okay, it is an
+[21:29] unwanted element. Come on, come to the
+[21:31] left. Zero and one, zero and one, are
+[21:34] there any unwanted elements here? There
+[21:36] are no unwanted elements. It is zero and
+[21:38] one, you need both. Add them up and
+[21:40] store them in your answer. What should
+[21:42] you store in your answer? Store three,
+[21:45] okay. Now, is there a need to go further
+[21:47] down? No, we needed everything here, we
+[21:50] took it all, the game is over below,
+[21:52] come back up.
+[21:53] Go to its right and see if it contains
+[21:56] two.
+[21:57] You need zero and one, this contains two
+[22:00] . Does anything match here? No, they are
+[22:03] completely different things. You need a
+[22:05] BTech degree, but this one is holding a
+[22:07] 10th or 12th grade mark sheet. There is
+[22:08] no need to take this, nor is there a
+[22:10] need to go below it. The game is over,
+[22:12] its game is over too.
+[22:14] Come back up. For convenience, go to the
+[22:17] right and check this one too. What does
+[22:19] this person have? Three and four, what
+[22:21] did you need? Zero and one. You need
+[22:23] zero and one, he has three and four.
+[22:26] Meaning you want 10th and 12th grade
+[22:28] marks, he has BTech and diploma marks.
+[22:30] Is anything matching? Nothing is
+[22:32] matching. Neither do you need to go
+[22:34] below this, nor do you need to take this
+[22:36] person. Come back up. What is stored in your
+[22:39] answer? Three. The sum of zero and one,
+[22:41] meaning the sum of one and two is what?
+[22:44] Three. Did you understand how a segment
+[22:46] tree works for a range query? And its
+[22:48] time complexity is log of n. What is it
+[22:51] ? Log of n. That is how we find the sum
+[22:54] for a range query. Did you understand?
+[22:56] Let’s move forward quickly, right? That
+[22:58] was a lot of fun. Now, let’s get into
+[22:59] what happens if you need to update
+[23:01] something. What does update mean, anyway
+[23:03] ? Suppose this was your original array
+[23:05] and this was your segment tree, as we
+[23:06] have seen, the sum part is fine,
+[23:08] understood what to do, how to do it,
+[23:10] whose sum to take and whose not to, all
+[23:11] clear.
+[23:12] Now someone is telling you, hey, now do
+[23:15] one thing, quickly update array of two
+[23:17] to eight. To what? Currently, its value
+[23:19] is three, they are saying no, no,
+[23:21] quickly change its value to eight and
+[23:23] update the tree accordingly.
+[23:25] So look, it's very simple; just like you
+[23:27] understood 'sum', it's not even half as
+[23:29] difficult as that, it's much easier.
+[23:31] Okay? As always, you will start from the
+[23:34] root. Now tell me, what is the sum in
+[23:36] The root
+[23:37] contains the sum of array 0,
+[23:40] array 1, array 2, array 3, and array 4.
+[23:46] Hey, the root has the sum of everything
+[23:47] , so it equals 1 + 2 + 3 + 4 + 5, that's
+[23:49] the sum, right?
+[23:51] Now, suppose someone says, "Do one thing
+[23:54] : array 2 was 3, change it to 8,"
+[23:56] meaning what should you do to 3?
+[23:59] Make it 8. So this sum at the root was
+[24:03] 15, and one element is being changed. It
+[24:08] is changing from 3 to 8. What is the
+[24:11] difference? There is a difference of 5
+[24:13] points.
+[24:15] If we just add this difference to the
+[24:18] sum, can we update the tree?
+[24:21] What is the job of the segment tree root
+[24:22] ?
+[24:23] The job of the segment tree root is to
+[24:25] store the sum from array 0 to array 4.
+[24:28] 15 is already stored there.
+[24:32] You are saying to change a value from 3
+[24:35] to 8, meaning increase it by 5 points,
+[24:38] so if we just add 5 to this sum, the
+[24:40] root will be correct.
+[24:43] The root will be updated correctly,
+[24:45] that's exactly what we'll do. Where do
+[24:47] you need to start? You need to stand
+[24:49] right at the root as it is. First of all
+[24:52] , you need to check which index you want
+[24:54] to update; which index are you trying to
+[24:56] update?
+[24:57] The second index. What difference do you
+[25:01] want to update with? A difference of 5
+[25:03] points. We aren't talking about the
+[25:05] value, we are changing 3 to 8, right?
+[25:07] What is the difference? The difference
+[25:09] is 5, okay.
+[25:11] First, you need to check if 2 lies
+[25:14] within the range of this root or not.
+[25:18] Why are we doing this? Suppose there was
+[25:21] a different node, one that only
+[25:23] contained the sum of array 0 plus array
+[25:26] 1, meaning its range was 0 to 1.
+[25:29] Now, whatever you do to index 2, does it
+[25:34] affect this node?
+[25:36] Someone was just holding the results of
+[25:38] 10th and 12th grade, and you're saying
+[25:40] the B.Tech result increased by 10%.
+[25:42] How does that affect them? The 10th and
+[25:44] 12th marks didn't increase, my friend.
+[25:46] Whoever is taking this range, if
+[25:48] someone's range is two to four, then it
+[25:50] will matter to them that yes, array of
+[25:52] index two changed so my sum should
+[25:54] change.
+[25:55] What does it matter to the person whose
+[25:57] index is zero and one what you are doing
+[25:59] with two? The same logic is to be
+[26:01] applied. First of all, you have to look
+[26:03] at the root, which has a range of zero
+[26:05] to four.
+[26:07] Is your index falling in this range?
+[26:10] If the answer is yes, then what do you
+[26:12] have to do? Increase this sum by five.
+[26:17] Your work is done. Now you have to go to
+[26:20] the left of the root, and also go to the
+[26:22] right of the root. You have to go, right
+[26:24] ? You changed the root, but two must be
+[26:26] appearing somewhere else too.
+[26:27] Two appears in both places, right? Two
+[26:29] appears in the range of zero and four,
+[26:31] and two also appears in the range of
+[26:33] zero and two. Two also appears in the
+[26:35] range of two and four, so two must have
+[26:36] contributed to the sum in many places,
+[26:38] okay? What will you do? First of all,
+[26:40] you will come and stand on the left.
+[26:43] Use the same formula.
+[26:46] Does two appear in this person's range
+[26:48] of zero to two?
+[26:51] If the answer is yes, then blindly make
+[26:54] its sum 11.
+[26:56] Now if you have done that, you will go
+[26:59] left and also go right. Go left, now you
+[27:02] have come and stood here on the left.
+[27:04] Pay attention here.
+[27:06] Does index two appear in this person's
+[27:09] range?
+[27:11] If it doesn't appear, will it make any
+[27:13] difference to this person?
+[27:15] It won't make any difference at all.
+[27:17] This person's only job was to store
+[27:19] array of zero plus array of one.
+[27:23] Whatever you are doing in array of two,
+[27:24] it has nothing to do with that.
+[27:28] If it has nothing to do with it, will it
+[27:30] make a difference to its children?
+[27:33] Absolutely not, it is impossible for it
+[27:35] to make a difference.
+[27:37] If this person has a 10th and 12th
+[27:39] marksheet, and you are talking about
+[27:41] B.Tech, then neither he will be affected
+[27:43] nor his children, who have 10th and 12th
+[27:46] separately, will be affected.
+[27:50] As soon as you find a node that is not
+[27:52] affected, just jump back up.
+[27:55] Now you have come back here. Now you
+[27:57] have already gone left, go and check the
+[27:59] right side too. Go to the right and
+[28:01] check with its child as well. What is
+[28:03] this person's range? Two to two. Does it
+[28:05] matter to him because of two? It
+[28:07] absolutely matters. What should you do
+[28:10] to his sum? Change it from three to
+[28:12] eight plus the difference. Wherever it
+[28:14] makes a difference, you have to add the
+[28:15] difference there. It doesn't matter if
+[28:17] the difference is positive or negative.
+[28:19] Now, if you do three minus minus three,
+[28:21] how many points of difference is that?
+[28:23] There is a six-point difference, so you
+[28:25] add the difference, don't think about
+[28:27] the value. This is a sum, right? No one
+[28:29] is storing the exact value here.
+[28:31] Everyone is storing the sum, like, what
+[28:33] is the sum from here to here? One person
+[28:35] increased in it, no problem, add that
+[28:37] much to the sum, okay.
+[28:39] Now you came here, pay attention that
+[28:41] this is a leaf node, it was storing from
+[28:43] two to two.
+[28:45] You can't go any further below this,
+[28:46] what would you go below this for? Come
+[28:47] above this, is your work done?
+[28:49] Absolutely done. You came back here,
+[28:52] then came back here, its left is done,
+[28:54] and its right is done too.
+[28:55] Whoever needed to increase has already
+[28:57] increased.
+[28:58] You came up, now the left is finished
+[29:00] here, go and check the right.
+[29:02] Come here to the right. Again three and
+[29:05] four, does two fall in this range?
+[29:08] It does not. You were talking about
+[29:10] BTech, this is MTech and PhD, so what
+[29:12] does it matter to it what you are doing
+[29:14] in BTech? It makes no difference.
+[29:17] As soon as it doesn't matter, wave your
+[29:18] wand and come back.
+[29:20] You came back to the root, your work is
+[29:22] done. Now look at this tree, is this
+[29:24] tree still correct? Let's see, brother.
+[29:27] Your array has changed, keep that in
+[29:29] mind. What has your array changed into
+[29:31] now?
+[29:33] 1 2 8 4 and 5 0 1 2 3 4, check if my
+[29:37] segment tree is correct or not. The root
+[29:41] should have the sum of the entire array
+[29:43] , check it, brother.
+[29:44] 1 + 2 3 11 15 20, the root is correct.
+[29:48] This person should have the sum from
+[29:50] zero to two. 1 + 2 3 + 8 11, this is
+[29:53] also correct. This person should have
+[29:56] the sum of zero and one. 1 + 2 3, this
+[29:58] is also correct. This person should have
+[30:01] only zero, one is correct. This person
+[30:03] should have only two, absolutely correct
+[30:05] . This person should just have the value
+[30:08] of array of two, absolutely correct.
+[30:10] This person should have the sum from
+[30:12] three to four. 4 + 5 nine, absolutely
+[30:15] correct. This person should only have
+[30:17] the sum from three to three, four is
+[30:19] perfectly correct. This person should
+[30:21] only have the sum from four to four,
+[30:23] five is written, perfectly correct.
+[30:25] It's finished.
+[30:26] You also updated it in log of n.
+[30:29] This is why a segment tree is useful.
+[30:32] With a segment tree, you can do both
+[30:34] tasks in log n. When we started, what
+[30:37] did we see? Updating in an array was
+[30:39] very easy. In prefix sum, range queries
+[30:41] and finding range sums were very easy.
+[30:43] In this, both things are easy. If you
+[30:45] need to find the sum, you start from the
+[30:47] top.
+[30:49] You check for the intersection, if there
+[30:51] is no intersection, the game ends right
+[30:53] there, go back up, go back.
+[30:55] If an intersection occurs, you don't
+[30:57] take it entirely. You have to go down
+[31:00] and look at its children.
+[31:02] If you find that this falls completely
+[31:04] within my left and right, the thing we
+[31:06] are looking for is completely included
+[31:08] in it, take its sum, no need to go below
+[31:10] it.
+[31:11] Go back up, and take the sum that
+[31:13] remains at the end. For updating, it's
+[31:15] the same game, start from the root, if
+[31:17] that index falls in this range, add the
+[31:18] difference. If you have added it, look
+[31:21] at the left child as well, look at the
+[31:22] right child as well. As soon as you find
+[31:24] somewhere that no, this is not affected
+[31:26] , it's not affected, just jump straight
+[31:28] back up. The segment tree is finished.
+[31:30] This is the theory of a segment tree.
+[31:32] Now in the next lecture, I will show you
+[31:33] by writing the code, but you have
+[31:35] already learned the segment tree. There
+[31:36] is nothing more to it than this. Yes,
+[31:38] there are different variations of it,
+[31:40] some store the sum, some store the
+[31:41] minimum, some store the maximum, that is
+[31:43] all fine, but as a whole, this is what a
+[31:45] segment tree is.
+[31:46] Alright? Clap for yourself, be happy,
+[31:48] eat a paan, and stay cheerful. Come on,
+[31:50] see you in the next lecture, alright?

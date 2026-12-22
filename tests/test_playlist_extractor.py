@@ -9,4 +9,5 @@ videos = extract_playlist(PLAYLIST_URL)
 print(f"\nTotal videos extracted: {len(videos)}")
 
 for video in videos:
-    print(video)
+    
+    print(video["title"])

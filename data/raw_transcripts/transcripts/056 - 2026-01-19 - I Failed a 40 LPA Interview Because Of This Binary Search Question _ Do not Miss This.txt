@@ -1,0 +1,1870 @@
+# I Failed a 40 LPA Interview Because Of This Binary Search Question | Do not Miss This
+# https://www.youtube.com/watch?v=DSGtYGZKEZ4
+
+There's no harder question in binary search than the one we're going to do today. This is the hardest question in binary search. You'll understand that. A complete binary search doesn't make it a harder question. This was asked in the D-SHO interview for 40 LPA, and I missed it. Why did I miss it? Because, like you, I thought, "Yeah, okay, I've studied it. I've studied the basics. I don't study the hard stuff." I didn't understand it. I hadn't studied it. I missed it. One more thing: the video is going to be very long, because you won't understand this question directly. Before that, you'll have to build a base. You'll have to learn a little. Like yesterday, we did a 2D matrix. Some people hadn't even seen that. It's a great idea. You won't watch it. But you'll have to build a base before this, so don't be afraid. If you want to watch, watch it completely, because we're seeing that you guys really enjoy telling kids these days that your attention span has shrunk. We can't even watch for 30 seconds. So, you're not able to sit still right now. You can't sit for an hour, right? You're just busy studying, so you can't sit for an hour. So, don't sit. Let six months, eight months pass. Let college finish. You'll get a job in a BPO. You'll get a sales job in a BPO. Then you'll sit again. Then you'll sit for 15 hours a day, you'll sit for 18 hours. The boss will throw you out in the sun. Okay? He'll tell you to make a sale, and if you don't make three sales, he'll kick you in the ass tomorrow. All your illnesses will be cured at that time. Tension, span, this, that, anxiety, depression, everything will be cured. Okay? So, we know that at night, you'll eat, work, eat, and then go to sleep. You'll definitely cry before bed. And right now, some guys might think we're tough. We don't cry at all. Wait a little while, let that BPO job land you. When you get a job paying 12,000 rupees and have to work 16 hours a day, you'll cry a lot. I mean, no one lives there without crying. At that point, everything falls into place. All the excuses are about motivation, procrastination, and discipline. It's a very good job. I mean, it's a very good job that completely reforms a person. It's a rehab center. Work there for two or three years. All your illnesses will be completely cured. Because right now, you don't understand. Right now, you don't listen to anyone at home. You might think my father is crazy, my mother is illiterate, so what will she say to me? If someone tells me, that's a good thing, so keep watching. So, don't watch these academic things and keep watching CarryMinati and Viveki Vines. See what Kartik Aryan did today, and there are 10-20 other scoundrels, watch their videos thoroughly. So, however many years or days your parents are raising you, watch them. It will end someday. This life won't last a lifetime; it will end someday. After that, you'll go into the real world and the world will grab you and break you in the middle, because you're hollow inside, you don't know anything inside. So, again, you'll think they're saying this or that. This is the truth, isn't it? Because we've seen the world. We were just like you in college at times. We too made many mistakes. Now, we understand that people were right, but shouldn't have done it. So, watch it thoroughly, be patient and drink some water. Let's get started. Now, after seeing these questions, you'll feel like they asked the same questions yesterday. They're asking the same questions again. No, it's not like that. Look, you're given a matrix that's sorted row-wise and column-wise. What does that mean? Each row is sorted on its own. Okay? Each column is also sorted on its own. So you might think, yes, yesterday's matrix was also there, so we need to find 11 in it. So what did we do yesterday? We took the zeroth index and the last index, which would be 24 here. We took the middle row and column, and calculated the row and column, and calculated the size. But, there's something missing here. Yesterday's question, or yesterday's matrix, had another special property: the last item in this row was smaller than the first item in the next row. What this meant was that, say, the last item in this row was 15, it guaranteed that the first item in the next row would be greater than 15. Similarly, if the last item in this row was 19, the first item in the next row would be greater than 19. What this does is that when you flatten the matrix, it becomes a sorted array. But in this matrix, that third condition is missing. What is missing? If you flatten it and write all the rows, you'll be able to write it like this: 1 4 7 11 15 2 5 8 12 19 3 6 9 16 So, look, this array isn't sorted. Why isn't this array sorted? Because, look, it's sorted up to this point. Sorted up to 15, but then, after 15, there's a two. After that, it's sorted up to this point, but then, after 19, there's a three. So, you can't use the trick of taking index zero and index 24 and doing that, because the array isn't sorted. This array isn't sorted, so you can't decide whether to go right or left. Why? Because, let's say you're searching for 11. Now let's come to 12. 12 is greater than 11. So, what would normally happen in a sorted array? We would go right, but elements smaller than 12 are always to the left of 12. And elements greater than 12 are also to the right of 12. So, should you go right or left? You could go anywhere. So, that trick won't work here. Okay? This shows us that trick is completely useless in this question. Okay. So, if this trick can't work, what else could? Another thing we saw yesterday was that we did a binary search of the rows to see which rows might contain 11 and then ran a binary search on an array of those rows, because all the columns are sorted row-wise and column-wise. But that trick will fail here too. Why would it fail? How did you find the rows yesterday? How did you figure out yesterday which row might contain 11? You saw that if the first item in every row is less than equal to 11, we would say it's a yes. So, if we check in the first row whether 1 is less than equal to 11, we would say it's a yes. We would move on to the next row. Is 2 < = 11? We would say yes. Is 3 < = 11? We would say yes. And is 10 < = 11? We would say yes. But is 18 < = 11? We would say no. And what did we figure out for this yes? The last occurrence. What? The last occurrence. And in this row itself, we would try to find 11. But look very carefully. What will you find in this matrix as the last occurrence? This one. Which column is this one? This third column. If you try to find 11 in this array, you won't find 11. So what will you return, saying, "False, brother, there is no 11." But in this matrix, 11 is there. That's why we said that the third condition, that the last element of each row is smaller than the first element of the next row, was a very important condition. That one condition allowed you to do many things that you can't do here. Now look carefully. You might think that 11 would only be in this row, otherwise it wouldn't be there. But 11 is there too. 11 is there too. Why? Because this matrix tells you only two things: every row is sorted and every column is sorted. There's no other relation beyond that. You can't say that if 19 is there, then all the items below it must be greater than 19. Not all the items below it are greater than 19. If you see 19 here, it simply means that all the items in this row will be smaller than 19, and all the items in this column below will be greater than 19. What happens in this area diagonally from 19 doesn't mean anything to you. Similarly, if you see six here, it means only one or two things: these items will be greater than six, or smaller. The items to the right will be greater than six. The one above it will be smaller than six. The one below it will be greater than six. But you have no idea what happens here, and you can't say very deterministically what it will be like. That's why the trick of finding that row and searching within that row fails here, because this 11 could have been anywhere. This 11 could have been here, could have been here, could have been anywhere. So that's why you can't do that trick here either. So, we saw that both the tests we tried yesterday failed here. Why? Because one condition has been removed: the entire matrix isn't sorted; just every row is sorted, every column is sorted. It doesn't mean that each row is sorted or not. So, let's use our brains a little more and see what we can do. Think, think, think. If you ever feel like the previous method isn't working, don't despair. Think, if the previous method isn't working, what will work? Let's see what will work. Right? So, let's think together. So, while thinking about this, you have to remember the core concept of binary search. Don't ever remember that binary search means low, high, mid. No, we haven't taught it. So, what do you have to remember about what binary search was used for? So what have we been doing in binary search so far? What we've been doing so far is that we'd guess an answer, guess whatever we needed to find, and then look at it, thinking, "Well, if this is the answer, that's great." Otherwise, we'd eliminate. Meaning, we'd say, "Okay?" Now, if this isn't the answer, then we'd either ignore the right part. Or we'd ignore the left part. In other words, we'd either skip to the smaller answer and go to the larger one. Or we'd skip to any larger answer and go to the smaller one. This has happened in every question, whether it's a simple search, a mountain, a cocoa maker, or a book allocation. We'd make these guesses, and we'd realize, "Okay, man. There's no point in looking at the larger one. Just keep looking at the smaller one." Or, "Okay, there's no point in looking at the smaller one. Let's look at the larger one." So, let's go. Whenever you encounter a matrix question, and you think it's a sorted matrix question, it's most likely going to involve binary search or HIP. I'm not talking about HIP because you probably don't know anything about HIP. That's okay. So, any sorted matrix question, there's a high chance it'll involve binary search or HIP. If it's an unsorted matrix, then a graph will be used. That's a different topic. So, always try to start from the corner of the matrix in any such question. To guess what it means, you can try any index. You can guess, "Is this 11?" No, it's not 11. It's less than 11. Then you'll be at a loss for what to do. That's why it's preferable to start from the corners. Kona means corner. For simplicity's sake, let's start from a corner. How many corners are there in this? Four. 1, 2, 3, and four. Okay. Just for simplicity's sake, let's start with this corner. There are four corners, so we'll look at all four. I think we'll start with this. So what do you do? What does starting with this mean? You're starting with this. You're looking at the entire matrix. Okay? So, one index won't do. If you say, take the index equal to three, three won't do. Yes, you can extract the rows and columns from three, but it's not necessary. What do you do? Take i = 4, which is here, and take j = 0. So you'll arrive at this. i = 0 means the array of i and j. So, where do you arrive? You've reached this corner. Okay? First, check whether this corner element, whatever element is here, is equal to my target. It's equal to 11. So you'll know it's not equal to 11. Okay? It's not equal to 11. If it were equal, you'd return true. The program would have ended perfectly. But it's not equal. So there are two possible cases. Now, either this 18 is greater than 11, or this 18 is smaller than 11. There are only two possible cases. What if it's not equal? It's either greater or smaller. So here we can see that 18 is greater than 11. Okay? Now, if 18 is greater than 11, then it won't work here. This 18 won't work. You'll have to move somewhere. But where will you move? Now comes the concept of elimination. Look, what did you understand from this 18? This 18 is greater than 11. You can see that this 18 is greater than 11. Okay. Do you know one more thing about each row? It's sorted. Each row is sorted within itself. Meaning, 18, 21, 23, 26, 30— these rows are sorted in their own right. And each column is also sorted. Similarly, each column is sorted. Okay. Now, what will we decide? If we talk about one row, this 18, this 18. Let's talk about this 18. So, what is the identity of this 18? What is the identity of this 18? If someone asked you, "Tell me the address of this 18? Tell me the home address?" What would you say? This 18 is in row number four and column number 0. This 18 lives in, or belongs to, row number four and column number 0. Okay. Now, what will we do? Either remove row number four from our game, or remove column number 0 from our game. Let's see how to remove it. You've discovered that 18 is greater than 11. Okay. this entire row number four, this entire row number four, do you need to search for it now? No, you don't. Why? Because what was 18? Look carefully at 18. The first element of this row is 18. If 18 is greater than this 11, your target, then this entire row will be greater than your target. This is an absolute truth; no one can change it. Yes, look at column zero. The last element of column zero is 18. You've found 18 here. It's possible that 11 could be there. There's no word on whether 11 could be there or not. But one absolute truth you've discovered is that 11 cannot be there in row number four. Why? Because you're looking at the element at the beginning of row number four, 18. That's greater than your target. And this entire row is sorted. This means these four elements will be sorted. So, which one can you eliminate? Can you eliminate row number four or column number zero? You can eliminate row number four. So, eliminate it. Eliminate row number four. Eliminate the entire row. See, eliminated, eliminated, eliminated. With just one check, you've cleared an entire row. Look, your matrix has gotten a little smaller. Your matrix has gotten smaller. But, did you eliminate column number zero? No, you still have to check column number zero, but what did you do? You removed row number four. Now that row number four is gone, where should you proceed? Row number three. Row number three and column number zero, that is, just above this, just above this, because we always try to start from the corner of the matrix. Which corner did you start from before? You started from this corner. What did you find out? This entire row is useless. You eliminated it all this way. What matrix is left? This matrix is left. What corner is it? The corner we were interested in is this bottom-left corner. This is its corner. How can it be found? Just by going up. Now you've found it. Now you've found it. This 10. What is the identity of 10? What is the identity of 10? If we ask for the identity of 10, tell us its address, it belongs to row 3 and column 0. Okay? Now repeat the same thing. Is 10 greater or less than your 11? 10 is smaller than your 11. 10 is less than your 11. So, what can you eliminate now? What can you eliminate in row 3 and column 0? Look very carefully. Look, this one has already been eliminated. This is the end of your matrix. Your matrix is just this much left. Now look. 10 is the first element of your row number three. 10 is the first element of your row number three and it is less than 11. Meaning you need an element greater than 10. So there could be an element greater than 10 here. So it's possible that your 11 is in this row, so you can't eliminate this row. But 10 is now the last element of your column. We're repeatedly saying that the column below is the row below. The last element left in this column number zero is 10. What does this mean? If 10 is less than 11, all these elements must be less than 11, so what do you know? Your 11 can never be in column number zero. Why? Because you checked the last column number 0, you found out that it was greater than 11, meaning this could never happen. So what would you eliminate? Eliminate column number zero. Let's eliminate it. Let's eliminate it. Eliminated, eliminated, eliminated. Now look at your matrix, what's left? What's left of your matrix? This one. Now that you've eliminated column number zero, which corner of this remaining matrix is it? Which corner is it? This corner. How will this corner be placed? Move right. What should you do? Move right. Come here. What is this? What is this? It's row three, because row 3 wasn't eliminated. What was eliminated? Column zero was eliminated. Now, which column have you ended up in after eliminating column zero? Column one. Where have you ended up standing now? You've ended up standing at 13. Repeat the same thing. 13 is greater than 11. 13 is greater than 11. What does this mean? 13 is now the first element of this row, row number three. If 13 itself is greater than this, then the entire row must be greater than 11. 11 can never be in this row. What should we do? Eliminate this row. Can't eliminate this column. Why? Because 13 is greater. 11 could be here. Absolutely possible. But it can never be in this row. What are we eliminating? Eliminate the row. Let's eliminate this entire row. eliminate, eliminate, eliminate. After eliminating the row, where do we go? Go up. Why? Why? Because what's left of your matrix? This one is left of your matrix. Look where its corner is? Six. Up, up, up. Now where are you? Now, if you look carefully, it will make some sense. Only if you look carefully will it sink in. We're explaining this as simply as possible. Okay. What have you come to? You're now in row two, column one. What do you have? Six. Now you're in it. Is six less than 11 or greater than 11? 6 is less than 11. What does this mean? What will be eliminated? Six is the last element in this column. Meaning, the largest element left in this column is six. If six is less than 11, then both of these must definitely be less than 11. So, 11 can never be in this column. Yes, it could be in this row. I don't know if it could be in that row. It could be, but it definitely can't be in this column. So, what will be eliminated? The column will be eliminated. Let's eliminate it. Eliminate the column. eliminated, eliminated. Where do we go? Right. Right, right. Where did row number two, column number two go? Nine. Similarly, Nine is also less than 11, which means the elements above nine will definitely be smaller because the last element of this column is nine. The last element is nine. Eliminated eliminated column eliminated eliminated eliminated. Where to go? Go right. Do nothing. Go right. The row will remain the same. The column will increase. The column will increase. 16, 16 is greater than 11. 16 is greater than 11. So what does this mean? 11 can never be in this row because 16 is the first element of this row. Don't do it in this column. 16 is the last element of the column. So, an element less than 16 could be above 11. But you'll never find 11 in this row. What will be eliminated now? The row will be eliminated. Let's eliminate this row. eliminated. This row is eliminated. What's the remaining matrix? This one. What will its corner be? We have to go up. Going up means row = row = 1, row = 1, column will remain the same. Row = 1, column will remain the same. What do you get? 12. 12 is greater than 11, 12 is greater than 11. Look carefully. The last, first element of this row is 12, which means 11 can never be in it. It can never be in it. What will be eliminated? This row will be eliminated. Not the column. Look, because 11 is above, 11 is above. So you might understand why it won't be? So eliminate the row. How do you do it? Eliminate this row. Move the eliminated row up. Move the row up. Did the row come up? Did one come up? It seems we've also mistaken the zero. Well, there must be some one here. Eliminate one. Row = 0, column = 3 is equal to 3. What will happen in row = 0, column = 3? 11. You found 11 and returned it. You found 11 and returned it. But let's say what were you looking for? You were looking for something that doesn't exist. Let's see that too. So you got 11. Again, let's tell you what you did. We're going to look at the corners of this matrix. We're looking at the corners of whatever matrix is left. Okay? We're looking at its corners. So, what did we say, how do we find the corners? So, what do we do? We take row = 4 and column equal to 0. Which corner do we look at? This corner. Okay? What do we look at after that? Now either of these can be equal, so very good. But now, let's say what is the array of rows and array of columns? It's bigger than your target. What happened? It's bigger. For example, 18 is greater than 11. So what we said was that if 18 is greater than your 11, then what does it mean? All the people in this row are greater than 11. So, this can never happen in this row. It can happen in a column. So, this entire row was eliminated. What did "eliminate" mean? Row minus minus, and column equal. When you moved up, when you moved up, row = 3 and column is equal to 0, you would know that 10 is less than 11, 10 is less than 11. What did this tell you? 10 is the last in this column, so if this is less than 11, this entire column will be less than 11. So what did you eliminate? Column, column eliminated, eliminated, eliminated. So where did you move right? How does one move right? And under what conditions? When an array of rows and an array of columns is less than the target, you eliminate the entire column. Eliminating a column means moving right. How? Column plus. Keep doing this. For how long? See. Where did the row begin? Where did the row begin? The last row means n-1. Where did the column begin? From 0. Each time, the row becomes minus and the column becomes plus. So, how long do you have to do this? As long as the row is greater than equal to 0 and each time the column becomes plus, how far will the column go? The maximum number of columns will go up to m, won't it? You won't go beyond that. And the column is less than m. Keep doing this as long as this happens. Starting from one corner, you'll see that in every operation, we either eliminate a row or a column. They never do both. Both can never happen. Both things can never happen. If you reached 18 and realized that 18 is greater than 11, you would have said that this row would be eliminated. This column wasn't eliminated. Why? Because 18 is the last element in this column. That's why we said we'll start from the corner so that this can happen. This is the last element in this 18. So, 11 could be in this column. It could definitely be in this column. You don't know. But you know one thing: it absolutely cannot be in this row. Because the first element of this row is 18. 18 is greater than 11. You won't be able to do anything with the entire row. So, what were we eliminating every time? Row or column? That's the point. But one doubt should arise in your mind: okay, if you had to choose a corner, what was so special about this corner? This is also a corner. This is also a corner. Absolutely. Your doubt is absolutely valid. This doubt should arise. And this doubt should definitely arise. How can you not assume that what he says is the absolute truth? No, you should ask why this won't happen? Why didn't you take that corner? Why did you take this corner? Let's see. Could you take any other corner? Absolutely. Look, let's take all four corners and see what our goal is? Look, taking a corner isn't because we want to plot a corner. No. The goal of taking a corner is that in every operation, you should be able to eliminate either a row or a column; the entire column, the entire column, and the entire row should be the same. So, that's your requirement. Try all four corners. If you can, that's absolutely fine. Let's do one thing: create the matrix again, and this time we'll try starting from a different corner. This time, we'll look at a different corner to see if elimination is possible. If elimination is possible, do it. If it's not possible, don't do it. 0 1 2 3 4 0 1 2 3 4 What's your matrix? 1 4 7 11 15 2 5 8 12 and 19 3 6 9 16 and 22 10 13 14 17 24 18 21 23 26 and 30 Okay? Let's start from that corner. Why can't we do it here? Absolutely. So, what's your row? Row is equal to 0 and column is equal to 4, so this is just the opposite corner. What was it last time? Row was here, and column was zero. Now, row number is zero, and column number is the last one, so this is one corner. Okay. Let's say your target is 11. Now you want to find 11. Now, look, 15 is greater than 11. So, look at what you'll learn from this. First, is 15 the first or the last in this row? 15 is the last element in this row. Okay. So, if 15 is greater than this, what do you need? Now, if you need elements smaller than 15, you can find elements smaller than 15 on this side. So, you can't eliminate this row. But 15 is the first element in this column. The first element, and this entire column is sorted. What does this mean? If the first element of this column is greater than 11, greater than your target, then this entire column will be greater than your target. So, can you eliminate the column in this? Yes, you absolutely can. What can you do with it? eliminate, eliminate, eliminate. What does "eliminate" mean? It was column four. Now it's eliminated. In the remaining matrix, which is the top right corner? How do you find this one? Column minus column minus minus minus means column three, and luckily you found 11 here. So, yes, you can. Let's look at another example. Suppose you were searching for 12. You were searching for 12. Just for example, you were searching for 12. Now, where did you get here? You tried setting the row to 0 and the column to 3. What did you find? 11 is < 12. 11 is < 12. Now, look carefully. 11 is < 12 means you need a value greater than 11. So, can you eliminate this column? No. No, because there could be a value greater than 11. 11 is the first element in this column, so you might find 12 in that column, but this is the last element left in this row, and as the last element in this row, it is the largest element in this row. And if 11 is less than 12, less than your target, this entire row will be less than 12 because this row is sorted. So what can you eliminate in this? The column of the row? You can eliminate the row, but this row is useless. What can you do now? Eliminate this entire row, eliminate, eliminate. And what can you do? Bring the row down. How? Row plus plus. So, yes, you can do it using This corner worked. This corner worked. Let's see if there are two more corners left. Let's see if they work. Creating this matrix is a very difficult task. It's okay, just bear with me. We're explaining this because we don't want you to memorize that this is how it is. This doesn't happen. That means we're not some Gautam Buddha who says that only what we say will happen and nothing else will happen. No. Whatever can happen will happen. What cannot happen will not happen. So let's see that both corners work. They work equally. Why does it work equally? Because you can either eliminate a row or a column. Let's see. There are two corners left. 1 4 7 11 15 2 5 8 12 19 3 6 9 16 and 22 10 13 14 17 24 18 21 23 26 and 30 Very good. So what do you do now? Now what you'll do is, if we see that there are two corners left, take this corner. Why can't we take the first corner? Of course you can. So its row is also zero. Its column is also zero. Both columns are zero. Suppose you're looking for 11. So you know that one is < 11. 1 is less than 11. Let's see if you can eliminate one of the rows and columns. You need a value greater than one, because one is less than 11. One is the first element of its row. So, can you eliminate this row? You can't, because adding one would cause a mess. You see, an element greater than one could be in this row, because one is the first element of its row. The row itself may not be eliminated, but you can't eliminate this column either, because you need an element greater than one. An element greater than one could be in this column, because one is the first element of this column. So, let's see why you can't do anything, because one is the first element of its row and one is the first element of its column. So if you want a value greater than one, it can be in this direction and it can be in this direction. So, which one can you eliminate? No one. You can only eliminate one, saying, "Yeah, okay, one can't be my answer." The rest of the rows and columns can be anything. So, when couldn't you eliminate row or column one from one? When you started from this corner. This corner won't work. Let's see, there's one more column left. One more corner, this one. What does it say? Stop 4. Column is equal to 4. Now what? 30 is greater than 11. So, you want a value less than 30, right? But 30 is the last element of your row. This means that this row could contain a value less than 30. Meaning, it could be 11, I don't know, it could be. You can't eliminate this row. Similarly, 30 is the last element in its column, so this 11 could be above it. Because you want a value less than 30. Anything less than 30 can be found above it. Again, you can't eliminate your row or column. Why? Because 30 is the first element of this row and the last element of this column. You'll find a value less than 30 above it, and a value less than 30 here, so you can't eliminate anything; you can only eliminate 30. So, that's why these two corners won't work because you can't eliminate rows or columns. Why did these two corners work? Because what would have happened with this one, if you had taken 18, it would have said that we live in row 4 and column zero, meaning that this 18 was the last element of its row and the first element of its column, sorry, of its own row. This was the first element of your row, the first element of row four. But it was the last element of column zero. That's why you were able to do this. Similarly, if you considered this corner, five, it would say, "We live in row zero and column four." So this was the last element of row zero, and this was the first element of column four. So these two were inverted. These were inverted, so you could do this: if this is larger, then perhaps all the ones below it would be larger, so eliminate the one below it; if this is smaller, then perhaps all the ones to the left would be smaller, so eliminate them. But once you reach these two corners, you can't do anything. Because if you want an element smaller than this, the smaller element will be found in this row as well. It will be found here as well, and in this column as well. Similarly, if you want 30, you want the smaller element than 30, you will find the smaller element in the upper column as well. What will you do if it is found in this row as well? You won't be able to do anything. That's why it's important to start from one of these two corners. You can do this or that, as you wish, but these two corners won't work. Okay? And why start from the corner? Because it's logical to start from the corner. Because you want to empty the matrix one by one. What are we doing? We're slowly cutting the matrix from the bottom. Sometimes we cut this, and the matrix becomes smaller. Then we cut this, and the matrix becomes even smaller. Then we cut this, and the matrix remains this much. Then we cut this, and the matrix remains this much. So slowly, slowly, watch us cut the matrix. So, when we cut anything, where do we cut it? We cut it from the end, right? Now you'll start cutting from the middle. You'll say from the middle, 'Okay, this column is useless.' That won't be fun. Suppose you say, 'No, I won't start from the corner. I'll start from here.' Let's start here. So, your nine is less than 11. Okay? 9 is less than 11. So let's see what you can eliminate. First, you can eliminate this. You can eliminate all the rows to the left of the nine, because all the left ones will be smaller. You can eliminate this too. But look, you couldn't completely eliminate any rows or columns. You eliminated half a row and half a column. So, you couldn't completely eliminate anything, so what do you do now? Now, you have to search here, there, too. Where do you search? It's difficult. So, what happens with the corner here? If you cut a row, it cuts the entire matrix. If you cut a column, it cuts the entire matrix. So, that's the benefit. So, that's a dry run. Let's look at the code. It's a very simple code. So, we'll build from this corner. We mean row = n-1 and high zero. You can create it from any corner. You can create it from that corner. It will be created. So first, you'll be given a matrix. So what will we do? Let's make int n = a dot size. Let's make int m = a0 dot size. Okay? What will we do after that? Let's take two variables: row = n-1 int column = 0. We're taking the bottom corner. We're taking the bottom left corner. So, while row is n- 1, row will slowly move up. So, as long as row is greater than zero, column will slowly move right. So, your column must be less than m. If you get an array of rows and columns equal to the target, return true. Very good, right? You're very lucky. Return true. But now you have two conditions: if the array of rows and columns is greater than the target, then the target is greater than the target. Look above, 18 is greater than the target, 18 greater than. So what did you eliminate? You need elements smaller than 18, so the smaller elements will be found in this column, not in this row. Eliminate row, how about eliminating row? Row minus, row minus minus, what? Row minus. Else, else, else! If this gets smaller, if this gets smaller, what do you do? Let's say it's 10 smaller, 10 smaller, meaning you need elements greater than 10. Now, you won't find elements greater than 10 in this column because the last element of this column was 10, so the entire column would be eliminated. How would you eliminate the entire column? Just add column plus. The row will remain there because elements greater than 10 will be found here. So, we're assuming you remember that. Else, column plus plus, turn it off. If you still don't find anything after this. So, now you've got what you wanted, just do it. So, what's the time complexity? Look. What are you doing each time? Each time, you're either eliminating a row, a column, or a column. So, in the worst case scenario, you'll eliminate each row one by one. You'll also eliminate each column one by one. You won't get the answer. What is the total number of rows? Why n + m, or n + 1? Because what you can do in the worst case scenario is eliminate one row at a time. So, just for example, in the beginning, the rows and columns looked like this. Initially, you had a total of five rows and five columns. So, how long will this program run? Until all the rows are eliminated. Suppose you eliminate all the rows, then it's finished, or if all the columns are eliminated, then it's finished because there's a condition like that? The root is equal to 0, and the column is less than. This means that if all the rows and columns are zero, the work is over. Let's eliminate them one by one. First, the row, then the column, and see the worst case scenario. Let's see what happens. From five, make it four. This is five. Now, make the column four, then four. Then three, then four. Then three, then three. We're taking the worst case scenario: eliminating a row once, eliminating a column once, so that the program runs as long as possible. Then make it two, then three. Make it two, then two. Make it one, then two. Then make it one, then one. After that, make it zero and one. It will end after zero and one. That's right. It will end. See how many times it runs. 1 2 3 4 5 6 7 8 9 10. What is 10? 5 + 5. Now we're turning five into zero. We're turning that five into zero as well. So what's the maximum you can do? Can you do it 10 times or do it once at a time? So what's its time complexity? Order of n + m. So this was a very good question, please submit it. Isn't it? Okay. So, let's get to our main question. What is our main question? Which was already an existing hard question, for which we've just created the premise that we should look at the corners and how we can make decisions based on the corners. You're given the same thing. You're given a matrix that's sorted rowwise and columnwise. There's no relation between rows, meaning one row and the next. It's not like the last row in this row is the same as the previous row. Okay? So, it's the same matrix as in the previous question. But what do you need to explain in this? In the first one, you had to search for one and tell if it existed. In this one, you'd have to provide k, and you'd have to specify the kth smallest element in this matrix. Kth smallest element. What does this mean? If we write this matrix in sorted order, with all the numbers, one would come first. Then five, then nine. Then 10, then 11, then 12, then 13 twice, and then 15. If we try to count, where is the kth smallest? If we try to count, it's one, two, three, four, five, six, seven, and eight. This means kth smallest, meaning eight smallest. So what do you return? You return 13. That's your question. Okay. Now, why were we teaching so much about this? We were teaching this because, if you look at this question, it's a hard question. It's actually a hard question because the question tells you to find the smallest. Okay. If you want to find the kth smallest, how do you find the meaning? You can't even do it like we started from the corner, 12. So, how do you find out whether 12 is the kth smallest or not? There's no such relation between 12 and 12. You could determine whether 12 is larger or smaller than a target number. That would be easy. But how would you know if 12 is your kth smallest? That's why this question becomes hard. Okay. Let's think. Let's think. What if we don't get it? We will think. First of all, we've already told you that if you're ever given a sorted matrix, think in binary order or heap order. So, tell me one thing: whatever your answer is, it doesn't matter what number. It will be a number from this matrix. If you want to find the smallest number in this matrix, you'll have to find a number from this matrix. In this matrix, you need to see nine types of numbers. What's the smallest number in this matrix? What's the smallest number? The smallest number is one, which is an array of 0 and 0. And what's the largest number in this matrix? What's the largest number in this matrix? It's 15. You'll find it as an array of two and two, or an array of n-1, n-1. Whatever your answer is, it'll fall somewhere between these two. One and 15 won't mean your answer will be 20. Why won't it? Because there's no 20 in the matrix. The largest number in the matrix is 15, the smallest number is one. Meaning, no number in the entire matrix is smaller than one and no number is greater than 15. So, you've learned that whatever my answer is, it will be between one and 15. Okay. It will be between one and 15. Okay. Now let's write down all the numbers between one and 15. Let's write down all the numbers. It doesn't matter whether they're in the matrix or not. Let's write them down. 1 2 3 4 5 6 7 8 9 10. Listen very carefully. 11, 12, 13, 14, and 15—that's your answer. It will be in this, it will be in this, yes. But there's a problem with this. The problem is that all the elements between one and 15 aren't in your matrix. There are nine numbers in your matrix, so it's not like your matrix has nine; You can see that it's not four, it's not three. So, what do you have to say? You have to say the kth smallest element in the matrix, the kth smallest element in the matrix. So, What does kth smallest element mean? Let's see for a moment. You have to say kth smallest. This means that if you write down all the numbers and start counting from one, somewhere you'll come up with a number that comes in the kth position. What will come up? It will come in the kth position. Okay. How many numbers will be smaller than this? How many numbers will be smaller than this? There will be k-1 small numbers. There will be k-1 small numbers. That's what the 'k' position means, isn't it, brother? That's what the 'k' position means, isn't it? What number will be smaller than the one that is in the 'k' position? There will be k-1 numbers smaller than this. Okay, so remember this, so remember this one thing. Okay, now if we tell you, "Look, you know your answer space. Whatever my answer is going to be, it's going to be between 1 and 15, it's going to be somewhere in between." So, if we tell you to guess any number between these, any number at all. For example, guess four. Guess four. Don't think about whether this number is in the four matrix or not. Guess four, so my answer could be four. Okay. When could four be your answer? If you figure this out. If you figure out the number of elements. Listen very carefully. Right now, we're going with four, and we've guessed four in our minds, thinking my answer could be four. You don't know if four is the answer. You don't even know if four is in your matrix. Four isn't there at all. We don't even know if four is in the matrix. Okay. But we can find one thing out very easily. You guessed four, right? The number of elements in your matrix is the number of elements smaller than and equal to four. If you somehow figure out how many elements in your matrix are smaller than or equal to four, what do you get? If we just look at the matrix and tell you, "Let's look at the matrix and tell us," you'll say one. Yes, there's only one element, one, and all the other elements are bigger than four. What answer did you get to the question, "smaller than four " or "element?" You got one. One means one element, one element greater than four. Can four ever be your answer? No, it can't be. Why can't it be? Look. You found out how many elements are smaller than four in this matrix? You found out there's only one element. What is your K? Your K is eight. Meaning, whatever your answer should have been, it was the ideal answer. The ideal answer should have been at the eighth position. At the eighth position, that is, how many elements smaller than this should you have gotten? You should have gotten seven elements. You should have gotten seven elements smaller than this. How many elements smaller than this did you get at four? You got one element. So, can four be your answer? Absolutely not. Absolutely not. And if four were your answer, now look, four isn't even in the matrix. So, four wasn't there anyway. But even if four were in the matrix, even if four were in the matrix, four couldn't have been your answer. Why? Because when we calculated the number of elements in the matrix that are smaller than four, what was my answer? One. Four can never be your answer. Four is gone. And tell me one more thing, if four can't be your answer, can three be your answer? When you calculate the number of elements in a matrix smaller than and equal to three from three, the answer will be less than one. One or less than one. Even three will be one. It's impossible that if you did this for three: how many elements are smaller than three? You got nine elements smaller than three. That's impossible. Four also has nine. So, four can't be your answer. Anything less than four can't be your answer. So, how do you figure this out? We'll discuss this a little later. But you understand, right? If four can't be my answer. Why can't four be my answer? Because if we calculate how many elements are less than or equal to four, we know that only one element is my answer. So, if four is less than k, it is less than k. So, my answer absolutely can't be four. And four can't be my answer. So, all the elements smaller than four in the space in that answer can't be my answer either. So, these four are eliminated. Okay. Try another guess. Try another guess. You guessed six. Do the same thing. How many elements are there in the matrix that are six or smaller than six? You'll find out that there's only one and five, and all the others are bigger. So what was the answer to that? What was the answer to six? Two. So, if the answer to six was two, could that be your answer? No. Because what did you say K? Eight. So, eight means there should have been seven smaller than this. Or if you had written smaller than and equal to two, it should have been k. It should have been k. Meaning, if from the eighth position, say, a number smaller than that and equal to two came to the eighth position, the answer should have been eight. So this also can't be your answer. Okay. Five also got lost because of six. Okay? Now take another example. Guess 14. Guess 14. 14 isn't in your matrix. 14 isn't in your matrix. What's the harm in guessing? Guessing doesn't cost much, right? Guess it, brother. Now repeat the same thing for 14: how many things are smaller than or equal to 14? You'll find one, five, nine, 10, 11, 13, 12, and 13. How many elements are there? The answer is eight. The answer is eight, yes, yes. Now tell me, when you calculate how many are less than or equal to 14? Your answer is eight, which should have been, which should have been, which is eight. What is eight? 8 is greater than equal to your k.> equal to k. So does that mean we should return 14? No. Because you don't know if 14 is in your matrix or not. You can find the answer on this number line. It could be 14, brother. It could be 14. You don't know if 14 is in your matrix or not. You don't know if 14 is in your matrix or not. You won't know if 14 is in your matrix or not. You won't know without searching. So, look, 14 could be your answer, so we'll put 14 in it. Now, if 14 is here, you found out that when I wrote my 14, there were eight elements less than or equal to 14. I had eight elements, which was my k. Now tell me, can 15 ever be your answer? No, because even if 15 is in the matrix, it would come after 14. If it comes after 14, then it becomes k + 1. So, if you find out at 14, yes, when we calculate how many numbers in the matrix are less than or equal to me, you get the answer eight. So you know that 15 can't be my answer, because 15 comes after it, right? 15 comes after it, right? Okay, so you know that 15 can't be my answer, but 14 can be; not sure because I don't know whether 14 is in the matrix or not. Now, let's try another guess: nine. How many are smaller than nine? 1, 5, 9, just three. Three is absolutely impossible because it's less than k. So, how many are less than or less than nine? If three elements can't exist, then it can never exist in the world. When nine is gone, seven is gone with it. 10 11 12 13 left. Guess 12. How many elements are greater than 12? 1 2 3 4 5 6 7 Can 12 be your answer? No, it can't be. 12 See why we're saying 12 can never be your answer? Because you just said 12, so we wrote 12 here. Now let's ask a question: how many elements in the matrix are less than or equal to 12? So you found out that there are seven elements that are less than or equal to 12. So what does it mean that only seven elements are less than or equal to 12? Meaning, you'd have something like one, two, four, five, six, seven, eight, or something. All in all, there are seven elements that are less than or equal to my 12. Okay. So even 12 can't be your answer. Even 12 can't be your answer. Why can't it be? Because look, what do you want? K = 8. You wanted the smallest at. Even 12 can't be your answer. Now, when 12 is added, 11 is added, and 10 is added. What's left? Only one is left. 13. Guess 13. See what comes with 13? 1 5 9 10 11 13 12 13 at at at yes at. This means there are eight elements in the matrix that are less than or equal to 13. Less than or equal to 13. What does this mean? 13 could be your answer. 13 could be your answer. Now, look, when we say this, we're explaining it very carefully because it's very important. We don't want you to memorize it. See what we're doing? We're first taking a number line. What number line are we taking? From one to 15. Because we know my answer will be here. Okay. Then, let's guess any element from it. Let's say we guess for 13, see if it's 13. What do you figure out after that? Now, look at the matrix, two cases will be formed. Look carefully, it will become clear. How many elements are there in the matrix? How many elements are there in the matrix? Which is less than equal to 13? You find out that there are eight. The answer to that is eight. Now, this number eight can be anything. It could be like this. Look. It could be like this: 1 2 3 4 5 6 is what it is? It's six. 7 8 9 10 is eight, isn't it? The answer to that is eight. It could be like this. Do you have this element in your matrix? It's there here too, isn't it? What did you ask in the matrix, how many are less than equal to 13? You said eight. Maybe your matrix looks like this. It looks from one to eight. So is 13 your answer? 13 is not your answer. 13 is not your answer. Why? Why? Because 13 is not in the matrix. Okay. But, but, but your answer could be 13. Your answer could be 13. And now, to get your real answer, you'll have to try and subtract 13 a little. You'll have to subtract 13 a little. You'll have to subtract. When you subtract, you'll eventually get eight. Because what is the real answer to this matrix? Eight. Because now, if you expand this matrix and write it, you'll see 1 2 3 4 5 6 7 8. So, its real answer is eight, but for that, you'll have to come down a little from 13. Why aren't you going beyond 13? Because why aren't you going beyond 13? Suppose you go beyond 13 to 15. Then 15 can't be your answer because there are eight elements less than 13. There might be ten elements less than equal to 15. There might be ten elements less than 15. Suppose this happens. When you write 15, your matrix will show eight, and 14 and 15 will be like this. 10 elements are greater than 15. When you write these also in an expanded form. When you write these also in an expanded form, you will get 1 2 3 4 5 6 7 8 14 and 15. See what your answer will be in this too. 1 2 3 4 5 6 7 8 will come out to be eight. There's no point in going further. If you go further, 15, 20, it will just keep increasing. But the eight smallest. Eight smallest will always be eight, which you've already found once at 13. Now you don't need to go above 13. Let's go below 13. 13 might be the answer. 13 might be the answer. How could 13 be the answer? 13 could be the answer. You ask, "How many elements are less than equal to 13?" Did you know there are eight elements? Eight elements. And which eight elements are in the matrix? Suppose the matrix contains elements like 1, 2, 3, 4, 5, 6, 7, and 13 might actually be 13. So you'll know there are eight elements less than equal to 13. So what would your answer be in this case? 13 would be your answer. In this case, your answer would be 13. That's why we store 13. We don't completely accept 13 as our answer, nor do we completely reject it, saying it's not our answer. It could be the answer. If the matrix is like this, then 13 will be your answer. If the matrix is like this, then 13 will be your answer. Okay, let's say you got 8. Right now, you might be thinking that K = 8, so exactly eight is less than this. Suppose when you guessed for 13, you found out that 10 is less than or equal to 13 in the matrix, and it looks like this. And that's how your matrix looks. Up to seven, it was fine. Now your matrix looks like 8 9 10 8 9 10. Okay? Not 8 9 10, just do 8 9 13. 8 9 13 These 10 elements in your matrix, 1 2 3 4 5 6 7 8 9 13, are less than equal to 13, which is why you came up with this. Now, is 13 your answer in this case? No, it's not, because when you expand it and write it out, 1 2 3 4 5 6 7 8 9 13, let's see. This 1 2 3 4 5 6 7 8 is your answer. Your actual answer is eight. How will this happen? When you say to 13, "Okay, 13 can be the answer for what?" For the above case, when 13 can actually be your answer, and we'll look at it a little lower and reduce it a little. What will happen with this? When you actually reduce it to eight, you'll actually reach eight. You'll ask how many people are less than or equal to eight? Your matrix will say that there are so many people less than eight. 1 2 3 4 5 6 7 8 How many people are less than eight? There are eight people. So is eight greater than your case? Yes, greater means greater or equal to means greater. Now, what will your answer be in this case? Eight. In this case, your answer is actually eight. So when you come to this, you store eight in the result and go down further to check. But if you don't get it, your final answer will be eight. That's how it works. That's why when we find the number of elements less than and equal to equal to, guess. So if this number is greater than equal to K, guess. If this number is greater than equal to K, okay? This could be the answer. This could be the answer, but it can't be confirmed. You'll have to go further down and check. Maybe some other smaller number could be the answer. And a smaller number could be the answer. But if you find out that this number is less than k. It's less than k, then let's see why that can't be the answer. Why can't that be the answer at all? Suppose your guess is seven. You ask, brother, how many numbers are there in the matrix? Those that are seven or less than seven are all less than seven. Your matrix said this number is 1 2 3 4 5, right? And 7 is exactly that number. All the other numbers are greater than seven, so what's the answer? 1 2 3 4 5. Your number came out to be six, which is less than k. Now let's see why seven can never be your answer? Because when you expand it, when you write it out, you'll feel like, look, 1 2 3 4 5 7, what happened? First, second, third, fourth, fifth, sixth. What is this? Sixth is the smallest. What do you want? Eighth smallest. Meaning, there's definitely an element in the matrix that would appear in the eighth position here. It's in the eighth position, and this can't be seven. This can't be seven. If this were seven, if this were the real answer, seven, then why isn't your seven here? Your seven here, if someone says it's a duplicate, brother, it's a duplicate. It should be here too. That's why we're also looking for equal to two. We're not just looking for less than, but less than and equal to two. So, the answer to this should have been seven. It didn't come up, right? The next element looks something like this. It looks like eight and nine. That's why it didn't appear in your guess seven. That's why seven can never be your answer. If the answer were seven, anyone would have to hold the kth position. If anyone were to hold the kth position and someone asked them, "Tell me, how many people are younger or equal to you?", their answer would be at least k. It's impossible for someone sitting in the kth position to say, "There are only five people younger or equal to me, brother, we are in the eight position." That's not possible. If you're in eighth grade, if you're in eighth grade, and someone asks you, "How many classes are younger or equal to you?", you'd say, "At least one class, at least eight classes." You can't say, " There are only four classes younger than me, so how are you sitting in the eighth class?" No. Therefore, if this number is less than k, it can't be the answer. However, if this number is greater than k, it can be the answer. It's not entirely certain. It might not be in the matrix. It might not be in the matrix, no problem. Go down and see if You'll find the answer someday. You'll find it anyway. So that's one thing. We hope you understand. If you didn't, rewind and see it once more. Otherwise, please comment and we'll read it again. Now the question comes: how do we find less than or equal to this whole story? How do we find it? We can find it very easily with our corner trick. See how we can find it. See how we can find it. Let's create our matrix. Sorted row wise, 0 1 2 0 1 2, this is 1 5 and times 10 11 13 12 13 and 15. Where do you want to find it? Low is equal to 1, and high is equal to 15. Because our answer is going to lie between these. Okay. What's your first guess? The middle one. What is 1 + 15/2? Eight. Find the answer for eight, whether it's less than or equal to eight. How many elements are in this matrix? What do you do? Start at the corner. That's why the corner is important. Start at the corner. Look at 12. Now you know that 12 is greater than 8, 12 is greater than 8. Now if 12 is greater than eight, does that mean this entire column is greater than eight? Yes, obviously it is. Yes, it is greater. If 12 is greater than eight, then this entire column is greater than eight. Or this entire row, this entire row, this entire row is greater than eight. So, is there a need to search further in this row? No, this row has been ruled out. Move up, brother. Move up. Come here, 10 10 is also greater than eight. No, no, this is not fun at all. It's not fun at all. If 10 is greater than eight, then the entire row will be greater than eight. Move up. Move up. One is < equal to eight. Yes. One is less than equal to eight. What does that mean? What does that mean? If one is less than equal to eight, can we say that the entire row is greater than eight? No. The entire row is not greater than eight. Nine is not greater than eight. So you can't just add up all the elements in that entire row. No. But, but, one and all the ones left above in this column will all be less than eight. Why? Because the column is also sorted. So if you're going like this in this column: if one is greater than eight, one is less than or equal to eight. All the ones left above in this column, even if there are no ones left, will all be greater than eight. If you're on row number zero. If you're on row zero and you find out that this element is less than or equal to eight, look at all the things left in this column, all the things left, look, both of these are already eliminated. Both of these are already eliminated. This is already finished. How many things are left in this column? In this column, row plus one, there's one thing left, which is one. Now you can add one to your answer. And now this column is finished. Now this column is finished. Shift the column. Shift the column and come back here. Is five less than equal to eight? Yes, yes, yes. That means, all the things left in this column are finished, brother. These two are already finished because this row was eliminated. But how many things are left above five? Only five is left. You can add one more to your answer. And this column is finished. Shift it. Nine. Is nine < 8? No. No. No. No, 9 > 8. Meaning that now all the people left in this row, all the...only one nine is left in this row. We've taken this very messy example, should we take another example? No problem. Now you can eliminate all the elements left in this row, there's no use. Eliminate row A. As soon as you eliminate row A, you'll end up here, you're finished. Do you know how many people are there? Two people less than eight. If you look now, how many are there? One and five, there are only two people. Let's take another example. This is a very messy example, it will become very clear with one more example. It will become clear with one more example. Is it clear? This question is hard. If you don't understand this question the first time, it's okay. No one knows. Okay? So this question is quite hard. Okay? So what do we say? Another example: 1 5 9 11 13 and 12 13 15. Let's look at 11. Let's look at 11. Let's guess 11 and try to figure out what the answer is for 11. What's your guess? It's 11. Where do we start? From this corner. What does 12 > 11 mean? This entire row is greater than 11. Eliminate the entire row. Eliminate the entire row. Go up to the top row. Same column, column, column, not eliminated, same column. 10, yes. 10 is less than equal to 11. So, what does that mean? This 10 is the last element of this column. Now, it's the last element. If this 10 is less than 11, then all the ones above this column are less than 11. They will be equal to it. Now, how much should you add? You shouldn't just add this 10. You should add both 10 and one. After adding them, eliminate this column. Why? Because 10 is the last element in this column. If 10 is less than 11, it's obvious that one will also be less than 11. So why do we need to do that separately? Just count it and add it. What will we do? How much will we add to our answer? Not one. Which row are you on? You're on row number one. Row number one, sorry, row number one, right? How many items will be left in this? How many items will be left? You can see that 1 + 1 will be two items. That means row + 1, row + 1, so we'll add row + 1 to our answer. How much will we add? Two. You've added two to your answer, and now you can eliminate this column. Now you're done with this column. Move to the next column. Hit right shift and move over here. Is 11 less than equal to 11? yes. But what does that mean? Don't just add this 11. Add all the numbers above this column. How many people are left in this column? Row + 1. Two people are left. Add two to your answer. Add two to your answer. And eliminate this column. You're done. Move to the next row. Move to the next row. Move over here. 13 is greater than 11. That means, the number of people left in this row is 13. 13 is the last person in its row. 13 is the first person in its row. Eliminate 13 as well. Eliminate this row and move up. Move up. Eliminate this row and move up. Nine. Isn't 9 < = 11? Yes. Yes. But we won't just add nine. We'll add all the elements above nine to that column. Which one are you in right now? You're in row to 0. How much will you add? Row + 1, row + 1, add to your answer. Add one to your answer and eliminate this column. Eliminate this column and go right. Going right will finish you. How much is it? 2 + 2 + 1 = 5. See, it's five. We're adding one less than 11. 1 2 3 4 5, all the rest are greater than 11. So what's your answer? Five. So, we'll find the answer and use it in our main binary search. For what? To find the answer for guessing how many numbers are less than or equal to the guess. If this answer, if this answer, is less than k, then we've seen that this guess can never be the answer, and even smaller ones can't be the answer. It's equal to guess + 1, but if this answer is greater than equal to k, then it could be the answer. It's not certain because who knows if it's in the matrix? And even if it's there or not, we don't know. It could be the answer, but you'll have to look at the elements below it. Look at those too, just to make sure. So, i = guess -1, these two things will give you your answer in the end. You will definitely find it. You will definitely find it. How will you find it? Because what are you doing? You're looking for the last element in a certain way. See, if we tell this, guess and answer, how can we tell you the answer. If you write 1 2 3 4 5 6 7 8 9 10 11 12 13 and whatever till 15, if in every guess we ask an answer that number of elements in matrix in matrix less than equal to yes this number should be greater than equal to k. This number should be greater than equal to k. So how will yours look? Yours will look like this. For some time no will come. no, no, no. Suddenly a number will come where it will become 'yes'. Meaning all the elements smaller than this number in the matrix are greater than equal to k and after this obviously they will remain greater than equal to k. It will not happen that there were eight elements smaller than seven, but eight elements smaller than 10 are not found? How will they not be found? If smaller than seven is found, then why will smaller than 10 not be found? After this this will keep coming. After this, 'yes' will keep coming, 'yes' will keep coming. What are you looking for? You're looking for this first occurrence. You're looking for this first occurrence. You're looking for this first occurrence. So what should you do? How do you find the first occurrence? If it's no, go right. If it's here, store it. Go left. We're doing the same thing with the first occurrence. Let's write its code and see if we can write it. So first, let's write a function where we'll tell it our guess, saying, "Brother, my guess is this number. Find the number less than equal to this number." Will it tell us or not? So, let's write an int function into which we'll pass our matrix. We'll pass this matrix into it. Okay? We'll pass our int n, our int m, and our int these things into it. What does it do? Tell me the number of elements in the matrix less than equal to my guess. So what will we do? Let's start from the last corner. Again, you can start from that corner as well. Same as last question. So int roq n-1. int. That's why we wanted to teach both these questions in the same setting and you guys should also read it in the same setting. Because if you read them separately, you would forget. column = 0 Same thing. y row > = 0 end column less < m if array of row column less < equal to guess less than equal to guess So what did they do? They would add the entire column and eliminate the column. They would add the entire column. How did they add it? Let's see this also. In count equals 0 to return. count = count + row + 1 Why are you doing this row + 1? Because suppose you are in any matrix. You are in any matrix. Suppose you're here. You're 0 1 2 3 4, and you're here. Your row = 3. You need to add this element, and all the elements above it. That means you need to add this one too. You need to add this one too. You need to add them all. How many elements are there? How do you get 1 2 3 4? So, if you do 0 1 2 3 + 1, you get four. So, this is a simple trick, simple math. Add row + 1, and what do you do? Eliminate this entire column. Column plus plus will move right. Else else means this is greater than that. If this is the first element of the row, the one in the corner is greater, the entire row will be greater than that. The row will be eliminated. Row minus will move up. Same as the previous question. We'll close the while loop and return the last count. That's it, the fun part. Now it's very easy to write the main function. There's nothing left in the main function. Okay? We'll write the main function in 2 minutes. What's in the main function? In the main function, you now have a matrix. So, int smallest is the name of your function. In this, you've also got your matrix. By doing this, you've been given a matrix, and you've also been given an int, which tells you the kth smallest value. So, first, find its n. By dotting it, that means how many rows are there in the entire matrix? Find its m as well. How many columns are there in the entire matrix? Okay? Now, what will your low be? An array of 0, meaning the smallest element of that matrix. The answer could be there. What could your high be? What could your high be? The last element of the matrix, that corner element, there's no larger element than that in the matrix, so that could be the final n-1 m-1. Okay. Take your rest. Let rest = -1. Now, start writing binary search. while los < = hi int guess equals to lo plus hi by 2 Now what do you do? Find the answer. How many elements are smaller than guess? How many elements are smaller than guess? So how? fun a n m guess. You will get your answer. Now if your answer is less than k. If your answer is less than k. What do you do? Nothing. lo equals to guess + 1 else else else if it is greater than equal to k. Then this could be the answer. There is no certainty. The rest is equal to guess. Its greater elements will never be the answer. Okay? And i = guess-1. Do this. Do this. Finally, press return. Your program is finished. What happened? It's a small program. This is your main binary search. And this is your helper function. What do you think the helper function's time complexity is? Same as last time. Row column, row column, subtraction, order of m + n, order of m + n. What's the time complexity of this one? The maximum element, the maximum element of the matrix, is the log log of the maximum element, and each time you're doing order of m + n in this helper function. This is its time complexity. Okay? Space complexity isn't something. So, you've already answered this question. We hope you understood this. You understood the thing about when we search for less than equal to, we feel that it's a little unclear. I mean, okay. Ah, when you search for things like less than equal to, how do you know that something can be an answer and something can't be an answer? How do you know? We hope you'll comment on what you understand. We'll explain it again. There's no problem with that. We'll explain it to you again. Now, after solving this question, we're going to have to do the dish question. What is that dish question? The Kth smallest in multiplication matrix. There's no need to do anything. Just copy and paste the same code there, because it's already explained to you: given an n and m. You've created a matrix based on those n and m. That matrix is also sorted row-wise and column-wise. You need to use the same code. So, you've learned the Kth smallest in sorted matrix. You've learned that too. Okay? You don't even need to create a matrix. Just read that question once about creating a matrix. Do it yourself, and you'll understand it completely. So, do that question yourself. It was a very difficult question. The hardest question that can be asked in binary search can be asked. There's no harder question than that in binary search. That's right. So today's video is a bit long, so see you tomorrow. Right?
+
+
+[00:00] There's no harder question in binary
+[00:01] search than the one we're going to do
+[00:03] today. This is the hardest question in
+[00:04] binary search. You'll understand that.
+[00:06] A complete binary search doesn't make
+[00:07] it a harder question. This was asked in
+[00:09] the D-SHO interview for 40 LPA, and I
+[00:11] missed it. Why did I miss it? Because,
+[00:13] like you, I thought, "Yeah, okay, I've
+[00:15] studied it. I've studied the basics. I
+[00:17] don't study the hard stuff." I didn't
+[00:19] understand it. I hadn't studied it. I
+[00:20] missed it. One more thing: the video is
+[00:22] going to be very long, because you
+[00:24] won't understand this question directly
+[00:25] . Before that, you'll have to build a
+[00:26] base. You'll have to learn a little.
+[00:28] Like yesterday, we did a 2D matrix.
+[00:30] Some people hadn't even seen that. It's
+[00:31] a great idea. You won't watch it. But
+[00:33] you'll have to build a base before this
+[00:34] , so don't be afraid. If you want to
+[00:36] watch, watch it completely, because
+[00:38] we're seeing that you guys really enjoy
+[00:40] telling kids these days that your
+[00:42] attention span has shrunk. We can't
+[00:44] even watch for 30 seconds. So, you're
+[00:46] not able to sit still right now. You
+[00:47] can't sit for an hour, right? You're
+[00:49] just busy studying, so you can't sit
+[00:51] for an hour. So, don't sit. Let six
+[00:55] months, eight months pass. Let college
+[00:56] finish. You'll get a job in a BPO.
+[00:59] You'll get a sales job in a BPO. Then
+[01:01] you'll sit again. Then you'll sit for
+[01:04] 15 hours a day, you'll sit for 18 hours
+[01:06] . The boss will throw you out in the
+[01:07] sun. Okay? He'll tell you to make a
+[01:09] sale, and if you don't make three sales
+[01:11] , he'll kick you in the ass tomorrow.
+[01:13] All your illnesses will be cured at
+[01:14] that time. Tension, span, this, that,
+[01:16] anxiety, depression, everything will be
+[01:18] cured. Okay? So, we know that at night,
+[01:21] you'll eat, work, eat, and then go to
+[01:23] sleep. You'll definitely cry before bed
+[01:26] . And right now, some guys might think
+[01:28] we're tough. We don't cry at all. Wait
+[01:31] a little while, let that BPO job land
+[01:33] you. When you get a job paying 12,000
+[01:35] rupees and have to work 16 hours a day,
+[01:37] you'll cry a lot. I mean, no one lives
+[01:39] there without crying. At that point,
+[01:40] everything falls into place. All the
+[01:41] excuses are about motivation,
+[01:43] procrastination, and discipline. It's a
+[01:45] very good job. I mean, it's a very good
+[01:47] job that completely reforms a person.
+[01:48] It's a rehab center. Work there for two
+[01:50] or three years. All your illnesses will
+[01:52] be completely cured. Because right now,
+[01:53] you don't understand. Right now, you
+[01:56] don't listen to anyone at home. You
+[01:58] might think my father is crazy, my
+[02:00] mother is illiterate, so what will she
+[02:02] say to me? If someone tells me, that's
+[02:04] a good thing, so keep watching. So,
+[02:06] don't watch these academic things and
+[02:07] keep watching CarryMinati and Viveki
+[02:09] Vines. See what Kartik Aryan did today,
+[02:11] and there are 10-20 other scoundrels,
+[02:13] watch their videos thoroughly. So,
+[02:14] however many years or days your parents
+[02:16] are raising you, watch them. It will
+[02:18] end someday. This life won't last a
+[02:20] lifetime; it will end someday. After
+[02:23] that, you'll go into the real world and
+[02:25] the world will grab you and break you
+[02:26] in the middle, because you're hollow
+[02:28] inside, you don't know anything inside.
+[02:30] So, again, you'll think they're saying
+[02:32] this or that. This is the truth, isn't
+[02:34] it? Because we've seen the world. We
+[02:36] were just like you in college at times.
+[02:38] We too made many mistakes. Now, we
+[02:40] understand that people were right, but
+[02:42] shouldn't have done it. So, watch it
+[02:44] thoroughly, be patient and drink some
+[02:46] water. Let's get started. Now, after
+[02:49] seeing these questions, you'll feel
+[02:50] like they asked the same questions yesterday. They're asking the same
+[02:51] questions again. No, it's not like that
+[02:53] . Look, you're given a matrix that's
+[02:55] sorted row-wise and column-wise. What
+[02:56] does that mean? Each row is sorted on
+[02:58] its own. Okay? Each column is also
+[03:01] sorted on its own. So you might think,
+[03:03] yes, yesterday's matrix was also there,
+[03:04] so we need to find 11 in it. So what
+[03:05] did we do yesterday? We took the zeroth
+[03:07] index and the last index, which would
+[03:09] be 24 here. We took the middle row and
+[03:11] column, and calculated the row and
+[03:13] column, and calculated the size. But,
+[03:15] there's something missing here.
+[03:17] Yesterday's question, or yesterday's
+[03:19] matrix, had another special property:
+[03:21] the last item in this row was smaller
+[03:23] than the first item in the next row.
+[03:26] What this meant was that, say, the last
+[03:28] item in this row was 15, it guaranteed
+[03:30] that the first item in the next row
+[03:32] would be greater than 15. Similarly, if
+[03:34] the last item in this row was 19, the
+[03:36] first item in the next row would be
+[03:38] greater than 19. What this does is that
+[03:40] when you flatten the matrix, it becomes
+[03:42] a sorted array. But in this matrix,
+[03:45] that third condition is missing. What
+[03:47] is missing? If you flatten it and write
+[03:50] all the rows, you'll be able to write
+[03:54] it like this: 1 4 7 11 15 2 5 8 12 19 3
+[03:58] 6 9 16 So, look, this array isn't
+[04:01] sorted. Why isn't this array sorted?
+[04:03] Because, look, it's sorted up to this
+[04:05] point. Sorted up to 15, but then, after
+[04:06] 15, there's a two. After that, it's
+[04:08] sorted up to this point, but then,
+[04:10] after 19, there's a three. So, you
+[04:12] can't use the trick of taking index
+[04:15] zero and index 24 and doing that,
+[04:17] because the array isn't sorted. This
+[04:20] array isn't sorted, so you can't decide
+[04:23] whether to go right or left. Why?
+[04:25] Because, let's say you're searching for
+[04:27] 11. Now let's come to 12. 12 is greater
+[04:28] than 11. So, what would normally happen
+[04:30] in a sorted array? We would go right,
+[04:32] but elements smaller than 12 are always
+[04:34] to the left of 12. And elements greater
+[04:37] than 12 are also to the right of 12. So
+[04:39] , should you go right or left? You
+[04:41] could go anywhere. So, that trick won't
+[04:43] work here. Okay? This shows us that
+[04:46] trick is completely useless in
+[04:48] this question. Okay. So, if this trick
+[04:52] can't work, what else could? Another
+[04:54] thing we saw yesterday was that we did
+[04:56] a binary search of the rows to see
+[04:58] which rows might contain 11 and then
+[05:00] ran a binary search on an array of
+[05:02] those rows, because all the columns are
+[05:04] sorted row-wise and column-wise. But
+[05:07] that trick will fail here too. Why
+[05:09] would it fail? How did you find the
+[05:10] rows yesterday? How did you figure out
+[05:13] yesterday which row might contain 11?
+[05:16] You saw that if the first item in every
+[05:20] row is less than equal to 11, we would
+[05:24] say it's a yes. So, if we check in the
+[05:27] first row whether 1 is less than equal
+[05:29] to 11, we would say it's a yes. We
+[05:31] would move on to the next row. Is 2 < =
+[05:33] 11? We would say yes. Is 3 < = 11? We
+[05:36] would say yes. And is 10 < = 11? We
+[05:39] would say yes. But is 18 < = 11? We
+[05:42] would say no. And what did we figure
+[05:45] out for this yes? The last occurrence.
+[05:47] What? The last occurrence. And in this
+[05:49] row itself, we would try to find 11.
+[05:52] But look very carefully. What will you
+[05:54] find in this matrix as the last
+[05:55] occurrence? This one. Which column is
+[05:57] this one? This third column. If you try
+[05:59] to find 11 in this array, you won't
+[06:01] find 11. So what will you return,
+[06:04] saying, "False, brother, there is no
+[06:06] 11." But in this matrix, 11 is there.
+[06:09] That's why we said that the third
+[06:10] condition, that the last element of
+[06:12] each row is smaller than the first
+[06:13] element of the next row, was a very
+[06:15] important condition. That one condition
+[06:17] allowed you to do many things that you
+[06:19] can't do here. Now look carefully. You
+[06:22] might think that 11 would only be in
+[06:23] this row, otherwise it wouldn't be
+[06:24] there. But 11 is there too. 11 is there
+[06:27] too. Why? Because this matrix tells you
+[06:29] only two things: every row is sorted
+[06:31] and every column is sorted. There's no
+[06:34] other relation beyond that. You can't
+[06:35] say that if 19 is there, then all the
+[06:37] items below it must be greater than 19.
+[06:40] Not all the items below it are greater
+[06:42] than 19. If you see 19 here, it simply
+[06:44] means that all the items in this row
+[06:46] will be smaller than 19, and all the
+[06:48] items in this column below will be
+[06:50] greater than 19. What happens in this
+[06:52] area diagonally from 19 doesn't mean
+[06:54] anything to you. Similarly, if you see
+[06:57] six here, it means only one or two
+[06:58] things: these items will be greater
+[07:00] than six, or smaller. The items to the
+[07:03] right will be greater than six. The one
+[07:05] above it will be smaller than six. The
+[07:07] one below it will be greater than six.
+[07:09] But you have no idea what happens here,
+[07:12] and you can't say very
+[07:14] deterministically what it will be like.
+[07:17] That's why the trick of finding that
+[07:19] row and searching within that row fails
+[07:21] here, because this 11 could have been
+[07:23] anywhere. This 11 could have been here,
+[07:25] could have been
+[07:27] here, could have
+[07:28] been anywhere. So that's why you can't
+[07:30] do that trick here either. So, we saw
+[07:32] that both the tests we tried yesterday
+[07:34] failed here. Why? Because one condition
+[07:36] has been removed: the entire matrix
+[07:38] isn't sorted; just every row is sorted,
+[07:40] every column is sorted. It doesn't mean
+[07:42] that each row is sorted or not. So,
+[07:45] let's use our brains a little more and
+[07:48] see what we can do. Think, think, think
+[07:51] . If you ever feel like the previous
+[07:54] method isn't working, don't despair.
+[07:56] Think, if the previous method isn't
+[07:58] working, what will work? Let's see what
+[08:01] will work. Right? So, let's think
+[08:03] together. So, while thinking about this
+[08:05] , you have to remember the core concept
+[08:07] of binary search. Don't ever remember
+[08:10] that binary search means low, high, mid
+[08:12] . No, we haven't taught it. So, what do
+[08:14] you have to remember about what binary
+[08:16] search was used for? So what have we
+[08:18] been doing in binary search so far?
+[08:20] What we've been doing so far is that
+[08:22] we'd guess an answer, guess whatever we
+[08:24] needed to find, and then look at it,
+[08:25] thinking, "Well, if this is the answer,
+[08:27] that's great." Otherwise, we'd
+[08:29] eliminate. Meaning, we'd say, "Okay?"
+[08:32] Now, if this isn't the answer, then
+[08:33] we'd either ignore the right part. Or
+[08:35] we'd ignore the left part. In other
+[08:38] words, we'd either skip to the smaller
+[08:40] answer and go to the larger one. Or
+[08:43] we'd skip to any larger answer and go
+[08:45] to the smaller one. This has happened
+[08:47] in every question, whether it's a
+[08:49] simple search, a mountain, a cocoa
+[08:51] maker, or a book allocation. We'd make
+[08:54] these guesses, and we'd realize, "Okay,
+[08:55] man. There's no point in looking at the
+[08:57] larger one. Just keep looking at the
+[08:59] smaller one." Or, "Okay, there's no
+[09:00] point in looking at the smaller one.
+[09:02] Let's look at the larger one." So,
+[09:03] let's go. Whenever you encounter a
+[09:05] matrix question, and you think it's a
+[09:07] sorted matrix question, it's most
+[09:08] likely going to involve binary search
+[09:10] or HIP. I'm not talking about HIP
+[09:12] because you probably don't know anything about HIP. That's okay. So,
+[09:14] any sorted matrix question, there's a
+[09:17] high chance it'll involve binary search
+[09:19] or HIP. If it's an unsorted matrix,
+[09:21] then a graph will be used. That's a
+[09:22] different topic. So, always try to
+[09:25] start from the corner of the matrix in
+[09:27] any such question. To guess what it
+[09:30] means, you can try any index. You can
+[09:32] guess, "Is this 11?" No, it's not 11.
+[09:35] It's less than 11. Then you'll be at a
+[09:37] loss for what to do. That's why it's
+[09:39] preferable to start from the corners.
+[09:41] Kona means corner. For simplicity's
+[09:44] sake, let's start from a corner. How
+[09:47] many corners are there in this? Four. 1
+[09:48] , 2, 3, and four. Okay. Just for
+[09:52] simplicity's sake, let's start with
+[09:54] this corner. There are four corners, so
+[09:55] we'll look at all four. I think we'll
+[09:57] start with this. So what do you do?
+[10:00] What does starting with this mean?
+[10:01] You're starting with this. You're
+[10:03] looking at the entire matrix. Okay? So,
+[10:05] one index won't do. If you say, take
+[10:07] the index equal to three, three won't
+[10:09] do. Yes, you can extract the rows and
+[10:12] columns from three, but it's not
+[10:13] necessary. What do you do? Take i = 4,
+[10:16] which is here, and take j = 0. So
+[10:19] you'll arrive at this. i = 0 means the
+[10:23] array of i and j. So, where do you
+[10:25] arrive? You've reached this corner.
+[10:27] Okay? First, check whether this corner
+[10:30] element, whatever element is here, is
+[10:32] equal to my target. It's equal to 11.
+[10:34] So you'll know it's not equal to 11.
+[10:36] Okay? It's not equal to 11. If it were
+[10:37] equal, you'd return true. The program
+[10:39] would have ended perfectly. But it's
+[10:41] not equal. So there are two possible
+[10:42] cases. Now, either this 18 is greater
+[10:45] than 11, or this 18 is smaller than 11.
+[10:47] There are only two possible cases. What
+[10:49] if it's not equal? It's either greater
+[10:50] or smaller. So here we can see that 18
+[10:53] is greater than 11. Okay? Now, if 18 is
+[10:56] greater than 11, then it won't work
+[10:58] here. This 18 won't work. You'll have
+[11:01] to move somewhere. But where will you
+[11:04] move? Now comes the concept of
+[11:05] elimination. Look, what did you
+[11:08] understand from this 18? This 18 is
+[11:10] greater than 11. You can see that this
+[11:12] 18 is greater than 11. Okay. Do you
+[11:14] know one more thing about each row?
+[11:17] It's sorted. Each row is sorted within
+[11:19] itself. Meaning, 18, 21, 23, 26, 30—
+[11:22] these rows are sorted in their own
+[11:24] right. And each column is also sorted.
+[11:26] Similarly, each column is sorted. Okay.
+[11:29] Now, what will we decide? If we talk
+[11:32] about one row, this 18, this 18. Let's
+[11:34] talk about this 18. So, what is the
+[11:35] identity of this 18? What is the
+[11:40] identity of this 18? If someone asked
+[11:41] you, "Tell me the address of this 18?
+[11:44] Tell me the home address?" What would
+[11:45] you say? This 18 is in row number four
+[11:48] and column number 0. This 18 lives in,
+[11:50] or belongs to, row number four and
+[11:52] column number 0. Okay. Now, what will
+[11:55] we do? Either remove row number four
+[11:58] from our game, or remove column number
+[12:00] 0 from our game. Let's see how to
+[12:03] remove it. You've discovered that 18 is
+[12:05] greater than 11. Okay. this entire row
+[12:08] number four, this
+[12:11] entire row number four, do you need to
+[12:13] search for it now? No, you don't. Why?
+[12:16] Because what was 18? Look carefully at
+[12:19] 18. The first element of this row is
+[12:21] 18. If 18 is greater than this 11, your
+[12:24] target, then this entire row will be
+[12:26] greater than your target. This is an
+[12:28] absolute truth; no one can change it.
+[12:30] Yes, look at column zero. The last
+[12:33] element of column zero is 18. You've
+[12:36] found 18 here. It's possible that 11
+[12:38] could be there. There's no word on
+[12:40] whether 11 could be there or not. But
+[12:42] one absolute truth you've discovered is
+[12:45] that 11 cannot be there in row number
+[12:48] four. Why? Because you're looking at
+[12:50] the element at the beginning of row
+[12:52] number four, 18. That's greater than
+[12:54] your target. And this entire row is
+[12:56] sorted. This means these four elements
+[12:57] will be sorted. So, which one can you
+[13:00] eliminate? Can you eliminate row number
+[13:02] four or column number zero? You can
+[13:04] eliminate row number four. So,
+[13:06] eliminate it. Eliminate row number four
+[13:09] . Eliminate the entire row. See,
+[13:11] eliminated, eliminated, eliminated.
+[13:14] With just one
+[13:16] check, you've cleared an entire row.
+[13:18] Look, your matrix has gotten a little
+[13:19] smaller. Your matrix has gotten smaller
+[13:21] . But, did you eliminate column number
+[13:24] zero? No, you still have to check
+[13:25] column number zero, but what did you do
+[13:27] ? You removed row number four. Now that
+[13:30] row number four is gone, where should
+[13:32] you proceed? Row number three. Row
+[13:35] number three and column number zero,
+[13:38] that is, just above this, just above
+[13:40] this, because we always try to start
+[13:43] from the corner of the matrix. Which
+[13:46] corner did you start from before? You
+[13:48] started from this corner. What did you
+[13:50] find out? This entire row is useless.
+[13:52] You eliminated it all this way. What
+[13:55] matrix is left? This matrix is left.
+[13:57] What corner is it? The corner we were
+[13:59] interested in is this bottom-left
+[14:01] corner. This is its corner. How can it
+[14:03] be found? Just by going up. Now you've
+[14:05] found it. Now you've found it. This 10.
+[14:09] What is the identity of 10? What is the
+[14:11] identity of 10? If we ask for the
+[14:14] identity of 10, tell us its address, it
+[14:17] belongs to row 3 and column 0. Okay?
+[14:21] Now repeat the same thing. Is 10
+[14:23] greater or less than your 11? 10 is
+[14:26] smaller than your 11. 10 is less than
+[14:29] your 11. So, what can you eliminate now
+[14:33] ? What can you eliminate in row 3 and
+[14:36] column 0? Look very carefully. Look,
+[14:38] this one has already been eliminated.
+[14:40] This is the end of your matrix. Your
+[14:42] matrix is just this much left. Now look
+[14:44] . 10 is the first element of your row
+[14:47] number three. 10 is the first element
+[14:49] of your row number three and it is less
+[14:51] than 11. Meaning you need an element
+[14:52] greater than 10. So there could be an
+[14:54] element greater than 10 here. So it's
+[14:55] possible that your 11 is in this row,
+[14:57] so you can't eliminate this row. But 10
+[14:59] is now the last element of your column.
+[15:02] We're repeatedly saying that the column
+[15:04] below is the row below. The last
+[15:06] element left in this column number zero
+[15:09] is 10. What does this mean? If 10 is
+[15:11] less than 11, all these elements must
+[15:14] be less than 11, so what do you know?
+[15:17] Your 11 can never be in column number
+[15:19] zero. Why? Because you checked the last
+[15:22] column number 0, you found out that it
+[15:24] was greater than 11, meaning this could
+[15:26] never happen. So what would you
+[15:28] eliminate? Eliminate column number zero
+[15:30] . Let's eliminate it. Let's eliminate
+[15:33] it. Eliminated, eliminated, eliminated.
+[15:37] Now look at your matrix,
+[15:40] what's left? What's left of your matrix
+[15:42] ? This one. Now that you've eliminated
+[15:44] column number zero, which corner of
+[15:46] this remaining matrix is it? Which
+[15:48] corner is it? This corner. How will
+[15:50] this corner be placed? Move right. What
+[15:53] should you do? Move right. Come here.
+[15:56] What is this? What is this? It's row
+[15:58] three, because row 3 wasn't eliminated.
+[16:01] What was eliminated? Column zero was
+[16:02] eliminated. Now, which column have you
+[16:04] ended up in after eliminating column
+[16:06] zero? Column one. Where have you ended
+[16:08] up standing now? You've ended up
+[16:10] standing at 13. Repeat the same thing.
+[16:12] 13 is greater than 11. 13 is greater
+[16:15] than 11. What does this mean? 13 is now
+[16:17] the first element of this row, row
+[16:19] number three. If 13 itself is greater
+[16:22] than this, then the entire row must be
+[16:24] greater than 11. 11 can never be in
+[16:26] this row. What should we do? Eliminate
+[16:28] this row. Can't eliminate this column.
+[16:30] Why? Because 13 is greater. 11 could be
+[16:32] here. Absolutely possible. But it can
+[16:34] never be in this row. What are we
+[16:36] eliminating? Eliminate the row. Let's
+[16:38] eliminate this entire row. eliminate,
+[16:40] eliminate, eliminate. After
+[16:42] eliminating the row, where do we go? Go
+[16:44] up. Why? Why? Because what's left of
+[16:46] your matrix? This one is left of your
+[16:47] matrix. Look where its corner is? Six.
+[16:49] Up, up, up. Now where are you? Now,
+[16:53] if you look
+[16:54] carefully, it will make some sense.
+[16:57] Only if you look carefully will it sink
+[16:58] in. We're explaining this as simply as
+[17:01] possible. Okay. What have you come to?
+[17:03] You're now in row two, column one. What
+[17:07] do you have? Six. Now you're in it. Is
+[17:10] six less than 11 or greater than 11? 6
+[17:12] is less than 11. What does this mean?
+[17:15] What will be eliminated? Six is the
+[17:17] last element in this column. Meaning,
+[17:18] the largest element left in this column
+[17:20] is six. If six is less than 11, then
+[17:22] both of these must definitely be less
+[17:24] than 11. So, 11 can never be in this
+[17:26] column. Yes, it could be in this row. I
+[17:28] don't know if it could be in that row.
+[17:30] It could be, but it definitely can't be
+[17:32] in this column. So, what will be
+[17:33] eliminated? The column will be
+[17:35] eliminated. Let's eliminate it.
+[17:37] Eliminate the column. eliminated,
+[17:38] eliminated. Where do we go?
+[17:41] Right. Right, right. Where did row
+[17:44] number two, column number two go? Nine.
+[17:48] Similarly, Nine is also less than 11,
+[17:49] which means
+[17:51] the elements above nine will definitely
+[17:53] be smaller because the last element of
+[17:55] this column is nine. The last element
+[17:57] is nine. Eliminated eliminated column
+[17:59] eliminated eliminated eliminated.
+[18:01] Where to go? Go right. Do
+[18:03] nothing. Go right. The row will remain
+[18:05] the same. The column will increase. The
+[18:07] column will increase. 16, 16 is greater
+[18:10] than 11. 16 is greater than 11. So what
+[18:13] does this mean? 11 can never be in this
+[18:16] row because 16 is the first element of
+[18:18] this row. Don't do it in this column.
+[18:20] 16 is the last element of the column.
+[18:21] So, an element less than 16 could be
+[18:24] above 11. But you'll never find 11 in
+[18:26] this row. What will be eliminated now?
+[18:28] The row will be eliminated. Let's
+[18:29] eliminate this row. eliminated.
+[18:31] This row is eliminated.
+[18:33] What's the remaining matrix? This one.
+[18:36] What will its corner be? We have to go
+[18:37] up. Going up means row = row = 1, row =
+[18:41] 1, column will remain the same. Row = 1
+[18:45] , column will remain the same. What do
+[18:47] you get? 12. 12 is greater than 11, 12
+[18:50] is greater than 11. Look carefully. The
+[18:52] last, first element of this row is 12,
+[18:55] which means 11 can never be in it. It
+[18:58] can never be in it. What will be
+[19:00] eliminated? This row will be eliminated
+[19:02] . Not the column. Look, because 11 is
+[19:04] above, 11 is above. So you might
+[19:05] understand why it won't be? So
+[19:07] eliminate the row. How do you do it?
+[19:09] Eliminate this row. Move the eliminated
+[19:13] row up. Move the row up. Did the row
+[19:16] come up? Did one come up? It seems
+[19:18] we've also mistaken the zero. Well,
+[19:19] there must be some one here. Eliminate
+[19:21] one. Row = 0, column = 3 is equal to 3.
+[19:24] What will happen in row = 0, column = 3
+[19:27] ? 11. You found 11 and returned it. You
+[19:29] found 11 and returned it. But let's say
+[19:32] what were you looking for? You were
+[19:35] looking for something that doesn't
+[19:36] exist. Let's see that too. So you got
+[19:39] 11. Again, let's tell you what you did.
+[19:42] We're going to look at the corners of
+[19:43] this matrix. We're looking at the
+[19:44] corners of whatever matrix is left.
+[19:45] Okay? We're looking at its corners. So,
+[19:47] what did we say, how do we find the
+[19:49] corners? So, what do we do? We take row
+[19:51] = 4 and column equal to 0. Which corner
+[19:54] do we look at? This corner. Okay? What
+[19:58] do we look at after that? Now either of
+[20:00] these can be equal, so very good. But
+[20:01] now, let's say what is the array of
+[20:04] rows and array of columns? It's bigger
+[20:06] than your target. What happened? It's
+[20:08] bigger. For example, 18 is greater than
+[20:11] 11. So what we said was that if 18 is
+[20:14] greater than your 11, then what does it
+[20:20] mean? All the people in this row are
+[20:22] greater than 11. So, this can never
+[20:24] happen in this row. It can happen in a
+[20:26] column. So, this entire row was
+[20:28] eliminated. What did "eliminate" mean?
+[20:31] Row minus minus, and column equal. When
+[20:35] you moved up, when you moved up, row =
+[20:37] 3 and column is equal to 0, you would
+[20:40] know that 10 is less than 11, 10 is
+[20:43] less than 11. What did this tell you?
+[20:46] 10 is the last in this column, so if
+[20:48] this is less than 11, this entire
+[20:49] column will be less than 11. So what
+[20:51] did you eliminate? Column, column
+[20:53] eliminated, eliminated, eliminated. So
+[20:56] where did you move right? How does one
+[20:58] move right?
+[21:00] And under what conditions? When an
+[21:02] array of rows and an array of columns
+[21:04] is less than the target, you eliminate
+[21:06] the entire column. Eliminating a column
+[21:09] means moving right. How? Column plus.
+[21:12] Keep doing this. For how long?
+[21:14] See. Where did the row
+[21:16] begin? Where did the row begin? The
+[21:19] last row means n-1. Where did the
+[21:21] column begin? From 0. Each time, the
+[21:24] row becomes minus and the column
+[21:25] becomes plus. So, how long do you have
+[21:28] to do this? As long as the row is
+[21:30] greater than equal to 0 and each time
+[21:32] the column becomes plus, how far will
+[21:34] the column go? The maximum number of
+[21:36] columns will go up to m, won't it? You
+[21:38] won't go beyond that. And the column is
+[21:40] less than m. Keep doing this as long as
+[21:43] this happens. Starting from one corner,
+[21:46] you'll see that in every operation, we
+[21:48] either eliminate a row or a column.
+[21:51] They never do both. Both can never
+[21:53] happen. Both things can never happen.
+[21:55] If you reached 18 and realized that 18
+[21:57] is greater than 11, you would have said
+[21:59] that this row would be eliminated. This
+[22:01] column wasn't eliminated. Why? Because
+[22:04] 18 is the last element in this column.
+[22:06] That's why we said we'll start from the
+[22:07] corner so that this can happen. This is
+[22:09] the last element in this 18. So, 11
+[22:11] could be in this column. It could
+[22:13] definitely be in this column. You don't
+[22:14] know. But you know one thing: it
+[22:15] absolutely cannot be in this row.
+[22:17] Because the first element of this row
+[22:19] is 18. 18 is greater than 11. You won't
+[22:20] be able to do anything with the entire
+[22:22] row. So, what were we eliminating every
+[22:24] time? Row or column? That's the point.
+[22:28] But one doubt should arise in your mind
+[22:30] : okay, if you had to choose a corner,
+[22:32] what was so special about this corner?
+[22:33] This is also a corner. This is also a
+[22:35] corner.
+[22:36] Absolutely. Your doubt is absolutely
+[22:38] valid. This doubt should arise. And
+[22:39] this doubt should definitely arise. How
+[22:40] can you not assume that what he says is
+[22:43] the absolute truth? No, you should ask
+[22:45] why this won't happen? Why didn't you
+[22:47] take that corner? Why did you take this
+[22:48] corner? Let's see. Could you take any
+[22:50] other corner? Absolutely. Look, let's
+[22:53] take all four corners and see what our
+[22:54] goal is? Look, taking a corner isn't
+[22:56] because we want to plot a corner. No.
+[22:59] The goal of taking a corner is that in
+[23:00] every operation, you should be able to
+[23:02] eliminate either a row or a column; the
+[23:04] entire column, the entire column, and
+[23:05] the entire row should be the same. So,
+[23:07] that's your requirement. Try all four
+[23:09] corners. If you can, that's absolutely
+[23:11] fine. Let's do one thing: create the
+[23:13] matrix again, and this time we'll try
+[23:16] starting from a different corner. This
+[23:18] time, we'll look at a different corner
+[23:20] to see if elimination is possible. If
+[23:22] elimination is possible, do it. If it's
+[23:25] not possible, don't do it. 0 1 2 3 4 0
+[23:28] 1 2 3 4 What's your matrix? 1 4 7 11 15
+[23:35] 2 5 8 12 and 19 3 6 9 16 and 22 10 13
+[23:43] 14 17 24 18 21 23 26 and 30 Okay? Let's
+[23:51] start from that corner. Why can't we do
+[23:53] it here? Absolutely. So, what's your
+[23:55] row? Row is equal to 0 and column is
+[23:56] equal to 4, so this is just the
+[23:58] opposite corner. What was it last time?
+[24:00] Row was here, and column was zero. Now,
+[24:02] row number is zero, and column number
+[24:03] is the last one, so this is one corner.
+[24:05] Okay. Let's say your target is 11. Now
+[24:07] you want to find 11. Now, look, 15 is
+[24:09] greater than 11. So, look at what
+[24:11] you'll learn from this. First, is 15
+[24:14] the first or the last in this row? 15
+[24:16] is the last element in this row. Okay.
+[24:20] So, if 15 is greater than this, what do
+[24:22] you need? Now, if you need elements
+[24:23] smaller than 15, you can find elements
+[24:25] smaller than 15 on this side. So, you
+[24:27] can't eliminate this row. But 15 is the
+[24:30] first element in this column. The first
+[24:32] element, and this entire column is
+[24:34] sorted. What does this mean? If the
+[24:36] first element of this column is greater
+[24:39] than 11, greater than your target, then
+[24:41] this entire column will be greater than
+[24:43] your target. So, can you eliminate the
+[24:45] column in this? Yes, you absolutely can
+[24:47] . What can you do with it? eliminate,
+[24:50] eliminate, eliminate. What
+[24:52] does "eliminate" mean? It was column
+[24:54] four. Now it's eliminated. In the
+[24:56] remaining matrix, which is the top
+[24:59] right corner? How do you find this one?
+[25:02] Column minus column minus minus minus
+[25:05] means column three, and luckily
+[25:08] you found 11 here. So, yes, you can.
+[25:11] Let's look at another example. Suppose
+[25:13] you were searching for 12. You were
+[25:14] searching for 12. Just for example, you
+[25:17] were searching for 12. Now, where did
+[25:19] you get here? You tried setting the row
+[25:21] to 0 and the column to 3. What did you
+[25:24] find? 11 is < 12. 11 is < 12. Now, look
+[25:27] carefully. 11 is < 12 means you need a
+[25:29] value greater than 11. So, can you
+[25:31] eliminate this column? No. No, because
+[25:34] there could be a value greater than 11.
+[25:36] 11 is the first element in this column,
+[25:38] so you might find 12 in that column,
+[25:40] but this is the last element left in
+[25:43] this row, and as the last element in
+[25:45] this row, it is the largest element in
+[25:47] this row. And if 11 is less than 12,
+[25:49] less than your target, this entire row
+[25:51] will be less than 12 because this row
+[25:54] is sorted. So what can you eliminate in
+[25:56] this? The column of the row? You can
+[25:57] eliminate the row, but this row is
+[25:59] useless. What can you do now? Eliminate
+[26:01] this entire row, eliminate, eliminate.
+[26:03] And what can you do? Bring
+[26:05] the row down. How? Row plus plus. So,
+[26:08] yes, you can do it using This corner
+[26:10] worked. This corner worked.
+[26:14] Let's see if there are two more corners
+[26:16] left. Let's see if they work. Creating
+[26:21] this matrix is a very difficult task.
+[26:23] It's okay, just bear with me. We're
+[26:25] explaining this because we don't want
+[26:27] you to memorize that this is how it is.
+[26:28] This doesn't happen. That means we're
+[26:31] not some Gautam Buddha who says that
+[26:32] only what we say will happen and
+[26:33] nothing else will happen. No. Whatever
+[26:35] can happen will happen. What cannot
+[26:37] happen will not happen. So let's see
+[26:38] that both corners work. They work
+[26:40] equally. Why does it work equally?
+[26:42] Because you can either eliminate a row
+[26:44] or a column. Let's see. There are two
+[26:47] corners left. 1 4 7 11 15 2 5 8 12 19 3
+[26:53] 6 9 16 and 22 10 13 14 17 24 18 21 23
+[27:02] 26 and 30 Very good. So what do you do
+[27:08] now? Now what you'll do is, if we see
+[27:10] that there are two corners left, take
+[27:12] this corner. Why can't we take the
+[27:14] first corner? Of course you can. So its
+[27:15] row is also zero. Its column is also
+[27:17] zero. Both columns are zero. Suppose
+[27:19] you're looking for 11. So you know that
+[27:22] one is < 11. 1 is less than 11. Let's
+[27:24] see if you can eliminate one of the
+[27:26] rows and columns. You need a value
+[27:30] greater than one, because one is less
+[27:33] than 11. One is the first element of
+[27:35] its row. So, can you eliminate this row
+[27:38] ? You can't, because adding one would
+[27:40] cause a mess. You see, an element
+[27:42] greater than one could be in this row,
+[27:44] because one is the first element of its
+[27:46] row. The row itself may not be
+[27:48] eliminated, but you can't eliminate
+[27:50] this column either, because you need an
+[27:53] element greater than one. An element
+[27:55] greater than one could be in this
+[27:57] column, because one is the first
+[27:58] element of this column. So, let's see
+[28:01] why you can't do anything, because one
+[28:03] is the first element of its row and one
+[28:05] is the first element of its column. So
+[28:07] if you want a value greater than one,
+[28:09] it can be in this direction and it can
+[28:11] be in this direction. So, which one can
+[28:13] you eliminate? No one. You can only
+[28:15] eliminate one, saying, "Yeah, okay, one
+[28:17] can't be my answer." The rest of the
+[28:19] rows and columns can be anything. So,
+[28:21] when couldn't you eliminate row or
+[28:23] column one from one? When you started
+[28:24] from this corner. This corner won't
+[28:26] work. Let's see, there's one more
+[28:28] column left. One more corner, this one.
+[28:30] What does it say? Stop 4. Column is
+[28:33] equal to 4. Now what? 30 is greater
+[28:36] than 11. So, you want a value less than
+[28:39] 30, right? But 30 is the last element
+[28:42] of your row. This means that this row
+[28:44] could contain a value less than 30.
+[28:46] Meaning, it could be 11, I don't know,
+[28:47] it could be. You can't eliminate this
+[28:49] row. Similarly, 30 is the last element
+[28:52] in its column, so this 11 could be
+[28:55] above it. Because you want a value less
+[28:57] than 30. Anything less than 30 can be
+[28:58] found above it. Again, you can't
+[29:00] eliminate your row or column. Why?
+[29:02] Because 30 is the first element of this
+[29:05] row and the last element of this column
+[29:07] . You'll find a value less than 30
+[29:09] above it, and a value less than 30 here
+[29:11] , so you can't eliminate anything; you
+[29:15] can only eliminate 30. So, that's why
+[29:17] these two corners won't work because
+[29:18] you can't eliminate rows or columns.
+[29:20] Why did these two corners work? Because
+[29:23] what would have happened with this one,
+[29:25] if you had taken 18, it would have said
+[29:28] that we live in row 4 and column zero,
+[29:30] meaning that this 18 was the last
+[29:33] element of its row and the first
+[29:35] element of its column, sorry, of its
+[29:37] own row. This was the first element of
+[29:40] your row, the first element of row four
+[29:41] . But it was the last element of column
+[29:44] zero. That's why you were able to do
+[29:46] this. Similarly, if you considered this
+[29:49] corner, five, it would say, "We live in
+[29:51] row zero and column four." So this was
+[29:54] the last element of row zero, and this
+[29:57] was the first element of column four.
+[29:59] So these two were inverted. These were
+[30:01] inverted, so you could do this: if this
+[30:03] is larger, then perhaps all the ones
+[30:04] below it would be larger, so eliminate
+[30:06] the one below it; if this is smaller,
+[30:07] then perhaps all the ones to the left
+[30:09] would be smaller, so eliminate them.
+[30:11] But once you reach these two corners,
+[30:13] you can't do anything. Because if you
+[30:15] want an element smaller than this, the
+[30:17] smaller element will be found in this
+[30:19] row as well. It will be found here as
+[30:20] well, and in this column as well.
+[30:21] Similarly, if you want 30, you want the
+[30:23] smaller element than 30, you will find
+[30:24] the smaller element in the upper column
+[30:26] as well. What will you do if it is
+[30:27] found in this row as well? You won't be
+[30:28] able to do anything. That's why it's
+[30:29] important to start from one of these
+[30:31] two corners. You can do this or that,
+[30:33] as you wish, but these two corners
+[30:35] won't work. Okay? And why start from
+[30:38] the corner? Because it's logical to
+[30:40] start from the corner. Because you want
+[30:42] to empty the matrix one by one. What
+[30:44] are we doing? We're slowly cutting the
+[30:46] matrix from the bottom. Sometimes we
+[30:47] cut this, and the matrix becomes
+[30:48] smaller. Then we cut this, and the
+[30:50] matrix becomes even smaller. Then we
+[30:52] cut this, and the matrix remains this much. Then we cut this, and the matrix
+[30:55] remains this much. So slowly, slowly,
+[30:57] watch us cut the matrix. So,
+[31:00] when we cut anything, where do we cut
+[31:01] it? We cut it from the end, right? Now
+[31:03] you'll start cutting from the middle.
+[31:04] You'll say from the middle, 'Okay, this
+[31:06] column is useless.' That won't be fun.
+[31:08] Suppose you say, 'No, I won't start
+[31:09] from the corner. I'll start from here.'
+[31:12] Let's start here. So, your nine is less
+[31:14] than 11. Okay? 9 is less than 11. So
+[31:16] let's see what you can eliminate. First
+[31:19] , you can eliminate this. You can
+[31:21] eliminate all the rows to the left of
+[31:22] the nine, because all the left ones
+[31:23] will be smaller. You can eliminate this
+[31:25] too. But look, you couldn't completely
+[31:28] eliminate any rows or columns. You
+[31:31] eliminated half a row and half a column
+[31:33] . So, you couldn't completely eliminate
+[31:35] anything, so what do you do now? Now,
+[31:36] you have to search here, there, too.
+[31:38] Where do you search? It's difficult. So
+[31:40] , what happens with the corner here? If
+[31:42] you cut a row, it cuts the entire
+[31:44] matrix. If you cut a column, it cuts
+[31:45] the entire matrix. So, that's the
+[31:47] benefit. So, that's a dry run. Let's
+[31:50] look at the code. It's a very simple
+[31:51] code. So, we'll build from this corner.
+[31:53] We mean row = n-1 and high zero. You
+[31:57] can create it from any corner. You can
+[31:58] create it from that corner. It will be
+[32:00] created. So first, you'll be given a
+[32:03] matrix. So what will we do? Let's make
+[32:06] int n = a dot size. Let's make int m =
+[32:13] a0 dot size. Okay? What will we do
+[32:16] after that? Let's take two variables:
+[32:19] row = n-1 int column = 0. We're taking
+[32:23] the bottom corner. We're taking the
+[32:26] bottom left corner. So, while row is n-
+[32:28] 1, row will slowly move up. So, as long
+[32:32] as row is greater than zero, column
+[32:35] will slowly move right. So, your column
+[32:38] must be less than m. If you get an
+[32:41] array of rows and columns equal to the
+[32:46] target, return true. Very good, right?
+[32:50] You're very lucky. Return true. But now
+[32:54] you have two conditions: if the array
+[32:56] of rows and columns is greater than the
+[32:59] target, then the target is greater than
+[33:02] the target. Look above, 18 is greater
+[33:05] than the target, 18 greater than. So
+[33:07] what did you eliminate? You need
+[33:09] elements smaller than 18, so the
+[33:10] smaller elements will be found in this
+[33:12] column, not in this row. Eliminate row,
+[33:14] how about eliminating row? Row minus,
+[33:16] row minus minus, what? Row minus.
+[33:22] Else, else, else! If this gets
+[33:24] smaller, if this gets smaller, what do
+[33:26] you do? Let's say it's 10 smaller, 10
+[33:28] smaller, meaning you need elements
+[33:30] greater than 10. Now, you won't find
+[33:31] elements greater than 10 in this column
+[33:33] because the last element of this column
+[33:35] was 10, so the entire column would be
+[33:36] eliminated. How would you eliminate the
+[33:38] entire column? Just add column plus.
+[33:40] The row will remain there because
+[33:41] elements greater than 10 will be found
+[33:42] here. So, we're assuming you remember
+[33:44] that. Else, column plus plus, turn it
+[33:48] off. If you still don't find anything
+[33:50] after this. So, now you've got what you
+[33:52] wanted, just do it. So, what's the time
+[33:55] complexity? Look. What are you doing
+[33:57] each time? Each time, you're either
+[34:00] eliminating a row, a column, or a
+[34:02] column. So, in the worst case scenario,
+[34:08] you'll eliminate each row one by one.
+[34:10] You'll also eliminate each column one
+[34:12] by one. You won't get the answer. What
+[34:14] is the total number of rows? Why n + m,
+[34:17] or n + 1? Because what you can do in
+[34:19] the worst case scenario is eliminate
+[34:21] one row at a time. So, just for example
+[34:24] , in the beginning, the rows and
+[34:26] columns looked like this. Initially,
+[34:28] you had a total of five rows and five
+[34:30] columns. So, how long will this program
+[34:32] run? Until all the rows are eliminated.
+[34:35] Suppose you eliminate all the rows,
+[34:36] then it's finished, or if all the
+[34:37] columns are eliminated, then it's
+[34:39] finished because there's a condition
+[34:40] like that? The root is equal to 0, and
+[34:42] the column is less than. This means
+[34:44] that if all the rows and columns are
+[34:45] zero, the work is over. Let's eliminate
+[34:48] them one by one. First, the row, then
+[34:50] the column, and see the worst case
+[34:52] scenario. Let's see what happens. From
+[34:54] five, make it four. This is five. Now,
+[34:56] make the column four, then four. Then
+[34:59] three, then four. Then three, then
+[35:01] three. We're taking the worst case
+[35:03] scenario: eliminating a row once,
+[35:04] eliminating a column once, so that the
+[35:06] program runs as long as possible. Then
+[35:08] make it two, then three. Make it two,
+[35:10] then two. Make it one, then two. Then
+[35:14] make it one, then one. After that, make
+[35:17] it zero and one. It will end after zero
+[35:19] and one. That's right. It will end. See
+[35:22] how many times it runs. 1 2 3 4 5 6 7 8
+[35:27] 9 10. What is 10? 5 + 5. Now we're
+[35:33] turning five into zero. We're turning
+[35:35] that five into zero as well. So what's
+[35:36] the maximum you can do? Can you do it
+[35:38] 10 times or do it once at a time? So
+[35:39] what's its time complexity? Order of n
+[35:42] + m. So this was a very good question,
+[35:44] please submit it. Isn't it? Okay. So,
+[35:46] let's get to our main question. What is
+[35:48] our main question? Which was already an
+[35:49] existing hard question, for which we've
+[35:51] just created the premise that we should
+[35:53] look at the corners and how we can make
+[35:55] decisions based on the corners. You're
+[35:57] given the same thing. You're given a
+[35:59] matrix that's sorted rowwise and
+[36:00] columnwise. There's no relation between
+[36:03] rows, meaning one row and the next.
+[36:05] It's not like the last row in this row
+[36:07] is the same as the previous row. Okay?
+[36:10] So, it's the same matrix as in the
+[36:11] previous question. But what do you need
+[36:13] to explain in this? In the first one,
+[36:14] you had to search for one and tell if
+[36:15] it existed. In this one, you'd have to
+[36:18] provide k, and you'd have to specify
+[36:21] the kth smallest element in this matrix
+[36:23] . Kth smallest element. What does this
+[36:26] mean? If we write this matrix in sorted
+[36:28] order, with all the numbers, one would
+[36:30] come first. Then five, then nine. Then
+[36:33] 10, then 11, then 12, then 13 twice,
+[36:36] and then 15. If we try to count, where
+[36:39] is the kth smallest? If we try to count
+[36:42] , it's one, two, three, four, five, six
+[36:46] , seven, and eight. This means kth
+[36:49] smallest, meaning eight smallest. So
+[36:51] what do you return? You return 13.
+[36:53] That's your question. Okay. Now, why
+[36:56] were we teaching so much about this? We
+[36:58] were teaching this because, if you look
+[37:00] at this question, it's a hard question.
+[37:01] It's actually a hard question because
+[37:03] the question tells you to find the smallest
+[37:05] . Okay. If you want to find the kth
+[37:08] smallest, how do you find the meaning?
+[37:10] You can't even do it like we started
+[37:12] from the corner, 12. So, how do you
+[37:15] find out whether 12 is the kth smallest
+[37:17] or not? There's no such relation
+[37:19] between 12 and 12. You could determine
+[37:21] whether 12 is larger or smaller than a
+[37:23] target number. That would be easy. But
+[37:25] how would you know if 12 is your kth
+[37:28] smallest? That's why this question
+[37:29] becomes hard. Okay. Let's think. Let's
+[37:33] think. What if we don't get it? We will
+[37:35] think. First of all, we've already told
+[37:38] you that if you're ever given a sorted
+[37:40] matrix, think in binary order or heap
+[37:43] order. So, tell me one thing: whatever
+[37:45] your answer is, it doesn't matter what
+[37:47] number. It will be a number from this
+[37:49] matrix. If you want to find the
+[37:51] smallest number in this matrix, you'll
+[37:53] have to find a number from this matrix.
+[37:57] In this matrix, you need to see nine
+[37:59] types of numbers. What's the smallest
+[38:01] number in this matrix? What's the
+[38:03] smallest number? The smallest number is
+[38:05] one, which is an array of 0 and 0. And
+[38:08] what's the largest number in this
+[38:10] matrix? What's the largest number in
+[38:12] this matrix? It's 15. You'll find it as
+[38:15] an array of two and two, or an array of
+[38:18] n-1, n-1. Whatever your answer is,
+[38:21] it'll fall somewhere between these two.
+[38:23] One and 15 won't mean your answer will
+[38:25] be 20. Why won't it? Because there's no
+[38:27] 20 in the matrix. The largest number in
+[38:29] the matrix is 15, the smallest number
+[38:31] is one. Meaning, no number in the
+[38:32] entire matrix is smaller than one and
+[38:34] no number is greater than 15. So,
+[38:36] you've learned that whatever my answer
+[38:38] is, it will be between one and 15. Okay
+[38:40] . It will be between one and 15. Okay.
+[38:43] Now let's write down all the numbers
+[38:45] between one and 15. Let's write down
+[38:46] all the numbers. It doesn't matter
+[38:48] whether they're in the matrix or not.
+[38:49] Let's write them down. 1 2 3 4 5 6 7 8
+[38:52] 9 10. Listen very carefully. 11, 12, 13
+[38:58] , 14, and 15—that's your answer. It
+[39:02] will be in this, it will be in this,
+[39:03] yes. But there's a problem with this.
+[39:05] The problem is that all the elements
+[39:07] between one and 15 aren't in your
+[39:09] matrix. There are nine numbers in your
+[39:11] matrix, so it's not like your matrix
+[39:12] has nine; You can see that it's not
+[39:13] four, it's not three. So, what do you
+[39:16] have to say? You have to say the kth
+[39:18] smallest element in the matrix, the kth
+[39:20] smallest element in the matrix. So,
+[39:22] What does kth smallest element mean?
+[39:28] Let's see for a moment. You have to say
+[39:29] kth smallest. This means that if you
+[39:32] write down all the numbers and start
+[39:34] counting from one, somewhere you'll
+[39:36] come up with a number that comes in the
+[39:38] kth position. What will come up? It
+[39:40] will come in the kth position. Okay.
+[39:42] How many numbers will be smaller than
+[39:44] this? How many numbers will be smaller
+[39:45] than this? There will be k-1 small
+[39:48] numbers. There will be k-1 small
+[39:51] numbers. That's what the 'k' position
+[39:54] means, isn't it, brother? That's what
+[39:56] the 'k' position means, isn't it? What
+[39:57] number will be smaller than the one
+[39:58] that is in the 'k' position? There will
+[39:59] be k-1 numbers smaller than this. Okay,
+[40:01] so remember this, so remember this one
+[40:03] thing. Okay, now if we tell you, "Look,
+[40:07] you know your answer space. Whatever my
+[40:10] answer is going to be, it's going to be
+[40:12] between 1 and 15, it's going to be
+[40:13] somewhere in between." So, if we tell
+[40:16] you to guess any number between these,
+[40:19] any number at all. For example, guess
+[40:22] four. Guess four. Don't think about
+[40:25] whether this number is in the four
+[40:26] matrix or not. Guess four, so my answer
+[40:28] could be four. Okay. When could four be
+[40:31] your answer? If you figure this out. If
+[40:34] you figure out the number of elements.
+[40:38] Listen very carefully. Right now, we're
+[40:40] going with four, and we've guessed four
+[40:41] in our minds, thinking my answer could
+[40:43] be four. You don't know if four is the
+[40:45] answer. You don't even know if four is
+[40:47] in your matrix. Four isn't there at all
+[40:48] . We don't even know if four is in the
+[40:50] matrix. Okay. But we can find one thing
+[40:53] out very easily. You guessed four,
+[40:55] right? The number of elements in your
+[40:59] matrix is the number of elements
+[41:03] smaller than and equal to four. If you
+[41:08] somehow figure out how many elements in
+[41:10] your matrix are smaller than or equal
+[41:13] to four, what do you get? If we just
+[41:16] look at the matrix and tell you, "Let's
+[41:17] look at the matrix and tell us," you'll
+[41:19] say one. Yes, there's only one element,
+[41:21] one, and all the other elements are
+[41:23] bigger than four. What answer did you
+[41:24] get to the question, "smaller than four
+[41:25] " or "element?" You got one. One means
+[41:28] one element, one element greater than
+[41:30] four. Can four ever be your answer? No,
+[41:34] it can't be. Why can't it be? Look. You
+[41:37] found out how many elements are smaller
+[41:39] than four in this matrix? You found out
+[41:41] there's only one element. What is your
+[41:43] K? Your K is eight. Meaning, whatever
+[41:45] your answer should have been, it was
+[41:47] the ideal answer. The ideal answer
+[41:48] should have been at the eighth position
+[41:50] . At the eighth position, that is, how
+[41:53] many elements smaller than this should
+[41:54] you have gotten? You should have gotten
+[41:56] seven elements. You should have gotten
+[41:58] seven elements smaller than this. How
+[42:01] many elements smaller than this did you
+[42:02] get at four? You got one element. So,
+[42:04] can four be your answer? Absolutely not
+[42:06] . Absolutely not. And if four were your
+[42:09] answer, now look, four isn't even in
+[42:11] the matrix. So, four wasn't there
+[42:13] anyway. But even if four were in the
+[42:15] matrix, even if four were in the matrix
+[42:17] , four couldn't have been your answer.
+[42:19] Why? Because when we calculated the
+[42:22] number of elements in the matrix that
+[42:24] are smaller than four, what was my
+[42:26] answer? One. Four can never be your
+[42:29] answer. Four is gone. And tell me one
+[42:32] more thing, if four can't be your
+[42:33] answer, can three be your answer? When
+[42:36] you calculate the number of elements in
+[42:38] a matrix smaller than and equal to
+[42:39] three from three, the answer will be
+[42:41] less than one. One or less than one.
+[42:43] Even three will be one. It's impossible
+[42:45] that if you did this for three: how
+[42:47] many elements are smaller than three?
+[42:50] You got nine elements smaller than
+[42:52] three. That's impossible. Four also has
+[42:54] nine. So, four can't be your answer.
+[42:56] Anything less than four can't be your
+[42:59] answer. So, how do you figure this out?
+[43:02] We'll discuss this a little later. But
+[43:05] you understand, right? If four can't be
+[43:07] my answer. Why can't four be my answer?
+[43:10] Because if we calculate how many
+[43:11] elements are less than or equal to four
+[43:13] , we know that only one element is my
+[43:15] answer. So, if four is less than k, it
+[43:18] is less than k. So, my answer
+[43:20] absolutely can't be four. And four
+[43:22] can't be my answer. So, all the
+[43:24] elements smaller than four in the space
+[43:26] in that answer can't be my answer
+[43:27] either. So, these four are eliminated.
+[43:29] Okay. Try another guess. Try another
+[43:32] guess. You guessed six. Do the same
+[43:34] thing. How many elements are there in
+[43:36] the matrix that are six or smaller than
+[43:38] six? You'll find out that there's only
+[43:40] one and five, and all the others are
+[43:41] bigger. So what was the answer to that?
+[43:43] What was the answer to six? Two. So, if
+[43:45] the answer to six was two, could that
+[43:47] be your answer? No. Because what did
+[43:49] you say K? Eight. So, eight means there
+[43:51] should have been seven smaller than
+[43:53] this. Or if you had written smaller
+[43:54] than and equal to two, it should have
+[43:56] been k. It should have been k. Meaning,
+[43:59] if from the eighth position, say, a
+[44:00] number smaller than that and equal to
+[44:02] two came to the eighth position, the
+[44:03] answer should have been eight. So this
+[44:06] also can't be your answer. Okay. Five
+[44:08] also got lost because of six. Okay? Now
+[44:10] take another example. Guess 14. Guess
+[44:14] 14. 14 isn't in your matrix. 14 isn't
+[44:17] in your matrix. What's the harm in
+[44:18] guessing? Guessing doesn't cost much,
+[44:20] right? Guess it, brother. Now repeat
+[44:22] the same thing for 14: how many things
+[44:25] are smaller than or equal to 14? You'll
+[44:28] find one, five, nine, 10, 11, 13, 12,
+[44:32] and 13. How many elements are there?
+[44:35] The answer is eight. The answer is
+[44:38] eight, yes, yes. Now tell me, when you
+[44:41] calculate how many are less than or
+[44:44] equal to 14? Your answer is eight,
+[44:46] which should have been, which should
+[44:47] have been, which is eight. What is
+[44:49] eight? 8 is greater than equal to your
+[44:51] k.> equal to k. So does that mean we
+[44:55] should return 14? No. Because you don't
+[44:57] know if 14 is in your matrix or not.
+[45:00] You can find the answer on this number
+[45:01] line. It could be 14, brother. It could
+[45:04] be 14. You don't know if 14 is in your
+[45:06] matrix or not. You don't know if 14 is
+[45:09] in your matrix or not. You won't know
+[45:10] if 14 is in your matrix or not. You
+[45:11] won't know without searching. So, look,
+[45:14] 14 could be your answer, so we'll put
+[45:18] 14 in it. Now, if 14 is here, you found
+[45:21] out that when I wrote my 14, there were
+[45:24] eight elements less than or equal to
+[45:27] 14. I had eight elements, which was my
+[45:30] k. Now tell me, can 15 ever be your
+[45:32] answer? No, because even if 15 is in
+[45:35] the matrix, it would come after 14. If
+[45:38] it comes after 14, then it becomes k +
+[45:40] 1. So, if you find out at 14, yes, when
+[45:43] we calculate how many numbers in the
+[45:46] matrix are less than or equal to me,
+[45:48] you get the answer eight. So you know
+[45:51] that 15 can't be my answer, because 15
+[45:54] comes after it, right? 15 comes after
+[45:56] it, right? Okay, so you know that 15
+[45:58] can't be my answer, but 14 can be; not
+[46:00] sure because I don't know whether 14 is
+[46:03] in the matrix or not. Now, let's try
+[46:06] another guess: nine. How many are
+[46:08] smaller than nine? 1, 5, 9, just three.
+[46:11] Three is absolutely impossible
+[46:13] because it's less than k. So, how many
+[46:15] are less than or less than nine? If
+[46:17] three elements can't exist, then it can
+[46:18] never exist in the world. When nine is
+[46:21] gone, seven is gone with it. 10 11 12
+[46:24] 13 left. Guess 12. How many elements
+[46:26] are greater than 12? 1 2 3 4 5 6 7 Can
+[46:29] 12 be your answer? No, it can't be. 12
+[46:33] See why we're saying 12 can never be
+[46:35] your answer? Because you just said 12,
+[46:38] so we wrote 12 here. Now let's ask a
+[46:40] question: how many elements in the
+[46:42] matrix are less than or equal to 12? So
+[46:44] you found out that there are seven
+[46:46] elements that are less than or equal to
+[46:49] 12. So what does it mean that only
+[46:51] seven elements are less than or equal
+[46:53] to 12? Meaning, you'd have something
+[46:56] like one, two, four, five, six, seven,
+[46:58] eight, or something. All in all, there
+[47:01] are seven elements that are less than
+[47:04] or equal to my 12. Okay. So even 12
+[47:07] can't be your answer. Even 12 can't be
+[47:10] your answer. Why can't it be? Because
+[47:12] look, what do you want? K = 8. You
+[47:13] wanted the smallest at. Even 12 can't
+[47:16] be your answer. Now, when 12 is added,
+[47:19] 11 is added, and 10 is added. What's
+[47:21] left? Only one is left. 13. Guess 13.
+[47:23] See what comes with 13? 1 5 9 10 11 13
+[47:27] 12 13 at at at yes at. This means there
+[47:32] are eight elements in the matrix that
+[47:34] are less than or equal to 13. Less than
+[47:37] or equal to 13. What does this mean? 13
+[47:40] could be your answer. 13 could be your
+[47:42] answer. Now, look, when we say this,
+[47:45] we're explaining it very carefully
+[47:47] because it's very important. We don't
+[47:48] want you to memorize it. See what we're
+[47:51] doing? We're first taking a number line
+[47:53] . What number line are we taking? From
+[47:55] one to 15. Because we know my answer
+[47:57] will be here. Okay. Then, let's guess
+[48:00] any element from it. Let's say we guess
+[48:03] for 13, see if it's 13. What do you
+[48:05] figure out after that? Now, look at the
+[48:10] matrix, two cases will be formed. Look
+[48:12] carefully, it will become clear. How
+[48:13] many elements are there in the matrix?
+[48:16] How many elements are there in the
+[48:17] matrix? Which is less than equal to 13?
+[48:21] You find out that there are eight. The
+[48:22] answer to that is eight. Now, this
+[48:24] number eight can be anything. It could
+[48:26] be like this. Look. It could be like
+[48:28] this: 1 2 3 4 5 6 is what it is? It's
+[48:34] six. 7 8 9 10 is eight, isn't it? The
+[48:38] answer to that is eight. It could be
+[48:40] like this. Do you have this element in
+[48:42] your matrix? It's there here too, isn't
+[48:43] it? What did you ask in the matrix, how
+[48:45] many are less than equal to 13? You
+[48:47] said eight. Maybe your matrix looks
+[48:48] like this. It looks from one to eight.
+[48:50] So is 13
+[48:52] your answer? 13 is not your answer. 13
+[48:54] is not your answer. Why? Why? Because
+[48:56] 13 is not in the matrix. Okay. But, but
+[48:58] , but your answer could be 13. Your
+[49:01] answer could be 13. And now, to get
+[49:03] your real answer, you'll have to try
+[49:06] and subtract 13 a little. You'll have
+[49:09] to subtract 13 a little. You'll have to
+[49:12] subtract. When you subtract, you'll
+[49:15] eventually get eight. Because what is
+[49:17] the real answer to this matrix? Eight.
+[49:19] Because now, if you expand this matrix
+[49:22] and write it, you'll see 1 2 3 4 5 6 7
+[49:24] 8. So, its real answer is eight, but
+[49:26] for that, you'll have to come down a
+[49:28] little from 13. Why aren't you going
+[49:31] beyond 13? Because why aren't you going
+[49:33] beyond 13? Suppose you go beyond 13 to
+[49:36] 15. Then 15 can't be your answer
+[49:38] because there are eight elements less
+[49:40] than 13. There might be ten elements
+[49:42] less than equal to 15. There might be
+[49:44] ten elements less than 15. Suppose this
+[49:46] happens. When you write 15, your matrix
+[49:49] will show eight, and 14 and 15 will be
+[49:52] like this. 10 elements are greater than
+[49:54] 15. When you write these also in an
+[49:56] expanded form. When you write these
+[49:58] also in an expanded form, you will get
+[50:00] 1 2 3 4 5 6 7 8 14 and 15. See what
+[50:03] your answer will be in this too. 1 2 3
+[50:06] 4 5 6 7 8 will come out to be eight.
+[50:10] There's no point in going further. If
+[50:11] you go further, 15, 20, it will just
+[50:13] keep increasing. But the eight smallest
+[50:15] . Eight smallest will always be eight,
+[50:17] which you've already found once at 13.
+[50:19] Now you don't need to go above 13.
+[50:21] Let's go below 13. 13 might be the
+[50:23] answer. 13 might be the answer. How
+[50:25] could 13 be the answer? 13 could be the
+[50:28] answer. You ask, "How many elements are
+[50:30] less than equal to 13?" Did you know
+[50:32] there are eight elements? Eight
+[50:34] elements. And which eight elements are
+[50:36] in the matrix? Suppose the matrix
+[50:38] contains elements like 1, 2, 3, 4, 5, 6
+[50:41] , 7, and 13 might actually be 13. So
+[50:43] you'll know there are eight elements
+[50:45] less than equal to 13. So what would
+[50:47] your answer be in this case? 13 would
+[50:50] be your answer. In this case, your
+[50:52] answer would be 13. That's why we store
+[50:54] 13. We don't completely accept 13 as
+[50:57] our answer, nor do we completely reject
+[50:59] it, saying it's not our answer. It
+[51:01] could be the answer. If the matrix is
+[51:04] like this, then 13 will be your answer.
+[51:06] If the matrix is like this, then 13
+[51:08] will be your answer. Okay, let's say
+[51:10] you got 8. Right now, you might be
+[51:12] thinking that K = 8, so exactly eight
+[51:15] is less than this. Suppose when you
+[51:17] guessed for 13, you found out that 10
+[51:19] is less than or equal to 13 in the
+[51:21] matrix, and it looks like this. And
+[51:23] that's how your matrix looks. Up to
+[51:25] seven, it was fine. Now your matrix
+[51:28] looks like 8 9 10 8 9 10. Okay? Not 8 9
+[51:32] 10, just do 8 9 13. 8 9 13 These 10
+[51:35] elements in your matrix, 1 2 3 4 5 6 7
+[51:37] 8 9 13, are less than equal to 13,
+[51:40] which is why you came up with this. Now
+[51:42] , is 13 your answer in this case? No,
+[51:45] it's not, because when you expand it
+[51:48] and write it out, 1 2 3 4 5 6 7 8 9 13,
+[51:52] let's see. This 1 2 3 4 5 6 7 8 is your
+[51:58] answer. Your actual answer is eight.
+[52:01] How will this happen? When you say to
+[52:03] 13, "Okay, 13 can be the answer for
+[52:05] what?" For the above case, when 13 can
+[52:07] actually be your answer, and we'll look
+[52:09] at it a little lower and reduce it a
+[52:11] little. What will happen with this?
+[52:14] When you actually reduce it to eight,
+[52:16] you'll actually reach eight. You'll ask
+[52:19] how many people are less than or equal
+[52:20] to eight? Your matrix will say that
+[52:22] there are so many people less than
+[52:23] eight. 1 2 3 4 5 6 7 8 How many people
+[52:26] are less than eight? There are eight
+[52:29] people. So is eight greater than your
+[52:30] case? Yes, greater means greater or
+[52:32] equal to means greater. Now, what will
+[52:34] your answer be in this case? Eight. In
+[52:36] this case, your answer is actually
+[52:37] eight. So when you come to this, you
+[52:39] store eight in the result and go down
+[52:40] further to check. But if you don't get
+[52:42] it, your final answer will be eight.
+[52:44] That's how it works. That's why when we
+[52:48] find the number of elements less than
+[52:53] and equal to equal to, guess. So if
+[52:57] this number is greater than equal to K,
+[53:00] guess. If this number is greater than
+[53:03] equal to K, okay? This could be the
+[53:05] answer. This could be the answer, but
+[53:07] it can't be confirmed. You'll have to
+[53:09] go further down and check. Maybe some
+[53:10] other smaller number could be the
+[53:11] answer. And a smaller number could be
+[53:13] the answer. But if you find out that
+[53:16] this number is less than k. It's less
+[53:20] than k, then let's see why that can't
+[53:21] be the answer. Why can't that be the
+[53:23] answer at all? Suppose your guess is
+[53:27] seven. You ask, brother, how many
+[53:29] numbers are there in the matrix? Those
+[53:30] that are seven or less than seven are
+[53:32] all less than seven. Your matrix said
+[53:34] this number is 1 2 3 4 5, right? And 7
+[53:38] is exactly that number. All the other
+[53:40] numbers are greater than seven, so
+[53:41] what's the answer? 1 2 3 4 5. Your
+[53:42] number came out to be six, which is
+[53:44] less than k. Now let's see why seven
+[53:46] can never be your answer? Because when
+[53:50] you expand it, when you write it out,
+[53:53] you'll feel like, look, 1 2 3 4 5 7,
+[53:56] what happened? First, second, third,
+[53:59] fourth, fifth, sixth. What is this?
+[54:02] Sixth is the smallest. What do you want
+[54:03] ? Eighth smallest. Meaning, there's
+[54:06] definitely an element in the matrix
+[54:07] that would appear in the eighth
+[54:09] position here. It's in the eighth
+[54:11] position, and this can't be seven. This
+[54:13] can't be seven. If this were seven, if
+[54:15] this were the real answer, seven, then
+[54:17] why isn't your seven here? Your seven
+[54:19] here, if someone says it's a duplicate,
+[54:21] brother, it's a duplicate. It should be
+[54:23] here too. That's why we're also looking
+[54:24] for equal to two. We're not just
+[54:26] looking for less than, but less than
+[54:27] and equal to two. So, the answer to
+[54:28] this should have been seven. It didn't
+[54:30] come up, right? The next element looks
+[54:33] something like this. It looks like
+[54:35] eight and nine. That's why it didn't
+[54:37] appear in your guess seven. That's why
+[54:39] seven can never be your answer. If the
+[54:42] answer were seven, anyone would have to
+[54:45] hold the kth position. If anyone were
+[54:48] to hold the kth position and someone
+[54:50] asked them, "Tell me, how many people
+[54:51] are younger or equal to you?", their
+[54:54] answer would be at least k. It's
+[54:57] impossible for someone sitting in the
+[54:58] kth position to say, "There are only
+[55:00] five people younger or equal to me,
+[55:01] brother, we are in the eight position."
+[55:03] That's not possible. If you're in
+[55:05] eighth grade, if you're in eighth grade
+[55:06] , and someone asks you, "How many
+[55:08] classes are younger or equal to you?",
+[55:09] you'd say, "At least one class, at
+[55:11] least eight classes." You can't say, "
+[55:15] There are only four classes younger
+[55:17] than me, so how are you sitting in the
+[55:18] eighth class?" No. Therefore, if this
+[55:20] number is less than k, it can't be the
+[55:22] answer. However, if this number is
+[55:25] greater than k, it can be the answer.
+[55:28] It's not entirely certain. It might not
+[55:30] be in the matrix. It might not be in
+[55:31] the matrix, no problem. Go down and see
+[55:34] if You'll find the answer someday.
+[55:36] You'll
+[55:38] find it anyway. So that's one thing. We
+[55:42] hope you understand. If you didn't,
+[55:44] rewind and see it once more. Otherwise,
+[55:47] please comment and we'll read it again.
+[55:49] Now the question comes: how do we find
+[55:51] less than or equal to this whole story?
+[55:55] How do we find it? We can find it very
+[55:56] easily with our corner trick. See how
+[55:59] we can find it. See how we can find it.
+[56:02] Let's create our matrix. Sorted row
+[56:04] wise, 0 1 2 0 1 2, this is 1 5 and
+[56:09] times 10 11 13 12 13 and 15. Where do
+[56:13] you want to find it? Low is equal to 1,
+[56:16] and high is equal to 15. Because our
+[56:18] answer is going to lie between these.
+[56:20] Okay. What's your first guess? The
+[56:22] middle one. What is 1 + 15/2? Eight.
+[56:25] Find the answer for eight, whether it's
+[56:27] less than or equal to eight. How many
+[56:28] elements are in this matrix? What do
+[56:30] you do? Start at the corner. That's why
+[56:32] the corner is important. Start at the
+[56:33] corner. Look at 12. Now you know that
+[56:36] 12 is greater than 8, 12 is greater
+[56:38] than 8. Now if 12 is greater than eight
+[56:41] , does that mean this entire column is
+[56:43] greater than eight? Yes, obviously it
+[56:46] is. Yes, it is greater. If 12 is
+[56:48] greater than eight, then this entire
+[56:50] column is greater than eight. Or this
+[56:51] entire row, this entire row, this
+[56:53] entire row is greater than eight. So,
+[56:55] is there a need to search further in
+[56:56] this row? No, this row has been ruled
+[56:57] out. Move up, brother. Move up. Come
+[57:00] here, 10 10 is also greater than eight.
+[57:04] No, no, this is not fun at all. It's
+[57:06] not fun at all. If 10 is greater than
+[57:08] eight, then the entire row will be
+[57:09] greater than eight. Move up. Move up.
+[57:13] One is < equal to eight. Yes. One is
+[57:16] less than equal to eight. What does
+[57:18] that mean? What does that mean? If one
+[57:20] is less than equal to eight, can we say
+[57:22] that the entire row is greater than
+[57:23] eight? No. The entire row is not
+[57:24] greater than eight. Nine is not greater
+[57:25] than eight. So you can't just add up
+[57:27] all the elements in that entire row.
+[57:29] No. But, but, one and all the ones left
+[57:32] above in this column will all be less
+[57:35] than eight. Why? Because the column is
+[57:38] also sorted. So if you're going like
+[57:40] this in this column: if one is greater
+[57:41] than eight, one is less than or equal
+[57:43] to eight. All the ones left above in
+[57:45] this column, even if there are no ones
+[57:47] left, will all be greater than eight.
+[57:49] If you're on row number zero. If you're
+[57:52] on row zero and you find out that this
+[57:54] element is less than or equal to eight,
+[57:56] look at all the things left in this
+[57:58] column, all the things left, look, both
+[58:00] of these are already eliminated. Both
+[58:03] of these are already eliminated. This
+[58:04] is already finished. How many things
+[58:06] are left in this column? In this column
+[58:08] , row plus one, there's one thing left,
+[58:11] which is one. Now you can add one to
+[58:13] your answer. And now this column is
+[58:15] finished. Now this column is finished.
+[58:18] Shift the column. Shift the column
+[58:21] and come back here. Is
+[58:23] five less than equal to eight? Yes, yes
+[58:25] , yes. That means, all the things left
+[58:28] in this column are finished, brother.
+[58:30] These two are already finished because
+[58:32] this row was eliminated. But how many
+[58:34] things are left above five? Only five
+[58:36] is left. You can add one more to your
+[58:38] answer. And this column is finished.
+[58:42] Shift it. Nine. Is nine < 8? No. No.
+[58:46] No. No, 9 > 8. Meaning that now
+[58:48] all the people left in this row, all
+[58:50] the...only one nine is left in this row
+[58:52] . We've taken this very messy example,
+[58:53] should we take another example? No
+[58:55] problem. Now you can eliminate all the
+[58:56] elements left in this row, there's no
+[58:58] use. Eliminate row A. As soon as you
+[59:00] eliminate row A, you'll end up here,
+[59:01] you're finished. Do you know how many
+[59:03] people are there? Two people less than
+[59:05] eight. If you look now, how many are
+[59:07] there? One and five, there are only two
+[59:08] people. Let's take another example.
+[59:10] This is a very messy example, it will
+[59:11] become very clear with one more example
+[59:13] . It will become clear with one more
+[59:14] example. Is it clear? This question is
+[59:17] hard. If you don't understand this
+[59:19] question the first time, it's okay. No
+[59:20] one knows. Okay? So this question is
+[59:23] quite hard. Okay? So what do we say?
+[59:25] Another example: 1 5 9 11 13 and 12 13
+[59:29] 15. Let's look at 11. Let's look at 11.
+[59:33] Let's guess 11 and try to figure out
+[59:37] what the answer is for 11. What's your
+[59:41] guess? It's 11. Where do we start? From
+[59:44] this corner. What does 12 > 11 mean?
+[59:47] This entire row is greater than 11.
+[59:49] Eliminate the entire row. Eliminate the
+[59:52] entire row. Go up to the top row. Same
+[59:55] column, column, column, not eliminated,
+[59:57] same column. 10, yes. 10 is less than
+[01:00:00] equal to 11. So, what does that mean?
+[01:00:02] This 10 is the last element of this
+[01:00:04] column. Now, it's the last element. If
+[01:00:06] this 10 is less than 11, then all the
+[01:00:08] ones above this column are less than
+[01:00:10] 11. They will be equal to it. Now, how
+[01:00:12] much should you add? You shouldn't just
+[01:00:15] add this 10. You should add both 10 and
+[01:00:17] one. After adding them, eliminate this
+[01:00:19] column. Why? Because 10 is the last
+[01:00:21] element in this column. If 10 is less
+[01:00:23] than 11, it's obvious that one will
+[01:00:24] also be less than 11. So why do we need
+[01:00:26] to do that separately? Just count it
+[01:00:28] and add it. What will we do? How much
+[01:00:31] will we add to our answer? Not one.
+[01:00:33] Which row are you on? You're on row
+[01:00:34] number one. Row number one, sorry, row
+[01:00:37] number one, right? How many items will
+[01:00:39] be left in this? How many items will be
+[01:00:41] left? You can see that 1 + 1 will be
+[01:00:42] two items. That means row + 1, row + 1,
+[01:00:45] so we'll add row + 1 to our answer. How
+[01:00:49] much will we add? Two. You've added two
+[01:00:50] to your answer, and now you can
+[01:00:52] eliminate this column. Now you're done
+[01:00:54] with this column. Move to the next
+[01:00:56] column. Hit right shift and move over
+[01:00:57] here. Is 11 less than equal to 11? yes.
+[01:01:01] But what does that mean? Don't
+[01:01:03] just add this 11. Add all the numbers
+[01:01:06] above this column. How many people are
+[01:01:08] left in this column? Row + 1. Two
+[01:01:10] people are left. Add two to your answer
+[01:01:12] . Add two to your answer. And eliminate
+[01:01:15] this column. You're done. Move to the
+[01:01:17] next row. Move to the next row. Move
+[01:01:20] over here. 13 is greater than 11. That
+[01:01:22] means, the number of people left in
+[01:01:25] this row is 13. 13 is the last person
+[01:01:28] in its row. 13 is the first person in
+[01:01:31] its row. Eliminate 13 as well.
+[01:01:33] Eliminate this row and move up. Move up
+[01:01:36] . Eliminate this row and move up. Nine.
+[01:01:40] Isn't 9 < = 11? Yes. Yes. But we won't
+[01:01:43] just add nine. We'll add all the
+[01:01:45] elements above nine to that column.
+[01:01:47] Which one are you in right now? You're
+[01:01:49] in row to 0. How much will you add? Row
+[01:01:51] + 1, row + 1, add to your answer. Add
+[01:01:54] one to your answer and eliminate this
+[01:01:57] column. Eliminate this column and go
+[01:01:59] right. Going right will finish you. How
+[01:02:02] much is it? 2 + 2 + 1 = 5. See, it's
+[01:02:04] five. We're adding one less than 11. 1
+[01:02:08] 2 3 4 5, all the rest are greater than
+[01:02:12] 11. So what's your answer? Five. So,
+[01:02:15] we'll find the answer and use it in our
+[01:02:18] main binary search. For what? To find
+[01:02:21] the answer for guessing how many
+[01:02:22] numbers are less than or equal to the
+[01:02:24] guess. If this answer, if this answer,
+[01:02:27] is less than k, then
+[01:02:30] we've seen that this guess can never be
+[01:02:33] the answer, and even smaller ones can't
+[01:02:35] be the answer. It's equal to guess + 1,
+[01:02:39] but if this answer is greater than
+[01:02:41] equal to k, then it could be the answer
+[01:02:44] . It's not certain because who knows if
+[01:02:47] it's in the matrix? And even if it's
+[01:02:50] there or not, we don't know. It could
+[01:02:52] be the answer, but you'll have to look
+[01:02:54] at the elements below it. Look at those
+[01:02:56] too, just to make sure. So, i = guess
+[01:02:59] -1, these two things will give you your
+[01:03:03] answer in the end. You will definitely
+[01:03:05] find it. You will definitely find it.
+[01:03:07] How will you find it? Because what are
+[01:03:08] you doing? You're looking for the last
+[01:03:10] element in a certain way. See, if we
+[01:03:12] tell this, guess and answer, how can we
+[01:03:14] tell you the answer. If you write 1 2 3
+[01:03:21] 4 5 6 7 8 9 10 11 12 13 and whatever
+[01:03:24] till 15, if in every guess we ask an
+[01:03:27] answer that number of elements in
+[01:03:29] matrix in matrix less than equal to yes
+[01:03:32] this number should be greater than
+[01:03:35] equal to k. This number should be
+[01:03:37] greater than equal to k. So how will
+[01:03:39] yours look? Yours will look like this.
+[01:03:40] For some time no will come. no, no, no.
+[01:03:45] Suddenly a number will come
+[01:03:48] where it will become 'yes'. Meaning all
+[01:03:50] the elements smaller than this number
+[01:03:51] in the matrix are greater than equal to
+[01:03:53] k and after this obviously they will
+[01:03:55] remain greater than equal to k. It will
+[01:03:57] not happen that there were eight
+[01:03:58] elements smaller than seven, but eight
+[01:03:59] elements smaller than 10 are not found?
+[01:04:01] How will they not be found? If smaller
+[01:04:02] than seven is found, then why will
+[01:04:03] smaller than 10 not be found? After
+[01:04:05] this this will keep coming. After this,
+[01:04:07] 'yes' will keep coming, 'yes' will keep
+[01:04:10] coming. What are you looking for?
+[01:04:12] You're looking for this first
+[01:04:13] occurrence. You're looking for this
+[01:04:18] first occurrence. You're looking for
+[01:04:20] this first occurrence. So what should
+[01:04:22] you do? How do you find the first
+[01:04:23] occurrence? If it's no, go right. If
+[01:04:26] it's here, store it. Go left. We're
+[01:04:30] doing the same thing with the first
+[01:04:31] occurrence. Let's write its code and
+[01:04:33] see if we can write it. So first, let's
+[01:04:36] write a function where we'll tell it
+[01:04:38] our guess, saying, "Brother, my guess
+[01:04:40] is this number. Find the number less
+[01:04:43] than equal to this number." Will it
+[01:04:44] tell us or not? So, let's write an int
+[01:04:46] function into which we'll pass our
+[01:04:49] matrix. We'll pass this matrix into it.
+[01:04:55] Okay? We'll pass our int n, our int m,
+[01:05:00] and our int these things into it. What
+[01:05:03] does it do? Tell me the number of
+[01:05:05] elements in the matrix less than equal
+[01:05:07] to my guess. So what will we do? Let's
+[01:05:09] start from the last corner. Again, you
+[01:05:11] can start from that corner as well.
+[01:05:13] Same as last question. So int roq n-1.
+[01:05:17] int. That's why we wanted to teach both
+[01:05:19] these questions in the same setting and
+[01:05:20] you guys should also read it in the
+[01:05:22] same setting. Because if you read them
+[01:05:23] separately, you would forget. column =
+[01:05:26] 0 Same thing. y row > = 0 end column
+[01:05:32] less < m if array of row column less <
+[01:05:37] equal to guess less than equal to guess
+[01:05:42] So what did they do? They would add the
+[01:05:45] entire column and eliminate the column.
+[01:05:47] They would add the entire column. How
+[01:05:49] did they add it? Let's see this also.
+[01:05:50] In count equals 0 to return. count =
+[01:05:55] count + row + 1 Why are you doing this
+[01:05:59] row + 1? Because suppose you are in any
+[01:06:02] matrix. You are in any matrix. Suppose
+[01:06:04] you're here. You're 0 1 2 3 4, and
+[01:06:09] you're here. Your row = 3. You need to
+[01:06:12] add this element, and all the elements
+[01:06:15] above it. That means you need to add
+[01:06:17] this one too. You need to add this one
+[01:06:18] too. You
+[01:06:19] need to add them all. How many elements
+[01:06:20] are there? How do you get 1 2 3 4? So,
+[01:06:23] if you do 0 1 2 3 + 1, you get four. So
+[01:06:26] , this is a simple trick, simple math.
+[01:06:28] Add row + 1, and what do you do?
+[01:06:30] Eliminate this entire column. Column
+[01:06:33] plus plus will move right. Else else
+[01:06:35] means this is greater than that.
+[01:06:38] If this is the first element of the row
+[01:06:39] , the one in the corner is greater, the
+[01:06:40] entire row will be greater than that.
+[01:06:42] The row will be eliminated. Row minus
+[01:06:44] will move up. Same as the
+[01:06:46] previous question. We'll close the
+[01:06:49] while loop and return the last count.
+[01:06:54] That's it, the fun part. Now it's very
+[01:06:56] easy to write the main function.
+[01:06:58] There's nothing left in the main
+[01:07:01] function. Okay? We'll write the main
+[01:07:03] function in 2 minutes. What's in the
+[01:07:05] main function? In the main function,
+[01:07:06] you now have a matrix. So, int smallest
+[01:07:10] is the name of your function. In this,
+[01:07:13] you've also got your matrix. By doing
+[01:07:17] this, you've been given a matrix, and
+[01:07:19] you've also been given an int, which
+[01:07:21] tells you the kth smallest value. So,
+[01:07:23] first, find its n. By dotting it, that
+[01:07:25] means how many rows are there in the
+[01:07:27] entire matrix? Find its m as well. How
+[01:07:29] many columns are there in the entire
+[01:07:32] matrix? Okay? Now, what will your low
+[01:07:36] be? An array of 0, meaning the smallest
+[01:07:39] element of that matrix. The answer
+[01:07:41] could be there. What could your high be
+[01:07:43] ? What could your high be? The last
+[01:07:46] element of the matrix, that corner
+[01:07:48] element, there's no larger element than
+[01:07:50] that in the matrix, so that could be
+[01:07:52] the final n-1 m-1. Okay. Take your rest
+[01:07:56] . Let rest = -1. Now, start writing
+[01:07:59] binary search. while los < = hi int
+[01:08:04] guess equals to lo plus hi by 2 Now
+[01:08:11] what do you do? Find the answer. How
+[01:08:16] many elements are smaller than guess?
+[01:08:17] How many elements are smaller than
+[01:08:18] guess? So how? fun a n m guess. You
+[01:08:23] will get your answer. Now if your
+[01:08:25] answer is less than k. If your answer
+[01:08:28] is less than k. What do you do? Nothing
+[01:08:30] . lo equals to guess + 1 else else else
+[01:08:33] if it is greater than equal to k. Then
+[01:08:37] this could be the answer. There is no
+[01:08:39] certainty. The rest is equal to guess.
+[01:08:41] Its greater elements will never be the
+[01:08:44] answer. Okay? And i = guess-1. Do this.
+[01:08:52] Do this. Finally, press return. Your
+[01:08:56] program is finished. What happened?
+[01:08:58] It's a small program. This is your main
+[01:09:00] binary search. And this is your helper
+[01:09:03] function. What do you think the helper
+[01:09:05] function's time complexity is? Same as
+[01:09:07] last time. Row column, row column,
+[01:09:09] subtraction, order of m + n, order of m
+[01:09:12] + n. What's the time complexity of this
+[01:09:15] one? The maximum element, the maximum
+[01:09:17] element of the matrix, is the log log
+[01:09:20] of the maximum element, and each time
+[01:09:23] you're doing order of m + n in this
+[01:09:25] helper function. This is its time
+[01:09:27] complexity. Okay? Space complexity
+[01:09:29] isn't something. So, you've already
+[01:09:30] answered this question. We hope you
+[01:09:32] understood this. You understood the
+[01:09:34] thing about when we search for less
+[01:09:37] than equal to, we feel that it's a
+[01:09:38] little unclear. I mean, okay. Ah, when
+[01:09:41] you search for things like less than
+[01:09:46] equal to, how do you know that
+[01:09:47] something can be an answer and
+[01:09:48] something can't be an answer? How do
+[01:09:51] you know? We hope you'll comment on
+[01:09:52] what you understand. We'll explain it
+[01:09:54] again. There's no problem with that.
+[01:09:55] We'll explain it to you again. Now,
+[01:09:57] after solving this question, we're
+[01:09:58] going to have to do the dish question.
+[01:10:00] What is that dish question? The Kth
+[01:10:04] smallest in multiplication matrix.
+[01:10:13] There's no need to do anything. Just
+[01:10:14] copy and paste the same code there,
+[01:10:16] because it's already explained to you:
+[01:10:17] given an n and m. You've created a
+[01:10:19] matrix based on those n and m. That
+[01:10:22] matrix is also sorted row-wise and
+[01:10:23] column-wise. You need to use the same
+[01:10:26] code. So, you've learned the Kth
+[01:10:28] smallest in sorted matrix. You've
+[01:10:29] learned that too. Okay? You don't even
+[01:10:31] need to create a matrix. Just read that
+[01:10:33] question once about creating a matrix.
+[01:10:34] Do it yourself, and you'll understand
+[01:10:35] it completely. So, do that question
+[01:10:36] yourself. It was a very difficult
+[01:10:37] question. The hardest question that can
+[01:10:40] be asked in binary search can be asked.
+[01:10:42] There's no harder question than that in
+[01:10:43] binary search. That's right. So today's
+[01:10:45] video is a bit long, so see you
+[01:10:47] tomorrow. Right?

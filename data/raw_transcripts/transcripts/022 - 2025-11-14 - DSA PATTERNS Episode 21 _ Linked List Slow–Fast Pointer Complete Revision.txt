@@ -1,0 +1,284 @@
+# DSA PATTERNS Episode 21 | Linked List Slow–Fast Pointer Complete Revision
+# https://www.youtube.com/watch?v=ftpI12-e3zs
+
+Give me 15 minutes of your life, and the linked list slow and fast pointer, which lets you solve 60%of questions, will be clear to you. It will be clear to you. My name is Pratyush Narayan. If you are new to the channel, there is a pattern link in the description. We study DSA pattern-wise here. Not topic-wise. This is the easiest and fastest way to study DSA. Anyway, when we started the story of the slow and fast pointer. The slow and fast pointer. First of all, its flowchart—what is the flowchart to know if this pattern applies just by looking at the question? Its flowchart is different. In two pointers and sliding window, we could tell by looking at the array or linked list whether it would apply or not. In this question, or this pattern, or this category, there is no such thing. Meaning that this pattern also applies to arrays. It can also apply to a single number. It can apply to strings and it can also apply to linked lists. This is what makes this pattern a bit difficult to identify. So, first of all, you don't even have to look at these things to figure out if it can be applied or not, it makes no difference. It can apply to any data structure. Now, let's come to what should be in the question. If the question asks you to find a cycle. Find what? A cycle. Finding means saying true or false— hey, is there a cycle or not? This cycle can be a linked list cycle. This cycle can also be a number cycle. This cycle can also be a cycle in an array. Any kind of cycle, any kind of practical situation where you feel a cycle is being formed. Meaning A is going to B. B is going to C. C is coming back to A. So, if you have to find a cycle somewhere. This pattern will definitely apply. What will apply? Definitely, with a 100%guarantee. Furthermore, if you are given that there is a cycle, let's say it's confirmed there is a cycle. Find the start of the cycle. Find what? The starting point of the cycle, meaning which person or which element or what thing in the question creates the cycle, causing it to form? Again, if this is in your question, 100%slow and fast pointer will apply. Furthermore, if you need to find anything, say the middle of a linked list, what should you do? Middle of a linked list, middle of a linked list, 100%this pattern will definitely be used; nothing else will work except this pattern. So, there are only three cases, kid. What are those three cases? The first one is finding a cycle. The second is finding the starting point of the cycle, and the third is finding the middle of the linked list. In all three types of questions, with a 100%guarantee, what will be used? Slow and fast pointers. Now look. There is less time, so I am unable to tell you all. I don't know if you realize it or not. But it is possible that the question might not explicitly state that you need to find a cycle. It is possible that the question is wrapped in a long story or a complex scenario. You have to understand it by looking at the question. Like the duplicate number question, there was a duplicate number question in an array, right? In that, we understood by looking at the question that a cycle would definitely be formed. Meaning, if there is zero and one, then one goes to two, two goes to three, and three goes to four. Now, let four go anywhere. Let four go to any of these three. Let four go to any of them or even back to itself. A cycle will definitely be formed. So, we understood by looking at the question that a cycle would form, and what needs to be returned? The starting point. If you are watching this playlist in the middle, then it is possible that you might not understand some things. Watch the playlist from the beginning. The playlist currently running is named DSA Patterns 2025. Watch it from the start. Okay. Let's go. We talked about three scenarios. What scenarios did we talk about? The first one is, is there a cycle or not? That's the question. First of all, there is a set pattern for this. What is the set pattern? It's a set pattern. Every question will be solved using this pattern. Take two things. What? Slow and fast. Place both of them at the start. At the start of what? At the start of your house? No. If it is a linked list, you can place them at the head. If an array is given, you can place both at index zero. If a number is given, you can place both at the number itself. Meaning, place them at the start. Place them wherever your process is beginning. Very good. Now after that, run a loop. While? Let's see the condition for that now. We will see its condition now. First, move the slow pointer one step ahead. How far ahead? One step ahead. If it's a linked list, you will write next. If it's an array, you might write that slow equals array of slow. This can move it forward. If a number is given, the question will tell you what the number becomes after one step. Like in happy numbers, you were told that the number becomes the sum of the squares of its digits. So, it will be stated clearly. Okay? And how many steps should you move the fast pointer? Two steps. Not one step, child, move it two steps ahead. Move it two steps ahead. If, if, sorry, if, if slow equals fast. Anywhere it happens. What have you figured out? There is a cycle. There is a cycle, return true. If you need to find if there is a cycle? Return true. If, if, if you need to say what the starting point is? What is the starting point? Then instead of returning true, what should you do? Reset the slow pointer to the start. Let the fast pointer stay where it is. Now what to do? While slow is not equal to fast. What? Not equal to fast. Now how many steps to move slow ahead? One step ahead. How many steps to move fast ahead? Just one step ahead. Not two steps. One step ahead. Sorry. Not two. One, one step ahead. One step ahead and close this while loop. As soon as this while loop breaks, as soon as this loop breaks, it means here your slow is equal to fast. Why? Because this condition is designed that way. Just return slow. If there is a cycle, this is all you have to do. In both types of templates, the pattern, template, and blueprint are the same. What do you just need to think about? What do you need to think about in every question? What is this starting point going to be? And what do you need to think about, one step ahead and two steps ahead. What does this mean? How will you do this? Just these two things you need to think about. And what else should you think about? This condition, which condition? This condition here. What does this condition tell you? That your fast pointer should not run out. Meaning, it should not reach the end. What does ending mean, like if it's a linked list, will fast become null? If it's an array, will fast go out of the array bounds? If it's a number, every number question will have a condition, like if it becomes one, your program ends. So you need to check if fast has become one or if it has reached your condition. Meaning, has fast gone out of bounds? This means if there's a straight road, no cycle, then fast will eventually go out of bounds. You have to write this exit condition here. If it's a linked list, we write null. Similarly, we write it for an array. Those who have seen previous questions will have no trouble with this. Okay? Okay? What was the last one? Middle. What was it? Middle. Need to find the middle. It's simple, brother. This will always be asked for a linked list. Place slow at the head. Place fast at the head. Now what to do? While fast hasn't gone out of bounds. Fast not equal to null and fast dot next not equal to null. What to do after this? Move slow one step forward, one step only, not two; slow dot next. And how many steps to move fast? Two, fast dot next dot next. Close it. When will this loop end? When will this loop end? When fast goes out of bounds. Goes out of bounds. Fast has gone out of bounds. Meaning fast has covered the entire distance. So how much distance will slow cover? Slow will cover exactly half. Return slow. That's it. Find the middle of the linked list. It gets done in just this much. So see, with this one pattern, you learned so many questions. You learned so many varieties of questions. You learned linked list questions. You learned array questions. You learned number questions. You learned number questions as well. So with this one pattern, all three types of questions are formed. Which three types of questions? The ones mentioned in the three conditions. Repeating again, cycle. Start of cycle and middle. Middle. Three types of questions, three types of data structures, all three combined can appear anywhere. So what was this? Slow and fast pointer. What was it? Slow and fast. Yes, I made a mistake that in the pattern sheet, one DSA pattern is missing. Which pattern is missing? Kadane's and Prefix Sum. Kadane's and Prefix Sum. Prefix Sum. This pattern is missing. What will we do with it? We will add it. And from tomorrow, we will start Kadane's. We will start Kadane's. Kadane's is a very important pattern. What is it? It is a very important pattern. From tomorrow, we will start Kadane's. And from tomorrow, the video will be a bit longer. Tomorrow's video is going to be a bit longer because in a single video, I want to explain the flowcharts and everything about both Kadane's and Prefix Sum. Well, today's video was very short. This was a revision video. Keep watching like this, stay consistent. Those who have a backlog, please cover it. And keep solving questions. Keep solving questions yourself. Don't rely on me thinking that "Bhaiya must be solving them anyway." Why should we do it? You have to do it too. The main purpose of creating this channel is to teach you. I don't need to be taught. I can study on my own. At least I don't need to start a YouTube channel to study myself. Okay? So, the purpose of this channel is for you to learn. When will you learn? You will learn by watching videos. You will learn by revising. You will learn by making notes. You will learn by solving questions. So keep practicing. It is practice. If you keep practicing, you won't have to be dependent on me, waiting for me to teach so you can study. You know, I don't know much at all. I probably don't even know 10%of DSA. You guys can go much further than me. You are very smart kids. Alright, come tomorrow, we will start learning Kadane's.
+
+
+[00:00] Give me 15 minutes of your life, and
+[00:01] the linked list slow and fast pointer,
+[00:03] which lets you solve 60%of questions,
+[00:05] will be clear to you. It will be clear
+[00:06] to you. My name is Pratyush Narayan. If
+[00:08] you are new to the channel, there is a
+[00:10] pattern link in the description. We
+[00:11] study DSA pattern-wise here. Not
+[00:13] topic-wise. This is the easiest and
+[00:16] fastest way to study DSA. Anyway, when
+[00:18] we started the story of the slow and
+[00:20] fast pointer. The slow and fast pointer
+[00:23] . First of all, its flowchart—what is
+[00:25] the flowchart to know if this pattern
+[00:27] applies just by looking at the question
+[00:29] ? Its flowchart is different. In two
+[00:31] pointers and sliding window, we could
+[00:33] tell by looking at the array or linked
+[00:35] list whether it would apply or not. In
+[00:37] this question, or this pattern, or this
+[00:39] category, there is no such thing.
+[00:41] Meaning that this pattern also applies
+[00:43] to arrays. It can also apply to a
+[00:46] single number. It can apply to strings
+[00:49] and it can also apply to linked lists.
+[00:52] This is what makes this pattern a bit
+[00:54] difficult to identify. So, first of all
+[00:56] , you don't even have to look at these
+[00:58] things to figure out if it can be
+[01:00] applied or not, it makes no difference.
+[01:01] It can apply to any data structure. Now
+[01:04] , let's come to what should be in the
+[01:06] question. If the question asks you to
+[01:09] find a cycle. Find what? A cycle.
+[01:12] Finding means saying true or false—
+[01:14] hey, is there a cycle or not? This
+[01:16] cycle can be a linked list cycle. This
+[01:18] cycle can also be a number cycle. This
+[01:20] cycle can also be a cycle in an array.
+[01:22] Any kind of cycle, any kind of
+[01:23] practical situation where you feel a
+[01:25] cycle is being formed. Meaning A is
+[01:27] going to B. B is going to C. C is
+[01:29] coming back to A. So, if you have to
+[01:31] find a cycle somewhere. This pattern
+[01:32] will definitely apply. What will apply?
+[01:35] Definitely, with a 100%guarantee.
+[01:37] Furthermore, if you are given that
+[01:39] there is a cycle, let's say it's
+[01:41] confirmed there is a cycle. Find the
+[01:42] start of the cycle. Find what? The
+[01:46] starting point of the cycle, meaning
+[01:48] which person or which element or what
+[01:49] thing in the question creates the cycle
+[01:51] , causing it to form? Again, if this is
+[01:55] in your question, 100%slow and fast
+[01:57] pointer will apply. Furthermore, if you
+[02:01] need to find anything, say the middle
+[02:02] of a linked list, what should you do?
+[02:05] Middle of a linked list, middle of a
+[02:07] linked list, 100%this pattern will
+[02:09] definitely be used; nothing else will
+[02:11] work except this pattern. So, there are
+[02:14] only three cases, kid. What are those
+[02:16] three cases? The first one is finding a
+[02:18] cycle. The second is finding the
+[02:20] starting point of the cycle, and the
+[02:21] third is finding the middle of the
+[02:23] linked list. In all three types of
+[02:26] questions, with a 100%guarantee, what
+[02:28] will be used? Slow and fast pointers.
+[02:32] Now look. There is less time, so I am
+[02:34] unable to tell you all. I don't know if
+[02:36] you realize it or not. But it is
+[02:37] possible that the question might not
+[02:38] explicitly state that you need to find
+[02:40] a cycle. It is possible that the
+[02:41] question is wrapped in a long story or
+[02:43] a complex scenario. You have to
+[02:45] understand it by looking at the
+[02:46] question. Like the duplicate number
+[02:47] question, there was a duplicate number
+[02:49] question in an array, right? In that,
+[02:51] we understood by looking at the
+[02:53] question that a cycle would definitely
+[02:55] be formed. Meaning, if there is zero
+[02:57] and one, then one goes to two, two goes
+[02:59] to three, and three goes to four. Now,
+[03:02] let four go anywhere. Let four go
+[03:04] to any of these
+[03:06] three. Let four go to any of them or
+[03:07] even back to itself. A cycle will
+[03:09] definitely be formed. So, we understood
+[03:11] by looking at the question that a cycle
+[03:13] would form, and what needs to be
+[03:14] returned? The starting point. If you
+[03:16] are watching this playlist in the
+[03:17] middle, then it is possible that you
+[03:18] might not understand some things. Watch
+[03:19] the playlist from the beginning. The
+[03:21] playlist currently running is named DSA
+[03:23] Patterns 2025. Watch it from the start.
+[03:26] Okay. Let's go. We talked about three
+[03:28] scenarios. What scenarios did we talk
+[03:30] about? The first one is, is there a
+[03:31] cycle or not? That's the question.
+[03:33] First of all, there is a set pattern
+[03:34] for this. What is the set pattern? It's
+[03:36] a set pattern. Every question will be
+[03:37] solved using this pattern. Take two
+[03:39] things. What? Slow and fast. Place both
+[03:42] of them at the start. At the start of
+[03:44] what? At the start of your house? No.
+[03:46] If it is a linked list, you can place
+[03:48] them at the head. If an array is given,
+[03:50] you can place both at index zero. If a
+[03:52] number is given, you can place both at
+[03:54] the number itself. Meaning, place them
+[03:56] at the start. Place them wherever your
+[03:58] process is beginning. Very good. Now
+[04:00] after that, run a loop. While? Let's
+[04:03] see the condition for that now. We will
+[04:05] see its condition now. First, move the
+[04:08] slow pointer one step ahead. How far
+[04:11] ahead? One step ahead. If it's a linked
+[04:13] list, you will write next. If it's an
+[04:16] array, you might write that slow equals
+[04:18] array of slow. This can move it forward
+[04:21] . If a number is given, the question
+[04:23] will tell you what the number becomes
+[04:25] after one step. Like in happy numbers,
+[04:26] you were told that the number becomes
+[04:28] the sum of the squares of its digits.
+[04:30] So, it will be stated clearly. Okay?
+[04:32] And how many steps should you move the
+[04:34] fast pointer? Two steps. Not one step,
+[04:36] child, move it two steps ahead. Move it
+[04:39] two steps ahead. If, if, sorry, if, if
+[04:44] slow equals fast. Anywhere it happens.
+[04:49] What have you figured out? There is a
+[04:51] cycle. There is a cycle, return true.
+[04:54] If you need to find if there is a cycle
+[04:56] ? Return true. If, if, if you need to
+[04:58] say what the starting point is? What is
+[05:01] the starting point? Then instead of
+[05:02] returning true, what should you do?
+[05:05] Reset the slow pointer to the start.
+[05:08] Let the fast pointer stay where it is.
+[05:11] Now what to do? While slow is not equal
+[05:14] to fast. What? Not equal to fast. Now
+[05:19] how many steps to move slow ahead? One
+[05:21] step ahead. How many steps to move fast
+[05:23] ahead? Just one step ahead. Not two
+[05:25] steps. One step ahead. Sorry. Not two.
+[05:28] One, one step ahead. One step ahead and
+[05:31] close this while loop. As soon as this
+[05:34] while loop breaks, as soon as this loop
+[05:36] breaks, it means here your slow is
+[05:38] equal to fast. Why? Because this
+[05:41] condition is designed that way. Just
+[05:43] return slow. If there is a cycle, this
+[05:46] is all you have to do. In both types of
+[05:48] templates, the pattern, template, and
+[05:50] blueprint are the same. What do you
+[05:52] just need to think about? What do you
+[05:54] need to think about in every question?
+[05:56] What is this starting point going to be
+[05:57] ? And what do you need to think about,
+[05:59] one step ahead and two steps ahead.
+[06:01] What does this mean? How will you do
+[06:03] this? Just these two things you need to
+[06:05] think about. And what else should you
+[06:06] think about? This condition, which
+[06:08] condition? This condition here. What
+[06:10] does this condition tell you? That your
+[06:13] fast pointer should not run out.
+[06:16] Meaning, it should not reach the end.
+[06:18] What does ending mean, like if it's a
+[06:20] linked list, will fast become null? If
+[06:24] it's an array, will fast go out of the
+[06:26] array bounds? If it's a number, every
+[06:29] number question will have a condition,
+[06:31] like if it becomes one, your program
+[06:33] ends. So you need to check if fast has
+[06:37] become one or if it has reached your
+[06:39] condition. Meaning, has fast gone out
+[06:41] of bounds? This means if there's a
+[06:44] straight road, no cycle, then fast will
+[06:46] eventually go out of bounds. You have
+[06:49] to write this exit condition here. If
+[06:51] it's a linked list, we write null.
+[06:53] Similarly, we write it for an array.
+[06:54] Those who have seen previous questions
+[06:56] will have no trouble with this. Okay?
+[06:59] Okay? What was the last one? Middle.
+[07:02] What was it? Middle. Need to find the
+[07:04] middle. It's simple, brother. This will
+[07:06] always be asked for a linked list.
+[07:09] Place slow at the head. Place fast at
+[07:13] the head. Now what to do? While fast
+[07:17] hasn't gone out of bounds. Fast not
+[07:23] equal to null and fast dot next not
+[07:25] equal to null. What to do after this?
+[07:31] Move slow one step forward, one step
+[07:34] only, not two; slow dot next. And how
+[07:37] many steps to move fast? Two, fast dot
+[07:41] next dot next. Close it. When will this
+[07:47] loop end? When will this loop end? When
+[07:51] fast goes out of bounds. Goes out of
+[07:54] bounds. Fast has
+[07:58] gone out of bounds. Meaning fast has
+[08:00] covered the entire distance. So how
+[08:01] much distance will slow cover? Slow
+[08:04] will cover exactly half. Return slow.
+[08:09] That's it. Find the middle of the
+[08:11] linked list. It gets done in just this
+[08:13] much. So see, with this one pattern,
+[08:15] you learned so many questions. You
+[08:17] learned so many varieties of questions.
+[08:19] You learned linked list questions. You
+[08:21] learned array questions. You learned
+[08:24] number questions. You learned number
+[08:26] questions as well. So with this one
+[08:27] pattern, all three types of questions
+[08:29] are formed. Which three types of
+[08:31] questions? The ones mentioned in the
+[08:32] three conditions. Repeating again,
+[08:34] cycle. Start of cycle and middle.
+[08:40] Middle. Three types of questions, three
+[08:42] types of data structures, all three
+[08:44] combined can appear anywhere. So what
+[08:46] was this? Slow and fast pointer. What
+[08:48] was it? Slow and fast. Yes, I made a
+[08:53] mistake that in the pattern sheet, one
+[08:55] DSA pattern is missing. Which pattern
+[08:58] is missing? Kadane's and Prefix Sum.
+[09:02] Kadane's and Prefix Sum. Prefix Sum.
+[09:07] This pattern is missing. What will we
+[09:10] do with it? We will add it. And from
+[09:13] tomorrow, we will start Kadane's. We
+[09:15] will start Kadane's. Kadane's is a very
+[09:17] important pattern. What is it? It is a
+[09:18] very important pattern. From tomorrow,
+[09:20] we will start Kadane's. And from
+[09:22] tomorrow, the video will be a bit
+[09:23] longer. Tomorrow's video is going to be
+[09:25] a bit longer because in a single video,
+[09:27] I want to explain the flowcharts and
+[09:29] everything about both Kadane's and
+[09:30] Prefix Sum. Well, today's video was
+[09:32] very short. This was a revision video.
+[09:34] Keep watching like this, stay
+[09:36] consistent. Those who have a backlog,
+[09:38] please cover it. And keep solving
+[09:39] questions. Keep solving questions
+[09:41] yourself. Don't rely on me thinking
+[09:42] that "Bhaiya must be solving them
+[09:44] anyway." Why should we do it? You have
+[09:45] to do it too. The main purpose of
+[09:46] creating this channel is to teach you.
+[09:48] I don't need to be taught. I can study
+[09:49] on my own. At least I don't need to
+[09:51] start a YouTube channel to study myself
+[09:53] . Okay? So, the purpose of this channel
+[09:55] is for you to learn. When will you
+[09:56] learn? You will learn by watching
+[09:58] videos. You will learn by revising. You
+[10:00] will learn by making notes. You will
+[10:01] learn by solving questions. So keep
+[10:03] practicing. It is practice. If you keep
+[10:05] practicing, you won't have to be
+[10:07] dependent on me, waiting for me to
+[10:08] teach so you can study. You know, I
+[10:10] don't know much at all. I probably
+[10:12] don't even know 10%of DSA. You guys can
+[10:14] go much further than me. You are very
+[10:16] smart kids. Alright, come tomorrow, we
+[10:18] will start learning Kadane's.

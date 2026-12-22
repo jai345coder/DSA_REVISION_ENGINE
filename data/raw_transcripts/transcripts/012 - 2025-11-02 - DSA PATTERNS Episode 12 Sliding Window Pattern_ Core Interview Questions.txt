@@ -1,0 +1,1584 @@
+# DSA PATTERNS Episode 12 Sliding Window Pattern: Core Interview Questions
+# https://www.youtube.com/watch?v=v4pIgiBQMh8
+
+Yes, brother, welcome. For those who are new here, we don't make you memorize questions. We teach you DSA patterns. Pattern doesn't mean those star patterns, but a problem-solving pattern or template so you can solve any new question. And for those who are old students, come on in. Today is day three of sliding window. You all know that you will find notes, question codes, and links in the description. So, okay. The sliding window session we are doing today is very important because we will completely finish all possible variable-size window questions. Okay? Meaning, you will start feeling that the same thing is happening in every question. You just have to apply the same thing. Changing a line or two here and there will solve the question. Understand? Okay? Sliding window is also very important because there is a 50%probability in any interview that you will be asked about sliding window. The probability of being asked DP or graphs is not that high. Very few companies ask that. But almost every company will ask for a sliding window. If they want to ask a medium-level question, they will definitely ask a sliding window. Right? The three questions we are going to do today. Three. Just three. You guys were saying the speed isn't increasing. So let's increase the speed. The first is Longest Substring with k Distinct. What is the first one? Longest Substring with k Distinct. Okay? You will find everything in the pattern sheet. Right? The second is Fruits into Baskets and the third is No Repeat Substring. The third is No Repeat Substring. Don't get scared seeing three questions. I will explain the first question so well that you will be able to solve the other two by yourself, or at least you should be able to. I have that much faith. Okay? What we discussed yesterday, those who haven't seen yesterday's lecture, watch it or at least watch a bit of it. What all did we discuss yesterday? Yesterday we solved two questions. One was for a fixed-size window and one was for a variable-size window. Okay? I told you the four steps of sliding window. Everyone must remember those four steps on what needs to be done. The most important step among those was this one. Is it fixed or variable? Understood? Alright. For fixed, there is a set pattern and a set template. What is it? Let me revise it for you quickly. What do we do in fixed? We keep low at 0. High equals whatever window size you are given. If k is given, then keep it at k-1. If two is given, keep it at one. If three is given. Keep it at two. What did we do after that? After that, we kept moving high. Where did high move from and to? From wherever it is up to n. After this, we did some work with the result. That work could be anything. What did we do after that? We incremented low and removed low from the result. We removed low from the result. What did we do after this? We incremented high. We used to check if high hasn't gone out of n. If it hasn't gone out, what did we do? In the result, which could be your sum, frequency, or average. We added high to it. We used to do exactly this. By doing this, we used to get the answer. So it is very simple. For any fixed question, you have to do the same. Variable gets a bit difficult. Why does variable get difficult? Firstly, it becomes hard to understand how to do it and its time complexity; many comments came asking to explain the time complexity, so I will explain it. What to do in variable? First of all, how to understand if it is a variable window. Whenever no k size is given to you. Whenever no k size is given, or it is not said that the subarray size should be this or the substring size should be this. It is just said to find any subarray, find the longest, find the shortest, or find something else, then it is variable. This is a very simple thing. Okay? Now if it is variable, we cannot keep low at zero and high at k-1 because k is not given at all. So what do we do in this? We keep low at zero as well. We keep high at zero as well. This was already discussed yesterday, you must remember. After that, we keep increasing high. What do we do after that? We keep increasing high and then we also keep shrinking low. I will explain all this. If it is going over your head, don't worry. We keep shrinking it. I made a mistake yesterday when I used a while loop to increment high. I shouldn't have used a while loop. The while loop might not strike you as intuitive yet. Today, I will explain it using a for loop. The pattern I share today will serve as a template for all similar questions. Whether it’s the longest substring or longest subarray, the same pattern will apply. Alright? Let’s see what we do here. First, let’s understand the template from the beginning. What do we actually do? Where is your high? Your high is at zero. Alright? What do we do? For high equals...I am talking about any question. Not a specific question, the question hasn't even started yet. I haven't even read the question. I am just explaining. i = 0, high < n, the size of your string or array, and high plus plus. Alright? Now the need for a while loop is gone. The for loop is running. What is the very first thing to do? In any similar question where you need to find the longest substring or array with K distinct or exactly K elements. First of all, wherever your high is currently—it is at zero right now. You need to add it to your result; the result is the information the window gives you—it could be the sum, frequency, average, or anything else. Whatever information your window holds, you must include high in it. What does "include" mean? If it’s sum, add array [high]; if average, add array [high] and divide accordingly. If it is frequency, take a hash map and increment the count for high. Do you understand? You have to include high in the information. That's good. Now, this is a very important step. Once high is included. Alright? Now you will be given conditions: if the information is like this, then I need this. If the information is not like this, then I don't need it. There must be some condition given, like your current substring should have only K distinct elements, or fewer than K, or more than K; some condition will definitely be there to determine if you need that in your answer. Alright? So two things can happen: either your information is exactly the way it should be, meaning you should take this window, or your information is not like that. There are only two cases, so here comes the most important step. Right now we are drawing a box; I will tell you what to do in it. As soon as you include the high, it is possible that some information has entered that you do not need. So here, as long as the information is wrong. It is wrong. What is the sense of wrong? That it has either increased beyond that or decreased. It is wrong. Basically, for example, you are asked to find a window whose sum, find a window whose sum is 10. Right? It is possible that as soon as you included this high, your sum became 11 or your sum became 9. Anything can happen. So it is wrong, right. So as long as it is wrong, why did this happen? It happened once you increased the high. Now, we will fix this. We have to fix it here. We will fix it. How will we fix it? Look, in any variable window problem like this, high is done once. High will only increase via this for loop. High will only increase via this for loop. You should not tamper with high in 90%of cases. Where can you tamper? Why do we call this a variable size window? Because it is variable. It keeps shrinking and expanding. When high increases, this variable increases. The window expands, and to shrink the window, we bring low from behind. That is what happens, right? This is your window. Your high keeps moving this way. And as soon as we need to shrink the window, we start decreasing the low from here. We have to do the same thing. You have to fix this. How will we fix it? By shrinking the low, by shrinking the low; shrink means to reduce. Along with reducing, what will we do? Whenever low, first of all, remove the low from your information. The same thing happened in fixed size too, 100, 200, 300 was there, so 100, 200 was there. After that, when we moved forward, we told 100 that you go, so whatever your result or information is, remove low from it, remove, remove. Right? So if you have a sum, subtract the array of low from that sum, increase low, and how many times do you have to do this? Not once or twice. You have to keep doing this, keep doing it in a loop. Until when? Until your information becomes correct, truly correct. Now, "correct" can mean many things, we will see as we go question by question. But the general rule is, you keep doing this until your information is correct. What do you have to keep doing? Keep increasing low and keep removing low as well. Meaning, you are shrinking the window. Your high is increasing. High stopped at one point. Then you are slowly bringing the low closer bit by bit. Until the information becomes correct. Okay? Good. Now, you have done it once. Here, what this means is that your information should be correct now. Right? Look, it is not that simple. It is not as simple as I am telling you. It changes by a line or two from question to question. But the thinking is the same. The logic is the same. Now your information must be correct. Now you have to calculate the length here. How to calculate length? High minus low + 1, and store this length in your result. Min or max, whatever is asked —if the longest is asked, or shortest, or anything. So, if the longest is asked, what will we do? Max result and length, and close the for loop here. Which for loop? The high one. We will close the high for loop here. So, this is a general pattern for variable-size sliding windows. Whenever there is a question like finding the longest substring with k. It should have at most k. It should have at least k. It should have exactly k. Anything. Okay? Take a look at this once. Take a look at this once. You must be able to see it from here to there. This is the general format. What is the format? Let me teach it to you once more. Keep increasing high. Keep increasing high from zero to n. It is very rare that you will need to touch the high inside. High will keep increasing through the for loop. First of all, include high in the information. Keep moving that low pointer forward as long as your information is incorrect. Once your information becomes correct, record it in your result, close the for-loop, and return the result. Remember this, write it down in your notebook. Write it down in your notebook right now. Good that you have written it down in your notebook. Now, let's move on. Okay? Now, let's come to the question. I will explain the time complexity once we do the question. Okay? What is the very first question? Longest substring with k distinct characters. Meaning, what is given in the question? You are given a string. What is given? A string. I see. There are some characters in the string. All of them are lowercase characters. Meaning, small letters. That's good, great. And you are given a k. k is an integer. Okay? What do we need to find? Longest, longest substring, substring. What should the longest substring have in it? It should have exactly, exactly k, this k, distinct, meaning unique alphabets, that is the meaning of this question in Hindi. What is the full question? A string is given. Find the longest substring in the string that has k distinct characters. Meaning, it should have k unique characters. Did you understand? This is the question. Let's follow the sliding window steps one by one. Flowchart. What was the flowchart, man? What was the flowchart? Step one, will the sliding window pattern apply or not? Is this an array or string question? Yes, it is a string question. Does it say longest substring or subarray anywhere in it? Is longest substring or subarray written? Are we to find that? Yes. Does it mention exactly k, less than k, or at most k anywhere in it? Yes, it is written. What is written? Exactly k; for anyone wondering where this came from, it was in the day one flowchart. Before starting any pattern, keep its flowchart handy; this is the flowchart. Only then do you know that this is a sliding window problem. So look, all three matched here. All three are positive here. This is definitely, well not definitely. But it is 90%a sliding window question. Okay, why do we say 90%for this? Why not 100%? It is possible that some questions might seem like they are sliding window, but there is a slight chance they might not be. It could be a greedy problem. It could be a DP problem. So how should you approach it in an interview? How and where should you start in an interview? You should start with the sliding window. Okay? Because that is the problem, right? You study 20 to 30 types of algorithms. You don't know where to start. It is possible you started with binary search. Then you wasted 15 minutes on it. Then you realized, oh, this wasn't a binary search problem. So, this increases your probability of choosing the right algorithm. Do you understand this? Okay? The first step is identifying that this is a sliding window question. Do you understand? What was the second step? Is it fixed or variable? Is it mentioned anywhere in the question that to find the substring, its length must be a certain size? No. The question asked for the longest substring, its length could be anything. Whenever you see that the length could be anything, just close your eyes and assume it’s a variable question. In fixed ones, it will always tell you to find a subarray of size k or a sub-window of size three. Okay? So, it's understood that this is variable. Okay? What was the next step? See, for those who don't even understand this step, that is why we say to watch it daily. For new students, yesterday's lecture explained that there are four steps in any sliding window question. Okay? It is important for you to understand that. That is why you should watch consistently, otherwise don't watch at all. This is like a web series; you watch a web series from the beginning, right? If you go directly to the fifth episode, you won't understand who Munna Bhaiya is. Who Guddu Bhaiya is. Right? Okay. What was next? Information. Information. Information. What is its information? What do you need to find in the longest substring? Meaning, what do you understand by looking at that substring? In this, you were given 'k distinct characters' in the question. K, what does that mean? Any window you have will contain some characters. Assume this is your substring or window, where your low is here and high is here. So this is your window. What were you asked to find in this? You were told that if it has k distinct characters, then it is correct; otherwise, it is wrong. Meaning, it could be that there is A, A, B, C, D here. It could be, it could be that there is A, A, B, B and C here. Looking at this, what do you think? How many distinct characters are in this? There is an A, there is a B, there is a C. There are three. So, what is the information of this window? How many unique characters are in it? Its information is the same as that information. Okay, do you understand? So, how will we calculate this? We will calculate this using a hash map. If you keep a hash map. Keep a hash map, and whenever you go to any character, just increase its frequency. So, what will happen is if you cover this entire window, your hash map would look like this. The frequency of A would be two. The frequency of B would be two. The frequency of C would be one. Look, there are five total characters here. Total characters are five. But what is the size of the hash map? The size is three. Are you understanding? What is a hash map? Characters and their frequencies. So you are writing that the frequency of A, A has appeared twice. B has appeared twice. C has appeared once. So the total characters are five. That is the length of the window. But what is the size? How many unique elements are in the hash map? There will be only three unique elements in the hash map. This is how you can find the information. Very good. What was the next step? What was the next step? When you move the window, either you move high or you move low, then how will you change that information? Will you iterate from low to high every time to figure it out? No, this has already been covered in fixed. What do we do? If, if as per now, as per now, your low is here. High is here. If high moves, then what do you do? We do nothing. We just do array of high, or string of high, increment it. Meaning wherever high moves, we will add its frequency. What will we do to move low? Meaning, what will we do to shrink low? We will decrease the low. That is what we will do, right? We were doing the same thing yesterday too. We will decrement it and increment low. It is a simple matter. There is one thing, a confusion. Suppose your array was like this. This is your current hash map. Okay? It is a hash map. A is one, B is two, C is two. Your 'low', right now, your 'low' is pointing to A. For example, it looks like this. Hey, now you need to remove A. Meaning, you need to remove this 'low'. So, what did we say to do to remove it? What did we do yesterday? If it were a sum, what would you do with the sum? You would subtract it from the sum, so it would be removed. How will you do that in a hash map? In the hash map, we are saying that since its frequency is in the hash map, just decrease its frequency. So, you will decrease its frequency in the hash map. If you decrease its frequency, it will become zero. It will become zero if you subtract one, right? Now, in a hash map, in any language, if you set it to zero, it doesn't get removed from the hash map. Pay attention to this. This A is still in the hash map. It has not been removed from the hash map. Only its frequency has become zero. If someone asks how many characters are unique? Then you were saying that the size of my hash map is the number of unique characters. But the frequency of A is zero. This hash map is telling us that we have a window where A is not present even once. B is there twice, C is there twice. So should its size be three? Its size should be two. It should be two, right? Because A is zero. For this, for this thing, see, there is no problem with the sum. If you subtracted it from the sum, it's gone. But this A hasn't gone yet. Only its frequency has become zero. for this thing, after this, you have to check if f [low] is equal to 0, then erase f.erase. This is C ++ syntax. Check how to remove from a hash map in Java and Python. Take a look at that. ' low' What does this mean? That if the frequency of any character becomes zero, there is no benefit in keeping it in the hash map. It will be wrong. Remove it. Erase it. Right? I mean, you have many people. You took all the money from one person. That person became completely broke. So there is no point in keeping them. Tell that person to leave, you have to erase them. So this is a small step. Okay? It is not that hard, I mean I told you just to explain. Otherwise, if I had written this directly in the code, you wouldn't have understood. Right? So people do this, they don't explain it now, they go into the code and see, oh, f dot erase is written here, so why is it written? It is written because it became zero, so remove it. Okay, did you understand this much? Are all four steps clear? Okay. Now, now, now watch carefully; the template we learned above, the one with the for-loop, that big block, how to use it? Right. Now what to do? What needs to be done? First of all, what did I say? Keep low at zero, and keep high at zero too. Okay? Now let's create an array. Let's create an input array. a A And let's make it b. 0 1 2 3 4 5, this is your string. Your K is three. This is given in the question. Let's not keep K as 3. Three would include everything, right? Your K is 2. Did you get the point? Okay? Now this is your question. Now what will you do? The first thing, what did I say? Low must be kept at zero. High must be kept at zero. What is the first thing to do? Run a for-loop. Only if we run a for-loop will high increase. We are increasing high one by one. Run it. For i = 0 i < n, meaning whatever the size is, it's six. It's six. Yes, it's six. Okay. What was the first thing I said that must happen? Include high in your information. Include it. So where is our information stored? It is stored in the hash map. So let's create a hash map. Let's create our nice little hash map right here. What is this? It is the frequency hash map. Okay? Now in the hash map, it will be empty in the beginning. Initially, it is empty and its size will be zero. The size will be zero, right? Okay? Now look. The first task was to include high in your information. Include it. How do we include it? Include f s high, s is your string, and s plus plus, this does what? Right now there is nothing in your hash map, right? Yes. Where is your high right now? Let's mark your high right here. Your low is here and your high is also right here. It is at zero, right? So look, your character is A right now. A is not in the hash map yet. A is not in the hash map, right? It's not there. But when you do this, when you perform this task, if it's not there, it adds it and starts it from zero, making it one. You can do that. Okay? If you don't understand that, then first insert it with zero and then make it one. Basically, the outcome is the same, its frequency increases. If it's not there, it's inserted with a frequency of one. Not zero. Not zero, with one. Okay? Now your hash map has A with one, which is correct. Now, let's look at the next step. That's done, very good. We've reached here. Now what was the next step? In the next step, you have to think, is my information correct? What does it mean for the information to be correct? Information being correct means, on what condition was your requested substring asked for? On what condition was it asked? What is written in your question? That it should have exactly K characters. K unique characters. What does that mean? That your window can have any number of characters. The length of your window can be anything. It could be 100. but, but, the unique characters in it must be K. Meaning, if A is repeating 100 times, that's fine, it will count as one. If B is repeating 50 times, it will count as two. If C is repeating 10 times, it will count as three. Regardless of the length. How did we learn this? What did we say about the information? The size of the hash map. What is the size of your hash map right now? One. It's one, right? Okay? How to undo this? The size of your hash map is one. So, it means, what does it mean for the information to be correct? That if the hash map size becomes exactly K, then the information is correct. That's it, right? If, if the hash map size becomes exactly K, then it will be correct, that's what it means. If 'A B C' is your window, what will be the size of the hash map? Three. How many distinct characters are in it? Three. This is simple. Right now, what is the size of the hash map? One. What does this tell us? That my window has only one distinct character. There is only one distinct character. Okay? Now, what did we say? The information can either be correct or it can be wrong. That's a good point. Come, information has only two cases, right? There are only two cases in the world. Correct or incorrect. But, but now there is only one case for correct. Look, I am writing it small here to build it. There is only one case for correct. f dot size becomes equal to k. This is the criteria for correct. What is incorrect? Incorrect is when either f dot size becomes greater than k or f dot size becomes smaller than k. These are the only three types of cases possible in the world. This is all that can happen. So it is a normal thing. This is your correct case. Now, as I said, keep shrinking the window as long as the information is wrong. That doesn't happen in every case. I told you there is a slight change, but that is the general logic. Now see, come to this case, you will understand it better. What did I say, as long as our information is wrong, we have to keep shrinking the low. Now come to this case. For example, right now your F size is less than K. Just like it is here. Your hashmap size is one. The length of K is two. So yours is less. So this is wrong information. So should we shrink in this case as well? No. Why? What does it mean when you shrink the window? Shrinking the window means you bring the low towards the high. That is what it means, meaning if your window is like this, you will come shrinking the window. And when you come shrinking the window, you will keep removing them one by one from the hashmap. This is exactly what was said, that first reduce the frequency of that low. If the frequency of low ever becomes zero, then remove it. So, if F size is less than K, then one thing we understand is that if we shrink the low, then F size will decrease. Will it decrease or stay the same? It definitely won't increase. Listen very carefully. This is what is not understood and this is what teachers don't explain. If we are shrinking the low, the hashmap size will either remain the same. Meaning the size will remain the same. It's possible its frequency decreases but the size remains 'a' in it or its size itself will decrease. Meaning if 'a' becomes zero, then 'a' will be removed. These are the only two things that can happen, right? So look, when the size of f is already less than k, why would you increase the low to make it even smaller? We don't want it smaller. We need exactly that. We need it exactly. That is why, if the size of f is already less than k, there is no benefit in shrinking it. Now, look at what happens when you increase high. Increasing high increases the size of f. That is what happens. Just now we increased high, so one element entered the map and it increased. And shrinking low decreases its size. Meaning, whenever you move low, the size will decrease. And whenever you move high, the size increases. That is why we move high, so the size increases a bit. Okay? So, whenever the size of f is less than k, I don't think there is any benefit in shrinking low. Right now, you need to increase high. Right? Because it is already less. Something you need to, you need to reach two. You are currently sitting at one. So since you are at one, will you increase it, or reduce it further to zero? You will increase it, right? Your goal is that you need to touch two. Understood? That is why, in this case, there is no need to handle the low part. It has two parts, right? One part is where the high for-loop runs. And inside high, a while loop runs for low. That was the template. So if the size of f is less than k, you need to increase high, so it will increase eventually. Shrinking low doesn't help; that would just make it worse. You are already at one. You need to get to two, so if you increase low, you will go to -1 or -2, moving further back. You don't want that. That is why, oh man, this gets very confusing. Yes. So when the size of f is less than k, there is no need, absolutely no need, to go into the low part. But now look, what if the size of f is greater than k? That can also happen. Now, you needed to reach two. Now you are sitting at three. Will you increase high? No. Then you would go to four. In this case, you need to decrease low. Why? You need to increase low. Why? Because when 'low' increases, the size of the hash map gradually decreases. So, you have this. So that ' low' part will definitely be there. Look, it will definitely be there. But under what condition it will happen, you have to decide. You have to decide that. So, when we have exceeded K, we need to reduce a bit to come back to K. There is only one way to reduce it, and that is to increase 'low'. If you increase 'low', the size will decrease, and if you increase 'high', the size will increase. You only need to remember these two things. Based on that, you have to decide this. Come, let's decide this now. Did you understand this much? If you didn't understand, comment and I will explain. Let's erase this. Now you will understand it gradually. Come on, what did I say? Now, the information could be wrong. Meaning, if it is greater than K, then you need to shrink it. And what did I say above? As long as the information is wrong, reduce 'low'. As long as the information is wrong, reduce 'low'. Meaning, while f.size > k, what does this mean? As long as the size of f is greater than K, keep reducing 'low'. What is the way to reduce 'low'? First of all, s [low]--is removed. After that, what did I say? After that, I said if its frequency becomes zero, erase it because it won't happen by itself. So, if F [s [low]] is equal to 0, it's possible that while reducing, its frequency becomes zero. If that happens, blow it away, erase it from the hash map. Only then will the size decrease. If you don't do this, your size will never decrease. It will keep making everyone's frequency zero. But that character will still remain. It is necessary to decrease the size. The work is done, low is removed, now what? Increase low. Increased low. And close this while loop. Look at this. What is happening in this part? As long as my information is wrong, as long as my information is wrong, and which one is wrong? Not the smaller one, the larger one is wrong. Meaning, if it's more, then it's wrong. In the case of less, you saw that there is no need to do this, brother. And you will keep getting more wrong. So, this is fixing it. This will fix it. This will fix it. As long as the information is wrong, keep increasing 'low'. The job is done. Now, now let’s move on, this is very important. Right? You all might think that I say everything is very important. But it actually is, at the beginning. Now look, what did we do? You did something here regarding the size. There was an increase in size. Here you decreased the size. Now there could be two types of cases. Right? What did we see? Initially, there were three types of cases. f's size is exactly K, f's size is smaller, f's size is larger. So, this handled the case where f's size is larger. If this while loop breaks, when will it break? It will break either when f's size becomes equal to k. What am I saying? For example, what if f's size was three and k = 2? Right? So now you are decreasing f's size one by one. At some point, it will decrease, right? The frequency will keep decreasing. Then it becomes zero, and the size will decrease too. So, either it reduces from three to two, and then this while loop breaks. Because it only breaks when f's size becomes equal to k. It won't break otherwise. If it is four, then four will first become three. Three will eventually become two. When it becomes equal, this while loop will break. So that is one condition, it could be equal now. Or suppose f's size was never k to begin with. f's size was smaller than k, which was a case we haven't handled. f's size was one. So, will this while loop ever run? It won't run because one is not greater than two. So this while loop won't run, and you will come here. This means, it means that when you broke the while loop and came here. When you broke the while loop and came here, two types of cases could exist. f's size could be equal to K. It could be that it was larger. It decreased and became equal, so you arrived here. Or f's size was never greater than k. It was smaller from the start. So you never ran this. Right? So there could be two conditions. What was the step after this? What was in the template? That if the information is correct, then add it to the result. But there could be two types of information. It can be equal to k or less than k. Which one do you need? You need it to be equal to k. It is written exactly k. It is written exactly k. What if it were written "at least k"? We would add that too. So, it is written exactly. It is written exactly. So, put an "if" condition. If f dot size equals k, then you need to include this in your final answer. How do we do that? It is very simple. You must have memorized this by now. High minus low plus one and result is equal to what? Max longest. So, max length and result. Close this if statement. The for loop has ended. The for loop for what? The high pointer. And come down and return the result. It is simple. Are you comfortable? Look, what happened? Three parts. Two types of cases were possible here. Size of f is less than or equal to k. Here you checked according to what was asked in the question. We checked this because the question asked for it. The next question I'll show, Fruit Basket, the code for Fruit into Basket is the same. Change one thing, and the whole code is done. Okay? So, based on the question, what did the question ask? It wanted equal, so we checked if it could be less or equal. When we reached here, we had to take the equal one. So, we took the equal one using an if. Right? See for yourself. Three steps, I told you three things. We only did three things. I do not lie. See, I told you three things, right? First, what did I say about high? Include high in the information. While it is incorrect, decrease low. While it is incorrect, decrease low. And include the correct information in the result. It is a three-step process for any sliding window. Do you understand? Right. Now it is done. This is the code. That was all the code. Okay? You will get the code in the link. But that was it, sir. That's it. What is its time complexity? Many people are saying its time complexity is order of n squared. Why? Because a for loop is running. Meaning a while loop is also running. The loop is running. High is running. You are running one loop for low. So, it's not n times n squared. Look, how far is the high loop running? High is running from zero to n. So it is simple. It is running n times. Every time high runs, what is happening? Every time high runs, what is happening? You can either increment low. You are either incrementing low. Or you are doing nothing at all. You are doing nothing. This is what is happening, right? Yes. Only if the size of f is greater than k, you are manipulating low. Otherwise, you are not touching low, right? Not touching it. Okay? When does n² happen? n² happens when i runs from 0 to n and for every i, j also runs from 0 to n. So this is called n*n² but look at what is happening here. Suppose high was zero. Let me explain with an example. Suppose low did not run here. So nothing happened here, okay? High = 1 ran. Suppose low did not run here either, nothing happened. Okay. High became two. Suppose here you had to shrink low. Now where are you shrinking low from and to? Low was at zero. Will low ever cross high? No. It will not. Why? Because the value of K, the value of K given in the question is one. It will generally be given. K distinct means there is no question of exactly -1 distinct characters. Exactly zero distinct characters, that is not a question. There should be at least one. So where will low stop? Low will stop at high or it will stop before high. It won't be that low crosses high. Why? Because until when is that while loop running? When is the while loop running? When the size of your f is greater than k. For the size of f to be greater than k, there must be some window. Only if there is some window size, it will be in the hashmap. At least one should be there. Only then will the hashmap size be one. So your low is going up to high or stopping before high. So what will your low run? Low will be 0. Low = 1 and suppose low = 2, in the worst case low = 2 will also run. Okay? Then you did high = Three. Suppose nothing ran here either. Then you set high equal to four. Suppose here low was currently two. From here it was two. Here it became three and stopped. Then you came to high equal to five. Here suppose low went from three to four. Suppose. Now you came to i equals six. Your program finished because you reached n. Now look what is happening. What is happening here? Look, is it happening that for every high, for every high, low is running from zero to n? It is not running. Why? Because low will go up to high. It will go less than high. It is not like for every high, it is not even running for every high. It is not even running every high. Even if it runs, it only goes up to high. Understand? It never happens that for every high we are doing n operations for low. Understand? At most, how many operations are we doing? Whatever the value of high is. At most, how many operations are we doing? Whatever the value of high is. That is why for every high, we are not running n times. Generally speaking, generally speaking, your high goes from zero to n. In the worst case, your low will also reach from zero to n. In the worst case, it will reach from zero to n eventually. So its time complexity is not n*n. It is n + n. High is going from zero to n, this is definitely happening every time. For sure. It is possible that in every loop low moves a little bit. It will not move all at once. Not very often. Low is moving bit by bit. This is how it is happening. See, it is possible that high, high is going from zero to one, one to two, two to three to four, four to five every time. What is happening every time is that low is moving a little bit. It is possible that here it goes from zero to one. Then it goes from one to two. Then it goes from two to three. It goes on like this. So in total, high is going from zero to n and low gradually goes from zero to n in the meantime. Once, not many times. That is why its complexity is order of n. It is not n². Okay? Did you understand? If you didn't understand, then tell me. Then I will explain again. So, that ends your first question. Finished? Okay? Did you understand the code? Did you understand the time complexity? Did you understand the template? Please remember the template. Write it down in your notebook. Let's move to the next question. Fruits into Baskets. Watch how simply I will explain it to you. Fruits into Baskets. The question will be finished in 10 minutes. It will be finished in 10 minutes. It won't even take 10 minutes. Okay? Come on. What is it asking you? Now look, this is what you need to understand. In this question, it doesn't say substring or subarray. It is a real-world question. Real-world means you are told a story. I will tell you what the story is. And this was asked in front of me at Amazon. This question was asked in an Amazon interview I attended with a student recently. Okay? So, it is very important. It is stated that you have a farm where fruit trees are arranged from left to right. It says that the fruits are of type 'i'. I'll explain in Hindi, why give you so much English? What are you told? This is your farm. What is this? 0 1 2 3 4, this is your farm. It's an array. Fruits are kept in it. Okay? There is a type of fruit. Like mango, orange, pomegranate, whatever, so we represent them with numbers. So your fruits are 0 1 2 and let's say zero. This is your fruit type. Zero is a fruit type. One is a fruit type. Two is a fruit type. They are arranged like this. You have a basket. You have to collect fruits from left to right. Okay. There is a limitation to this basket that you can hold at most two distinct types. Types of what? Fruit, this basket has this limitation. It is written in the question. You will understand after reading the question. Now you have to tell, what is the maximum number of fruits you can collect? How much can you collect? Maximum number of fruits. Maximum number, not distinct fruits, distinct is just two. But maybe you took three apples or four pomegranates, so you took seven fruits. This is what the question means, tell me. The question is the same as the previous one. It's the same question. It's exactly the same question. What is the question saying? What does the question say? Yes? 0 1 2, right? It says 0 1 2 0 1 2 3 is the basket. In the basket, at most two types of distinct items—does that remind you of the previous question? What did the previous question say? Find a substring that has exactly K distinct elements. What does this one say? Now, look, you have to pick fruits from left to right. So, it means you have to pick from left to right, right? Meaning, you can't just pick one fruit and then skip to the fourth one. No, you have to go in a line. How many fruits can you pick in a line such that there are exactly two types of distinct fruits? That's what the question is asking. How many fruits can you pick in a line such that there are two or fewer distinct types of fruits? Fewer than two is also fine. Right? Fewer than two is also acceptable. It should not be more than two. It can be either one or two. Only two cases are possible, right? So, if you take this one. If you take this window—zero and one. What is the number of distinct fruits in this? Two. What is the number of fruits? Two. If you take this one, what is the number of distinct fruits in it? One and two. But here you get three fruits. You get three. So the answer to this will be three. It's the same question. Look, let me write the question in terms of sliding window. Find the longest, find the longest subarray which has at most two distinct numbers. There you go, your question is ready. A sliding window question. Look at this. This is it. It's the same question, isn't it? Find the longest subarray that has at most two types of distinct elements. That's all it is—the talk about a basket or a bag is all nonsense. The question is telling you this. So, when we understand the question in Hindi, this is what it is, and return the maximum number of fruits you can pick —meaning the maximum array, meaning how much? How many can you pick at one time? How many can you pick at one time in a line? It's not like you picked index zero, then two, then two. No, if you want to pick, you pick them like this. That would be wrong. This one has three. So this is the answer. It is the answer. Come on. Now, this has become the same question as the previous one. It's the same question as before, right? There is a twist. There is a twist. Now, I won't explain the steps here. The steps are the same. Identify the sliding window; it's variable. Is the window variable or fixed? It is variable because no specific window length is given. It just said, pick as many as you can. It should have at most two distinct elements. So, there is one difference here, "at most two" is written. What was it in the previous one? Exactly, the K that was here, that K is two here. That is all. Nothing has changed now. Exactly, "at most" is written in place of K. Right? Just remember the previous code. Just remember the previous code. Everything will run the same. Everything will run the same. When you reduced "low" to come here. You reduced "low" here. When did you reduce it? f.size > k, that's what you did, because you have to go up to at most k. So, when will your condition be correct? Either it is less than k or equal to k. If it is greater than k, increasing "high" means you have to reduce "low", so you reduced " low". Now, what did we say last time? That was the twist last time, that when you come here, your f.size is either equal to k or less than k. Only two cases can happen because we handled the greater ones by reducing "low". Now, which condition was correct Last time, this condition was correct. That's why we used "if" to calculate this. This time, both conditions are correct. This question is even simpler. This question should have been done first. That question should have been done later. Both of these are valid. This one is also correct. What does "at most k" mean? Less than k or equal to k. Not more. So this one is also correct. This one is also correct. This one is also correct. So, there is no need for an "if" here. Keep it simple. Keep it simple. Do i-low + 1. Do res = max (res, len). Close the for loop. Return res. The program is finished. The same program! The same frequency map you will create, the hash map, we were writing character frequency last time, this time it is integers, not characters, so use integer to integer. Everything else will run the same, line by line the same. Here, instead of a string, an array is given, and instead of characters, numbers are given, and instead of exactly K, at most K is given, so it's even better, our code got shorter, and we didn't need to add that 'if'. The rest of the code is identical, the entire code is the same, you can try it out and see. Write both codes side by side once, or you can look at my submission. Both codes are exactly, exactly similar codes. Is that right? Okay? Everything for this is also the same, time complexity and space complexity one. This is time. This is space. Look at how easily this question was solved. How much time would it have taken? It would have taken 5 to 10 minutes. That too, only because I gave such a long speech. So, it's that kind of question. I mean, it's a question that can be solved instantly. Okay? Now let's come to the third question. Now let's come to the third question. Consider the third question to be 70%the same as well. What is the third question? Longest substring without duplicate characters. This is what is stated in the question. Without...watch how easy I make this. You guys will be able to do this one too. This is your question number three. Right. What is it? Let's read the question. A string is given. Okay, you have to find the longest substring in the string. Okay, you have to find the longest substring. Very good. What is the condition? The condition for the last two times was related to something K. Exactly K distinct or exactly at most K distinct. That was it. Its condition doesn't have K. What is written in this? Without duplicate characters. Meaning that whatever substring you take, whatever substring you take, all characters in it must be unique. All these characters must be unique. This is its condition. So this is a trap. I am repeatedly saying that this question is in the same category. In the same format, but there is no K in this. So if there is no K, the whole logic will get messed up. We have been moving along with K from the start. Okay. Now try to think a little. Open your mind a little for this. Come. Let's open our minds. Let's see, we will definitely find something. A little bit of thinking leads to a lot. Come, let's assume A B C A B is your string. Okay, in this window, let's say you create a window. How many distinct characters are in this window? In this window, three. 1, 2, 3, there are three. Okay. How many distinct characters are there in this window? 1, 2, 3. Okay, let's create one more. Create this one. How many distinct characters are in this window? There are only two in this. Do you see? There is A and B. There is no A. But how do we know this? How would we know? We can tell just by looking that there are only two here. There are not three. Okay, how do we know if these are distinct characters? Are they all distinct or are there some duplicates? Come. Suppose you are given a subarray. Suppose this is your only question. Your question is a very simple one. This is your array. In this, you have a, b, c, and you are asked if they are all unique or not? Are they or are they not? Are they all unique or not? Okay. How will you tell? One way is to tell immediately. One way is to go from start to end and keep making a hash map. Keep making a hash map. Meaning, make A two. Make B one. Make C one. Then check if any frequency is more than one, if it is a duplicate, you return false. Okay. Is there any other way? Look, suppose you have a hash map. You have a hash map of this array like this. I don't feel like traversing the entire hash map. So is there any other way to tell? Yes, look here. What is the size of the array? Listen very carefully. The size of the array is four. A, A, B, C is four. What is the size of the map? The size of the map is three. Okay. Why is the hash map size three? Why is the map size not four? Because an element has been repeated. When we find the size of this hash map, it represents the number of unique characters. That is exactly what we have been doing all along. The hash map size always gives us the number of unique characters. So if someone asks if every character in the array is unique or not? Then there is only one test for this, which is: if the number of unique characters, meaning hash map size, is equal to array size, then it is unique. If it is less, then it is not unique. Did you understand or not? You must have understood. If the hash map size equals the array size, then it is unique. Meaning every character's frequency is one. If an element is repeated, it is natural that the size of the HashMap will be less than the size of the array, so it is not unique. So, there you go, you found it out. You figured it out, right? K was not needed, right? Now let me show you how and why K won't be needed. Okay. Come back to the same template. Come back to the same template. Now, did you understand this? Come to the same one. Write low = 0. Write i = 0. The rest is to find the longest. Write int max. Come, let's run it. i = 0, high, let's try running this. i, uh, what is it? Less < n, i ++. What was the first task? First of all, this is your HashMap. What was the first task? Add the information. So add the high's information, add it, m [s [i]]. Plus plus, it's added, that's it. Okay, now, what was the next step? It's added here, suppose a = 1 is added. Next step, is the information correct or incorrect? Is the information correct or incorrect? If it is incorrect, then shrink the low. But now see, how will you know if it is correct or incorrect? There is no K, there is no K. But what did we just see? That if the HashMap size is less than the window size or the array size up to which this HashMap exists, then it is not unique, so it is wrong. It is wrong, right? Okay? It is wrong. Okay? Which window size is in the HashMap? I mean, the thing currently in the HashMap, a = 1 or whatever, from where to where is it? It is from low to high. That is what we are doing, right? Low was at one place. We are running high from 0 to n. We are adding the high's information. So the data currently in the HashMap is the data from low to high. That is the information, right? This is what it means that the window's information is in the HashMap. So where is the window from and to? It is from low to high. So what is the size of the window whose information is in the HashMap? You guys know how to calculate its size, right? Yes, let's do it. Let's call it k. Come on. Int high minus low + 1, that is the size, right? See, suppose you have an array like this. What is the array, a = [1, 2], your low is here, your high is here. You have something in your HashMap, so it has a size, right? It has a size, and that’s how we’ll know if this window contains duplicates or not. What is its size? High minus low + 1, that is what it is. Okay, got it? All right. Now see, the condition could be wrong, it could also be right. Let’s write down the cases: how can it be wrong? How can it be right? It can be right if f.size equals k. So that is correct. This is a good condition. That is exactly what we were doing, that it equals k. If the array size equals k, then it is correct. Okay, f.size...Less than k, f.size less than k, then this is wrong. This is wrong. Okay? Can it ever happen that f.size becomes greater than k? Think about it. What is k? k is the size of this window. Are you asking if this is ever possible? This is never possible. Why? What is in the hash map? It holds the frequency of every character in that window. So, let's assume there are only five characters in the window. Suppose it's something like A B C A B. This is your window. So you are saying, can the hash map size be larger than this? Could there be six characters? That can never happen. Why? It’s already less here. This is already the duplicate one. So here, the hash map size would be three. If everything were unique, like this, or like that. Even in that case, the hash map size would be six and the window size would also be six. So it will never happen that the hash map size becomes seven when your window has five characters; where would the sixth one come from? So this is useless. There is no need to think about it, so the question became very easy. All right. Now, this is correct. This is wrong. Now, we had seen that we shrink the ' low' in the wrong case. Okay. Now, in the previous question, what were we doing? That in the greater case, the ' greater' case, we were shrinking the ' low'. We used to say that when 'low' comes, meaning when it moves, when 'low ' increases, the hash map size decreases. So here it is already less. So should we shrink 'low'? Because it will become even less. Yes, it should be shrunk, and that is the little twist in this question. You have to think about whether to do it or not. Don't just remember doing it for more, not less. It can happen in each, but look, what is K? In the previous question, K was given. K was a fixed value. Meaning K was three here. So, when the hash map size was one, we didn't increment 'low' because one would decrease to zero. We need to go from one to three, so one will decrease to zero. So, we didn't do it. But here, K is not given. What is K? The size of your window. How is your window size calculated? High minus low + 1, that is K, right? So, what does that mean? Your 'f' size is currently small. Suppose it is two. And your high minus low + 1 is three. This is your window size. This is exactly K. This is K. So, when we increment 'low'. When we increment 'low '. When we increment 'low', your 'f' size will either stay the same or decrease. That is what we were observing. But, but, but when you increment 'low', the K size will also decrease. Why? High minus low + 1 is the K size. Suppose when it was two, the K size increased. When you are increasing the 'low' index. When you are increasing the 'low' index, the window size is also decreasing. Look, the window size is only this much now. And if we increase 'low', it will remain this much. And if we increase ' low', it will remain this much. So, when you are increasing 'low', K is definitely decreasing. It will never stay the same. It will keep decreasing. That is why it is possible that, say, 'f' size is three. And the window size is four. Now, if we decrease one, suppose 'f' size becomes two. And its size becomes three. If we decrease another, it might stay the same. 'f' size can stay the same because it is not happening. Its size became two. But this will definitely decrease. This will definitely decrease. Now look, both matched. This is your correct one. That is why here, the 'f' size cannot be greater than K. We have already proven this. When the size of f is less than k, low should shrink because they might meet at some point. Now, how to figure this out by thinking? In every case, think if increasing low could be beneficial or not. If it could be, then increase it. If it feels like there is no possible benefit. If k is fixed, then there is no benefit, so the size of f will keep decreasing while k stays the same. Here, what is changing is that the size of f either stays the same or decreases. The size of k will constantly increase. It will constantly decrease when you bring low forward. So, they might meet at some point, and that is exactly what we need. Right? That is exactly what we need. So, let's proceed. Where had we written up to? We had calculated k. Right? Write the rest of the code. So while f.size is less than k, as long as it's less, do it, keep doing it. It can't be more, we need to bring it to equal. Right, what to do first? First of all, decrement f's low, and if, if, if f's and its low is zero, then erase it, remove it, reduce the size, reduce the size. Right, and increment low; we were doing this much last time as well. But now look here, in the previous question, what was this k? It was fixed. Here, what is k? High minus low plus one, so when you are increasing low here, when you are increasing low here, you have to recalculate k. You cannot use the previous k; that's why k is decreasing repeatedly. Why is k decreasing when low increases? Because k is dependent on low. That is why you have to calculate high minus low plus one again here, and this while loop ends here. Take a look. So, a one-line change was added. What was added? We are calculating the value of k. Last time, k was given. This time, k is not given, so we are calculating it. Right? Let's continue. Now, when will this while loop break? When will this while loop break? When will it break? Only two cases were possible. Either it was less or it was equal. The 'less than' case, we put in the while loop, as long as it is less. The meaning of this ' while' itself is "as long as," like "as long as there is life." So as long as there is mischief left in it, keep reducing it. As long as there is mischief in it, keep reducing it. If we've come here, what does it mean? It is equal. We've come here only because it's equal, otherwise we wouldn't have. Now just do what you do; if your condition is correct, then do high minus low + 1 and res = max of res, len. That's it. Just return res. The game is over. The game is over. The game is over. Look and see what changed in this. What changed in this? Almost nothing changed. This K changed. How we were figuring out if our condition was right or wrong. That changed. K used to be given before. Now K is not given. We calculated K. Accordingly, the decision for shrinking changed a bit; earlier we were shrinking if it was more, now we are shrinking if it's less. Never memorize that shrinking happens when it's more and doesn't happen when it's less. No, no, it can happen in all cases. I showed you, didn't I, it can happen in all cases. Think about it logically whether it can happen or not. If there is any benefit, then shrink. If there cannot be any benefit, then don't. So this is done. It's the same Order of N time. Order of One space. It is not Order of One space. Basically, let's say it is Order of One space. Why? Is it Order of One space? Because we are using a hash map, right? You might wonder why it's Order of One. But what can be the maximum size of the hash map? 26, because it is given that they are lowercase. They are lowercase characters, right? So whenever you write it, your hash map will look like this at maximum. It will look like this up to z, and its maximum size will be 26. We consider this constant. That is why it is Order of One. So this was today's third question. You will find the code link in the description. Go and submit all three questions. And from now on, we are trying to pick up some speed. So you guys also pick up your pace a bit now. Right? See you tomorrow, and stay consistent.
+
+
+[00:00] Yes, brother, welcome. For those who
+[00:01] are new here, we don't make you
+[00:03] memorize questions. We teach you DSA
+[00:05] patterns. Pattern doesn't mean those
+[00:07] star patterns, but a problem-solving
+[00:09] pattern or template so you can solve
+[00:10] any new question. And for those who are
+[00:13] old students, come on in. Today is day
+[00:15] three of sliding window. You all know
+[00:18] that you will find notes, question
+[00:19] codes, and links in the description. So
+[00:22] , okay. The sliding window session we
+[00:26] are doing today is very important
+[00:28] because we will completely finish all
+[00:30] possible variable-size window questions
+[00:32] . Okay? Meaning, you will start feeling
+[00:34] that the same thing is happening in
+[00:36] every question. You just have to apply
+[00:37] the same thing. Changing a line or two
+[00:38] here and there will solve the question.
+[00:40] Understand? Okay? Sliding window is
+[00:43] also very important because there is a
+[00:44] 50%probability in any interview that
+[00:46] you will be asked about sliding window.
+[00:48] The probability of being asked DP or
+[00:49] graphs is not that high. Very few
+[00:50] companies ask that. But almost every
+[00:52] company will ask for a sliding window.
+[00:54] If they want to ask a medium-level
+[00:56] question, they will definitely ask a
+[00:57] sliding window. Right? The three
+[00:59] questions we are going to do today.
+[01:01] Three. Just three. You guys were saying
+[01:03] the speed isn't increasing. So let's
+[01:04] increase the speed. The first is
+[01:06] Longest Substring with k Distinct. What
+[01:08] is the first one? Longest Substring
+[01:12] with k Distinct. Okay? You will find
+[01:16] everything in the pattern sheet. Right?
+[01:19] The second is Fruits into Baskets
+[01:21] and the third is No
+[01:25] Repeat Substring. The third is No
+[01:28] Repeat Substring. Don't get scared
+[01:31] seeing three questions. I will explain
+[01:33] the first question so well that you
+[01:34] will be able to solve the other two by
+[01:35] yourself, or at least you should be
+[01:37] able to. I have that much faith. Okay?
+[01:41] What we discussed yesterday, those who
+[01:42] haven't seen yesterday's lecture, watch
+[01:44] it or at least watch a bit of it. What
+[01:46] all did we discuss yesterday? Yesterday
+[01:47] we solved two questions. One was for a
+[01:50] fixed-size window and one was for a
+[01:52] variable-size window. Okay? I told you
+[01:55] the four steps of sliding window.
+[01:57] Everyone must remember those four steps
+[01:58] on what needs to be done. The most
+[02:00] important step among those was this one
+[02:02] . Is it fixed or variable? Understood?
+[02:05] Alright. For fixed, there is a set
+[02:07] pattern and a set template. What is it?
+[02:09] Let me revise it for you quickly. What
+[02:11] do we do in fixed? We keep low at 0.
+[02:14] High equals whatever window size you
+[02:17] are given. If k is given, then keep it
+[02:19] at k-1. If two is given, keep it at one
+[02:21] . If three is given. Keep it at two.
+[02:23] What did we do after that? After that,
+[02:25] we kept moving high. Where did high
+[02:27] move from and to? From wherever it is
+[02:30] up to n. After this, we did some work
+[02:33] with the result. That work could be
+[02:35] anything. What did we do after that? We
+[02:38] incremented low and removed low from
+[02:42] the result. We removed low from the
+[02:45] result. What did we do after this? We
+[02:48] incremented high. We used to check if
+[02:52] high hasn't gone out of n. If it hasn't
+[02:54] gone out, what did we do? In the result
+[02:57] , which could be your sum, frequency,
+[03:00] or average. We added high to it. We
+[03:04] used to do exactly this. By doing this,
+[03:06] we used to get the answer. So it is
+[03:08] very simple. For any fixed question,
+[03:10] you have to do the same. Variable gets
+[03:12] a bit difficult. Why does variable get
+[03:14] difficult? Firstly, it becomes hard to
+[03:16] understand how to do it and its time
+[03:18] complexity; many comments came asking
+[03:20] to explain the time complexity, so I
+[03:22] will explain it. What to do in variable
+[03:24] ? First of all, how to understand if it
+[03:26] is a variable window. Whenever no k
+[03:28] size is given to you. Whenever no k
+[03:31] size is given, or it is not said that
+[03:33] the subarray size should be this or the
+[03:35] substring size should be this. It is
+[03:36] just said to find any subarray, find
+[03:39] the longest, find the shortest, or find
+[03:41] something else, then it is variable.
+[03:43] This is a very simple thing. Okay? Now
+[03:46] if it is variable, we cannot keep low
+[03:49] at zero and high at k-1 because k is
+[03:51] not given at all. So what do we do in
+[03:53] this? We keep low at zero as well. We
+[03:56] keep high at zero as well. This was
+[03:59] already discussed yesterday, you must
+[04:01] remember. After that, we keep
+[04:04] increasing high. What do we do after
+[04:06] that? We keep increasing high and then
+[04:09] we also keep shrinking low. I will
+[04:12] explain all this. If it is going over
+[04:14] your head, don't worry. We keep
+[04:16] shrinking it. I made a mistake
+[04:17] yesterday when I used a while loop to
+[04:19] increment high. I shouldn't have used a
+[04:21] while loop. The while loop might not
+[04:22] strike you as intuitive yet. Today, I
+[04:24] will explain it using a for loop. The
+[04:25] pattern I share today will serve as a
+[04:27] template for all similar questions.
+[04:29] Whether it’s the longest substring or
+[04:31] longest subarray, the same pattern will
+[04:33] apply. Alright? Let’s see what we do
+[04:36] here. First, let’s understand the
+[04:38] template from the beginning. What do we
+[04:40] actually do? Where is your high? Your
+[04:43] high is at zero. Alright? What do we do
+[04:46] ? For high equals...I am talking about
+[04:48] any question. Not a specific question,
+[04:50] the question hasn't even started yet. I
+[04:51] haven't even read the question. I am
+[04:53] just explaining. i = 0, high < n, the
+[04:56] size of your string or array, and high
+[05:00] plus plus. Alright? Now the need for a
+[05:02] while loop is gone. The for loop is
+[05:04] running. What is the very first thing
+[05:06] to do? In any similar question where
+[05:08] you need to find the longest substring
+[05:11] or array with K distinct or exactly K
+[05:14] elements. First of all, wherever your
+[05:17] high is currently—it is at zero right
+[05:19] now. You need to add it to your result;
+[05:22] the result is the information the
+[05:24] window gives you—it could be the sum,
+[05:26] frequency, average, or anything else.
+[05:30] Whatever information your window holds,
+[05:35] you must include high in it. What does
+[05:40] "include" mean? If it’s sum, add
+[05:43] array [high]; if average, add array [
+[05:45] high] and divide accordingly. If it is
+[05:48] frequency, take a hash map and
+[05:50] increment the count for high. Do you
+[05:52] understand? You have to include high in
+[05:54] the information. That's good. Now, this
+[05:57] is a very important step. Once high is
+[06:00] included. Alright? Now you will be
+[06:03] given conditions: if the information is
+[06:05] like this, then I need this. If the
+[06:07] information is not like this, then I
+[06:08] don't need it. There must be some
+[06:11] condition given, like your current
+[06:13] substring should have only K distinct
+[06:15] elements, or fewer than K, or more than
+[06:18] K; some condition will definitely be
+[06:20] there to determine if you need that in
+[06:23] your answer. Alright? So two things can
+[06:26] happen: either your information is
+[06:28] exactly the way it should be, meaning
+[06:30] you should take this window, or your
+[06:32] information is not like that. There are
+[06:35] only two cases, so here comes the most
+[06:38] important step. Right now we are
+[06:40] drawing a box; I will tell you what to
+[06:42] do in it. As soon as you include the
+[06:45] high, it is possible that some
+[06:46] information has entered that you do not
+[06:49] need. So here, as long as the
+[06:55] information is wrong. It is wrong. What
+[07:02] is the sense of wrong? That it has
+[07:04] either increased beyond that or
+[07:05] decreased. It is wrong. Basically, for
+[07:08] example, you are asked to find a window
+[07:10] whose sum, find a window whose sum is
+[07:12] 10. Right? It is possible that as soon
+[07:16] as you included this high, your sum
+[07:18] became 11 or your sum became 9.
+[07:20] Anything can happen. So it is wrong,
+[07:22] right. So as long as it is wrong, why
+[07:24] did this happen? It happened once you
+[07:25] increased the high. Now, we will fix
+[07:27] this. We have to fix it here. We will
+[07:31] fix it. How will we fix it? Look, in
+[07:34] any variable window problem like this,
+[07:36] high is done once. High will only
+[07:38] increase via this for loop. High will
+[07:40] only increase via this for loop. You
+[07:42] should not tamper with high in 90%of
+[07:44] cases. Where can you tamper? Why do we
+[07:47] call this a variable size window?
+[07:48] Because it is variable. It keeps
+[07:50] shrinking and expanding. When high
+[07:52] increases, this variable increases. The
+[07:54] window expands, and to shrink the
+[07:55] window, we bring low from behind. That
+[07:58] is what happens, right? This is your
+[07:59] window. Your high keeps moving this way
+[08:02] . And as soon as we need to shrink the
+[08:03] window, we start decreasing the low
+[08:05] from here. We have to do the same thing
+[08:07] . You have to fix this. How will we fix
+[08:09] it? By shrinking the low, by shrinking
+[08:13] the low; shrink means to reduce. Along
+[08:16] with reducing, what will we do?
+[08:18] Whenever low, first of all, remove the
+[08:21] low from your information. The same
+[08:23] thing happened in fixed size too, 100,
+[08:25] 200, 300 was there, so 100, 200 was
+[08:26] there. After that, when we moved
+[08:30] forward, we told 100 that you go, so
+[08:33] whatever your result or information is,
+[08:37] remove low from it, remove, remove.
+[08:40] Right? So if you have a sum,
+[08:43] subtract the array of low from that sum
+[08:46] , increase low, and how many times do
+[08:48] you have to do this? Not once or twice.
+[08:50] You have to keep doing this, keep doing
+[08:52] it in a loop. Until when? Until your
+[08:55] information becomes correct, truly
+[08:58] correct. Now, "correct" can mean many
+[09:00] things, we will see as we go question
+[09:01] by question. But the general rule is,
+[09:05] you keep doing this until your
+[09:07] information is correct. What do you
+[09:10] have to keep doing? Keep increasing low
+[09:11] and keep removing low as well. Meaning,
+[09:14] you are shrinking the window. Your high
+[09:16] is increasing. High stopped at one
+[09:17] point. Then you are slowly bringing the
+[09:19] low closer bit by bit. Until the
+[09:21] information becomes correct. Okay? Good
+[09:24] . Now, you have done it once. Here,
+[09:28] what this means is that your
+[09:29] information should be correct now.
+[09:32] Right? Look, it is not that simple. It
+[09:34] is not as simple as I am telling you.
+[09:36] It changes by a line or two from
+[09:37] question to question. But the thinking
+[09:39] is the same. The logic is the same. Now
+[09:41] your information must be correct. Now
+[09:43] you have to calculate the length here.
+[09:48] How to calculate length? High minus low
+[09:50] + 1, and store this length in your
+[09:53] result. Min or max, whatever is asked
+[09:56] —if the longest is asked, or shortest
+[09:58] , or anything. So, if the longest is
+[10:00] asked, what will we do? Max result and
+[10:03] length, and close the for loop here.
+[10:07] Which for loop? The high one. We will
+[10:09] close the high for loop here. So, this
+[10:11] is a general pattern for variable-size
+[10:13] sliding windows. Whenever there is a
+[10:16] question like finding the longest
+[10:18] substring with k. It should have at
+[10:20] most k. It should have at least k. It
+[10:22] should have exactly k. Anything. Okay?
+[10:25] Take a look at this once. Take a look
+[10:27] at this once. You must be able to see
+[10:30] it from here to there. This is the
+[10:32] general format. What is the format? Let
+[10:34] me teach it to you once more. Keep
+[10:35] increasing high. Keep increasing high
+[10:37] from zero to n. It is very rare that
+[10:39] you will need to touch the high inside.
+[10:42] High will keep increasing through the
+[10:44] for loop. First of all, include high in
+[10:46] the information. Keep moving that low
+[10:48] pointer forward as long as your
+[10:50] information is incorrect. Once your
+[10:52] information becomes correct, record it
+[10:54] in your result, close the for-loop, and
+[10:56] return the result. Remember this, write
+[10:59] it down in your notebook. Write it down
+[11:00] in your notebook right now. Good that
+[11:02] you have written it down in your
+[11:03] notebook. Now, let's move on. Okay? Now
+[11:07] , let's come to the question. I will
+[11:09] explain the time complexity once we do
+[11:10] the question. Okay? What is the very
+[11:12] first question? Longest substring with
+[11:14] k distinct characters. Meaning, what is
+[11:16] given in the question? You are given a
+[11:19] string. What is given? A string. I see.
+[11:21] There are some characters in the string
+[11:23] . All of them are lowercase characters.
+[11:25] Meaning, small letters. That's good,
+[11:28] great. And you are given a k. k is an
+[11:31] integer. Okay? What do we need to find?
+[11:34] Longest, longest substring, substring.
+[11:40] What should the longest substring have
+[11:42] in it? It should have exactly, exactly
+[11:46] k, this k, distinct, meaning unique
+[11:50] alphabets, that is the meaning of this
+[11:54] question in Hindi. What is the full
+[11:57] question? A string is given. Find the
+[12:00] longest substring in the string that
+[12:02] has k distinct characters. Meaning, it
+[12:04] should have k unique characters. Did
+[12:06] you understand? This is the question.
+[12:08] Let's follow the sliding window steps
+[12:09] one by one. Flowchart. What was the
+[12:11] flowchart, man? What was the flowchart?
+[12:13] Step one, will the sliding window
+[12:15] pattern apply or not? Is this an array
+[12:17] or string question? Yes, it is a string
+[12:19] question. Does it say longest substring
+[12:22] or subarray anywhere in it? Is longest
+[12:25] substring or subarray written? Are we
+[12:27] to find that? Yes. Does it mention
+[12:31] exactly k, less than k, or at most k
+[12:33] anywhere in it? Yes, it is written.
+[12:36] What is written? Exactly k; for anyone
+[12:39] wondering where this came from, it was
+[12:41] in the day one flowchart. Before
+[12:44] starting any pattern, keep its
+[12:46] flowchart handy; this is the flowchart.
+[12:48] Only then do you know that this is a
+[12:49] sliding window problem. So look, all
+[12:50] three matched here. All three are
+[12:52] positive here. This is definitely, well
+[12:55] not definitely. But it is 90%a sliding
+[12:58] window question. Okay, why do we say 90
+[13:02] %for this? Why not 100%? It is possible
+[13:05] that some questions might seem like
+[13:07] they are sliding window, but there is a
+[13:08] slight chance they might not be. It
+[13:10] could be a greedy problem. It could be
+[13:12] a DP problem. So how should you
+[13:13] approach it in an interview? How and
+[13:15] where should you start in an interview?
+[13:17] You should start with the sliding
+[13:18] window. Okay? Because that is the
+[13:20] problem, right? You study 20 to 30
+[13:22] types of algorithms. You don't know
+[13:25] where to start. It is possible you
+[13:27] started with binary search. Then you
+[13:29] wasted 15 minutes on it. Then you
+[13:30] realized, oh, this wasn't a binary
+[13:31] search problem. So, this increases your
+[13:33] probability of choosing the right
+[13:35] algorithm. Do you understand this? Okay
+[13:37] ? The first step is identifying that
+[13:40] this is a sliding window question. Do
+[13:41] you understand? What was the second
+[13:43] step? Is it fixed or variable? Is it
+[13:46] mentioned
+[13:48] anywhere in the question that to find
+[13:50] the substring, its length must be a
+[13:52] certain size? No. The question asked
+[13:53] for the longest substring, its length
+[13:55] could be anything. Whenever you see
+[13:57] that the length could be anything, just
+[13:59] close your eyes and assume it’s a
+[14:01] variable question. In fixed ones, it
+[14:03] will always tell you to find a subarray
+[14:06] of size k or a sub-window of size three
+[14:08] . Okay? So, it's understood that this
+[14:11] is variable. Okay? What was the next
+[14:14] step? See, for those who don't even
+[14:15] understand this step, that is why we
+[14:17] say to watch it daily. For new students
+[14:19] , yesterday's lecture explained that
+[14:21] there are four steps in any sliding
+[14:23] window question. Okay? It is important
+[14:25] for you to understand that. That is why
+[14:26] you should watch consistently,
+[14:28] otherwise don't watch at all. This is
+[14:30] like a web series; you watch a web
+[14:31] series from the beginning, right? If
+[14:33] you go directly to the fifth episode,
+[14:35] you won't understand who Munna Bhaiya
+[14:36] is. Who Guddu Bhaiya is. Right? Okay.
+[14:39] What was next? Information. Information
+[14:43] . Information. What is its information?
+[14:47] What do you need to find in the longest
+[14:49] substring? Meaning, what do you
+[14:50] understand by looking at that substring
+[14:52] ? In this, you were given 'k distinct
+[14:55] characters' in the question. K, what
+[14:58] does that mean? Any window you have
+[15:02] will contain some characters. Assume
+[15:04] this is your substring or window, where
+[15:07] your low is here and high is here. So
+[15:10] this is your window. What were you
+[15:12] asked to find in this? You were told
+[15:14] that if it has k distinct characters,
+[15:16] then it is correct; otherwise, it is
+[15:18] wrong. Meaning, it could be that there
+[15:21] is A, A, B, C, D here. It could be, it
+[15:24] could be that there is A, A, B, B and C
+[15:28] here. Looking at this, what do you
+[15:30] think? How many distinct characters are
+[15:33] in this? There is an A, there is a B,
+[15:35] there is a C. There are three. So, what
+[15:38] is the information of this window? How
+[15:40] many unique characters are in it? Its
+[15:42] information is the same as that
+[15:43] information. Okay, do you understand?
+[15:45] So, how will we calculate this? We will
+[15:48] calculate this using a hash map. If you
+[15:50] keep a hash map. Keep a hash map, and
+[15:53] whenever you go to any character, just
+[15:56] increase its frequency. So, what will
+[15:58] happen is if you cover this entire
+[16:00] window, your hash map would look like
+[16:01] this. The frequency of A would be two.
+[16:04] The frequency of B would be two. The
+[16:05] frequency of C would be one. Look,
+[16:07] there are five total characters here.
+[16:09] Total characters are five. But what is
+[16:11] the size of the hash map? The size is
+[16:13] three. Are you understanding? What is a
+[16:16] hash map? Characters and their
+[16:17] frequencies. So you are writing that
+[16:19] the frequency of A, A has appeared
+[16:20] twice. B has appeared twice. C has
+[16:21] appeared once. So the total characters
+[16:23] are five. That is the length of the
+[16:24] window. But what is the size? How many
+[16:26] unique elements are in the hash map?
+[16:28] There will be only three unique
+[16:29] elements in the hash map. This is how
+[16:30] you can find the information. Very good
+[16:32] . What was the next step? What was the
+[16:34] next step? When you move the window,
+[16:37] either you move high or you move low,
+[16:39] then how will you change that
+[16:40] information? Will you iterate from low
+[16:42] to high every time to figure it out? No
+[16:44] , this has already been covered in
+[16:46] fixed. What do we do? If, if as per now
+[16:49] , as per now, your low is here. High is
+[16:53] here. If high moves, then what do you
+[16:55] do? We do nothing. We just do array of
+[16:59] high, or string of high, increment it.
+[17:02] Meaning wherever high moves, we will
+[17:04] add its frequency. What will we do to
+[17:07] move low? Meaning, what will we do to
+[17:10] shrink low? We will decrease the low.
+[17:12] That is what we will do, right? We were
+[17:13] doing the same thing yesterday too. We
+[17:15] will decrement it and increment low. It
+[17:18] is a simple matter. There is one thing,
+[17:21] a confusion. Suppose your array was
+[17:23] like this. This is your current hash
+[17:25] map. Okay? It is a hash map. A is one,
+[17:28] B is two, C is two. Your 'low', right
+[17:30] now, your 'low' is pointing to A. For
+[17:32] example, it looks like this. Hey, now
+[17:35] you need to remove A. Meaning, you need
+[17:37] to remove this 'low'. So, what did we
+[17:39] say to do to remove it? What did we do
+[17:41] yesterday? If it were a sum, what would
+[17:42] you do with the sum? You would subtract
+[17:44] it from the sum, so it would be removed
+[17:45] . How will you do that in a hash map?
+[17:47] In the hash map, we are saying that
+[17:48] since its frequency is in the hash map,
+[17:50] just decrease its frequency. So, you
+[17:52] will decrease its frequency in the hash
+[17:53] map. If you decrease its frequency, it
+[17:55] will become zero. It will become zero
+[17:57] if you subtract one, right? Now, in a
+[18:00] hash map, in any language, if you set
+[18:01] it to zero, it doesn't get removed from
+[18:03] the hash map. Pay attention to this.
+[18:06] This A is still in the hash map. It has
+[18:08] not been removed from the hash map.
+[18:09] Only its frequency has become zero. If
+[18:11] someone asks how many characters are
+[18:13] unique? Then you were saying that the
+[18:15] size of my hash map is the number of
+[18:17] unique characters. But the frequency of
+[18:19] A is zero. This hash map is telling us
+[18:22] that we have a window where A is not
+[18:24] present even once. B is there twice, C
+[18:27] is there twice. So should its size be
+[18:29] three? Its size should be two. It
+[18:31] should be two, right? Because A is zero
+[18:33] . For this, for this thing, see, there
+[18:36] is no problem with the sum. If you
+[18:38] subtracted it from the sum, it's gone.
+[18:39] But this A hasn't gone yet. Only its
+[18:41] frequency has become zero. for this
+[18:45] thing, after this, you have to
+[18:49] check if f [low] is equal to 0, then
+[18:52] erase f.erase. This is C ++ syntax.
+[18:56] Check how to remove from a hash map in
+[18:58] Java and Python. Take a look at that. '
+[19:00] low' What does this mean? That if the
+[19:04] frequency of any character becomes zero
+[19:05] , there is no benefit in keeping it in
+[19:07] the hash map. It will be wrong. Remove
+[19:10] it. Erase it. Right? I mean, you have
+[19:13] many people. You took all the money
+[19:14] from one person. That person became
+[19:16] completely broke. So there is no point
+[19:17] in keeping them. Tell that person to
+[19:19] leave, you have to erase them. So this
+[19:20] is a small step. Okay? It is not that
+[19:23] hard, I mean I told you just to explain
+[19:24] . Otherwise, if I had written this
+[19:26] directly in the code, you wouldn't have
+[19:27] understood. Right? So people do this,
+[19:29] they don't explain it now, they go into
+[19:31] the code and see, oh, f dot erase is
+[19:32] written here, so why is it written? It
+[19:34] is written because it became zero, so
+[19:36] remove it. Okay, did you understand
+[19:38] this much? Are all four steps clear?
+[19:40] Okay. Now, now, now watch carefully;
+[19:44] the template we learned above, the one
+[19:46] with the for-loop, that big block, how
+[19:48] to use it? Right. Now what to do? What
+[19:52] needs to be done? First of all, what
+[19:55] did I say? Keep low at zero, and keep
+[19:58] high at zero too. Okay? Now let's
+[20:02] create an array. Let's create an input
+[20:06] array. a A And let's make it b. 0 1 2 3
+[20:17] 4 5, this is your string. Your K is
+[20:21] three. This is given in the question.
+[20:24] Let's not keep K as 3. Three would
+[20:26] include everything, right? Your K is 2.
+[20:30] Did you get the point? Okay? Now this
+[20:33] is your question. Now what will you do?
+[20:35] The first thing, what did I say? Low
+[20:37] must be kept at zero. High must be kept
+[20:38] at zero. What is the first thing to do?
+[20:40] Run a for-loop. Only if we run a
+[20:42] for-loop will high increase. We are
+[20:43] increasing high one by one. Run it. For
+[20:47] i = 0 i < n, meaning whatever the size
+[20:52] is, it's six. It's six. Yes, it's six.
+[20:56] Okay. What was the first thing I said
+[20:59] that must happen? Include high in your
+[21:02] information. Include it. So where is
+[21:04] our information stored? It is stored in
+[21:06] the hash map. So let's create a hash
+[21:08] map. Let's create our nice little hash
+[21:11] map right here. What is this? It is the
+[21:14] frequency hash map. Okay? Now in the
+[21:18] hash map, it will be empty in the
+[21:20] beginning. Initially, it is empty and
+[21:21] its size will be zero. The size will be
+[21:23] zero, right? Okay? Now look. The first
+[21:27] task was to include high in your
+[21:29] information. Include it. How do we
+[21:31] include it? Include f s high, s is your
+[21:35] string, and s plus plus, this does what
+[21:38] ? Right now there is nothing in your
+[21:41] hash map, right? Yes. Where is your
+[21:44] high right now? Let's mark your high
+[21:45] right here. Your low is here and your
+[21:48] high is also right here. It is at zero,
+[21:52] right? So look, your character is A
+[21:54] right now. A is not in the hash map yet
+[21:56] . A is not in the hash map, right? It's
+[21:58] not there. But when you do this, when
+[22:01] you perform this task, if it's not
+[22:02] there, it adds it and starts it from
+[22:04] zero, making it one. You can do that.
+[22:07] Okay? If you don't understand that,
+[22:10] then first insert it with zero and then
+[22:12] make it one. Basically, the outcome is
+[22:14] the same, its frequency increases. If
+[22:16] it's not there, it's inserted with a
+[22:18] frequency of one. Not zero. Not zero,
+[22:20] with one. Okay? Now your hash map has A
+[22:24] with one, which is correct. Now, let's
+[22:27] look at the next step. That's done,
+[22:29] very good. We've reached here. Now what
+[22:32] was the next step? In the next step,
+[22:34] you have to think, is my information
+[22:36] correct? What does it mean for the
+[22:37] information to be correct? Information
+[22:39] being correct means, on what condition
+[22:42] was your requested substring asked for?
+[22:44] On what condition was it asked? What is
+[22:46] written in your question? That it
+[22:47] should have exactly K characters. K
+[22:49] unique characters. What does that mean?
+[22:53] That your window can have any number of
+[22:55] characters. The length of your window
+[22:56] can be anything. It could be 100. but,
+[22:58] but, the unique characters in it
+[23:00] must be K. Meaning, if A is repeating
+[23:03] 100 times, that's fine, it will count
+[23:05] as one. If B is repeating 50 times, it
+[23:07] will count as two. If C is repeating 10
+[23:09] times, it will count as three.
+[23:10] Regardless of the length. How did we
+[23:12] learn this? What did we say about the
+[23:14] information? The size of the hash map.
+[23:15] What is the
+[23:17] size of your hash map right now? One.
+[23:19] It's one, right? Okay? How to undo this
+[23:23] ? The size of your hash map is one. So,
+[23:27] it means, what does it mean for the
+[23:29] information to be correct? That if the
+[23:32] hash map size becomes exactly K, then
+[23:34] the information is correct. That's it,
+[23:37] right? If, if the hash map size becomes
+[23:40] exactly K, then it will be correct,
+[23:42] that's what it means. If 'A B C' is
+[23:44] your window, what will be the size of
+[23:46] the hash map? Three. How many distinct
+[23:48] characters are in it? Three. This is
+[23:50] simple. Right now, what is the size of
+[23:52] the hash map? One. What does this tell
+[23:54] us? That my window has only one
+[23:55] distinct character. There is only one
+[23:56] distinct character. Okay? Now, what did
+[23:58] we say? The information can either be
+[24:00] correct or it can be wrong. That's a
+[24:02] good point. Come, information has only
+[24:04] two cases, right? There are only two
+[24:05] cases in the world. Correct or
+[24:07] incorrect. But, but now there is only
+[24:09] one case for correct. Look, I am
+[24:10] writing it small here to build it.
+[24:12] There is only one case for correct. f
+[24:14] dot size becomes equal to k. This is
+[24:19] the criteria for correct. What is
+[24:21] incorrect? Incorrect is when either f
+[24:24] dot size becomes greater than k or f
+[24:28] dot size becomes smaller than k. These
+[24:31] are the only three types of cases
+[24:32] possible in the world. This is all that
+[24:34] can happen. So it is a normal thing.
+[24:36] This is your correct case. Now, as I
+[24:39] said, keep shrinking the window as long
+[24:41] as the information is wrong. That
+[24:43] doesn't happen in every case. I told
+[24:45] you there is a slight change, but that
+[24:47] is the general logic. Now see, come to
+[24:49] this case, you will understand it
+[24:51] better. What did I say, as long as our
+[24:54] information is wrong, we have to keep
+[24:56] shrinking the low. Now come to this
+[24:59] case. For example, right now your F
+[25:01] size is less than K. Just like it is
+[25:03] here. Your hashmap size is one. The
+[25:05] length of K is two. So yours is less.
+[25:07] So this is wrong information. So should
+[25:09] we shrink in this case as well? No. Why
+[25:12] ? What does it mean when you shrink the
+[25:15] window? Shrinking the window means you
+[25:18] bring the low towards the high. That is
+[25:22] what it means, meaning if your window
+[25:24] is like this, you will come shrinking
+[25:25] the window. And when you come shrinking
+[25:27] the window, you will keep removing them
+[25:29] one by one from the hashmap. This is
+[25:31] exactly what was said, that first
+[25:33] reduce the frequency of that low. If
+[25:34] the frequency of low ever becomes zero,
+[25:36] then remove it. So, if F size is less
+[25:40] than K, then one thing we understand is
+[25:43] that if we shrink the low, then F size
+[25:46] will decrease. Will it decrease or stay
+[25:49] the same? It definitely won't increase.
+[25:50] Listen
+[25:52] very carefully. This is what is not
+[25:53] understood and this is what teachers
+[25:55] don't explain. If we are shrinking the
+[25:58] low, the hashmap size will either
+[26:01] remain the same. Meaning the size will
+[26:04] remain the same. It's possible its
+[26:05] frequency decreases but the size
+[26:07] remains 'a' in it or its size itself
+[26:09] will decrease. Meaning if 'a' becomes
+[26:10] zero, then 'a' will be removed. These
+[26:12] are the only two things that can happen
+[26:13] , right? So look, when the size of f is
+[26:15] already less than k, why would you
+[26:17] increase the low to make it even
+[26:19] smaller? We don't want it smaller. We
+[26:21] need exactly that. We need it exactly.
+[26:23] That is why, if the size of f is
+[26:25] already less than k, there is no
+[26:28] benefit in shrinking it. Now, look at
+[26:31] what happens when you increase high.
+[26:33] Increasing high increases the size of f
+[26:36] . That is what happens. Just now we
+[26:38] increased high, so one element entered
+[26:39] the map and it increased. And shrinking
+[26:41] low decreases its size. Meaning,
+[26:44] whenever you move low, the size will
+[26:46] decrease. And whenever you move high,
+[26:49] the size increases. That is why we move
+[26:52] high, so the size increases a bit. Okay
+[26:54] ? So, whenever the size of f is less
+[26:57] than k, I don't think there is any
+[26:59] benefit in shrinking low. Right now,
+[27:01] you need to increase high. Right?
+[27:03] Because it is already less. Something
+[27:06] you need to, you need to reach two. You
+[27:08] are currently sitting at one. So since
+[27:09] you are at one, will you increase it,
+[27:11] or reduce it further to zero? You will
+[27:13] increase it, right? Your goal is that
+[27:14] you need to touch two. Understood? That
+[27:17] is why, in this case, there is no need
+[27:20] to handle the low part. It has two
+[27:22] parts, right? One part is where the
+[27:24] high for-loop runs. And inside high, a
+[27:28] while loop runs for low. That was the
+[27:32] template. So if the size of f is less
+[27:34] than k, you need to increase high, so
+[27:36] it will increase eventually. Shrinking
+[27:38] low doesn't help; that would just make
+[27:40] it worse. You are already at one. You
+[27:42] need to get to two, so if you increase
+[27:44] low, you will go to -1 or -2, moving
+[27:46] further back. You don't want that. That
+[27:48] is why, oh man, this gets very
+[27:51] confusing. Yes. So when the size of f
+[27:54] is less than k, there is no need,
+[27:56] absolutely no need, to go into the low
+[27:59] part. But now look, what if the size of
+[28:02] f is greater than k? That can also
+[28:04] happen. Now, you needed to reach two.
+[28:07] Now you are sitting at three. Will you
+[28:09] increase high? No. Then you would go to
+[28:12] four. In this case, you need to
+[28:14] decrease low. Why? You need to increase
+[28:16] low. Why? Because when 'low' increases,
+[28:18] the size of the hash map gradually
+[28:20] decreases. So, you have this. So that '
+[28:22] low' part will definitely be there.
+[28:24] Look, it will definitely be there. But
+[28:25] under what condition it will happen,
+[28:26] you have to decide. You have to decide
+[28:28] that. So, when we have exceeded K, we
+[28:30] need to reduce a bit to come back to K.
+[28:32] There is only one way to reduce it, and
+[28:34] that is to increase 'low'. If you
+[28:36] increase 'low', the size will decrease,
+[28:38] and if you increase 'high', the size
+[28:39] will increase. You only need to
+[28:40] remember these two things. Based on
+[28:42] that, you have to decide this. Come,
+[28:44] let's decide this now. Did you
+[28:47] understand this much? If you didn't
+[28:49] understand, comment and I will explain.
+[28:51] Let's erase this. Now you will
+[28:53] understand it gradually. Come on, what
+[28:56] did I say? Now, the information could
+[28:59] be wrong. Meaning, if it is greater
+[29:01] than K, then you need to shrink it. And
+[29:02] what did I say above? As long as the
+[29:04] information is wrong, reduce 'low'. As
+[29:06] long as the information is wrong,
+[29:08] reduce 'low'. Meaning, while f.size > k
+[29:13] , what does this mean? As long as the
+[29:19] size of f is greater than K, keep
+[29:20] reducing 'low'. What is the way to
+[29:22] reduce 'low'? First of all, s [low]--is
+[29:28] removed. After that, what did I say?
+[29:31] After that, I said if its frequency
+[29:33] becomes zero, erase it because it won't
+[29:35] happen by itself. So, if F [s [low]] is
+[29:44] equal to 0, it's possible that while
+[29:46] reducing, its frequency becomes zero.
+[29:48] If that happens, blow it away, erase it
+[29:50] from the hash map. Only then will the
+[29:53] size decrease. If you don't do this,
+[29:55] your size will never decrease. It will
+[29:56] keep making everyone's frequency zero.
+[29:58] But that character will still remain.
+[29:59] It is necessary to decrease the size.
+[30:01] The work is done, low is removed, now
+[30:03] what? Increase low. Increased low. And
+[30:07] close this while loop. Look at this.
+[30:10] What is happening in this part? As long
+[30:12] as my information is wrong, as long as
+[30:15] my information is wrong, and which one
+[30:17] is wrong? Not the smaller one, the
+[30:19] larger one is wrong. Meaning, if it's
+[30:21] more, then it's wrong. In the case of
+[30:22] less, you saw that there is no need to
+[30:23] do this, brother. And you will keep
+[30:25] getting more wrong. So, this is fixing
+[30:27] it. This will fix it. This will fix it.
+[30:32] As long as the information is wrong,
+[30:34] keep increasing 'low'. The job is done.
+[30:37] Now, now let’s move on, this is very
+[30:38] important. Right? You all might think
+[30:40] that I say everything is very important
+[30:41] . But it actually is, at the beginning.
+[30:44] Now look, what did we do? You did
+[30:47] something here regarding the size.
+[30:48] There was an increase in size. Here you
+[30:52] decreased the size. Now there could be
+[30:56] two types of cases. Right? What did we
+[30:58] see? Initially, there were three types
+[30:59] of cases. f's size is exactly K, f's
+[31:02] size is smaller, f's size is larger. So
+[31:05] , this handled the case where f's size
+[31:06] is larger. If this while loop breaks,
+[31:08] when will it break? It will break
+[31:10] either when f's size becomes equal to k
+[31:13] . What am I saying? For example, what
+[31:17] if f's size was three and k = 2? Right?
+[31:21] So now you are decreasing f's size one
+[31:24] by one. At some point, it will decrease
+[31:25] , right? The frequency will keep
+[31:26] decreasing. Then it becomes zero, and
+[31:28] the size will decrease too. So, either
+[31:30] it reduces from three to two, and then
+[31:32] this while loop breaks. Because it only
+[31:34] breaks when f's size becomes equal to k
+[31:35] . It won't break otherwise. If it is
+[31:37] four, then four will first become three
+[31:39] . Three will eventually become two.
+[31:41] When it becomes equal, this while loop
+[31:42] will break. So that is one condition,
+[31:44] it could be equal now. Or suppose f's
+[31:47] size was never k to begin with. f's
+[31:49] size was smaller than k, which was a
+[31:51] case we haven't handled. f's size was
+[31:53] one. So, will this while loop ever run?
+[31:55] It won't run because one is not greater
+[31:57] than two. So this while loop won't run,
+[31:58] and you will come here. This means, it
+[32:00] means that when you broke the while
+[32:02] loop and came here. When you broke the
+[32:05] while loop and came here, two types of
+[32:07] cases could exist. f's size could be
+[32:09] equal to K. It could be that it was
+[32:11] larger. It decreased and became equal,
+[32:13] so you arrived here. Or f's size was
+[32:15] never greater than k. It was smaller
+[32:17] from the start. So you never ran this.
+[32:19] Right? So there could be two conditions
+[32:21] . What was the step after this? What
+[32:22] was in the template? That if the
+[32:25] information is correct, then add it to
+[32:27] the result. But there could be two
+[32:29] types of information. It can be equal
+[32:31] to k or less than k. Which one do you
+[32:33] need? You need it to be equal to k. It
+[32:35] is written exactly k. It is written
+[32:37] exactly k. What if it were written "at
+[32:39] least k"? We would add that too. So, it
+[32:41] is written exactly. It is written
+[32:44] exactly. So, put an "if" condition. If
+[32:46] f dot size equals k, then you need to
+[32:51] include this in your final answer. How
+[32:55] do we do that? It is very simple. You
+[32:56] must have memorized this by now. High
+[32:59] minus low plus one and result is equal
+[33:03] to what? Max longest. So, max length
+[33:07] and result. Close this if statement.
+[33:10] The for loop has ended. The for loop
+[33:13] for what? The high pointer. And come
+[33:17] down and return the result. It is
+[33:21] simple. Are you comfortable? Look, what
+[33:24] happened? Three parts. Two types of
+[33:28] cases were possible here. Size of f is
+[33:30] less than or equal to k. Here you
+[33:32] checked according to what was asked in
+[33:33] the question. We checked this because
+[33:35] the question asked for it. The next
+[33:36] question I'll show, Fruit Basket, the
+[33:39] code for Fruit into Basket is the same.
+[33:41] Change one thing, and the whole code is
+[33:43] done. Okay? So, based on the question,
+[33:45] what did the question ask? It wanted
+[33:48] equal, so we checked if it could be
+[33:50] less or equal. When we reached here, we
+[33:52] had to take the equal one. So, we took
+[33:53] the equal one using an if. Right? See
+[33:56] for yourself. Three steps, I told you
+[33:58] three things. We only did three things.
+[34:00] I do not lie. See, I told you three
+[34:02] things, right? First, what did I say
+[34:05] about high? Include high in the
+[34:09] information. While it is incorrect,
+[34:11] decrease low. While it is incorrect,
+[34:14] decrease low. And include the correct
+[34:16] information in the result. It is a
+[34:18] three-step process for any sliding
+[34:20] window. Do you understand? Right. Now
+[34:23] it is done. This is the code. That was
+[34:26] all the code. Okay? You will get the
+[34:27] code in the link. But that was it, sir.
+[34:29] That's it. What is its time complexity?
+[34:32] Many people are saying its time
+[34:33] complexity is order of n squared. Why?
+[34:35] Because a for loop is running. Meaning
+[34:37] a while loop is also running. The loop
+[34:38] is running. High is running. You are
+[34:40] running one loop for low. So, it's not
+[34:41] n times n squared. Look, how far is the
+[34:44] high loop running? High is running from
+[34:47] zero to n. So it is simple. It is
+[34:49] running n times. Every time high runs,
+[34:51] what is happening? Every time high runs
+[34:54] , what is happening? You can either
+[34:57] increment low. You are either
+[35:00] incrementing low. Or you are doing
+[35:03] nothing at all. You are doing nothing.
+[35:07] This is what is happening, right? Yes.
+[35:08] Only if the size of f is greater than k
+[35:10] , you are manipulating low. Otherwise,
+[35:12] you are not touching low, right? Not
+[35:13] touching it. Okay? When does n² happen
+[35:16] ? n² happens when i runs from 0 to n
+[35:19] and for every i, j also runs from 0 to
+[35:21] n. So this is called n*n² but look at
+[35:24] what is happening here. Suppose high
+[35:28] was zero. Let me explain with an
+[35:30] example. Suppose low did not run here.
+[35:33] So nothing happened here, okay? High =
+[35:36] 1 ran. Suppose low did not run here
+[35:38] either, nothing happened. Okay. High
+[35:41] became two. Suppose here you had to
+[35:44] shrink low. Now where are you shrinking
+[35:46] low from and to? Low was at zero. Will
+[35:49] low ever cross high? No. It will not.
+[35:51] Why? Because the value of K, the value
+[35:54] of K given in the question is one. It
+[35:56] will generally be given. K distinct
+[35:57] means there is no question of exactly
+[35:59] -1 distinct characters. Exactly zero
+[36:01] distinct characters, that is not a
+[36:02] question. There should be at least one.
+[36:04] So where
+[36:07] will low stop? Low will stop at high or
+[36:09] it will stop before high. It won't be
+[36:12] that low crosses high. Why? Because
+[36:14] until when is that while loop running?
+[36:15] When is the while loop running? When
+[36:16] the size of your f is greater than k.
+[36:18] For the size of f to be greater than k,
+[36:20] there must be some window. Only if
+[36:22] there is some window size, it will be
+[36:24] in the hashmap. At least one should be
+[36:26] there. Only then will the hashmap size
+[36:28] be one. So your low is going up to high
+[36:30] or stopping before high. So what will
+[36:33] your low run? Low will be 0. Low = 1
+[36:36] and suppose low = 2, in the worst case
+[36:39] low = 2 will also run. Okay? Then you
+[36:42] did high = Three. Suppose nothing ran
+[36:46] here either. Then you set high equal to
+[36:49] four. Suppose here low was currently
+[36:52] two. From here it was two. Here it
+[36:53] became three and stopped. Then you came
+[36:56] to high equal to five. Here suppose low
+[36:59] went from three to four. Suppose. Now
+[37:03] you came to i equals six. Your program
+[37:06] finished because you reached n. Now
+[37:07] look what is happening. What is
+[37:09] happening here? Look, is it happening
+[37:11] that for every high, for every high,
+[37:15] low is running from zero to n? It is
+[37:18] not running. Why? Because low will go
+[37:21] up to high. It will go less than high.
+[37:23] It is not like for every high, it is
+[37:25] not even running for every high. It is
+[37:26] not even running every high. Even if it
+[37:28] runs, it only goes up to high.
+[37:30] Understand? It never happens that for
+[37:33] every high we are doing n operations
+[37:35] for low. Understand? At most, how many
+[37:38] operations are we doing? Whatever the
+[37:39] value of high is. At most, how many
+[37:41] operations are we doing? Whatever the
+[37:43] value of high is. That is why for every
+[37:45] high, we are not running n times.
+[37:48] Generally speaking, generally speaking,
+[37:52] your high goes from zero to n. In the
+[37:56] worst case, your low will also reach
+[37:59] from zero to n. In the worst case, it
+[38:01] will reach from zero to n eventually.
+[38:03] So its time complexity is not n*n. It
+[38:07] is n + n. High is going from zero to n,
+[38:10] this is definitely happening every time
+[38:11] . For sure. It is possible that in
+[38:13] every loop low moves a little bit. It
+[38:16] will not move all at once. Not very
+[38:17] often. Low is moving bit by bit. This
+[38:19] is how it is happening. See, it is
+[38:21] possible that high, high is going from
+[38:23] zero to one, one to two, two to three
+[38:26] to four, four to five every time.
+[38:28] What is happening every time is that
+[38:30] low is moving a little bit. It is
+[38:32] possible that here it goes from zero to
+[38:34] one. Then it goes from one to two. Then
+[38:36] it goes from two to three. It goes on
+[38:38] like this. So in total, high is going
+[38:40] from zero to n and low gradually goes
+[38:42] from zero to n in the meantime. Once,
+[38:44] not many times. That is why its
+[38:46] complexity is order of n. It is not n²
+[38:49] . Okay? Did you understand? If you
+[38:51] didn't understand, then tell me. Then I
+[38:53] will explain again. So, that ends your
+[38:55] first question. Finished? Okay? Did you
+[38:58] understand the code? Did you understand
+[39:00] the time complexity? Did you understand
+[39:01] the template? Please remember the
+[39:03] template. Write it down in your
+[39:04] notebook. Let's move to the next
+[39:06] question. Fruits into Baskets. Watch
+[39:13] how simply I will explain it to you.
+[39:15] Fruits into Baskets. The question will
+[39:17] be finished in 10 minutes. It will be
+[39:18] finished in 10 minutes. It won't even
+[39:19] take 10 minutes. Okay? Come on. What is
+[39:22] it asking you? Now look, this is what
+[39:24] you need to understand. In this
+[39:26] question, it doesn't say substring or
+[39:28] subarray. It is a real-world question.
+[39:30] Real-world means you are told a story.
+[39:32] I will tell you what the story is. And
+[39:34] this was asked in front of me at Amazon
+[39:36] . This question was asked in an Amazon
+[39:38] interview I attended with a student
+[39:40] recently. Okay? So, it is very
+[39:42] important. It is stated that you have a
+[39:45] farm where fruit trees are arranged
+[39:47] from left to right. It says that the
+[39:50] fruits are of type 'i'. I'll explain in
+[39:53] Hindi, why give you so much English?
+[39:55] What are you told? This is your farm.
+[39:58] What is this? 0 1 2 3 4, this is your
+[40:01] farm. It's an array. Fruits are kept in
+[40:04] it. Okay? There is a type of fruit.
+[40:08] Like mango, orange, pomegranate,
+[40:10] whatever, so we represent them with
+[40:12] numbers. So your fruits are 0 1 2 and
+[40:15] let's say zero. This is your fruit type
+[40:17] . Zero is a fruit type. One is a fruit
+[40:19] type. Two is a fruit type. They are
+[40:21] arranged like this. You have a basket.
+[40:24] You have to collect
+[40:27] fruits from left to right. Okay. There
+[40:30] is a limitation to this basket that you
+[40:33] can hold at most two distinct types.
+[40:39] Types of what? Fruit, this basket has
+[40:42] this limitation. It is written in the
+[40:45] question. You will understand after
+[40:46] reading the question. Now you have to
+[40:49] tell, what is the maximum number of
+[40:53] fruits you can collect? How much can
+[40:59] you collect? Maximum number of fruits.
+[41:03] Maximum number, not distinct fruits,
+[41:05] distinct is just two. But maybe you
+[41:07] took three apples or four pomegranates,
+[41:09] so you took seven fruits. This is what
+[41:11] the question means, tell me. The
+[41:13] question is the same as the previous
+[41:15] one. It's the same question. It's
+[41:17] exactly the same question. What is the
+[41:19] question saying? What does the question
+[41:21] say? Yes? 0 1 2, right? It says 0 1 2 0
+[41:26] 1 2 3 is the basket. In the basket, at
+[41:30] most two types of distinct items—does
+[41:32] that remind you of the previous
+[41:33] question? What did the previous
+[41:34] question say? Find a substring that has
+[41:37] exactly K distinct elements. What does
+[41:39] this one say? Now, look, you have to
+[41:41] pick fruits from left to right. So, it
+[41:43] means you have to pick from left to
+[41:45] right, right? Meaning, you can't just
+[41:47] pick one fruit and then skip to the
+[41:49] fourth one. No, you have to go in a
+[41:51] line. How many fruits can you pick in a
+[41:53] line such that there are exactly two
+[41:55] types of distinct fruits? That's what
+[41:57] the question is asking. How many fruits
+[41:58] can you pick in a line such that there
+[42:00] are two or fewer distinct types of
+[42:02] fruits? Fewer than two is also fine.
+[42:03] Right? Fewer than two is also
+[42:05] acceptable. It should not be more than
+[42:06] two. It can be either one or two. Only
+[42:08] two cases are possible, right? So, if
+[42:10] you take this one. If you take this
+[42:13] window—zero and one. What is the
+[42:15] number of distinct fruits in this? Two.
+[42:17] What is the number of fruits? Two. If
+[42:19] you take this one, what is the number
+[42:21] of distinct fruits in it? One and two.
+[42:23] But here you get three fruits. You get
+[42:26] three. So the answer to this will be
+[42:27] three. It's the same question. Look,
+[42:29] let me write the question in terms of
+[42:31] sliding window. Find the longest, find
+[42:36] the longest subarray which has at most
+[42:43] two distinct numbers. There you
+[42:49] go, your question is ready. A sliding
+[42:51] window question. Look at this. This is
+[42:54] it. It's the same question, isn't it?
+[42:56] Find the longest subarray that has at
+[42:58] most two types of distinct elements.
+[43:00] That's all it is—the talk about a
+[43:02] basket or a bag is all nonsense. The
+[43:05] question is telling you this. So, when
+[43:06] we understand the question in Hindi,
+[43:08] this is what it is, and return the
+[43:10] maximum number of fruits you can pick
+[43:11] —meaning the maximum array, meaning
+[43:13] how much? How many can you pick at one
+[43:15] time? How many can you pick at one time
+[43:17] in a line? It's not like you picked
+[43:19] index zero, then two, then two. No, if
+[43:20] you want to pick, you pick them like
+[43:22] this. That would be wrong. This one has
+[43:24] three. So this is the answer. It is the
+[43:26] answer. Come on. Now, this has become
+[43:28] the same question as the previous one.
+[43:30] It's the same question as before, right
+[43:31] ? There is a twist. There is a twist.
+[43:33] Now, I won't explain the steps here.
+[43:35] The steps are the same. Identify the
+[43:36] sliding window; it's variable. Is the
+[43:38] window variable or fixed? It is
+[43:39] variable because no specific window
+[43:41] length is given. It just said, pick as
+[43:43] many as you can. It should have at most
+[43:45] two distinct elements. So, there is one
+[43:47] difference here, "at most two" is
+[43:50] written. What was it in the previous
+[43:51] one? Exactly, the K that was here, that
+[43:55] K is two here. That is all. Nothing has
+[43:58] changed now. Exactly, "at most" is
+[44:01] written in place of K. Right? Just
+[44:04] remember the previous code. Just
+[44:06] remember the previous code. Everything
+[44:08] will run the same. Everything will run
+[44:10] the same. When you reduced "low" to
+[44:13] come here. You reduced "low" here. When
+[44:16] did you reduce it? f.size > k, that's
+[44:19] what you did, because you have to go up
+[44:24] to at most k. So, when will your
+[44:26] condition be correct? Either it is less
+[44:28] than k or equal to k. If it is greater
+[44:30] than k, increasing "high" means you
+[44:32] have to reduce "low", so you reduced "
+[44:34] low". Now, what did we say last time?
+[44:36] That was the twist last time, that when
+[44:41] you come here, your f.size is either
+[44:46] equal to k or less than k. Only two
+[44:51] cases can happen because we handled the
+[44:53] greater ones by reducing "low". Now,
+[44:55] which condition was correct Last time,
+[44:57] this condition was correct.
+[44:59] That's why we used "if" to calculate
+[45:02] this. This time, both conditions are
+[45:03] correct. This question is even simpler.
+[45:05] This question should have been done
+[45:06] first. That question should have been
+[45:08] done later. Both of these are valid.
+[45:10] This one is also correct. What does "at
+[45:12] most k" mean? Less than k or equal to k
+[45:15] . Not more. So this one is also correct
+[45:18] . This one is also correct. This one is
+[45:20] also correct. So, there is no need for
+[45:23] an "if" here. Keep it simple. Keep it
+[45:26] simple. Do i-low + 1.
+[45:31] Do res = max (res, len). Close the for
+[45:38] loop. Return res. The program is
+[45:42] finished. The same program! The same
+[45:44] frequency map you will create, the hash
+[45:46] map, we were writing character
+[45:48] frequency last time, this time it is
+[45:50] integers, not characters, so use
+[45:52] integer to integer. Everything else
+[45:54] will run the same, line by line the
+[45:56] same. Here, instead of a string, an
+[45:58] array is given, and instead of
+[46:00] characters, numbers are given, and
+[46:01] instead of exactly K, at most K is
+[46:03] given, so it's even better, our code
+[46:05] got shorter, and we didn't need to add
+[46:07] that 'if'. The rest of the code is
+[46:09] identical, the entire code is the same,
+[46:11] you can try it out and see. Write both
+[46:13] codes side by side once, or you can
+[46:15] look at my submission. Both codes are
+[46:17] exactly, exactly similar codes. Is that
+[46:20] right? Okay? Everything for this is
+[46:24] also the same, time complexity and
+[46:25] space complexity one. This is time.
+[46:28] This is space. Look at how easily this
+[46:32] question was solved. How much time
+[46:34] would it have taken? It would have
+[46:35] taken 5 to 10 minutes. That too, only
+[46:36] because I gave such a long speech. So,
+[46:38] it's that kind of question. I mean,
+[46:39] it's a question that can be solved
+[46:40] instantly. Okay? Now let's come to the
+[46:43] third question. Now let's come to the
+[46:45] third question. Consider the third
+[46:47] question to be 70%the same as well.
+[46:50] What is the third question? Longest
+[46:53] substring without duplicate characters.
+[46:57] This is what is stated in the question.
+[46:59] Without...watch how easy I make this.
+[47:03] You guys will be able to do this one
+[47:06] too. This is your question number three
+[47:10] . Right. What is it? Let's read the
+[47:14] question. A string is given. Okay, you
+[47:17] have to find the longest substring in
+[47:20] the string. Okay, you have to find the
+[47:22] longest substring. Very good. What is
+[47:25] the condition? The condition for the
+[47:27] last two times was related to something
+[47:29] K. Exactly K distinct or exactly at
+[47:31] most K distinct. That was it. Its
+[47:33] condition doesn't have K. What is
+[47:34] written in this? Without duplicate
+[47:37] characters. Meaning that whatever
+[47:40] substring you take, whatever substring
+[47:43] you take, all characters in it must be
+[47:45] unique. All these characters must be
+[47:49] unique. This is its condition. So this
+[47:51] is a trap. I am repeatedly saying that
+[47:53] this question is in the same category.
+[47:54] In the same format, but there is no K
+[47:56] in this. So if there is no K, the whole
+[47:58] logic will get messed up. We have been
+[48:00] moving along with K from the start.
+[48:01] Okay. Now try to think a little. Open
+[48:04] your mind a little for this. Come.
+[48:06] Let's open our minds. Let's see, we
+[48:08] will definitely find something. A
+[48:09] little bit of thinking leads to a lot.
+[48:12] Come, let's assume A B C A B is your
+[48:16] string. Okay, in this window, let's say
+[48:21] you create a window. How many distinct
+[48:24] characters are in this window? In this
+[48:25] window, three. 1, 2, 3, there are three
+[48:28] . Okay. How many distinct characters
+[48:31] are there in this window? 1, 2, 3. Okay
+[48:34] , let's create one more. Create this
+[48:38] one. How many distinct characters are
+[48:40] in this window? There are only two in
+[48:43] this. Do you see? There is A and B.
+[48:45] There is no A. But how do we know this?
+[48:49] How would we know? We can tell just by
+[48:51] looking that there are only two here.
+[48:55] There are not three. Okay, how do we
+[48:56] know if these are distinct characters?
+[48:58] Are they all distinct or are there some
+[49:00] duplicates? Come. Suppose you are given
+[49:06] a subarray. Suppose this is your only
+[49:09] question. Your question is a very
+[49:11] simple one. This is your array. In this
+[49:14] , you have a, b, c, and you are asked
+[49:18] if they are all unique or not? Are they
+[49:23] or are they
+[49:28] not? Are they all unique or not? Okay.
+[49:30] How will you tell? One way is to tell
+[49:33] immediately. One way is to go from
+[49:36] start to end and keep making a hash map
+[49:39] . Keep making a hash map. Meaning, make
+[49:41] A two. Make B one. Make C one. Then
+[49:44] check if any frequency is more than one
+[49:47] , if it is a duplicate, you return
+[49:50] false. Okay. Is there any other way?
+[49:54] Look, suppose you have a hash map. You
+[49:57] have a hash map of this array like this
+[49:59] . I don't feel like traversing the
+[50:03] entire hash map. So is there any other
+[50:05] way to tell? Yes, look here. What is
+[50:07] the size of the array? Listen very
+[50:09] carefully. The size of the array is
+[50:10] four. A, A, B, C is four. What is the
+[50:13] size of the map? The size of the map is
+[50:16] three. Okay. Why is the hash map size
+[50:20] three? Why is the map size not four?
+[50:23] Because an element has been repeated.
+[50:26] When we find the size of this hash map,
+[50:28] it represents the number of unique
+[50:30] characters. That is exactly what we
+[50:32] have been doing all along. The hash map
+[50:34] size always gives us the number of
+[50:36] unique characters. So if someone asks
+[50:38] if every character in the array is
+[50:40] unique or not? Then there is only one
+[50:42] test for this, which is: if the number
+[50:44] of unique characters, meaning hash map
+[50:46] size, is equal to array size, then it
+[50:48] is unique. If it is less, then it is
+[50:50] not unique. Did you understand or not?
+[50:52] You must have understood. If the hash
+[50:54] map size equals the array size, then it
+[50:56] is unique. Meaning every character's
+[50:58] frequency is one. If an element is
+[50:59] repeated, it is natural that the size
+[51:01] of the HashMap will be less than the
+[51:02] size of the array, so it is not unique.
+[51:04] So, there you go, you found it out. You
+[51:05] figured it out, right? K was not needed
+[51:07] , right? Now let me show you how and
+[51:09] why K won't be needed. Okay. Come back
+[51:13] to the same template. Come back to the
+[51:14] same template. Now, did you understand
+[51:16] this? Come to the same one. Write low =
+[51:19] 0. Write i = 0. The rest is to find the
+[51:24] longest. Write int max. Come, let's run
+[51:29] it. i = 0, high, let's try running this
+[51:35] . i, uh, what is it? Less < n, i ++.
+[51:41] What was the first task? First of all,
+[51:44] this is your HashMap. What was the
+[51:46] first task? Add the information. So add
+[51:49] the high's information, add it, m [s [i
+[51:51] ]]. Plus plus, it's added, that's it.
+[51:58] Okay, now, what was the next step? It's
+[52:00] added here, suppose a = 1 is added.
+[52:03] Next step, is the information correct
+[52:04] or incorrect? Is the information
+[52:06] correct or incorrect? If it is
+[52:07] incorrect, then shrink the low. But now
+[52:09] see, how will you know if it is correct
+[52:12] or incorrect? There is no K, there is
+[52:15] no K. But what did we just see? That if
+[52:17] the HashMap size is less than the
+[52:19] window size or the array size up to
+[52:21] which this HashMap exists, then it is
+[52:24] not unique, so it is wrong. It is wrong
+[52:26] , right? Okay? It is wrong. Okay? Which
+[52:30] window size is in the HashMap? I mean,
+[52:33] the thing currently in the HashMap, a =
+[52:34] 1 or whatever, from where to where is
+[52:36] it? It is from low to high. That is
+[52:39] what we are doing, right? Low was at
+[52:41] one place. We are running high from 0
+[52:43] to n. We are adding the high's
+[52:44] information. So the data currently in
+[52:47] the HashMap is the data from low to
+[52:49] high. That is the information, right?
+[52:50] This is what it means that the window's
+[52:52] information is in the HashMap. So where
+[52:53] is the window from and to? It is from
+[52:55] low to high. So what is the size of the
+[52:58] window whose information is in the
+[53:00] HashMap? You guys know how to calculate
+[53:01] its size, right? Yes, let's do it.
+[53:04] Let's call it k. Come on. Int high
+[53:07] minus low + 1, that is the size, right?
+[53:14] See, suppose you have an array like
+[53:16] this. What is the array, a = [1, 2],
+[53:20] your low is here, your high is here.
+[53:24] You have something in your HashMap, so
+[53:26] it has a size, right? It has a size,
+[53:27] and that’s how we’ll know if this
+[53:29] window contains duplicates or not. What
+[53:30] is its size? High minus low + 1, that
+[53:32] is what it is. Okay, got it? All right.
+[53:36] Now see, the condition could be wrong,
+[53:38] it could also be right. Let’s write
+[53:40] down the cases: how can it be wrong?
+[53:41] How can it be right? It can be right if
+[53:45] f.size equals k. So that is correct.
+[53:49] This is a good condition. That is
+[53:51] exactly what we were doing, that it
+[53:52] equals k. If the array size equals k,
+[53:53] then it is correct. Okay, f.size...Less
+[53:59] than k, f.size less than k, then this
+[54:02] is wrong. This is wrong. Okay? Can it
+[54:08] ever happen that f.size becomes greater
+[54:11] than k? Think about it. What is k? k is
+[54:14] the size of this window. Are you asking
+[54:16] if this is ever possible? This is never
+[54:19] possible. Why? What is in the hash map?
+[54:21] It holds the frequency of every
+[54:23] character in that window. So, let's
+[54:26] assume there are only five characters
+[54:27] in the window. Suppose it's something
+[54:30] like A B C A B. This is your window. So
+[54:33] you are saying, can the hash map size
+[54:35] be larger than this? Could there be six
+[54:37] characters? That can never happen. Why?
+[54:40] It’s already less here. This is
+[54:41] already the duplicate one. So here, the
+[54:43] hash map size would be three. If
+[54:45] everything were unique, like this, or
+[54:47] like that. Even in that case, the hash
+[54:50] map size would be six and the window
+[54:51] size would also be six. So it will
+[54:54] never happen that the hash map size
+[54:56] becomes seven when your window has five
+[54:57] characters; where would the sixth one
+[54:59] come from? So this is useless. There is
+[55:03] no need to think about it, so the
+[55:04] question became very easy. All right.
+[55:07] Now, this is correct. This is wrong.
+[55:11] Now, we had seen that we shrink the '
+[55:14] low' in the wrong case. Okay. Now, in
+[55:18] the previous question, what were we
+[55:19] doing? That in the greater case, the '
+[55:21] greater' case, we were shrinking the '
+[55:23] low'. We used to say that when 'low'
+[55:26] comes, meaning when it moves, when 'low
+[55:28] ' increases, the hash map size
+[55:30] decreases. So here it is already less.
+[55:33] So should we shrink
+[55:35] 'low'? Because it will become even less
+[55:37] . Yes, it should be shrunk, and that is
+[55:39] the little twist in this question. You
+[55:40] have to think about whether to do it or
+[55:42] not. Don't just remember doing it for
+[55:44] more, not less. It can happen in each,
+[55:47] but look, what is K? In the previous
+[55:51] question, K was given. K was a fixed
+[55:53] value. Meaning K was three here. So,
+[55:57] when the hash map size was one, we
+[55:58] didn't increment 'low' because one
+[56:00] would decrease to zero. We need to go
+[56:03] from one to three, so one will decrease
+[56:04] to zero. So, we didn't do it. But here,
+[56:06] K is not given. What is K? The size of
+[56:09] your window. How is your window size
+[56:11] calculated? High minus low + 1, that is
+[56:15] K, right? So, what does that mean? Your
+[56:20] 'f' size is currently small. Suppose it
+[56:25] is two. And your high minus low + 1 is
+[56:31] three. This is your window size. This
+[56:34] is exactly K. This is K. So, when we
+[56:36] increment 'low'. When we increment 'low
+[56:38] '. When we increment 'low', your 'f'
+[56:42] size will either stay the same or
+[56:46] decrease. That is what we were
+[56:48] observing. But, but, but when you
+[56:51] increment 'low', the K size will also
+[56:54] decrease. Why? High minus low + 1 is
+[56:58] the K size. Suppose when it was two,
+[57:01] the K size increased. When you are
+[57:03] increasing the 'low' index. When you
+[57:05] are increasing the 'low' index, the
+[57:07] window size is also decreasing. Look,
+[57:09] the window size is only this much now.
+[57:10] And if we increase 'low', it will
+[57:11] remain this much. And if we increase '
+[57:13] low', it will remain this much. So,
+[57:15] when you are increasing 'low', K is
+[57:19] definitely decreasing. It will never
+[57:22] stay the same. It will keep decreasing.
+[57:24] That is why it
+[57:26] is possible that, say, 'f' size is
+[57:29] three. And the window size is four. Now
+[57:32] , if we decrease one, suppose 'f' size
+[57:34] becomes two. And its size becomes three
+[57:37] . If we decrease another, it might stay
+[57:39] the same. 'f' size can stay the same
+[57:41] because it is not happening. Its size
+[57:42] became two. But this will definitely
+[57:45] decrease. This will definitely decrease
+[57:47] . Now look, both matched. This is your
+[57:50] correct one. That is why here, the 'f'
+[57:53] size cannot be greater than K. We have
+[57:55] already proven this. When the size of f
+[57:57] is less than k, low should shrink
+[58:00] because they might meet at some point.
+[58:02] Now, how to figure this out by thinking
+[58:04] ? In every case, think if increasing
+[58:06] low could be beneficial or not. If it
+[58:09] could be, then increase it. If it feels
+[58:11] like there is no possible benefit. If k
+[58:13] is fixed, then there is no benefit, so
+[58:15] the size of f will keep decreasing
+[58:16] while k stays the same. Here, what is
+[58:18] changing is that the size of f either
+[58:20] stays the same or decreases. The size
+[58:22] of k will constantly increase. It will
+[58:23] constantly decrease when you bring low
+[58:24] forward. So, they might meet at some
+[58:26] point, and that is exactly what we need
+[58:27] . Right? That is exactly what we need.
+[58:30] So, let's proceed. Where had we written
+[58:31] up to? We had calculated k. Right?
+[58:34] Write the rest of the code. So while
+[58:37] f.size is less than k, as long as
+[58:41] it's less, do it, keep doing it. It
+[58:44] can't be more, we need to bring it to
+[58:45] equal. Right, what to do first? First
+[58:50] of all, decrement f's low, and if, if,
+[58:55] if f's and its low is zero, then erase
+[59:01] it, remove it, reduce the size, reduce
+[59:07] the size. Right, and increment low; we
+[59:12] were doing this much last time as well.
+[59:14] But now look here, in the previous
+[59:17] question, what was this k? It was fixed
+[59:20] . Here, what is k? High minus low plus
+[59:25] one, so when you are increasing low
+[59:27] here, when you are increasing low here,
+[59:30] you have to recalculate k. You cannot
+[59:32] use the previous k; that's why k is
+[59:34] decreasing repeatedly. Why is k
+[59:35] decreasing when low increases? Because
+[59:37] k is dependent on low. That is why you
+[59:40] have to calculate high minus low plus
+[59:43] one again here, and this while loop
+[59:46] ends here. Take a look. So, a one-line
+[59:49] change was added. What was added? We
+[59:51] are calculating the value of k. Last
+[59:53] time, k was given. This time, k is not
+[59:54] given, so we are calculating it. Right?
+[59:56] Let's continue. Now, when will this
+[59:57] while loop break? When will this while
+[59:59] loop break? When will it break? Only
+[01:00:00] two cases were possible. Either it was
+[01:00:02] less or it was equal. The 'less than'
+[01:00:04] case, we put in the while loop, as long
+[01:00:06] as it is less. The meaning of this '
+[01:00:07] while' itself is "as long as," like "as
+[01:00:08] long as there is life." So as long as
+[01:00:10] there is mischief left in it, keep
+[01:00:11] reducing it. As long as there is
+[01:00:13] mischief in it, keep reducing it. If
+[01:00:15] we've come here, what does it mean? It
+[01:00:18] is equal. We've come here only because
+[01:00:19] it's equal, otherwise we wouldn't have.
+[01:00:21] Now just do what you do; if your
+[01:00:25] condition is correct, then do high
+[01:00:29] minus low + 1 and res = max of res, len
+[01:00:33] . That's it. Just return res. The game
+[01:00:39] is over. The game is over. The game is
+[01:00:41] over. Look and see what changed in this
+[01:00:44] . What changed in this? Almost nothing
+[01:00:46] changed. This K changed. How we were
+[01:00:49] figuring out if our condition was right
+[01:00:51] or wrong. That changed. K used to be
+[01:00:53] given before. Now K is not given. We
+[01:00:55] calculated K. Accordingly, the decision
+[01:00:57] for shrinking changed a bit; earlier we
+[01:00:59] were shrinking if it was more, now we
+[01:01:01] are shrinking if it's less. Never
+[01:01:02] memorize that shrinking happens when
+[01:01:03] it's more and doesn't happen when it's
+[01:01:04] less. No, no, it can happen in all
+[01:01:05] cases. I showed you, didn't I, it can
+[01:01:07] happen in all cases. Think about it
+[01:01:09] logically whether it can happen or not.
+[01:01:11] If there is any benefit, then shrink.
+[01:01:13] If there cannot be any benefit, then
+[01:01:14] don't. So this is done. It's the same
+[01:01:17] Order of N time. Order of One space. It
+[01:01:20] is not Order of One space. Basically,
+[01:01:22] let's say it is Order of One space. Why
+[01:01:25] ? Is it Order of One space? Because we
+[01:01:26] are using a hash map, right? You might
+[01:01:28] wonder why it's Order of One. But what
+[01:01:29] can be the maximum size of the hash map
+[01:01:32] ? 26, because it is given that they are
+[01:01:34] lowercase. They are lowercase
+[01:01:36] characters, right? So whenever you
+[01:01:37] write it, your hash map will look like
+[01:01:39] this at maximum. It will look like this
+[01:01:41] up to z, and its maximum size will be
+[01:01:43] 26. We consider this constant. That is
+[01:01:45] why it is Order of One. So this was
+[01:01:46] today's third question. You will find
+[01:01:48] the code link in the description. Go
+[01:01:50] and submit all three questions. And
+[01:01:52] from now on, we are trying to pick up
+[01:01:53] some speed. So you guys also pick up
+[01:01:55] your pace a bit now. Right? See you
+[01:01:58] tomorrow, and stay consistent.

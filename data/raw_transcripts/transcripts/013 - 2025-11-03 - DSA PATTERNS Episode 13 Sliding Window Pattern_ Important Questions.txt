@@ -1,0 +1,870 @@
+# DSA PATTERNS Episode 13 Sliding Window Pattern: Important Questions
+# https://www.youtube.com/watch?v=2HZ12B2ZPAQ
+
+Today is the last day of the Sliding Window pattern. After this, Sliding Window will be finished. But before that, listen to something important. It will only take two minutes. We uploaded a video 30 minutes ago. It wasn't a DSA lecture. It was a different type of video. It wasn't different because I was dancing in it. But it was about how you should study and why you are wasting time on topics. You should go and watch it. There was nothing wrong with it. Now, two things happened with that video. First, that video got a lot of views. If I have a screenshot, I will show it to you. It's performing as the best out of the last 10 videos. There were many comments like, "Brother, you said it was a DSA video, what are you doing?" and "Upload DSA videos daily.""Don't make videos like this." Which is a good thing, because I said in the previous video that you can comment whatever you feel like. But the problem arises here. It's important to say these things because you might be young and might not understand. There is a person named Arvind Yadav. You can look at his comment. The comment is still there. His comment said, "Teach DSA, what is this nonsense you keep talking about?" If you start commenting like that, asking "What nonsense are you talking?""Teach DSA." Then see, whatever I teach you, you have to trust that if I said I will teach, I will teach. I am uploading study material to the channel. Apart from that, I upload other videos too. This is my channel, right? I might feel like dancing. I might feel like singing, so I upload it. The study videos are coming. If from the next day you start saying things like, "Teach DSA, man.""What nonsense are you talking?""Why are you blabbering such useless things?" Then nothing will come of these comments. Nothing. These comments will just affect me because I don't teach from a script. There is no script in front of me that I am reading. Whenever I teach, I look at the question and teach whatever comes to mind, and you guys say I teach well. So, making such comments will only cause irritation; don't be thankless. You know the meaning of thankless, in Hindi we call it ungrateful, like thankless, that we just don't care about it. Whatever I want must happen. Otherwise, everything is wrong. Please don't make such comments. And there are very few kids who comment like this. I mean, if most of you are commenting like, "Brother, please upload DSA, what are you doing with all this?" That is a very good comment. I have never said anything about that, nor will I ever. But when you post a comment like, "Oh, what nonsense are you blabbering?" Then there are very few such kids. So that is a good thing. But I don't like such kids. Now, this is a public channel, so I cannot say that you shouldn't watch my videos. But if this were my home or if this were my private batch, I would have told you to leave. I mean, I don't want you here. And I can see the entire comment history of this Arvind Yadav guy. Okay? YouTube Studio lets me know what comments he has made so far. Ironically, the four comments he has made so far are all on these types of videos. The ones where something other than the lecture is being discussed. But he likes to comment. However, there isn't a single comment from him on any lecture saying he studied today, or had a doubt, or understood something, or didn't understand something. He hasn't commented on any of those. Meaning, he is only watching such videos and commenting that I shouldn't make such videos. This guy isn't even watching the DSA videos. So, the ones you aren't even watching, you are only watching the motivational videos, so motivational videos will be made. So you can comment on them, but please keep it in mind. Right? It doesn't cost anyone anything. It doesn't cost me anything either. And yours, I mean, I don't know you. You don't know me. So, it doesn't cost anything. It definitely doesn't cost me anything. That's a good thing. So, it was just a small thing. Keep in mind a little that this is online. Okay? Do you think that you can say anything or write anything online, and no one can do anything? No one can do anything, but it doesn't feel good, right! So, be a little mindful, and what will happen is that the more you irritate me, my teaching quality will keep going down. Right? Alright, enough of this preaching for now. Right now, many kids only watch for three minutes, then comment, "Oh, you're just giving advice again, you should be teaching DSA." So, please have some patience. You guys are at that age, but it's okay. The two questions we are going to do today are very, very important. My sincere request to you is that once I solve a question, pause the video right there. Try to solve the second question yourself. For example, what happened yesterday? Yesterday, I solved three questions. 80%of the comments said, " Brother, you did one.""We learned one from you, and we did the second and third questions ourselves." This is exactly what I want: you learn one question. That's a good thing. It's something new, and you should learn it. But the second, third, and fourth questions—which are the same—just needing one or two lines changed, you should do those yourself. We will do the same today. Today, we are doing two questions. I will explain the first question because it's a bit new. It's not very likely that you will be able to do it yourself; the probability is very low. However, for the second question, if you've done the first one, the second one is as easy as a basic question. You should do the second question yourself. I will teach that one too, but try to do it yourself, okay? Alright, the two questions we are doing today are "Longest Substring with Same Letters after Replacement" and " Longest Subarray with Ones after Replacement." The pattern sheet is in the description; go check it out, rows 29 and 30 in the Sliding Window pattern. That's what we're going to cover. Now, let's get to our question. Longest Substring with Same Letters after Replacement. Just hearing the question makes it sound quite intimidating, but it's not that scary. It is a little tricky, so open your minds, open your notebooks, open your ears and eyes, and listen carefully. You are told that you have a string. And an integer K. Very good. Now, what does this question say in simple terms? Read the question. It says that in this string, you can choose any character and replace it with any other character. Meaning, you can change it as you wish. So, if it's an 'A', you can make it a 'B', 'C', 'D', or anything. You can change it to any character. Very good. But, but, but this operation, this change operation, you can only do it K times. K times, that's the twist here. Meaning, if K is two. If K is two, then you can swap two characters in the string. Meaning, if there is an A here and a B here, you can make this a C. Make this a D. You can do it twice. Okay? Or not more than two, meaning whatever K is, you can do it that many times. Okay? So that was the introduction to the question. What do you have to do in the question? You, sorry, you have to Find the length of what? Not mine. You have to find the length of the longest substring. You have to find the longest substring. Okay? Containing, containing, containing the same letters, same letters, meaning, meaning, meaning the same letters, provided that you perform this operation. Let's understand the question again, look. The question is complex. This is not a traditional question that you see and it just clicks for you to do it this way. That's why this is a hard question. It is even written as "Hard" on the sheet. What is it saying? If you have this string, the string will have characters. You have to find the longest substring anywhere in the string that has the same letters. That has the same letters. And to make them same, you can use the facility given to change, that you can change characters. You can use that too. Using it K times, you have to provide the largest substring that can be formed. Okay? Meaning, suppose there is A B C, like this, A B A, suppose it is like this, and there is C D E here. You are told that you can change one letter. So logically speaking, looking at it, if we make this an A, then look at this substring, this one, it has all A's, except there's one B, but we are told that we can make it. You can make B an A. How many times? Once. Can you make this one an A too? No. Not at the same time, you have to make only one, so either make B an A or make this one an A. So if you make this an A, this an A, then you would have to take this substring which will have a length of two. But this substring here had a length of three. You have to return three. That is the question. Alright, first of all, let's come to what we always do—keep the pattern, flowchart, and everything ready in your mind. Whose question is this? What needs to be done here? I mean, I've never heard of a question where you have to flip characters and can only do it K times. You have to change it. But is this a string question? Array or string, whatever it is. A string is also a type of array. Whenever I say string, you should understand it as an array. Yes. Do you need to find a window or a substring in this? Do you need to find any substring or subarray in this? Yes. Need to find a substring. Do you need to find the longest substring? Need to find the longest substring? Yes. Is there any condition given that the longest substring must have this or that? Yes, it is given. What is the condition? That whatever letters are in the substring, they should either be the same or already be the same. Or, if they are different, you can change them K times. Even if they are different, you can make them the same by changing them K times. So, this is our question. Those who don't remember the flowchart, please watch the previous ones. Those who don't understand the flowchart, please watch the previous ones. Those who know the flowchart must have realized this is a sliding window question. It is a sliding window question. Okay? This is the easy part. It has become easy for you now that it is a sliding window question. How many steps did I tell you for sliding window? There were four steps. Step one. Step one was just checking if it is a sliding window question or not. Yes, it is, so very good. What was step two, brother? Is it fixed or variable? Is it written anywhere in the question that the substring you find must be of length three or? Or of length four. It is said longest substring, brother. Extend it as much as you want. Provided this condition is met. Whenever such a case arises, it is variable. Very good. What was step three? information, what is the information? Whatever window you create, whatever window is formed from low to high, what is the information for that? Now, what is the information? I mean, what do you need to check in it? You need to check if all characters are the same or not. So, it could be one, just like we did in the previous question. In the previous question too, we had to check something similar, whether it is unique or not. Uh, is it this or is it like that? Isn't it? So, what is its information? We can also store the frequency of characters in a hash map to extract this information. You need to check if this substring consists only of A's. Now, what would an all-A substring look like? Recall from last time, its length is four and the frequency of A is four. Right? So, if the size of this hash map is one. What is the size of this hash map? It is one. That means there is only one element. If the size of this hash map were two, it would mean two elements. If three, then three elements. Three unique elements. Meaning all elements should be the same. You can also think of it as, there should be One unique element should be present. That is the point, isn't it? A is unique, and no matter how many times it appears, it's correct. Step three, sorry, step four, how to move the information forward? The same way, remove the low and include the high. When removing the low, if any frequency becomes zero, it should be erased. This is a dictionary problem. There is no need for unnecessary complexity here. You guys understood this. Now, the most important part of the question has arrived. There is a template for the sliding window variable. Does everyone remember the template? If you don't remember, please go and watch it. Right? What is the template? low = 0. high = 0. If it's the longest, the result is int min. If it were the shortest, it would be int max. Very good. What happens first? The loop runs. Okay, where does the loop run from and to? And what runs? The high pointer runs. We increment high in the loop. Okay, so write it down. Look, the template will remain the same, brother. Look, 70-80% of the template remains the same. I keep saying, watch the template video from the beginning. If you miss one video, you won't enjoy it. Those who have watched the whole thing must be enjoying it. We are using the same template question after question, same written here. Okay, what was after that? What was after that? After that, it was to take the information of high first. You are incrementing high, right? First, include high inside. So come on, take it. Take high inside. How to take it inside? We will do it like this. What happened? Increased the frequency of the character at high. Very good. Now what was next? Now, what was the part where as long as this information is wrong, as long as this information is wrong, you keep increasing the low. Increase the low and decrease the window. That is what we have been doing since yesterday. What were we doing here in this box? Look, the whole game is about this box. The top and bottom will remain the same. It changes a little bit in the box. What was it? That as long as the information, as long as what is it? The information is wrong. Wrong. Keep increasing the low. Keep doing what to the low? Keep increasing it. And once you reach here and increase the low, check it. If the information is correct, if the information becomes correct, then extract the length. How to extract the length? High minus low + 1, and update the length with your result. This is what we have been seeing since yesterday. This is the same thing we have been seeing since yesterday. We have been seeing the same pattern. So, the whole game is about these two boxes. The whole game is about this part. Everything else before and after remains the same. Let's go. Now come here. Now look. Now look at what the question wants to tell you. Let's go. A A B A B B A N Wait, man, I'm just not in the mood to teach today. Okay. a example is. Okay? 0 1 2 3 4 5 6, this is given to you. The value of k is given as one. Very good. Now we have to do this. Look, suppose k wasn't there. Suppose the question didn't mention K. It asked to find such a substring, find a substring in which all letters are the same. If K wasn't given, then maybe there is such a question. That if there is no K, find a substring in which all are same, then it was a very easy question. It was a very easy question that the hashmap size should be one. That's correct. If the hashmap size is not one, then it means the information is wrong. If the hashmap size is not one, if it has become more than one, then it is wrong. It will be at least one. If it is more than one, then keep increasing the low, and keep increasing it until the hashmap size becomes one. As soon as it becomes one, come and write it down. That is what it would be. But now you are given a K, it says that K means you can swap any one element. You can swap any one element. Now don't think like a computer. Think like a human. Think like who? Just like a human. Suppose you have This window is currently running. You are on this window right now. On which one? Low is right here. High is here. It is on this window. How many unique elements are in this window? There are two unique elements in this window. A and B. So, is this assumption of yours correct? It is not correct. If K wasn't there, it would be wrong, and you'd increase it. Now K is here. Think like a human, what would you do in this case? If you were told you could change one thing to make all the information the same, what would you do? What would you do? What would we do? We would remove this B and write A here. That's what we would do, right? Then it would all become A, and the answer would be three. We would do just that. We could have done something else too. There's no benefit in turning B into C. There's no benefit in turning B into D. There's no benefit in turning B into anything else. There is a benefit in turning B into A. Right? Okay. Would you try to turn A into B? That wouldn't work, because only one is allowed. Only one change is allowed. Then this one would remain A, and you'd get "bab," so you'd be stuck. So think right here, open your mind and think. Why are we not turning A into B? Look at what I am trying to say. Let's make this bigger. You have three here, right? A, a, B, okay? Now look, "A a B" is your substring. What am I saying? You have one change to make. K is given as one. Right? So, either you make B into A, or you make A into B. That's how it works, brother. Look, there are only two elements, A and B. You want to make everything the same. So, either make B into A so everything becomes A. Or turn all A's into B so everything becomes B. There are only two options. There is no benefit in turning anyone into C. Okay? Now, would you prefer to turn both A's into B, or B into A? How will we figure that out? Why am I saying we should turn B into A? We shouldn't turn both A's into B. So how did you figure that out, that look, I only have K equal to one. If there is only one A, it is more beneficial to turn B into A. That is what will give the answer. If you try to turn A into B, one will get stuck. So look, A is here twice, A is in the entire substring. B is once, so if you have a limitation where you are told you only have K power, K times power to make changes. Then what would any intelligent person prefer to do? That it is more beneficial to change the one that is less, the one that is less. Right? If K is just one, then if you start with the greater...why would you start with the greater? It is not like we have to do everything, we just have to make B, right. So change the thing that is less; why change the thing that is more? Now look, consider one more thing here. Suppose there was also 'C' here, and 'C' was also there once. Now what will you do? Now what will you do? Now there are three options in this. Now, now look, A, B, C, three letters have come. So either you make A into C, make both A's into C, make B into C too, and let C remain C. Or you make both A's into B, let B remain B, and make C into B. Very good! Or you let A remain A, make B into A, and make C into A. In this also, what are you doing? In this also, you will feel that this one is better. Why is this one better? Because the one that is more, A is the maximum, so let A remain A. Change everything else that is left into A. What does that mean? Suppose there was a very large substring where you know 70%is already A. 30%is anything. Anything at all, B, C, Z, P, anything. So will you change 70%to make it into the 30%? Or will it be easier to change the 30%to make it the 70%? The 30, because it is less. It is already less. So if everything in the 30%is different. If we make everyone A, it will take us 30 operations. But if you try to change A, it will take at least 70 operations here. It's like having two parties in the country. One is BJP, and the other is the entire INDIA Alliance. The entire INDIA Alliance. So, the BJP is in the majority. The BJP is in the majority. And the INDIA Alliance is made up of many small parties. Many small parties, totaling 30%. So, if you want to change someone, changing the INDIA Alliance into the BJP would result in one party in the whole country—one party, one rule. But if you try to change the BJP into the others. Then you would have to reach at least 70%, the votes the BJP has. And there are many parties in the INDIA Alliance that would also need to be changed. So, it would take a lot more. That is why, whatever is the most frequent in the substring, leave it as it is. Change everything else to match that maximum. That should be your algorithmic approach. Alright? Now, what did you understand from this? What did you understand from this? Look, it will gradually become clearer. I am telling you the question is hard. I am the one saying the question itself is hard. Even I took half an hour yesterday. Alright? I hadn't solved it in a long time. So, it took time. That's why I am explaining it slowly. Okay, let's see, maybe I won't explain the next question today. Let's spend some time on this question properly. Right? So, we will do it with time. Alright? Let's assume this is your low. This is your high. Sometimes you might have to do this. Your A is there two times. B is there one time. You have a certain power. Now, this is also possible. Check if, with the power you have, you can improve this substring or not. That is what you need to find in this question: if you have K power, can you find the power of K and improve the current substring or not? So, you have to think about this. Can we do it here? Yes, we can. Why? Because looking at it, we know K is one. A is in the majority. A is the maximum, so leave A as it is and change B, which appears once. Meaning, if it is less than or equal to K, you can do it. But suppose there was a C here. If there was a C here. Where? Right here. Now your "high " isn't here. Your "high" is here. Meaning, your hash map looks like this. A2, B1, and C1. Now, look, your K is 1. Can you make this substring valid? Let's see. A is in majority, leave it, it's BJP. How much is in the rest of the India alliance? Two. So, you definitely have to change two. Either you make B an A, or make C an A as well. Only then will it become A four times. Otherwise, it's stuck. So, you can do whatever you want. You cannot make this substring valid. You cannot make this substring valid, and that is our check; is this information correct? Is it right or wrong? Which substring is valid? If K wasn't given, it would be simple—only the substring with all identical characters is valid. But if there's a substring where you can use K to change it, it's valid. If there's a substring where you can't make it valid using K, it's invalid. This is our entire algorithm. Now look at how beautifully we'll solve this. We'll solve it with love. First of all, let's start. First of all, let's start. Write the format again. Your template. Write it repeatedly to practice. i < n. Right, i plus plus, get it? Okay. First, take i inside; take it, got it? Okay. Now, now, now you need to find out if it's all unique or not? Is it unique or not? We need to find two things: uniqueness and which character has the maximum frequency. For this, what we can do is, instead of a hash map, it's better to create a large array. Why am I not suggesting a hash map? Because it's hard to find the majority from a hash map. How will the map know whose frequency is the majority? It won't know. What should you do instead? Look, whenever there is a string question, you can use extra space. It is constant. Why is it constant? I'll explain. Create an array of size 26. What should you create? A size 26......array. 0, 1, 2, 3, up to 25; create this array. Name it. This will become your hash map. Whenever you see a capital A. Initially, keep everything at zero. Keep everything at what? At zero. Whenever you see a capital A, it starts from the first. So, change it to one. Whenever you see a capital B, change the one to one. If you see B again, change this one to two. If you see C, change the next two to three, one. This will become your hash map. Now, the benefit is that if you need to find the maximum, iterate through the array. Return whichever is the maximum. This will take constant time because there are only 26 alphabets. So, the array size will also be 26. So, even if you iterate through 26 repeatedly, it won't matter. Okay? Now, let's see. Oh, you had already written this. Anyway, no problem. You guys should watch this at a higher speed. Watch at 1.2 x, it's more fun. I also watch mine at 1.2 x. First, whatever the index of high is. Okay? So, FS. One more thing, one more thing, if you make an array of size 26, how will you know to keep A at zero, B at one, and C at two? ASCII value. The ASCII value of A is 65. The ASCII value of A is 65. Since I don't want you to study that at the time, don't create an array of 26. Create an array of 256. How much? 256. Because all the types of characters in computer science, there are 256 of them. Space bar, inverted commas, A B C D, small a b c d, numbers, all together make 256. So, if you do that, you won't need to adjust the index. Your A will go to 65 in that array. So, you don't need to do anything. Just do it the way you do in a hash map. So, create an array of 256 and set it to zero. Come, do a plus-plus. That character will have gone somewhere. Very good. Now what? Is this information right or wrong? How will we know that? How were we finding out that first is the frequency of that hash map? Okay? So, what does this tell you? What this tells you is, what this tells you is, how many letters are in it. Not unique letters, total letters. So, you can even figure that out from the length. What is length? Length is high minus low plus 1; that is what length is. Length means this many total characters. Now, there will be two things in the total characters. One will be the maximum, the one with the maximum frequency. So, for example, in this case, in this case, the total character length that comes out will be four. The maximum count frequency that comes out, how much will that be? Two. How much is left? The difference. The difference is 4-2. There are 100 crore people in all of India. If 70 crore are voting for BJP, then how many are left? 30 crore. The difference is two. And this is the difference you have to change. This difference is what messes things up; this difference causes so much trouble that there are two differences. You will have to change two. So, if we calculate the difference, we will know how many need to be changed. And if that change is less than or equal to k, then it is fine. Meaning, if these two, if you are given k = 2, then very good. You change two. But if your k is 1, then this won't be possible. Then you will have to slide the window. Slide it. Very good. So, this is it. What should you do first? Calculate the length. What? Length is very simple. High minus low plus 1. Okay? Calculate the max count. Write a function for max count that traverses the array. It should give you the maximum frequency. It should give you the maximum frequency. Okay? So, I will show you by writing a find function. Pass this array into it. What will it give you? It will give you the maximum frequency. If 'a' is two, then it will give you two. Your length has become 4. Calculate the difference. Calculate the difference. What will the difference be? Length contains the total characters. Since the maximum is the maximum one, it can be length minus max count. This difference can also come out to be zero. If 100%of the country's people voted for BJP, then the India alliance (this is the India alliance, let me write it, what this is, this is India and this is BJP), if 100%of the country's people vote for BJP, then how many will India get? Zero. So it can be zero too, there is nothing to worry about. That is a good thing. Now, is this information correct or incorrect? How were we deciding this? If this difference is less than k, it's fine. If this difference is equal to k, it's also fine, but as long as this difference is greater than k, our information is wrong. That is exactly what we have been explaining so far. So the while loop we used to run will now run like this. How will it run? While, who is this while for? For the low. Keep shifting the window until the information is wrong. Come on. As long as it is greater than k, there is no scope. What did we use to do in this? First, remove the low. We used to remove the low. Done removing. Increment the low. Increment the low. Now you don't need to erase anything because this isn't a hash map. F is an array, so it would have already become zero. Right? Now, look, what was max count dependent on? Max count was dependent on F. You changed F here. You subtracted something from F, so you have to find the max count again. You have to find it again, right? Go ahead and find it. Nothing is happening to max count. Whichever frequency is the maximum in the entire array is the maximum of F. I am writing it as find, you might be writing it as max. Right? What is the length dependent on? On high and low. Are we changing the low? Yes, we are changing the low. Will the length have to be calculated again? Won't the length have to be calculated again? Calculate it, and what was the difference based on? The difference was length minus max. Now both length and max have changed. The difference will also change. The difference will also change. What will the difference be? It will change. Go ahead and change it. Closed the for loop. Close the while loop. Now we have come here. What can happen here? How long are you running the while loop? As long as the difference is greater than k, so if this while loop breaks and comes here, it means that either my difference is less than k or my difference is equal to k. Both conditions are correct. In both conditions, you can proceed freely. That is correct information. It is a valid window. There is nothing else to do. Come. Calculate the length again. What was it? If you have found the right information, then why worry? And set res equals to max of res and length. Close the high for-loop and return res. Take a look. Same pattern as yesterday, but what changed in the question? Something did change. These three lines had to be added. These three lines had to be added. We had to think of this logic here and add it. The concept is the same. You have to process the information. You need to identify when the information is correct or incorrect, the rest is automatic. It's the same, it just needs to be put into the format. And as long as the information is invalid, keep increasing the low pointer. Keep increasing the low pointer. As soon as valid information arrives, write it in the result. It's the same question. Okay? I don't think there should be any doubt here. But it's possible since it's a hard question. Okay? That's why I'm not teaching the next one today. The next question, see, the next Max Consecutive Ones III; I think if you understood this well, you'll be able to do that in 2 minutes. That's what happened to me yesterday. This question took me 15-20 minutes. Looked at the Max Consecutive Ones question, coded it in 2 minutes, submitted it, done. It's the same question. Almost the same question. I mean, not even almost, it is the same. It's actually even easier. If this question was 8 out of 10 in difficulty, that one is 6 out of 10. So if you understood this, that will be solved. So go and submit it, try submitting that as well. Let me know in the comments if it worked or not, then I'll explain it tomorrow. If it worked, that's good. We'll leave it at that. We'll start a new pattern from tomorrow. Okay? So that was today's class, and look, don't take what I said the wrong way. But you all also need to understand a little. Right? You all should also have a little patience. Don't panic. Don't create a fuss like, "Oh, he didn't teach, my whole career is ruined.""My whole life is ruined now." Don't create such a fuss. It will happen, everything will be done. Whatever I've said will be done, and it will be done well. It's not like I'll just come and do formalities, writing something on the board and saying "do it this way or that"—I don't do that. So you guys also cooperate a little. If I am taking nine steps forward. You guys should also take one step. Some decorum should be maintained, right? Alright, I will upload this video. It might get a bit late at night. Those who can't watch today can watch tomorrow. And let's meet in the next one. Right?
+
+
+[00:00] Today is the last day of the Sliding
+[00:01] Window pattern. After this, Sliding
+[00:03] Window will be finished. But before
+[00:04] that, listen to something important. It
+[00:06] will only take two minutes. We uploaded
+[00:08] a video 30 minutes ago. It wasn't a DSA
+[00:10] lecture. It was a different type of
+[00:12] video. It wasn't different because I
+[00:13] was dancing in it. But it was about how
+[00:16] you should study and why you are
+[00:17] wasting time on topics. You should go
+[00:20] and watch it. There was nothing wrong
+[00:22] with it. Now, two things happened with
+[00:24] that video. First, that video got a lot
+[00:27] of views. If I have a screenshot, I
+[00:29] will show it to you. It's performing as
+[00:32] the best out of the last 10 videos.
+[00:34] There were many comments like, "Brother
+[00:36] , you said it was a DSA video, what are
+[00:38] you doing?" and "Upload DSA videos
+[00:41] daily.""Don't make videos like this."
+[00:43] Which is a good thing, because I said
+[00:45] in the previous video that you can
+[00:46] comment whatever you feel like. But the
+[00:49] problem arises here. It's important to
+[00:51] say these things because you might be
+[00:53] young and might not understand. There
+[00:56] is a person named Arvind Yadav. You can
+[00:59] look at his comment. The comment is
+[01:01] still there. His comment said, "Teach
+[01:03] DSA, what is this nonsense you keep
+[01:05] talking about?" If you start commenting
+[01:07] like that, asking "What nonsense are
+[01:09] you talking?""Teach DSA." Then see,
+[01:13] whatever I teach you, you have to trust
+[01:15] that if I said I will teach, I will
+[01:16] teach. I am uploading study material to
+[01:20] the channel. Apart from that, I upload
+[01:22] other videos too. This is my channel,
+[01:24] right? I might feel like dancing. I
+[01:26] might feel like singing, so I upload it
+[01:28] . The study videos are coming. If from
+[01:30] the next day you start saying things
+[01:32] like, "Teach DSA, man.""What nonsense
+[01:34] are you talking?""Why are you
+[01:35] blabbering such useless things?" Then
+[01:37] nothing will come of these comments.
+[01:38] Nothing. These comments will just
+[01:40] affect me because I don't teach from a
+[01:42] script. There is no script in front of
+[01:43] me that I am reading. Whenever I teach,
+[01:46] I look at the question and teach
+[01:47] whatever comes to mind, and you guys
+[01:49] say I teach well. So, making such
+[01:52] comments will only cause irritation;
+[01:54] don't be thankless. You know the
+[01:57] meaning of thankless, in Hindi we call
+[01:58] it ungrateful, like thankless, that we
+[02:00] just don't care about it. Whatever I
+[02:02] want must happen. Otherwise, everything
+[02:04] is wrong. Please don't make such
+[02:06] comments. And there are very few kids
+[02:08] who comment like this. I mean, if most
+[02:09] of you are commenting like, "Brother,
+[02:11] please upload DSA, what are you doing
+[02:13] with all this?" That is a very good
+[02:14] comment. I have never said anything
+[02:16] about that, nor will I ever. But when
+[02:17] you post a comment like, "Oh, what
+[02:19] nonsense are you blabbering?" Then
+[02:20] there are very few such kids. So that
+[02:22] is a good thing. But I don't like such
+[02:25] kids. Now, this is a public channel, so
+[02:27] I cannot say that you shouldn't watch
+[02:29] my videos. But if this were my home or
+[02:31] if this were my private batch, I would
+[02:33] have told you to leave. I mean, I don't
+[02:36] want you here. And I can see the entire
+[02:38] comment history of this Arvind Yadav
+[02:40] guy. Okay? YouTube Studio lets me know
+[02:42] what comments he has made so far.
+[02:44] Ironically, the four comments he has
+[02:46] made so far are all on these types of
+[02:48] videos. The ones where something other
+[02:51] than the lecture is being discussed.
+[02:52] But he likes to comment. However, there
+[02:54] isn't a single comment from him on any
+[02:56] lecture saying he studied today, or had
+[02:58] a doubt, or understood something, or
+[02:59] didn't understand something. He hasn't
+[03:01] commented on any of those. Meaning, he
+[03:03] is only watching such videos and
+[03:05] commenting that I shouldn't make such
+[03:07] videos. This guy isn't even watching
+[03:09] the DSA videos. So, the ones you aren't
+[03:11] even watching, you are only watching
+[03:12] the motivational videos, so
+[03:13] motivational videos will be made. So
+[03:15] you can comment on them, but please
+[03:16] keep it in mind. Right? It doesn't cost
+[03:18] anyone anything. It doesn't cost me
+[03:20] anything either. And yours, I mean, I
+[03:22] don't know you. You don't know me. So,
+[03:23] it doesn't cost anything. It definitely
+[03:25] doesn't cost me anything. That's a good
+[03:27] thing. So, it was just a small thing.
+[03:29] Keep in mind a little that this is
+[03:31] online. Okay? Do you think that you can
+[03:33] say anything or write anything online,
+[03:35] and no one can do anything? No one can
+[03:37] do anything, but it doesn't feel good,
+[03:39] right! So, be a little mindful, and
+[03:41] what will happen is that the more you
+[03:43] irritate me, my teaching quality will
+[03:45] keep going down. Right? Alright, enough
+[03:48] of this preaching for now. Right now,
+[03:50] many kids only watch for three minutes,
+[03:52] then comment, "Oh, you're just giving
+[03:54] advice again, you should be teaching
+[03:56] DSA." So, please have some patience.
+[03:58] You guys are at that age, but it's okay
+[04:00] . The two questions we are going to do
+[04:03] today are very, very important. My
+[04:05] sincere request to you is that once I
+[04:07] solve a question, pause the video right
+[04:09] there. Try to solve the second question
+[04:11] yourself. For example, what happened
+[04:13] yesterday? Yesterday, I solved three
+[04:15] questions. 80%of the comments said, "
+[04:17] Brother, you did one.""We learned one
+[04:19] from you, and we did the second and
+[04:20] third questions ourselves." This is
+[04:22] exactly what I want: you learn one
+[04:24] question. That's a good thing. It's
+[04:25] something new, and you should learn it.
+[04:27] But the second, third, and fourth
+[04:28] questions—which are the same—just
+[04:29] needing one or two lines changed, you
+[04:31] should do those yourself. We will do
+[04:32] the same today. Today, we are doing two
+[04:34] questions. I will explain the first
+[04:36] question because it's a bit new. It's
+[04:38] not very likely that you will be able
+[04:40] to do it yourself; the probability is
+[04:42] very low. However, for the second
+[04:43] question, if you've done the first one,
+[04:45] the second one is as easy as a basic
+[04:47] question. You should do the second
+[04:49] question yourself. I will teach that
+[04:51] one too, but try to do it yourself,
+[04:53] okay? Alright, the two questions we are
+[04:55] doing today are "Longest Substring with
+[04:57] Same Letters after Replacement" and "
+[04:59] Longest Subarray with Ones after
+[05:01] Replacement." The pattern sheet is in
+[05:03] the description; go check it out, rows
+[05:05] 29 and 30 in the Sliding Window pattern
+[05:07] . That's what we're going to cover. Now
+[05:10] , let's get to our question. Longest
+[05:13] Substring with Same Letters after
+[05:14] Replacement. Just hearing the question
+[05:16] makes it sound quite intimidating, but
+[05:18] it's not that scary. It is a little
+[05:20] tricky, so open your minds, open your
+[05:23] notebooks, open your ears and eyes, and
+[05:25] listen carefully. You are told that you
+[05:27] have a string. And an integer K. Very
+[05:31] good. Now, what does this question say
+[05:33] in simple terms? Read the question. It
+[05:37] says that in this string, you can
+[05:39] choose any character and replace it
+[05:40] with any other character. Meaning, you
+[05:44] can change it as you wish. So, if it's
+[05:46] an 'A', you can make it a 'B', 'C', 'D'
+[05:49] , or anything. You can change it to any
+[05:51] character. Very good. But, but, but
+[05:54] this operation, this change operation,
+[05:57] you can only do it K times. K times,
+[06:00] that's the twist here. Meaning, if K is
+[06:03] two. If K is two, then you can swap two
+[06:07] characters in the string. Meaning, if
+[06:09] there is an A here and a B here, you
+[06:11] can make this a C. Make this a D. You
+[06:13] can do it twice. Okay? Or not more than
+[06:15] two, meaning whatever K is, you can do
+[06:17] it that many times. Okay? So that was
+[06:19] the introduction to the question. What
+[06:21] do you have to do in the question? You,
+[06:23] sorry, you have to Find the length
+[06:26] of what? Not mine. You
+[06:29] have to find the length of the longest
+[06:30] substring. You have to find the longest
+[06:34] substring. Okay? Containing, containing
+[06:41] , containing the same letters, same
+[06:42] letters, meaning, meaning, meaning the
+[06:45] same letters, provided that you perform
+[06:47] this operation. Let's understand the
+[06:52] question again, look. The question is
+[06:54] complex. This is not a traditional
+[06:57] question that you see and it just
+[06:58] clicks for you to do it this way.
+[07:01] That's why this is a hard question. It
+[07:03] is even written as "Hard" on the sheet.
+[07:05] What is it saying? If you have this
+[07:07] string, the string will have characters
+[07:09] . You have to find the longest
+[07:11] substring anywhere in the string that
+[07:13] has the same letters. That has the same
+[07:15] letters. And to make them same, you can
+[07:18] use the facility given to change, that
+[07:20] you can change characters. You can use
+[07:22] that too. Using it K times, you have to
+[07:24] provide the largest substring that can
+[07:26] be formed. Okay? Meaning, suppose there
+[07:30] is A B C, like this, A B A, suppose it
+[07:32] is like this, and there is C D E here.
+[07:36] You are told that you can change one
+[07:37] letter. So logically speaking, looking
+[07:41] at it, if we make this an A, then look
+[07:43] at this substring, this one, it has all
+[07:45] A's, except there's one B, but we are
+[07:47] told that we can make it. You can make
+[07:51] B an A. How many times? Once. Can you
+[07:54] make this one an A too? No. Not at the
+[07:56] same time, you have to make only one,
+[07:58] so either make B an A or make this one
+[08:00] an A. So if you make this an A, this an
+[08:02] A, then you would have to take this
+[08:03] substring which will have a length of
+[08:05] two. But this substring here had a
+[08:07] length of three. You have to return
+[08:09] three. That is the question. Alright,
+[08:12] first of all, let's come to what we
+[08:14] always do—keep the pattern, flowchart
+[08:17] , and everything ready in your mind.
+[08:19] Whose question is this? What needs to
+[08:21] be done here? I mean, I've never heard
+[08:22] of a question where you have to flip
+[08:24] characters and can only do it K times.
+[08:25] You have to change it. But is this a
+[08:28] string question? Array or string,
+[08:31] whatever it is. A string is also a type
+[08:33] of array. Whenever I say string, you
+[08:34] should understand it as an array. Yes.
+[08:38] Do you need to find a window or a
+[08:39] substring in this? Do you need to find
+[08:44] any substring or subarray in this? Yes.
+[08:48] Need to find a substring. Do you need
+[08:50] to find the longest substring? Need to
+[08:52] find the longest substring? Yes. Is
+[08:55] there any condition given that the
+[08:56] longest substring must have this or
+[08:58] that? Yes, it is given. What is the
+[09:00] condition? That whatever letters are in
+[09:03] the substring, they should either be
+[09:04] the same or already be the same. Or, if
+[09:07] they are different, you can change them
+[09:09] K times. Even if they are different,
+[09:11] you can make them the same by changing
+[09:13] them K times. So, this is our question.
+[09:15] Those who don't remember the flowchart,
+[09:17] please watch the previous ones. Those
+[09:18] who don't understand the flowchart,
+[09:20] please watch the previous ones. Those
+[09:22] who know the flowchart must have
+[09:24] realized this is a sliding window
+[09:25] question. It is a sliding window
+[09:28] question. Okay? This is the easy part.
+[09:31] It has become easy for you now that it
+[09:33] is a sliding window question. How many
+[09:34] steps did I tell you for sliding window
+[09:36] ? There were four steps. Step one. Step
+[09:39] one was just checking if it is a
+[09:41] sliding window question or not. Yes, it
+[09:43] is, so very good. What was step two,
+[09:46] brother? Is it fixed or variable? Is it
+[09:48] written
+[09:50] anywhere in the question that the
+[09:51] substring you find must be of length
+[09:53] three or? Or of length four. It is said
+[09:55] longest substring, brother. Extend it
+[09:57] as much as you want. Provided this
+[09:58] condition is met. Whenever such a case
+[10:00] arises, it is variable. Very good. What
+[10:04] was step three? information,
+[10:07] what is the information?
+[10:10] Whatever window you create, whatever
+[10:12] window is formed from low to high, what
+[10:14] is the information for that? Now, what
+[10:16] is the information? I mean, what do you
+[10:18] need to check in it? You need to check
+[10:20] if all characters are the same or not.
+[10:21] So, it could be one, just like we did
+[10:23] in the previous question. In the
+[10:25] previous question too, we had to check
+[10:27] something similar, whether it is unique
+[10:28] or not. Uh, is it this or is it like
+[10:30] that? Isn't it? So, what is its
+[10:33] information? We can also store the
+[10:36] frequency of characters in a hash map
+[10:38] to extract this information. You need
+[10:42] to check if this substring consists
+[10:43] only of A's. Now, what would an all-A
+[10:45] substring look like? Recall from last
+[10:47] time, its length is four and the
+[10:49] frequency of A is four. Right? So, if
+[10:53] the size of this hash map is one. What
+[10:56] is the size of this hash map? It is one
+[10:59] . That means there is only one element.
+[11:01] If the size of this hash map were two,
+[11:03] it would mean two elements. If three,
+[11:05] then three elements. Three unique
+[11:06] elements. Meaning all elements should
+[11:08] be the same. You can also think of it
+[11:10] as, there should be One unique element
+[11:12] should be present.
+[11:13] That is the point, isn't it? A is
+[11:15] unique, and no matter how many times it
+[11:17] appears, it's correct. Step three,
+[11:19] sorry, step four, how to move the
+[11:21] information forward? The same way,
+[11:24] remove the low and include the high.
+[11:28] When removing the low, if any frequency
+[11:31] becomes zero, it should be erased. This
+[11:34] is a dictionary problem. There is no
+[11:36] need for unnecessary complexity here.
+[11:38] You guys understood this. Now, the most
+[11:40] important part of the question has
+[11:42] arrived. There is a template for the
+[11:44] sliding window variable. Does everyone
+[11:46] remember the template? If you don't
+[11:47] remember, please go and watch it. Right
+[11:49] ? What is the template? low = 0. high =
+[11:54] 0. If it's the longest, the result is
+[11:58] int min. If it were the shortest, it
+[12:00] would be int max. Very good. What
+[12:03] happens first? The loop runs. Okay,
+[12:05] where does the loop run from and to?
+[12:07] And what runs? The high pointer runs.
+[12:09] We increment high in the loop. Okay, so
+[12:11] write it down. Look, the template will
+[12:13] remain the same, brother. Look, 70-80%
+[12:15] of the template remains the same. I
+[12:18] keep saying, watch the template video
+[12:20] from the beginning. If you miss one
+[12:21] video, you won't enjoy it. Those who
+[12:23] have watched the whole thing must be
+[12:25] enjoying it. We are using the same
+[12:26] template question after question, same
+[12:28] written here. Okay, what was after that
+[12:30] ? What was after that? After that, it
+[12:32] was to take the information of high
+[12:34] first. You are incrementing high, right
+[12:36] ? First, include high inside. So come
+[12:38] on, take it. Take high inside. How to
+[12:41] take it inside? We will do it like this
+[12:43] . What happened? Increased the
+[12:44] frequency of the character at high.
+[12:46] Very good. Now what was next? Now, what
+[12:49] was the part where as long as this
+[12:51] information is wrong, as long as this
+[12:54] information is wrong, you keep
+[12:56] increasing the low. Increase the low
+[12:59] and decrease the window. That is what
+[13:00] we have been doing since yesterday.
+[13:02] What were we doing here in this box?
+[13:04] Look, the whole game is about this box.
+[13:06] The top and bottom will remain the same
+[13:07] . It changes a little bit in the box.
+[13:09] What was it? That as long as the
+[13:12] information, as long as what is it? The
+[13:15] information is wrong. Wrong. Keep
+[13:20] increasing the low. Keep doing what to
+[13:22] the low? Keep increasing it. And once
+[13:25] you reach here and increase the low,
+[13:27] check it. If the information is correct
+[13:32] , if the information becomes correct,
+[13:34] then extract the length. How to extract
+[13:39] the length? High minus low + 1, and
+[13:42] update the length with your result.
+[13:45] This is what we have been seeing since
+[13:46] yesterday. This is the same thing we
+[13:48] have been seeing since yesterday. We
+[13:49] have been seeing the same pattern. So,
+[13:51] the whole game is about these two boxes
+[13:53] . The whole game is about this part.
+[13:55] Everything else before and after
+[13:56] remains the same. Let's go. Now come
+[13:59] here. Now look. Now look at what the
+[14:03] question wants to tell you. Let's go. A
+[14:08] A B A B B A N Wait, man, I'm just not
+[14:14] in the mood to teach today. Okay. a
+[14:18] example is. Okay? 0 1 2 3 4 5 6, this
+[14:26] is given to you. The value of k is
+[14:29] given as one. Very good. Now we have to
+[14:32] do this. Look, suppose k wasn't there.
+[14:35] Suppose the question didn't mention K.
+[14:37] It asked to find such a substring, find
+[14:39] a substring in which all letters are
+[14:41] the same. If K wasn't given, then maybe
+[14:43] there is such a question. That if there
+[14:45] is no K, find a substring in which all
+[14:46] are same, then it was a very easy
+[14:48] question. It was a very easy question
+[14:50] that the hashmap size should be one.
+[14:51] That's correct. If the hashmap size is
+[14:53] not one, then it means the information
+[14:55] is wrong. If the hashmap size is not
+[14:57] one, if it has become more than one,
+[14:59] then it is wrong. It will be at least
+[15:00] one. If it is more than one, then keep
+[15:02] increasing the low, and keep increasing
+[15:04] it until the hashmap size becomes one.
+[15:06] As soon as it becomes one, come and
+[15:08] write it down. That is what it would be
+[15:10] . But now you are given a K, it says
+[15:13] that K means you can swap any one
+[15:15] element. You can swap any one element.
+[15:20] Now don't think like a computer. Think
+[15:22] like a human. Think like who? Just like
+[15:25] a human. Suppose you have This window
+[15:29] is currently running. You
+[15:30] are on this window right now. On which
+[15:32] one? Low is right here. High is here.
+[15:34] It is on this window. How many unique
+[15:36] elements are in this window? There are
+[15:38] two unique elements in this window. A
+[15:39] and B. So, is this assumption of yours
+[15:41] correct? It is not correct. If K wasn't
+[15:44] there, it would be wrong, and you'd
+[15:46] increase it. Now K is here. Think like
+[15:48] a human, what would you do in this case
+[15:50] ? If you were told you could change one
+[15:52] thing to make all the information the
+[15:54] same, what would you do? What would you
+[15:57] do? What would we do? We would remove
+[16:00] this B and write A here. That's what we
+[16:03] would do, right? Then it would all
+[16:04] become A, and the answer would be three
+[16:06] . We would do just that. We could have
+[16:08] done something else too. There's no
+[16:09] benefit in turning B into C. There's no
+[16:10] benefit in turning B into D. There's no
+[16:12] benefit in turning B into anything else
+[16:13] . There is a benefit in turning B into
+[16:15] A. Right? Okay. Would you try to turn A
+[16:18] into B? That wouldn't work, because
+[16:20] only one is allowed. Only one change is
+[16:22] allowed. Then this one would remain A,
+[16:24] and you'd get "bab," so you'd be stuck.
+[16:26] So think right here, open your mind and
+[16:29] think. Why are we not turning A into B?
+[16:32] Look at what I am trying to say. Let's
+[16:34] make this bigger. You have three here,
+[16:36] right? A, a, B, okay? Now look, "A a B"
+[16:41] is your substring. What am I saying?
+[16:44] You have one change to make. K is given
+[16:47] as one. Right? So, either you make B
+[16:51] into A, or you make A into B. That's
+[16:53] how it works, brother. Look, there are
+[16:55] only two elements, A and B. You want to
+[16:57] make everything the same. So, either
+[16:59] make B into A so everything becomes A.
+[17:01] Or turn all A's into B so everything
+[17:02] becomes B. There are only two options.
+[17:04] There is no benefit in turning anyone
+[17:06] into C. Okay? Now, would you prefer to
+[17:09] turn both A's into B, or B into A? How
+[17:11] will we figure that out? Why am I
+[17:13] saying we should turn B into A? We
+[17:15] shouldn't turn both A's into B. So how
+[17:17] did you figure that out, that look, I
+[17:19] only have K equal to one. If there is
+[17:20] only one A, it is more beneficial to
+[17:22] turn B into A. That is what will give
+[17:24] the answer. If you try to turn A into B
+[17:26] , one will get stuck. So look, A is
+[17:28] here twice, A is in the entire
+[17:30] substring. B is once, so if you have a
+[17:35] limitation where you are told you only
+[17:37] have K power, K times power to make
+[17:39] changes. Then what would any
+[17:43] intelligent person prefer to do? That
+[17:46] it is more beneficial to change the one
+[17:47] that is less, the one that is less.
+[17:49] Right? If K is just one, then if you
+[17:51] start with the greater...why would you
+[17:53] start with the greater? It is not like
+[17:56] we have to do everything, we just have
+[17:58] to make B, right. So change the thing
+[18:00] that is less; why change the thing that
+[18:02] is more? Now look, consider one more
+[18:04] thing here. Suppose there was also 'C'
+[18:06] here, and 'C' was also there once. Now
+[18:08] what will you do? Now what will you do?
+[18:10] Now there are three options in this.
+[18:12] Now, now look, A, B, C, three letters
+[18:14] have come. So either you make A into C,
+[18:17] make both A's into C, make B into C too
+[18:19] , and let C remain C. Or you make both
+[18:22] A's into B, let B remain B, and make C
+[18:24] into B. Very good! Or you let A remain
+[18:29] A, make B into A, and make C into A. In
+[18:31] this also, what are you doing? In this
+[18:34] also, you will feel that this one is
+[18:36] better. Why is this one better? Because
+[18:40] the one that is more, A is the maximum,
+[18:42] so let A remain A.
+[18:43] Change everything else that is left
+[18:45] into A. What does that mean? Suppose
+[18:50] there was a very large substring where
+[18:52] you know 70%is already A. 30%is
+[18:54] anything. Anything at all, B, C, Z, P,
+[18:57] anything. So will you change 70%to make
+[19:00] it into the 30%? Or will it be easier
+[19:03] to change the 30%to make it the 70%?
+[19:05] The 30, because it is less. It is
+[19:07] already less. So if everything in the
+[19:09] 30%is different. If we make everyone A,
+[19:11] it will take us 30 operations. But if
+[19:14] you try to change A, it will take at
+[19:16] least 70 operations here. It's like
+[19:19] having two parties in the country. One
+[19:21] is BJP, and the other is the entire
+[19:23] INDIA Alliance. The entire INDIA
+[19:25] Alliance. So, the BJP is in the
+[19:27] majority. The BJP is in the majority.
+[19:29] And the INDIA Alliance is made up of
+[19:30] many small parties. Many small parties,
+[19:33] totaling 30%. So, if you want to change
+[19:35] someone, changing the INDIA Alliance
+[19:36] into the BJP would result in one party
+[19:38] in the whole country—one party, one
+[19:40] rule. But if you try to change the BJP
+[19:42] into the others. Then you would have to
+[19:45] reach at least 70%, the votes the BJP
+[19:47] has. And there are many parties in the
+[19:49] INDIA Alliance that would also need to
+[19:50] be changed. So, it would take a lot
+[19:52] more. That is why, whatever is the most
+[19:55] frequent in the substring, leave it as
+[19:57] it is. Change everything else to match
+[20:01] that maximum. That should be your
+[20:04] algorithmic approach. Alright? Now,
+[20:06] what did you understand from this? What
+[20:08] did you understand from this? Look, it
+[20:10] will gradually become clearer. I am
+[20:12] telling you the question is hard. I am
+[20:14] the one saying the question itself is
+[20:15] hard. Even I took half an hour
+[20:17] yesterday. Alright? I hadn't solved it
+[20:19] in a long time. So, it took time.
+[20:21] That's why I am explaining it slowly.
+[20:22] Okay, let's see, maybe I won't explain
+[20:24] the next question today. Let's spend
+[20:26] some time on this question properly.
+[20:27] Right? So, we will do it with time.
+[20:30] Alright? Let's assume this is your low.
+[20:33] This is your high. Sometimes you might
+[20:35] have to do this. Your A is there two
+[20:38] times. B is there one time. You have a
+[20:41] certain power. Now, this is also
+[20:43] possible. Check if, with the power you
+[20:46] have, you can improve this substring or
+[20:48] not. That is what you need to find in
+[20:51] this question: if you have K power, can
+[20:53] you find the power of K and improve the
+[20:55] current substring or not? So, you have
+[20:58] to think about this. Can we do it here?
+[21:00] Yes, we can. Why? Because looking at it
+[21:03] , we know K is one. A is in the
+[21:05] majority. A is the maximum, so leave A
+[21:07] as it is and change B, which appears
+[21:09] once. Meaning, if it is less than or
+[21:11] equal to K, you can do it. But suppose
+[21:14] there was a C here. If there was a C
+[21:18] here. Where? Right here. Now your "high
+[21:21] " isn't here. Your "high" is here.
+[21:23] Meaning, your hash map looks like this.
+[21:26] A2, B1, and C1. Now, look, your K is 1.
+[21:31] Can you make this substring valid?
+[21:33] Let's see. A is in majority, leave it,
+[21:36] it's BJP. How much is in the rest of
+[21:38] the India alliance? Two. So, you
+[21:40] definitely have to change two. Either
+[21:43] you make B an A, or make C an A as well
+[21:45] . Only then will it become A four times
+[21:48] . Otherwise, it's stuck. So, you can do
+[21:50] whatever you want. You cannot make this
+[21:52] substring valid. You cannot make this
+[21:56] substring valid, and that is our check;
+[21:58] is this information correct? Is it
+[22:03] right or wrong? Which substring is
+[22:07] valid? If K wasn't given, it would be
+[22:08] simple—only the substring with all
+[22:10] identical characters is valid. But if
+[22:13] there's a substring where you can use K
+[22:15] to change it, it's valid. If there's a
+[22:19] substring where you can't make it valid
+[22:21] using K, it's invalid. This is our
+[22:24] entire algorithm. Now look at how
+[22:26] beautifully we'll solve this. We'll
+[22:28] solve it with love. First of all, let's
+[22:30] start. First of all, let's start. Write
+[22:32] the format again. Your template. Write
+[22:34] it repeatedly to practice. i < n. Right
+[22:38] , i plus plus, get it? Okay. First,
+[22:43] take i inside; take it, got it? Okay.
+[22:48] Now, now, now you need to find out if
+[22:50] it's all unique or not? Is it unique or
+[22:53] not? We need to find two things:
+[22:56] uniqueness and which character has the
+[22:58] maximum frequency. For this, what we
+[23:03] can do is, instead of a hash map, it's
+[23:05] better to create a large array. Why am
+[23:07] I not suggesting a hash map? Because
+[23:09] it's hard to find the majority from a
+[23:10] hash map. How will the map know whose
+[23:12] frequency is the majority? It won't
+[23:14] know. What should you do instead? Look,
+[23:17] whenever there is a string question,
+[23:18] you can use extra space. It is constant
+[23:21] . Why is it constant? I'll explain.
+[23:23] Create an array of size 26. What should
+[23:26] you create? A size 26......array. 0, 1,
+[23:29] 2, 3, up to 25; create this array. Name
+[23:33] it. This will become your hash map.
+[23:36] Whenever you see a capital A. Initially
+[23:38] , keep everything at zero. Keep
+[23:40] everything at what? At zero. Whenever
+[23:43] you see a capital A, it starts from the
+[23:45] first. So, change it to one. Whenever
+[23:49] you see a capital B, change the one to
+[23:51] one. If you see B again, change this
+[23:53] one to two. If you see C, change the
+[23:56] next two to three, one. This will
+[23:59] become your hash map. Now, the benefit
+[24:01] is that if you need to find the maximum
+[24:03] , iterate through the array. Return
+[24:04] whichever is the maximum. This will
+[24:06] take constant time because there are
+[24:08] only 26 alphabets. So, the array size
+[24:10] will also be 26. So, even if you
+[24:12] iterate through 26 repeatedly, it won't
+[24:14] matter. Okay? Now, let's see. Oh, you
+[24:18] had already written this. Anyway, no
+[24:20] problem. You guys should watch this at
+[24:22] a higher speed. Watch at 1.2 x, it's
+[24:24] more fun. I also watch mine at 1.2 x.
+[24:27] First, whatever the index of high is.
+[24:30] Okay? So, FS. One more thing, one more
+[24:37] thing, if you make an array of size 26,
+[24:39] how will you know to keep A at zero, B
+[24:42] at one, and C at two? ASCII value. The
+[24:45] ASCII value of A is 65. The ASCII value
+[24:48] of A is 65. Since I don't want you to
+[24:51] study that at the time, don't create an
+[24:53] array of 26. Create an array of 256.
+[24:56] How much? 256. Because all the types of
+[25:00] characters in computer science, there
+[25:02] are 256 of them. Space bar, inverted
+[25:06] commas, A B C D, small a b c d, numbers
+[25:09] , all together make 256. So, if you do
+[25:12] that, you won't need to adjust the
+[25:14] index. Your A will go to 65 in that
+[25:16] array. So, you don't need to do
+[25:18] anything. Just do it the way you do in
+[25:20] a hash map. So, create an array of 256
+[25:22] and set it to zero. Come, do a
+[25:25] plus-plus. That character will have
+[25:27] gone somewhere. Very good. Now what?
+[25:30] Is this information right or
+[25:33] wrong? How will we know that? How were
+[25:36] we finding out that first is the
+[25:38] frequency of that hash map? Okay? So,
+[25:42] what does this tell you? What this
+[25:44] tells you is, what this tells you is,
+[25:46] how many letters are in it. Not unique
+[25:48] letters, total letters. So, you can
+[25:49] even figure that out from the length.
+[25:51] What is length? Length is high minus
+[25:54] low plus 1; that is what length is.
+[25:58] Length means this many total characters
+[26:00] . Now, there will be two things in the
+[26:02] total characters. One will be the
+[26:04] maximum, the one with the maximum
+[26:05] frequency. So, for example, in this
+[26:07] case, in this case, the total character
+[26:09] length that comes out will be four. The
+[26:13] maximum count frequency that comes out,
+[26:15] how much will that be? Two. How much is
+[26:18] left? The difference. The difference is
+[26:20] 4-2. There are 100 crore people in all
+[26:22] of India. If 70 crore are voting for
+[26:24] BJP, then how many are left? 30 crore.
+[26:26] The difference is two. And this is the
+[26:28] difference you have to change. This
+[26:30] difference is what messes things up;
+[26:31] this difference causes so much trouble
+[26:33] that there are two differences. You
+[26:35] will have to change two. So, if we
+[26:38] calculate the difference, we will know
+[26:40] how many need to be changed. And if
+[26:43] that change is less than or equal to k,
+[26:45] then it is fine. Meaning, if these two,
+[26:47] if you are given k = 2, then very good.
+[26:50] You change two. But if your k is 1,
+[26:52] then this won't be possible. Then you
+[26:54] will have to slide the window. Slide it
+[26:56] . Very good. So, this is it. What
+[26:59] should you do first? Calculate the
+[27:01] length. What? Length is very simple.
+[27:04] High minus low plus 1. Okay? Calculate
+[27:08] the max count. Write a function for max
+[27:10] count that traverses the array. It
+[27:12] should give you the maximum frequency.
+[27:14] It should give you the maximum
+[27:15] frequency. Okay? So, I will show you by
+[27:17] writing a find function. Pass this
+[27:20] array into it. What will it give you?
+[27:22] It will give you the maximum frequency.
+[27:24] If 'a' is two, then it will give you
+[27:26] two. Your length has become 4.
+[27:29] Calculate the difference. Calculate the
+[27:31] difference. What will the difference be
+[27:33] ? Length contains the total characters.
+[27:36] Since the maximum is the maximum one,
+[27:38] it can be length minus max count. This
+[27:40] difference can also come out to be zero
+[27:42] . If 100%of the country's people voted
+[27:45] for BJP, then the India alliance (this
+[27:47] is the India alliance, let me write it,
+[27:49] what this is, this is India and this is
+[27:52] BJP), if 100%of the country's people
+[27:54] vote for BJP, then how many will India
+[27:57] get? Zero. So it can be zero too, there
+[27:59] is nothing to worry about. That is a
+[28:01] good thing. Now, is this information
+[28:03] correct or incorrect? How were we
+[28:05] deciding this? If this difference is
+[28:07] less than k, it's fine. If this
+[28:09] difference is equal to k, it's also
+[28:11] fine, but as long as this difference is
+[28:13] greater than k, our information is
+[28:15] wrong. That is exactly what we have
+[28:17] been explaining so far. So the while
+[28:19] loop we used to run will now run like
+[28:20] this. How will it run? While, who is
+[28:22] this while for? For the low. Keep
+[28:24] shifting the window until the
+[28:26] information is wrong. Come on. As long
+[28:29] as it is greater than k, there is no
+[28:31] scope. What did we use to do in this?
+[28:34] First, remove the low. We used to
+[28:38] remove the low. Done removing.
+[28:40] Increment the low. Increment the low.
+[28:42] Now you don't need to erase anything
+[28:44] because this isn't a hash map. F is an
+[28:45] array, so it would have already become
+[28:47] zero. Right? Now, look, what was max
+[28:50] count dependent on? Max count was
+[28:53] dependent on F. You changed F here. You
+[28:55] subtracted something from F, so you
+[28:57] have to find the max count again. You
+[28:59] have to find it again, right? Go ahead
+[29:01] and find it. Nothing is happening to
+[29:03] max count. Whichever frequency is the
+[29:05] maximum in the entire array is the
+[29:07] maximum of F. I am writing it as find,
+[29:09] you might be writing it as max. Right?
+[29:12] What is the length dependent on? On
+[29:13] high and low. Are we changing the low?
+[29:15] Yes, we are changing the low. Will the
+[29:17] length have to be calculated again?
+[29:19] Won't the length have to be calculated
+[29:21] again? Calculate it, and what was the
+[29:23] difference based on? The difference was
+[29:25] length minus max. Now both length and
+[29:27] max have changed. The difference will
+[29:29] also change. The difference will also
+[29:30] change. What will the difference be? It
+[29:32] will change. Go ahead and change it.
+[29:34] Closed the for loop. Close the while
+[29:36] loop. Now we have come here. What can
+[29:38] happen here? How long are you running
+[29:40] the while loop? As long as the
+[29:46] difference is greater than k, so if
+[29:47] this while loop breaks and comes here,
+[29:49] it means that either my difference is
+[29:51] less than k or my difference is equal
+[29:53] to k. Both conditions are correct. In
+[29:58] both conditions, you can proceed freely
+[30:00] . That is correct information. It is a
+[30:01] valid window. There is nothing else to
+[30:03] do. Come. Calculate the length again.
+[30:06] What was it? If you have found the
+[30:08] right information, then why worry? And
+[30:12] set res equals to max of res and length
+[30:14] . Close the high for-loop and return
+[30:19] res. Take a look. Same pattern as
+[30:23] yesterday, but what changed in the
+[30:25] question? Something did change. These
+[30:27] three lines had to be added. These
+[30:29] three lines had to be added. We had to
+[30:32] think of this logic here and add it.
+[30:34] The concept is the same. You have to
+[30:36] process the information. You need to
+[30:37] identify when the information is
+[30:39] correct or incorrect, the rest is
+[30:40] automatic. It's the same, it just needs
+[30:42] to be put into the format. And as long
+[30:44] as the information is invalid, keep
+[30:46] increasing the low pointer. Keep
+[30:47] increasing the low pointer. As soon as
+[30:50] valid information arrives, write it in
+[30:52] the result. It's the same question.
+[30:55] Okay? I don't think there should be any
+[30:58] doubt here. But it's possible since
+[31:00] it's a hard question. Okay? That's why
+[31:02] I'm not teaching the next one today.
+[31:04] The next question, see, the next Max
+[31:06] Consecutive Ones III; I think if you
+[31:08] understood this well, you'll be able to
+[31:10] do that in 2 minutes. That's what
+[31:12] happened to me yesterday. This question
+[31:13] took me 15-20 minutes. Looked at the
+[31:15] Max Consecutive Ones question, coded it
+[31:17] in 2 minutes, submitted it, done. It's
+[31:19] the same question. Almost the same
+[31:20] question. I mean, not even almost, it
+[31:22] is the same. It's actually even easier.
+[31:24] If this question was 8 out of 10 in
+[31:26] difficulty, that one is 6 out of 10. So
+[31:28] if you understood this, that will be
+[31:30] solved. So go and submit it, try
+[31:32] submitting that as well. Let me know in
+[31:34] the comments if it worked or not, then
+[31:36] I'll explain it tomorrow. If it worked,
+[31:37] that's good. We'll leave it at that.
+[31:39] We'll start a new pattern from tomorrow
+[31:41] . Okay? So that was today's class, and
+[31:43] look, don't take what I said the wrong
+[31:45] way. But you all also need to
+[31:47] understand a little. Right? You all
+[31:49] should also have a little patience.
+[31:50] Don't panic. Don't create a fuss like,
+[31:52] "Oh, he didn't teach, my whole career
+[31:54] is ruined.""My whole life is ruined now
+[31:56] ." Don't create such a fuss. It will
+[31:58] happen, everything will be done.
+[31:59] Whatever I've said will be done, and it
+[32:01] will be done well. It's not like I'll
+[32:03] just come and do formalities, writing
+[32:05] something on the board and saying "do
+[32:06] it this way or that"—I don't do that.
+[32:08] So you guys also cooperate a little. If
+[32:10] I am taking nine steps forward. You
+[32:12] guys should also take one step. Some
+[32:14] decorum should be maintained, right?
+[32:16] Alright, I will upload this video. It
+[32:17] might get a bit late at night. Those
+[32:19] who can't watch today can watch
+[32:20] tomorrow. And let's meet in the next
+[32:22] one. Right?

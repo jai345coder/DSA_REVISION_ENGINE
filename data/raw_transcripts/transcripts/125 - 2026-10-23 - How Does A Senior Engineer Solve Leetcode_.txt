@@ -1,0 +1,568 @@
+# How Does A Senior Engineer Solve Leetcode?
+# https://www.youtube.com/watch?v=mFVj745MLmU
+
+Come on kids, I wasn't in the mood to make a video today. Let’s solve a LeetCode problem together. You guys solve it too. Let’s pick one. Until one comes up. Oh, this one is subscribed, man. Don't give me this, man. Hey, what is it saying? Hard. Hey, I don't want to do Hard. Hard problems take a lot of time. We’ll do Medium, man. Okay. We have already done this one. We won't be able to do it, just like before. LeetCode's random order is really bad, man. Not Hard, brother. Medium, unsolved, both of them. Man, this software is really trash. We have already done 'Swimming in Rising Water' too. Not Easy, man. Won't it give me an unsolved Medium? Then. Man, this software is really trash. Give me an unsolved Medium, brother. Nothing that is open; I don't have premium. Who even buys premium? What's the point? I. Damn, it has decided not to give me an unsolved Medium. Yes, okay. Okay. Okay. This is done, right? This is unsolved, right? Okay. It is unsolved. Lexicographically Largest String After Pair Transformation. Okay, so you are given an integer array named 'nums'. For each integer, you have to start with a string consisting of exactly x lowercase 'a' characters. Oh! You may perform the following operation any number of times (including zero); it's not necessary to perform it. Choose two adjacent equal letters, okay? And replace them with the next letter in the alphabet. Okay, so it means that if you have 'aa', you can make it a 'b'. Okay, so two 'a's can make one' b '. Okay, okay, got it, got it, and you can make' B 'into' C '. If you have' Z Z ', you can't do anything with' Z Z '. Okay? Now, what you have to do is, for each ' x ', determine the lexicographically largest string that can be obtained. Meaning the alphabetically largest string that can be obtained. Okay, okay. Okay. Okay. Okay. And if both strings are equal, then the longer string is lexicographically larger. Okay? Got it. So, you have to make the largest string. For example, if it is given here that you have 2, 5, and so on. Okay? So its answer is' bca '. Okay? So let’s see what happens. Now its value is 2. So for 2, the string that will be formed is' aa '. You can convert' aa 'into' b '. As soon as the length of a string becomes one, you cannot do anything there anyway. Right? Understood? If it is five, then you have five A's. Okay? So what you can do is, take the first two A's and make them a B, so it becomes B triple A. Take the next ones and make another, so it becomes B B A. Take this and make it C A. So this became C A. Okay? In seven, what we are doing is 1 2 3 4 5 6 7, take the first two and make a B, so 1 2 3 4 5 remain. Take the next ones and make B and B again, so 1 2 3 remain. Now we have two options: we can make the first two B's, or we can make this one. But we want the lexicographically larger one. So for larger, you make this C A A and then go and make this a B. So this will become C B A. Right? I am starting to understand it a little bit. Let's take a look at the second example of nine once. So 1 2 3 4 5 6 7 8 9. The initial step will always remain the same, that you make this first. B 1 2 3 4 5 6 7, the next step also, in my opinion, is the same, that you make this B B. 1 2 3 4 5, now if you feel like it, make this a C. Okay. Okay. Now make the first two B's a C. So 1 2 3 4 5, now suddenly make the A A's again. So C B A, make this again C B B A. Make B B again. So C C A and in the end, this will become C and C meeting to make D and A. okay okay okay. Let us look at its constraints a little bit. The constraint is 10 to the power 8, so you cannot use any brute force method at all. Hmm. Which algorithm is this from? It looks a bit like math to me, is it a math problem? Because as far as I can tell, if any number is one, then in one you cannot do anything at all. So you will have to give nothing for that. The number could be one, right? One can be the number. Absolutely. So for one, your answer must be A because you cannot do anything. If your string is two, its answer must be B. If your string is four, then what will you do in that? A A B B B B, its answer must be C. If you have three, then change its answer A to B A from here. So what is happening is that the answer to one is A. The answer to two is B. The answer to three is B A. The answer to four is C. The answer to five is C A. What is the answer for six? One two. We are doing this because I feel that this is a bit of a math-type question. So we are trying to find some pattern in this. We don't want to solve this by writing code to solve it. We are trying to do this so that we might find something. Right? So if this comes, then if you do the first one, it will become B. 1 2 3 4, if you do the second one, it will become B B A, then if you do this, B B combined will become C, and this combined will become C B. Okay, so the answer for six is C B. Okay. We have already found the answer for seven. C B A. What should the answer for eight be? Let's look at the answer for eight once too. 1 2 3 4 5 6 7 8, did the first one, then B. 1 2 3, 1 2 3, if we do this, it will become B B. 1 2 3 4, make B B into C. 1 2 3 4. Now, the answer for 4 1, if we do this, it will be C, B, A A. If we do this, it will be C, B, B, if we do this, it will be C C. The answer for eight is C, C, C. We had found the answer for nine somewhere; the answer for nine was written somewhere too. The answer for nine is D and A, okay. C came, C A, C B, C B, A C D A. So we haven't seen any such pattern yet that we can...First was A, B B A; then came B, after A, B B didn't come anywhere, B B is not the answer for anyone. B B is not the answer for anyone. Okay, C C is happening if we look at this pattern. I will tell you guys what we have so far. You must be seeing it on the screen. I am doing it on a copy. So what I think is happening is that after C A, C B came. So after this, D B should also come. After that, C B A had come. So D B A should come. One thing is certain: you won't be able to solve this number by number because of the array length. And doing it number by number means you cannot solve it by building a string. If you try to do that, the time limit will be exceeded. So you will have to find something, there must be some pattern in this. Let me show you something. What have I understood so far? See, the answer to one is A. Because it's simple, right? That it is. What is the answer to one? A. Okay? Let me make this a bit bigger, that the answer to one is A. Right? Look at this. Now the thing is, let me tell you what I found out, up to 9 or 10, oh man. Alright. Damn. Yes, now see, the answer to one is A. The answer to two is B. The answer to three is BA. The answer to three is BA. And the answer to four, the answer to four is C. The answer to five is CA. The answer to six is CB. The answer to seven is CBA. Okay. The answer to eight is CC. The answer to nine is DA. The answer to 10 Now what should the answer to 10 be? In my opinion, the answer to 10 should be DB. Let me calculate the answer to 10 once, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, we make this B. 1, 2, 3, 4, 5, 6, 7, 8, we make this B, B, B. 1, 2, 3, 1, 2, 3, B, B will become C. 1, 2, 3, 1, 2, 3, that means the answer to four As will definitely be C. Okay, so if the number is 10, right? That means 10A is written. So we already know the answer to the first 4As is C. Okay? Written it down. Now what should its answer be? C. Yes. So now if we find the answer to six, then its answer should be C CB. CCB means DB. In my opinion, this is what should come. Let me do it by hand once. B 1, 2, 3, 4, if we do this, it's CBB. 1, 2, if we do this, C CC 1, 2, C CC becomes D. After that, 1 2 D B, yes yes, so what I mean is, if it's written 10 A and we know the answer to four is C, then we can convert those four into C. So if we create a map like that, will my work be done? We only need to know the answer to one. We need to know the answer to two. Let's try to create the answer for three. A, we will write the answer to the first one by converting it. What will we write? The answer to the first one, we will convert it and write A. And if it's two, then we can write B for it. The answer to three became B A. Very good. For the answer to four, 1 2 3 4, we already know the answer to three. The answer to three is B. A and another A is added to it, so it becomes B C. Uh, no, did I get it wrong? The answer to three is B. Ah, B A, so now this will become B B and finally it will become C. Ah, no, that won't work. It's hard to do it all at once; you have to keep doing it continuously. Hmm. Okay. So what should the answer to 11 be? 11 means 10 A is here. One A is here. We know the answer to 10 is D B A. So the answer to 11 is D B A. The answer to 11 is D B A. According to that, what should the answer to 12 be? If we add one more A to this, it will become D B B, and that is D C. Okay? Its answer is D C. What should the answer to 13 be? The answer to 13 should be. Add one more A after D C. So D C A, what should the answer to 14 be? Add one more A after D C A. So this will become B. So its answer should be D C B. Okay, okay. What should the answer to 15 be? Add one more A after D C B. So D C B A. Okay. What should the answer to 16 be? One more A after D C B A. So this will become D C B B. This will become D C. This will become D D and this will become E. So, where did the range of D start and end? It started at D A and ended at D C B. Where did the range of C start? It started from a single C. Ah, correct, correct. C C is not anyone's answer. D is the answer. Yes. Yes. The range for D starts from here. C cannot be the answer, right? You can change C. So B A started with A. And ended with A. B started with a single B. It ended by going to reverse alphabetical A. Okay, C started with C and ended at C B A. D started with a single D, and ended at D C B A in reverse alphabetical order. E will also start with E and will definitely end at E D C B A. Now, A covered one number. There are two numbers starting with B, four starting with C, eight starting with D, so numbers starting with E will be 32, so we have understood some of it. Okay. Now the point is, if D is starting at 8, going from 8, 9, 10, 11, 12, 13, 14 to 15, then D will do this. So 8 means a single D. And 15 means the entire D C B A. So what could be the formula to find the numbers in between? What is happening here? D appeared. After D, A appeared. Okay? Then after D, D came. Then after D B, A appeared. Okay. Then after D, C came. Then D C A came. Then D C B came. Then D C B A also came. Hmm. There is something. C C A C. Oh. You understood, right? 8, 9, 10, 11, 12, 13, 14, 15, now children, everything will start with D. We have already seen that everything starts with D, the problem is what comes after D. Okay. Now we know that nothing comes after the initial D. Okay. After the first D, this A will come, so it will become D A. Now when B comes after D, a combination of B will be formed with D. After one, a combination of B A will be formed: D B, D B A. After that, C will start, so C will come, then C A will come, then C B will come, then C B A. Yes, it will come, the same will happen with E. So now we have understood the pattern as well. Now, what to do after a single number? For a single number, first we have to see which power it falls into. If D takes eight, E takes 16. Meaning E is The fifth alphabet consumes 2 to the power 4, right? Z is the 26th alphabet. So it will take 2 to the power 25. 2 to the power 30. I feel like I have understood something. 10 to the power 8, right? Yes, that's fine. I feel like there shouldn't be much of an issue. Now what to do for a single number? How to extract a single number? Suppose someone says it's 13, then for 13, we would first do log 2. If we do log 2, what is the nearest log answer for 13? 2, 3, 8, 3, meaning it starts with the 3 + 1 = 4th alphabet. So it will start with D. It will start with D, but what will come after D? To do this now, To do this now, uh...It's five numbers bigger than 8, so what should come for 13? 13 is five numbers bigger than 8, so what should come for 13? Man, I'm trying to do something like that, trying to apply some log, uh...What should come for five? This is...But how long will we do this? We can't even store it. Suppose someone asks for 1000, then for 1000, we found out it will be in that. Then how much bigger is 1000 from that? We will have to see according to that. Uh, 000. It remains half. We will solve it for small numbers. But for a big number, if someone asks for 1 million, then what to do with 1 million? We also have to return a string. And we can't just return it randomly, right? Why is 13 forming DCA, why is it forming? D is formed. Numbers from 8 to 15 are starting with D. This is a guaranteed fact. Okay. Now, we did D. What should come after D? Should A come, B come, C come, or D come? What should come? Oh. There will be an issue here too. At eight. Eight means this is zero, so nothing came here. Here came 1, 2, 3, 4, 5, 6, 7, this which is actually coming is the range of numbers and letters. If you look closely, the range for A is one. The range for B is two and three. It is two to three. The range for C is from four to seven. Similarly, the range for D is from 8 to 15. Okay? So, if someone says 13, how would anyone even remember that much? Such a huge stream cannot be stored; 10 to the power 8, that much space isn't allowed, I think. How do we know that 13 has become DCA? Let's assume we found the starting letter of 13, which is D. Okay, let's assume it is D. So D is done. Now, if we subtract eight from 8, 9, 10, 11, 12, 13, 14, 15, we get 0, 1, 2, 3, 4, 5, 6, 7. If it's zero, then there is no need to do anything else. If it is one, then which letter should come for one? A should come. We'll do okay. If it is five, then which letter should come for five? It should come for five. Let's write a very small code to check. Something just clicked, perhaps. First of all, I would like to write a log function. In which we will pass an int n and try to find its log. So if n = 1, then return zero. Let's return 0 for one. No, we want to return it by adding one, right? Okay. Okay. If n is 0, we will return 0. If n = 1. Now let's find its log. Now let's calculate its log. How to calculate the log of a number? Let's assume we need to calculate the log of 13. So the lowest power of two that reaches up to it. Okay? So, Let's handle one as well for now. If it is one, we will make it one. Okay? It's two. Now that it's two, we should return one for two. But why? Uh, okay. int = 0 and while n is > 0 res ++ n = n/2, will doing this work? Let's see. What happens is, while n > 0, then for n = 1, it is 100. If n is two, then 2 > 0. Yes, it is. Res becomes one. n becomes one. 1 > 0 is true. Yes, it is. Res becomes two. Yes, is this what we are trying to do? If it is two, then yes, we want to return a number one higher than the log. Let's run it for 13 and see. Is 13 > 0? Yes. Res becomes one. 13/2 is six. Is 6 > 0? It definitely is. Increased by one more. Is 3 > 0? It definitely is. Increased by one more. Is 1 > 0? It definitely is. Increased by one more. Is 0 > 0? No, it is not. The answer came out to be four. For 13, we needed four. For 13, we needed four. The fourth alphabet has been found. Alright? I have written the function I need now. Now let's see if it works or not. First of all, we will calculate its length. Okay? And the things we need to return. A vector string answer, let's write it here. Now let's start iterating one by one. For () i = 0, i n, i ++. After that, we extract this number, array of i. Okay, oh man, Array of i, okay. So we have extracted this number. Now if this, oh what happened to it? Yes, now if this number, let's say it is that, let's see in this if it is two, then what will we do? If this number is two, then...Yes, if this number is two, then what will we do? We will calculate the log of two. In my opinion, the log of two will come. The second alphabet will come. We will write it down. But like this, if 13 gives four, then what will you do? You will write a' d '. If the second alphabet of two comes, then we will write' d '. What was I thinking, man? What will the answer for 13 be? According to the log, the answer for 13 will be four. So we will write a' d 'in it. After that 13 minus 2 to the power 3, we will subtract and write that. Okay. Let's see after a while. Log Number Whatever this has come out to be, so let's create a string at the top String s = this one. Okay, log equals to whatever this log is, char equals to if log let's assume it is four, let's say it is four, then we need the fourth letter of the alphabet in lowercase. Yes, char c = log i + 97, very good. Okay, s + = c, done. Okay, but now the number hasn't ended yet. Now if the number was 13, then for 13 you must have gotten four, so you wrote' d ', very good. Now you need to, since d's work is done, you need to turn 13 into 5. 13 will become 5 by removing eight from 13. What was eight? 8 was the value of log-1. So Okay, okay. diff = int pow 2 to log-1 okay, so that became eight. After that, we will do num equals num-diff. Okay. And we want to encapsulate this whole thing in a while loop. Let's look at the whole thing. I feel like a lot of things are wrong in this. But the overall skeleton should be this, in my opinion. Right? Okay. And once this is done, push back the answer. Let's see. What happened? Oh sorry sorry, return answer. Just work, man. Oh my god. Okay. The answer for two is coming as C. This logic is messed up, man. Let's see what logic for two is coming out. Okay num equals 0, first let's print that num is equal to Okay After that Let's print log, log equals Sorry sorry, my alarm was still going off. Yeah, okay. So, printed the log. What is the log? Alright. Let's see what happens. Num is whatever two is. Two is coming as two. Meaning we need to take the second letter of the alphabet. So we need the second letter of the alphabet. 2 + 97 is 99. So it will take the third one, right? log + 97-1 okay okay okay Okay it worked, let's see if it runs entirely or not, yeah that's where I went wrong, that we need to take the second letter here, not the third letter, oh my god. Okay. No need to run the whole thing. Let's just run this and see. Right? This is a bad test case. nums equals How did a curly bracket get in here? What is the ASCII for a curly bracket? Curly. Hey, tell me the ASCII for curly. 123 for the opening brace. Oh. We expected GD. Bracket came from somewhere. Have to look into this. What went wrong, man? Fixed it according to my understanding. Its log came out to be 27. Why are you taking the 27th character? If we take the 27th character, it will be a problem, right? 27th character means it is not what we assumed. We assumed everything would end by Z. It won't. After Z, it will start from Z again. So if the log comes to 27 And if 27 comes up, it means we are trying to take 27 characters. We shouldn't do that. We should try to take only 26 characters and subtract what we are doing. We Let's see, if logi > = 27 then this can't be taken, right. So s + = We'll add one' g ', what else? Else, let's try this in the else block; don't know if it will work or not. Okay, okay, it became easy but it's still not working, is it? So if you are limiting the characters, then you have to limit this difference as well. Correct, this difference can't just be subtracted like that either. Right, the difference has to be subtracted too, right? Now you If logi is 27, then you are subtracting 2 to the power, whatever, 2 to the power 26. You shouldn't do that. You have the freedom to take up to 26 characters, right? Yes. If you are taking 26 characters We need to do something about this diff. We have to do here what we did above. So if logi > = 27 then the diff should be should be If you have taken Z Logi 27 is not allowed. Only up to 26 is allowed. Meaning, let's try 2 power 26. Let's see if 26 is allowed, what do you think? It should work. Still getting the same thing. Okay Okay, did something go wrong? 2 ^ 26 to the power 2 ^ 20 Okay, if you took' d ', what did you subtract? You subtracted eight. Why? Because' d 'is the fourth letter and you subtracted 2 power 3. If you are taking ' z ', then' z 'is the 26th character, so you will subtract 2 to the power 25. You won't do 26. Hmm, very good. That is one solved. Let me remove the comment on this. If it doesn't work now, we'll leave it. Very good, very good. So this is how the thought process goes. You guys might not have understood it now. You will start to. That was my goal in making this video. When a person solves a question, it is solved by thinking in this way. Okay? So it took time for me as well, right? It's not like I did it very quickly; it took this much time, 20-25 minutes, whatever it is. So I see a lot of comments saying, "Oh brother, I sit down to do it, but it's not happening." So when I can't do it in 26 minutes, how will you be able to? Keep practicing little by little. That's how you solve it, by reading and doing it over and over. That's the method, right? Alright, see you in the next video. Thank you so much for watching.
+
+
+[00:00] Come on kids, I wasn't in the mood to
+[00:01] make a video today. Let’s solve a
+[00:03] LeetCode problem together. You guys
+[00:04] solve it too. Let’s pick one. Until
+[00:07] one comes up. Oh, this one is
+[00:10] subscribed, man. Don't give me this,
+[00:12] man. Hey, what is it saying? Hard. Hey,
+[00:18] I don't want to do Hard. Hard problems
+[00:20] take a lot of time. We’ll do Medium,
+[00:21] man. Okay. We have already done this
+[00:28] one. We won't be able to do it, just
+[00:31] like before. LeetCode's random order is
+[00:34] really bad, man. Not Hard, brother.
+[00:38] Medium, unsolved, both of them. Man,
+[00:45] this software is really trash. We have
+[00:52] already done 'Swimming in Rising Water'
+[00:54] too. Not Easy, man. Won't it give me an
+[00:58] unsolved Medium? Then. Man, this
+[01:06] software is really trash. Give me an
+[01:08] unsolved Medium, brother. Nothing that
+[01:10] is open; I don't have premium. Who even
+[01:13] buys premium? What's the point? I. Damn
+[01:18] , it has decided not to give me an
+[01:20] unsolved Medium. Yes, okay. Okay. Okay.
+[01:22] This is done, right? This is unsolved,
+[01:23] right? Okay. It is unsolved.
+[01:27] Lexicographically Largest String After
+[01:29] Pair Transformation. Okay, so you are
+[01:31] given an integer array named 'nums'.
+[01:35] For each integer, you have to start
+[01:37] with a string consisting of exactly x
+[01:40] lowercase 'a' characters. Oh! You may
+[01:44] perform the following operation any
+[01:46] number of times (including zero); it's
+[01:48] not necessary to perform it. Choose two
+[01:51] adjacent equal letters, okay? And
+[01:53] replace them with the next letter in
+[01:54] the alphabet. Okay, so it means that if
+[01:59] you have 'aa', you can make it a 'b'.
+[02:06] Okay, so two 'a's can make one' b '.
+[02:09] Okay, okay, got it, got it, and you can
+[02:11] make' B 'into' C '. If you have' Z Z ',
+[02:13] you can't do anything with' Z Z '. Okay
+[02:15] ? Now, what you have to do is, for each
+[02:18] ' x ', determine the lexicographically
+[02:20] largest string that can be obtained.
+[02:22] Meaning the alphabetically largest
+[02:24] string that can be obtained. Okay, okay
+[02:28] . Okay. Okay. Okay. And if both strings
+[02:31] are equal, then the longer string is
+[02:33] lexicographically larger. Okay? Got it.
+[02:35] So, you have to make the largest string
+[02:37] . For example, if it is given here that
+[02:40] you have 2, 5, and so on. Okay? So its
+[02:44] answer is' bca '. Okay? So let’s see
+[02:46] what happens. Now its value is 2. So
+[02:48] for 2, the string that will be formed
+[02:50] is' aa '. You can convert' aa 'into' b
+[02:54] '. As soon as the length of a string
+[02:55] becomes one, you cannot do anything
+[02:57] there anyway. Right? Understood? If it
+[02:59] is five, then you have five A's. Okay?
+[03:02] So what you can do is, take the first
+[03:05] two A's and make them a B, so it
+[03:08] becomes B triple A. Take the next ones
+[03:11] and make another, so it becomes B B A.
+[03:13] Take this and make it C A. So this
+[03:16] became C A. Okay? In seven, what we are
+[03:20] doing is 1 2 3 4 5 6 7, take the first
+[03:23] two and make a B, so 1 2 3 4 5 remain.
+[03:27] Take the next ones and make B and B
+[03:29] again, so 1 2 3 remain. Now we have two
+[03:32] options: we can make the first two B's,
+[03:34] or we can make this one. But we want
+[03:36] the lexicographically larger one. So
+[03:39] for larger, you make this C A A and
+[03:42] then go and make this a B. So this will
+[03:45] become C B A. Right? I am starting to
+[03:47] understand it a little bit. Let's take
+[03:49] a look at the second example of nine
+[03:50] once. So 1 2 3 4 5 6 7 8 9. The initial
+[03:55] step will always remain the same, that
+[03:57] you make this first. B 1 2 3 4 5 6 7,
+[04:00] the next step also, in my opinion, is
+[04:03] the same, that you make this B B. 1 2 3
+[04:06] 4 5, now if you feel like it, make this
+[04:10] a C. Okay. Okay. Now make the first two
+[04:13] B's a C. So 1 2 3 4 5, now suddenly
+[04:17] make the A A's again. So C B A, make
+[04:21] this again C B B A. Make B B again. So
+[04:27] C C A and in the end, this will become
+[04:29] C and C meeting to make D and A. okay
+[04:31] okay okay. Let us look at its
+[04:34] constraints a little bit. The
+[04:36] constraint is 10 to the power 8, so you
+[04:38] cannot use any brute force method at
+[04:40] all. Hmm. Which algorithm is this from?
+[04:45] It looks a bit like math to me, is it a
+[04:48] math problem? Because as far as I can
+[04:52] tell, if any number is one, then in one
+[04:54] you cannot do anything at all. So you
+[04:57] will have to give nothing for that. The
+[04:58] number could be one, right? One can be
+[05:00] the number. Absolutely. So for one,
+[05:01] your answer must be A because you
+[05:03] cannot do anything. If your string is
+[05:06] two, its answer must be B. If your
+[05:08] string is four, then what will you do
+[05:12] in that? A A B B B B, its answer must
+[05:15] be C. If you have three, then change
+[05:17] its answer A to B A from here. So what
+[05:21] is happening is that the answer to one
+[05:24] is A. The answer to two is B. The
+[05:26] answer to three is B A. The answer to
+[05:29] four is C. The answer to five is C A.
+[05:32] What is the answer for six? One two. We
+[05:35] are doing this because I feel that this
+[05:36] is a bit of a math-type question. So we
+[05:38] are trying to find some pattern in this
+[05:40] . We don't want to solve this by
+[05:42] writing code to solve it. We are trying
+[05:45] to do this so that we might find
+[05:47] something. Right? So if this comes,
+[05:49] then if you do the first one, it will
+[05:52] become B. 1 2 3 4, if you do the second
+[05:54] one, it will become B B A, then if you
+[05:56] do this, B B combined will become C,
+[05:59] and this combined will become C B. Okay
+[06:01] , so the answer for six is C B. Okay.
+[06:04] We have already found the answer for
+[06:06] seven. C B A. What should the answer
+[06:08] for eight be? Let's look at the answer
+[06:11] for eight once too. 1 2 3 4 5 6 7 8,
+[06:13] did the first one, then B. 1 2 3, 1 2 3
+[06:18] , if we do this, it will become B B. 1
+[06:22] 2 3 4, make B B into C. 1 2 3 4. Now,
+[06:28] the answer for 4 1, if we do this, it
+[06:30] will be C, B, A A. If we do this, it
+[06:33] will be C, B, B, if we do this, it will
+[06:35] be C C. The answer for eight is C, C,
+[06:38] C. We had found the answer for nine
+[06:40] somewhere; the answer for nine was
+[06:42] written somewhere too. The answer for
+[06:46] nine is D and A, okay. C came, C A, C B
+[06:52] , C B, A C D A. So we haven't seen any
+[06:55] such pattern yet that we can...First
+[07:01] was A, B B A; then came B, after A, B B
+[07:03] didn't come anywhere, B B is not the
+[07:06] answer for anyone. B B is not the
+[07:10] answer for anyone. Okay, C C is
+[07:13] happening if we look at this pattern. I
+[07:16] will tell you guys what we have so far.
+[07:18] You must be seeing it on the screen. I
+[07:19] am doing it on a copy. So what I think
+[07:23] is happening is that after C A, C B
+[07:26] came. So after this, D B should also
+[07:29] come. After that, C B A had come. So D
+[07:34] B A should come. One thing is certain:
+[07:40] you won't be able to solve this number
+[07:42] by number because of the array length.
+[07:46] And doing it number by number means you
+[07:48] cannot solve it by building a string.
+[07:50] If you try to do that, the time limit
+[07:51] will be exceeded. So you will have to
+[07:53] find something, there must be some
+[07:55] pattern in this. Let me show you
+[07:57] something. What have I understood so
+[07:59] far? See, the answer to one is A.
+[08:02] Because it's simple, right? That it is.
+[08:05] What is the answer to one? A. Okay? Let
+[08:07] me make this a bit bigger, that the
+[08:09] answer to one is A. Right? Look at this
+[08:11] . Now the thing is, let me tell you
+[08:14] what I found out, up to 9 or 10, oh man
+[08:16] . Alright. Damn. Yes, now see, the
+[08:28] answer to one is A. The answer to two
+[08:31] is B. The answer to three is BA. The
+[08:36] answer to three is BA. And the answer
+[08:41] to four, the answer to four is C. The
+[08:45] answer to five is CA. The answer to six
+[08:52] is CB. The answer to seven is CBA. Okay
+[08:59] . The answer to eight is CC. The answer
+[09:05] to nine is DA. The answer to 10 Now
+[09:12] what should the answer to 10 be? In my
+[09:14] opinion, the answer to 10 should be DB.
+[09:16] Let me calculate the answer to 10 once,
+[09:21] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, we make
+[09:25] this B. 1, 2, 3, 4, 5, 6, 7, 8, we make
+[09:29] this B, B, B. 1, 2, 3, 1, 2, 3, B, B
+[09:33] will become C. 1, 2, 3, 1, 2, 3, that
+[09:37] means the answer to four As will
+[09:41] definitely be C. Okay, so if the number
+[09:45] is 10, right? That means 10A is written
+[09:48] . So we already know the answer to the
+[09:51] first 4As is C. Okay? Written it down.
+[09:54] Now what should its answer be? C. Yes.
+[09:58] So now if we find the answer to six,
+[10:00] then its answer should be C CB. CCB
+[10:04] means DB. In my opinion, this is what
+[10:06] should come. Let me do it by hand once.
+[10:08] B 1, 2, 3, 4, if we do this, it's CBB.
+[10:14] 1, 2, if we do this, C CC 1, 2, C CC
+[10:17] becomes D. After that, 1 2 D B, yes yes,
+[10:20] so what I mean is, if it's written
+[10:23] 10 A and we know the answer to four is
+[10:27] C, then we can convert those four into
+[10:30] C. So if we create a map like that,
+[10:33] will my work be done? We only need to
+[10:37] know the answer to one. We need to know
+[10:40] the answer to two. Let's try to create
+[10:41] the answer for three. A, we will write
+[10:43] the answer to the first one by
+[10:45] converting it. What will we write? The
+[10:50] answer to the first one, we will
+[10:51] convert it and write A. And if it's two
+[10:56] , then we can write B for it. The
+[10:58] answer to three became B A. Very good.
+[11:00] For the answer to four, 1 2 3 4, we
+[11:03] already know the answer to three. The
+[11:06] answer to three is B. A and another A
+[11:09] is added to it, so it becomes B C. Uh,
+[11:12] no, did I get it wrong? The answer to
+[11:15] three is B. Ah, B A, so now this will
+[11:17] become B B and finally it will become
+[11:19] C. Ah, no, that won't work. It's hard
+[11:22] to do it all at once; you have to keep
+[11:24] doing it continuously. Hmm. Okay. So
+[11:30] what should the answer to 11 be? 11
+[11:32] means 10 A is here. One A is here. We
+[11:35] know the answer to 10 is D B A. So the
+[11:38] answer to 11 is D B A. The answer to 11
+[11:42] is D B A. According to that, what
+[11:45] should the answer to 12 be? If we add
+[11:49] one more A to this, it will become D B
+[11:52] B, and that is D C. Okay? Its answer is
+[11:55] D C. What should the answer to 13 be?
+[11:57] The answer to 13 should be. Add one
+[11:59] more A after D C. So D C A, what should
+[12:02] the answer to 14 be? Add one more A
+[12:05] after D C A. So this will become B. So
+[12:07] its answer should be D C B. Okay, okay.
+[12:10] What should the answer to 15 be?
+[12:13] Add one more A after D C B. So D C B A.
+[12:16] Okay. What should the answer to 16 be?
+[12:19] One more A after D C B A. So this will
+[12:22] become D C B B. This will become D C.
+[12:25] This will become D D and this will
+[12:27] become E. So, where did the range of D
+[12:30] start and end? It started at D A and
+[12:33] ended at D C B. Where did the range of
+[12:36] C start? It started from a single C. Ah
+[12:40] , correct, correct. C C is not anyone's
+[12:43] answer. D is the answer. Yes. Yes. The
+[12:45] range for D starts from here. C cannot
+[12:47] be the answer, right? You can change C.
+[12:49] So B A started with A. And ended with
+[12:52] A. B started with a single B. It ended
+[12:55] by going to reverse alphabetical A.
+[12:58] Okay, C started with C and ended at C B
+[13:01] A. D started with a single D, and ended
+[13:05] at D C B A in reverse alphabetical
+[13:07] order. E will also start with E and
+[13:11] will definitely end at E D C B A. Now,
+[13:16] A covered one number. There are two
+[13:20] numbers starting with B, four starting
+[13:23] with C, eight starting with D, so
+[13:26] numbers starting with E will be 32, so
+[13:29] we have understood some of it. Okay.
+[13:36] Now the point is, if D is starting at 8
+[13:39] , going from 8, 9, 10, 11, 12, 13, 14
+[13:43] to 15, then D will do this. So 8 means
+[13:48] a single D. And 15 means the entire D C
+[13:51] B A. So what could be the formula to
+[13:54] find the numbers in between? What is
+[13:56] happening here? D appeared. After D, A
+[13:59] appeared. Okay? Then after D, D came.
+[14:02] Then after D B, A appeared. Okay. Then
+[14:05] after D, C came. Then D C A came. Then
+[14:10] D C B came. Then D C B A also came. Hmm
+[14:14] . There is something. C C A C. Oh. You
+[14:29] understood, right? 8, 9, 10, 11, 12, 13
+[14:32] , 14, 15, now children, everything will
+[14:34] start with D. We have already seen that
+[14:37] everything starts with D, the problem
+[14:39] is what comes after D. Okay. Now we
+[14:43] know that nothing comes after the
+[14:46] initial D. Okay. After the first D,
+[14:49] this A will come, so it will become D
+[14:51] A. Now when B comes after D, a
+[14:53] combination of B will be formed with D.
+[14:55] After one, a combination of B A will be
+[14:57] formed: D B, D B A. After that, C will
+[15:00] start, so C will come, then C A will
+[15:02] come, then C B will come, then C B A.
+[15:04] Yes, it will come, the same will happen
+[15:06] with E. So now we have understood the
+[15:08] pattern as well. Now, what to do after
+[15:11] a single number? For a single number,
+[15:15] first we have to see which power it
+[15:20] falls into. If D takes eight, E takes
+[15:27] 16. Meaning E is The fifth alphabet
+[15:32] consumes 2 to the
+[15:35] power 4, right? Z is the 26th alphabet.
+[15:38] So it will take 2 to the power 25. 2 to
+[15:42] the power 30. I feel like I have
+[15:47] understood something. 10 to the power 8
+[15:50] , right? Yes, that's fine. I feel like
+[15:53] there shouldn't be much of an issue.
+[15:55] Now what to do for a single number? How
+[15:58] to extract a single number? Suppose
+[16:01] someone says it's 13, then for 13, we
+[16:04] would first do log 2. If we do log 2,
+[16:09] what is the nearest log answer for 13?
+[16:12] 2, 3, 8, 3, meaning it starts with the
+[16:16] 3 + 1 = 4th alphabet. So it will start
+[16:19] with D. It will start with D, but what
+[16:21] will come after D? To do this now, To
+[16:26] do this now, uh...It's five numbers
+[16:31] bigger than 8, so what should come for
+[16:34] 13? 13 is five numbers bigger than 8,
+[16:37] so what should come for 13? Man, I'm
+[16:40] trying to do something like that,
+[16:42] trying to apply some log, uh...What
+[16:46] should come for five? This is...But how
+[16:56] long will we do this? We can't even
+[16:57] store it. Suppose someone asks for 1000
+[16:59] , then for 1000, we found out it will
+[17:01] be in that. Then how much bigger is
+[17:04] 1000 from that? We will have to see
+[17:07] according to that. Uh, 000. It remains
+[17:15] half. We will solve it for small
+[17:19] numbers. But for a big number, if
+[17:21] someone asks for 1 million, then what
+[17:24] to do with 1 million? We also have to
+[17:26] return a string. And we can't just
+[17:28] return it randomly, right? Why is 13
+[17:33] forming DCA, why is it forming? D is
+[17:36] formed. Numbers from 8 to 15 are
+[17:42] starting with D. This is a guaranteed
+[17:44] fact. Okay. Now, we did D. What should
+[17:50] come after D? Should A come, B come, C
+[17:53] come, or D come? What should come? Oh.
+[18:01] There will be an issue here too. At
+[18:06] eight. Eight means this is zero, so
+[18:14] nothing came here. Here came 1, 2, 3, 4
+[18:18] , 5, 6, 7, this which is actually
+[18:21] coming is the range of numbers and
+[18:25] letters. If you look closely, the range
+[18:28] for A is one. The range for B is two
+[18:31] and three. It is two to three. The
+[18:34] range for C is from four to seven.
+[18:37] Similarly, the range for D is from 8 to
+[18:39] 15. Okay? So, if someone says 13, how
+[18:43] would anyone even remember that much?
+[18:47] Such a huge stream cannot be stored; 10
+[18:49] to the power 8, that much space isn't
+[18:51] allowed, I think. How do we know that
+[18:58] 13 has become DCA? Let's assume we
+[19:08] found the starting letter of 13, which
+[19:11] is D. Okay, let's assume it is D. So D
+[19:14] is done. Now, if we subtract eight from
+[19:20] 8, 9, 10, 11, 12, 13, 14, 15, we get 0,
+[19:25] 1, 2, 3, 4, 5, 6, 7. If it's zero, then
+[19:30] there is no need to do anything else.
+[19:32] If it is one, then which letter should
+[19:34] come for one? A should come. We'll do
+[19:36] okay. If it is five, then which letter
+[19:40] should come for five? It should come
+[19:42] for five. Let's write a very small code
+[19:46] to check. Something just clicked,
+[19:48] perhaps. First of all, I would like to
+[19:53] write a log function. In which we will
+[19:57] pass an int n and try to find its log.
+[20:00] So if n = 1, then return zero. Let's
+[20:07] return 0 for one. No, we want to return
+[20:10] it by adding one, right? Okay. Okay. If
+[20:12] n is 0, we will return 0. If n = 1. Now
+[20:20] let's find its log. Now let's calculate
+[20:22] its log. How to calculate the log of a
+[20:24] number? Let's assume we need to
+[20:25] calculate the log of 13. So the lowest
+[20:29] power of two that reaches up to it.
+[20:33] Okay? So, Let's handle one as well for
+[20:39] now. If it is one, we will make it one.
+[20:43] Okay? It's two. Now that it's two, we
+[20:48] should return one for two. But why? Uh,
+[20:53] okay. int = 0 and while n is > 0 res ++
+[21:12] n = n/2, will doing this work? Let's
+[21:16] see. What happens is, while n > 0, then
+[21:21] for n = 1, it is 100. If n is two, then
+[21:25] 2 > 0. Yes, it is. Res becomes one. n
+[21:27] becomes one. 1 > 0 is true. Yes, it is.
+[21:31] Res becomes two. Yes, is this what we
+[21:34] are trying to do? If it is two, then
+[21:37] yes, we want to return a number one
+[21:39] higher than the log. Let's run it for
+[21:41] 13 and see. Is 13 > 0? Yes. Res becomes
+[21:44] one. 13/2 is six. Is 6 > 0? It
+[21:47] definitely is. Increased by one more.
+[21:49] Is 3 > 0? It definitely is. Increased
+[21:51] by one more. Is 1 > 0? It definitely is
+[21:53] . Increased by one more. Is 0 > 0? No,
+[21:55] it is not. The answer came out to be
+[21:57] four. For 13, we needed four. For 13,
+[22:00] we needed four. The fourth alphabet has
+[22:02] been found. Alright? I have written the
+[22:05] function I need now. Now let's see if
+[22:07] it works or not. First of all, we will
+[22:11] calculate its length. Okay? And the
+[22:16] things we need to return. A vector
+[22:21] string answer, let's write it here. Now
+[22:26] let's start iterating one by one. For (
+[22:29] ) i = 0, i n, i ++. After that, we
+[22:32] extract this number, array of i. Okay,
+[22:36] oh man, Array of i, okay. So we have
+[22:41] extracted this number. Now if this, oh
+[22:44] what happened to it? Yes, now if this
+[22:48] number, let's say it is that, let's see
+[22:50] in this if it is two, then what will we
+[22:52] do? If this number is two, then...Yes,
+[22:57] if this number is two, then what will
+[23:00] we do? We will calculate the log of two
+[23:02] . In my opinion, the log of two will
+[23:04] come. The second alphabet will come. We
+[23:07] will write it down. But like this, if
+[23:14] 13 gives four, then what will you do?
+[23:16] You will write a' d '. If the second
+[23:20] alphabet of two comes, then we will
+[23:24] write' d '. What was I thinking, man?
+[23:27] What will the answer for 13 be?
+[23:28] According to the log, the answer for 13
+[23:30] will be four. So we will write a' d 'in
+[23:33] it. After that 13 minus 2 to the power
+[23:40] 3, we will subtract and write that.
+[23:45] Okay. Let's see after a while. Log
+[23:50] Number Whatever this has come out to be
+[23:56] , so let's create a string at the top
+[24:01] String s = this one. Okay, log equals
+[24:05] to whatever this log is, char equals to
+[24:08] if log let's assume it is four, let's
+[24:10] say it is four, then we need the fourth
+[24:13] letter of the alphabet in lowercase.
+[24:16] Yes, char c = log i + 97, very good.
+[24:22] Okay, s + = c, done. Okay, but now the
+[24:30] number hasn't ended yet. Now if the
+[24:32] number was 13, then for 13 you must
+[24:34] have gotten four, so you wrote' d ',
+[24:36] very good. Now you need to, since d's
+[24:39] work is done, you need to turn 13 into
+[24:42] 5. 13 will become 5 by removing eight
+[24:44] from 13. What was eight? 8 was the
+[24:47] value of log-1. So Okay, okay. diff =
+[24:59] int pow 2 to log-1 okay, so that became
+[25:09] eight. After that, we will do num
+[25:13] equals num-diff. Okay. And we want to
+[25:18] encapsulate this whole thing in a while
+[25:22] loop. Let's look at the whole thing. I
+[25:26] feel like a lot of things are wrong in
+[25:27] this. But the overall skeleton should
+[25:29] be this, in my opinion. Right? Okay.
+[25:34] And once this is done, push back the
+[25:38] answer. Let's see. What happened? Oh
+[25:51] sorry sorry, return answer. Just work,
+[25:56] man. Oh my god. Okay. The answer for
+[26:05] two is coming as C. This logic is
+[26:07] messed up, man. Let's see what logic
+[26:11] for two is coming out. Okay num equals
+[26:23] 0, first let's print that num is equal
+[26:26] to Okay After that Let's print log, log
+[26:39] equals Sorry sorry, my alarm was still
+[26:43] going off. Yeah, okay. So, printed the
+[26:47] log. What is the log? Alright. Let's
+[26:50] see what happens. Num is whatever two
+[26:57] is. Two is coming as two. Meaning we
+[27:00] need to take the second letter of the
+[27:02] alphabet. So we need the second letter
+[27:04] of the alphabet. 2 + 97 is 99. So it
+[27:08] will take the third one, right? log +
+[27:11] 97-1 okay okay okay Okay it worked,
+[27:20] let's see if it runs entirely or not,
+[27:22] yeah that's where I went wrong, that we
+[27:25] need to take the second letter here,
+[27:27] not the third letter, oh my god. Okay.
+[27:44] No need to run the whole thing. Let's
+[27:46] just run this and see. Right? This is a
+[27:49] bad test case. nums equals How did a
+[27:55] curly bracket get in here? What is the
+[27:58] ASCII for a curly bracket? Curly. Hey,
+[28:04] tell me the ASCII for curly. 123 for
+[28:13] the opening brace. Oh. We expected GD.
+[28:26] Bracket came from somewhere. Have to
+[28:33] look into this. What went wrong, man?
+[28:37] Fixed it according to my understanding.
+[28:44] Its log came out to be 27. Why are you
+[28:49] taking the 27th character? If we take
+[28:51] the 27th character, it will be a
+[28:53] problem, right? 27th character means it
+[29:00] is not what we assumed. We assumed
+[29:04] everything would end by Z. It won't.
+[29:07] After Z, it will start from Z again. So
+[29:10] if the log comes to 27 And if 27 comes
+[29:17] up, it means we are trying to take 27
+[29:20] characters. We shouldn't do that. We
+[29:23] should try to take only 26 characters
+[29:27] and subtract what we are doing. We
+[29:33] Let's see, if logi > = 27 then this
+[29:37] can't be taken, right. So s + = We'll
+[29:45] add one' g ', what else? Else, let's
+[29:49] try this in the else block; don't know
+[29:53] if it will work or not. Okay, okay, it
+[30:03] became easy but it's still not working,
+[30:06] is it? So if you are limiting the
+[30:11] characters, then you have to limit this
+[30:14] difference as well. Correct, this
+[30:18] difference can't just be subtracted
+[30:19] like that either. Right, the difference
+[30:22] has to be subtracted too, right? Now
+[30:24] you If logi is 27, then you are
+[30:28] subtracting 2 to the power, whatever, 2
+[30:31] to the power 26. You shouldn't do that.
+[30:34] You have the freedom to take up to 26
+[30:38] characters, right? Yes. If you are
+[30:44] taking 26 characters We need to do
+[30:50] something about this diff. We have to
+[30:53] do here what we did above. So if logi >
+[30:57] = 27 then the diff should be should be
+[31:09] If you have taken Z Logi 27 is not
+[31:16] allowed. Only up to 26 is allowed.
+[31:18] Meaning, let's try 2 power 26. Let's
+[31:24] see if 26 is allowed, what do you think
+[31:25] ? It should work. Still getting the
+[31:38] same thing. Okay Okay, did something go
+[31:51] wrong? 2 ^ 26 to the power 2 ^ 20 Okay,
+[31:59] if you took' d ', what did you subtract
+[32:00] ? You subtracted eight. Why? Because' d
+[32:03] 'is the fourth letter and you
+[32:05] subtracted 2 power 3. If you are taking
+[32:07] ' z ', then' z 'is the 26th character,
+[32:09] so you will subtract 2 to the power 25.
+[32:12] You won't do 26. Hmm, very good. That
+[32:20] is one solved. Let me remove the
+[32:22] comment on this. If it doesn't work now
+[32:27] , we'll leave it. Very good, very good.
+[32:33] So this is how the thought process goes
+[32:35] . You guys might not have understood it
+[32:36] now. You will start to. That was my
+[32:37] goal in making this video. When a
+[32:39] person solves a question, it is solved
+[32:41] by thinking in this way. Okay? So it
+[32:43] took time for me as well, right? It's
+[32:44] not like I did it very quickly; it took
+[32:46] this much time, 20-25 minutes, whatever
+[32:47] it is. So I see a lot of comments
+[32:48] saying, "Oh brother, I sit down to do
+[32:50] it, but it's not happening." So when I
+[32:51] can't do it in 26 minutes, how will you
+[32:53] be able to? Keep practicing little by
+[32:55] little. That's how you solve it, by
+[32:56] reading and doing it over and over.
+[32:58] That's the method, right? Alright, see
+[32:59] you in the next video. Thank you so
+[33:01] much for watching.

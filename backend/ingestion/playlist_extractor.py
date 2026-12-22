@@ -27,9 +27,8 @@ def extract_playlist(playlist_url):
     )
     
     # if no playlist found
-    if not playlist_url :
-        raise ValueError("⚠️ Unable to extract playlist info")
-    
+    if not playlist_data:
+       raise ValueError("Unable to extract playlist info")
     
     videos = []
     

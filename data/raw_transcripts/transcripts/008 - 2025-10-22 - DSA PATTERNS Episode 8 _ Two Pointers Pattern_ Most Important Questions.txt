@@ -1,0 +1,985 @@
+# DSA PATTERNS Episode 8 | Two Pointers Pattern: Most Important Questions
+# https://www.youtube.com/watch?v=ljJJcYql6Bc
+
+Alright, brother. So today is Day 5 of the two-pointer pattern, and it's the last day for this pattern. Why am I calling it the last day? Because if you look at the sheet, there are two more questions left. Okay? One is Triplets Smaller Sum and the other is Dutch National Flag. There are other questions remaining. One is the sub-array question. And the product question. And three problem challenges are left. If you look closely at the sheet, there are three problem challenges written at the end. Now look, I don't want to cover these right now. Why? Because these are more sliding window pattern questions than two-pointer. These are more sliding window questions. I mean, it's not that they aren't both. And we are keeping all the problem challenges for the end. Because once we've learned many patterns, how will you revise? How will you know if you still remember what you learned? We will do the problem challenge for every pattern at the end. Now, why is this a sliding window one? Because two-pointer is a superset of the pattern. Sliding window is a type of two-pointer itself. Sliding window is a type of two-pointer with some conditions. So every sliding window is a two-pointer. But not every two-pointer is a sliding window. Okay? That is why we will do these questions right after we move to sliding window. So two questions remain in this pattern, which we will cover in this lecture, and tomorrow we will do a full revision of the two-pointer pattern. What will we do in the revision? We will take it question by question. We will understand what the question was and understand why two-pointer. Why two-pointer is the most important part. We will look at why two-pointer and the types of two-pointers, that they can be different. It can be low and high. What the low and high movement does, and how to recognize it. We will go through that flowchart once again. So, tomorrow will be a revision session. Make sure to watch tomorrow's lecture. Today, we will do these two questions. Okay? Which two questions will we do today? The first will be Triplets Smaller Sum and the Dutch National Flag. Both of these are very important questions. Both are very important questions for you. First, we will do the explanation for this one. Then go and check the code link provided. Then we will do the explanation for this one. Go and check the code link. And one thing, this knocking sound that you hear, this sound that keeps coming, it will persist for a few days. Because right now, you must be seeing that my video isn't there; you just see a board, the video that used to be here isn't there. That is because we are at home right now, and there is a bit of an internet issue. So when we make this side video, a 1-hour video ends up being around 10 GB. So, editing that 10 GB video and then uploading it to YouTube consumes a lot of data, and it takes too much time. I don't have that much internet. So, I am recording directly on the iPad right now. That is why you hear this sound a little bit. Please bear with it. It's not that loud, but I will try to make sure it doesn't come. It shouldn't come that much. It will come a little bit. Look, if you write like this, then it will touch the surface. Even on a blackboard, there is some sound, right? So, there will be a little bit. I will try to keep it minimal. So, please bear with it. Okay? Triplets smaller. Now, whoever hasn't watched yesterday's lecture, the 3Sum lecture, they won't understand this. I gave this warning beforehand. Those who have watched that lecture will understand this in 5 minutes. That's good. Okay? What does the question say? You have triplets. You are given an array. Okay? What is the given array? -1, 0, 1, and 3. Alright then. You are given a sum which is two. What do you need to tell? The number of i, j, k triplets whose sum is less than the given sum. Their sum should be less than the given sum, meaning ai + aj + ak is less than the target. How many such triplets are there? If there are three such, you have to give the answer as three. How many different triplets are like that? These i, j, k are indices. They are indices. Okay? These are i, j, k indices. Okay? And you are told that all elements in the array are distinct. All elements are distinct. So, no duplicates, that issue isn't there at all. Those who watched yesterday's lecture must understand why duplicates are so important. Why am I saying this? No duplicates. Okay? Again, I’m saying, if you haven’t watched yesterday’s Three Sum lecture, watch that first. Watch that first, otherwise, you won't understand this. It will be a waste. Don’t waste your time on this one. Pause now and go watch that first. Alright? Now, for those who watched yesterday’s Three Sum, isn’t it exactly the same question? There’s a slight twist. What did we do yesterday? We found triplets. Find triplets whose sum equals zero. And find triplets whose sum equals a given target. Equals a given target. These were the two questions we did yesterday. Right? And what else did we do? Sum closest to the target. Closest to target. So we saw these three types of questions yesterday. This question asks for the number of triplets with a sum smaller than the target. Smaller than the target. One thing is certain: it’s the same type of question. It’s certain that a two-pointer approach will be used. No one should have any doubt about that. After watching yesterday’s lecture, the two-sum concept will apply. Just like we have been doing with triplets. What have we been doing with triplets? We used to fix i. For every i, we used left and right pointers. Based on the sum, we would increase or decrease the left or right pointers. We would either increase or decrease them. This is what we have been doing consistently in Three Sum since yesterday, right? That’s what we’ve been doing, right? Okay? So now look, what was the very first step? In yesterday’s and today’s question, sort the array, brother. Sort it. If you sort it, what will the array become? The array is already given as sorted. But still, 0 1 3, okay? What is your sum? 2. i used to run from where to where? i used to run from 0 to n-2. It did, right? For every i, what was left? i + 1, and what was right? The last element n-1, we’ve been doing this since yesterday, brother. Okay? After that, what did we do? After that, we calculated the sum. What was the sum? a [i] + a [left] + a [right]. Okay? After that, we made three types of decisions. How did we make the decisions? Sum equals target, Sum less than target. There were always three conditions, right? Sum greater than target. There were three conditions every time. Okay? We did something or the other every time. Generally, we did different things while speaking. According to the different questions. But generally, here left was incremented and here right was decremented. Generally, if we had to handle duplicates when sum equals target, we would increment both. First, we would increment left. We would decrement right and keep incrementing until there were no duplicates. Right? We used to do this. Now, according to each question, you will have to change these three conditions. The conditions remain the same. Look, the conditions will remain the same. The sum can be equal to the target, less than it, or greater than it. In 99%of cases, both of these will remain the same. You will have to change this one. You might need to change things by 10%here and there. Okay? Now see, what is your goal? Everything up to here is the same. What is your goal? Your goal is to find this, right? Your goal is the target, the smaller sum, and you don't have to print any triplets. You just have to find the number. You have to find the number. So, which part do you need? You need this one. You need this one. Do you need this one? No. Do you need this one? No. So, can we take only two conditions? One condition where we found the sum less than the target. Combine the next two conditions because if the sum is equal to or greater than the target, it's the same thing because what are you looking for? You are looking for a sum smaller than the target. Even if the sum is equal to the target, it is still too large. Whenever we get something larger, what do we do? We decrement the right. That's what we do, right? Listen carefully again. You want the sum to be smaller than the target. If you get a sum equal to the target, that means it's too large. You don't want that. If you don't want something large, what do you do? You decrement the right. If it's smaller, you increment the left. So, this is our condition. This is our perfect condition. This is a useless condition. In this, we will increment. So, can we do it like this, where we calculate the sum? sum = ai + a left + a right. Now if sum greater than or equal to target What is this? These are both conditions. These are both conditions. This one is a condition and this one is also a condition. It means your sum is either equal to the target or greater. So we don't really want that. We want it to be smaller. So for smaller, just do right minus minus. It's simple. There are no duplicates, so no need to handle them. Very good. But, but, but else, what does this mean? That your sum is less than the target. That's exactly what we want. Now, the answer, look, we definitely need this. What does that mean? Let's understand with an example. Now here, you have to calculate the answer. But how will you calculate the answer? Your i is here, your left is here, and your right is here. Right? Look, i is here, so -2 + 0 + 3 is what? One. It's one, right? One is smaller than the target. Yes, it's smaller. One is smaller than two, right? Yes. Now, how do we find the answer? Now, look, can you do this; your left is here, right is here. Right? And i is here. So one triplet is your -2, 0, and 3. That is one triplet. Right? So you can either add one to the answer. You can increment the answer. But, but look very closely. Look very carefully. You are saying that my i is this, my left is this, and my three is this. The whole array is sorted. You are saying that my -2 + 0 + 3 is less than my sum. That is why you are taking this as a triplet. Is that correct? Listen carefully to one thing. If this is the left, this is the right. Whenever the sum was less, whenever the sum was less than the target, what did we do? We used to increment the left. Right? We used to increment the left. That's what we did, right? See, why did we increment the left? But remember why we did it? We did it because if we decrement the right, then if 0 + 3 is less than my target, then 0 + 1 will definitely be less than my target. Listen again. Whenever the sum was less, why didn't we just move the right over here? We didn't do it because whenever the sum of my left and right is less than my target, then the sum of everything to the left of right, if you add it, will also be less. This is the most basic part of the question. This is the most basic part of the question. When your i was here and this was here. It was here, so you said, okay, -1 0 3 is one of my answers. Good. Will -2 0 and 1, and 1, and 1 also be less? Yes, it will be less. Why? If -2 + 0 + 3 is less than your target, then -2 + 0 + anything to the left of 3 will also be less, because it's sorted, right? Whatever 1 is, it will be less than 3. Let's assume that. So when -2 + 0 + 3 is less than my target, then -2 0 1 will also be less than the target. So this should also be in the answer. Right? What are you saying? Let me explain to you again what I am trying to say. What is it? Take a bigger array, then you will understand. It's possible. See, 0 1 2 3 4 5 6 7 8, okay? Now write this down. 1 2 3 4 5 6 7 8 9, your i = 0. So where is your i? i is here. Your left is here. Your right is here. That is correct. That is correct, right? Okay. If you calculate the sum now, 1 + 2 + 9 That comes to 12. Suppose your target was 15. Assume target equals 15. 12 is less than 15, so you would add one to the answer that 1, 2, and 9 is one of my answers. Good. But if the sum of 1, 2, and 9 is less than your target, then will the sum of 1, 2, and 8 also be less? Yes, it will be less because 8 is less than 9, right. This means your 1, 2, 8 will also be less. If your 1, 2, 8 is less. Now see, we have kept i and left fixed. We are trying to move right back and forth. If the sum of my 1, 2, and 8 is less, then will the sum of 1, 2, 7 be less or more? It will be less. It will be less. This will also come in the answer. 1 2 7, similarly if you find any such left and right where the sum of i, left, and right is less, then the sum of all elements between left and right will be less. Listen again, right now left is here and right is here. But if you place the right pointer anywhere here, the sum will be lower. If you place the right at eight, then lower: 7, 6, 5, 4, 3, 2, so 0 and 1—these are your I and left. Zero and one. These are your I and left. Along with this, if you keep any right from two to eight, the sum will be lower. That is why, whenever we get a sum less than the target. Whenever we get a sum less than the target, we don't just do answer equals answer plus one. How many elements can come in between? See, your left is one. How much is this? Count how many elements are there from left plus one to the right that you found. 1, 2, 3, 4, 5, 6, 7; why did it come? This seven came from 8-1, doing 8-1 equals 7. How many numbers are there between any two numbers? By subtracting the low number from the high number. So, how many numbers are there between one and eight? So, there are numbers 2, 3, 4, 5, 6, 7. You have to do 8-1. That is why you should not do this. This is useless. Answer equals answer plus right minus left. Yes, right minus left. Did you understand why we are doing this? Now that is done once. Now look. If you have done this, then this left's work is finished. This left has already formed pairs with whoever it could. Okay? Now you have to increment the left, which we used to do. Which is that if the sum was less than the target, we used to increase the left. But before increasing the left, we calculated that whatever pairs this left could form with any right, we counted them in our answer. Now we will increment the left here and do similar work for this. Did you understand? Why are we doing this? Why did we add to the answer like that? After this, we will increment the left because that is what we used to do. So, look, did the condition remain the same or not? You only have two conditions. Sum less than target and sum greater than or equal to target. So, there are the same three conditions for you. You are doing the same work. But before doing the work, you are doing whatever you need to do with your answer. Okay? Understood? If anyone didn't understand, please comment. I will explain it again tomorrow. Understanding is very important. That’s right. So, this is its pseudo-code. You all must have understood the pseudo-code. The code from yesterday and a simple link to the code will be available here. Go and take a look at that. Time complexity again, order of N and order of one space. This is the time. Okay? No, sorry, order of N², yes, look at yesterday's lecture and you will understand. Why N², N² time, order of one space, that is the question. Come to the next question. Dutch National Flag. Okay? Now, this is a different type of question. The three-term approach we were doing is a different type of question. In my opinion, of all the questions we've done in the sheet so far, this is the most unique one. Okay? So, what are you asked to do in this? It says you are given an array. Okay, an array is given. Okay? It says there are only three types of elements in the array. 0, 1, 2, well, this is not sorted. So it could be in any order, like one, zero, zero, two, zero, one, it could be like that. Okay? It said you should Rearrange the array. Do it in-place. So that all the zeros come together. All the ones come together. After that, all the twos come together. Let the array become like this. Do it like this. Rearrange, do it in-place, and do it without sorting. You have to do it without sorting. Do it without sorting. This is what you are told in the question to do. First of all, first of all, which pattern will apply to this? How to identify that. Is it an array question? Yes. Is it sorted? No. But okay. Okay. It is not sorted. Can we sort it? Can we sort it? No. The question said not to sort. Is it a rearrangement question? Is "rearrange" mentioned in the question? You have to do it. Are you understanding? Yes. Yes. It is a rearrangement question. Do you have to do it in-place? Meaning no extra space. No extra space. Yes. So look, most conditions for two pointers are satisfied. It is an array question too. The sorted one didn't get satisfied. But "rearrange" is written and you have to do it in-place, so in my opinion, there is a 90%chance it is a two-pointer question. This is a two-pointer question. You have been given this directly in the question. Okay? Now look, there are two or three ways to solve this question. First is the brute force. First is the brute force. Right? Brute force. You understand the question now, right? You have to bring all the zeros to one side. You have to create an array of ones and twos like this. For such an array, what should you do first as a brute force? I think many people must have understood the brute force approach for this. Create three arrays. Create three separate arrays. Create three separate arrays. This is the array for zeros. This is the array for ones. This is the array for twos. So, in your main array, take all the zeros and put them here. So these become 0 0 0, take all the ones and put them here, so these become 1 1, and put all the twos here, so these become two two. After that, write all the zeros from this into your main array, then write all the ones from this into your main array. Write all the twos from this into the main array. So, this is done. What is its time complexity? O (n) and space complexity is Order of n because you are creating separate arrays, so that was the brute force. Everyone must have understood this. Optimized, optimized, optimized —now in this, we do the work we were doing in brute force a bit faster. What were you doing? You were creating arrays and writing zeros in them. But why is there a need to write zeros? Do one thing. Take three variables. count0 = 0, count1 = 0, count2 = 0 and traverse the whole array once. Traverse the entire array once and count them. So you will understand that I have 4 zeros. 3 ones and 2 twos. Now write into the array based on these variables. You know that there are four zeros in your entire array. Three ones. Two twos. So just 0 0 Write three ones in the array. Anywhere in the array, look, the total size of the array will be 4 + 3 = 7 + 2 = 9; that is certain because the variables were created by counting from this array itself. So just write it like this, overwrite the array. This is your final array. This is your final array. Right? How much time complexity did this take? Order of n. How much space did this take? Order of one. No space was used, man. Where is the space? There is space for Three variables are constant. So this is one of the best approaches. This is one of the best approaches. If you explain this in any interview, the interviewer won't be able to argue with you because the two-pointer approach we are learning is the same approach. That also has the same time complexity and same space complexity. If you write this in an interview, no one will be able to argue. But if by chance they do, and say, "Tell me the two-pointer approach," then for the specific thing we're learning this for, this becomes the best approach. Let me explain why this is the best approach. How many passes are you doing here? What do you mean by passes? How many times are you going through the whole array? First, you traversed the entire array once to create these zeros, ones, and twos. It only gets created that way. You have to go through the whole array once for it to happen. So that's one. And then you passed through the array again. To overwrite that there are four zeros. So we wrote them in the first four positions. Then we wrote them in the next three. Then in the next two. So you had to do two passes. Meaning you had to go through the entire array twice like that. Right? It doesn't make a huge difference, but you had to do it. Right? In the best approach, you only do one pass. Meaning you go from the start to the end of the array, and the whole array gets sorted. So this is a single-pass approach. That is why it is the best approach. So the interviewer might tell you to do a single pass. Explain the single-pass approach. This is the only approach for a single pass. Right? Explain the single-pass approach. What have we understood so far? We need to sort the array. Right? And we need to do it in a single pass. We shouldn't use space. Two-pointer will be used. Two-pointer will be used. Right? Let me open the question once so I can get the problem statement for it. Get an example. Oh, you need an example, right? Right? We have this example. We have the example: 2, 0, 2, 1, 0, very good. Okay, so how do we use two pointers in this? So look, how should your final array turn out? Once your final array is formed, it will look like this: 0, 1, 2, 3, 4, 5, so what will your final array look like? There will be two zeros, two ones, and two twos. It will look just like that, right? Now, pay attention to this. This is your zero region. This is your zero region. This is your two region. This is your one region. Right? So, this is zero. This is one, and this one here is two. So, whatever array you create, your final array is divided into three parts. You see, there is a zero region. There is a one region and a two region. I mean, the array will start, and it will come to a zero. Until the end of zero. Then one will begin. One will end. Two will begin, and two will end. Now see, your array will look like this, won't it? The array will start somewhere, which will be from zero. But that's okay. So, the array will start somewhere. The array will run up to here, to zero. Then one will start. One will also end eventually. Then right after that, two will start and two will end. So, this was your zero area. This one for one, this one for two. This is what's happening, right? In this case, what is it? What is your start? Your start index is zero. At which index did zero end? Zero ended at this index, at one. At one. At which index did one begin? At two. At which index did one end? At three. At which index did two begin? At four. And at which index did two end? At five. Okay? Did everyone understand this much or not? Up to here. Okay? Now, let's do the next part. The video will continue right on this. Look, did everyone understand up to here that your array is divided? Your array is divided. It is divided into chunks. Into zero, into one, into two, for everything. Now suppose, let's just suppose that the array you are given, your input array, the input array given to you is 2 0 2 1 0 0 1 2 5, let's assume this region here is already given to you somewhere. Along with that, this region is also given to you. What I am trying to say is, suppose this region...sorry, my recording went off. Okay? So, what was I just saying? You have your regions in the array. Right? So, if we take three pointers, like this, and assume something. Look, you need to process this entire array. Rearrange it. Let's assume that there is some part to the left and some part to the right of this array. Right? We say that wherever the array starts, let's assume it's a huge infinite array. You only need to worry about this part. But this array is infinite. I'm just telling you for the sake of explanation. So, assume that from the start to low -1, everything is zero. Assume everything here is zero. This is in its correct form. Good. Also assume that from high +1 to the end, everything is two, so it's sorted. This is also in its correct form. So, from here to here, everything is two. Good. You need to sort the middle part. You need to sort the middle part. Ideally, what should have been there is that the middle part should all be ones. That’s what it should be, right? If we say the array is stuck somewhere in the middle. Here, everything is zero. Here, everything is two. So, there should be ones here. Right? So, your problem has now shrunk. Your problem is slowly getting smaller. Getting smaller. Look, you are a teacher. All the topper students are standing here. All the failing students are standing here. You are given that average students should be in the middle. So, if only averages were here, it would be fine. If only averages were here, everything would be fine. But just think like a human. Think like a teacher. Think carefully about it. All the toppers are here. All the toppers are here. All the failures are here. You are the teacher. You have to arrange them. So, if you see a failure here, what will you say? Go and stand at the very end. That's correct. What will you say if you see a topper? Go and stand at the beginning. What will you say to a failure? Go and stand at the end. Yes, this is an average student. One is an average student. One should have been right here. Leave the one. Leave the average alone. Then ask them, "Hey, what are you doing here?" Go and stand with the topper at the start. That is what we are going to do. Okay? That is what we are going to do. Did you understand? Now, look, what did I say? Low = 0. Mid = 0. High = n-1. What did we say? What is the range of zero? From start to low -1, everything is zero. What is the range of two? It's not high +1 at high. From +1 to the end, whatever the end is, let it be infinite. There is no problem. Here is the range of two. What will be the range of one? Then what will be the range of one? From low to mid -1. That will be the middle range. Now, one range is left in this. See, if you look at the three pointers, one range is left. We covered start to low- 1, so this part is covered. We covered high +1 to end, so this part is covered too. Low to mid -1, this part is also covered. But this range is left. This is the range that needs to be sorted. This is the range we need to sort. So, this is the range we need to sort. We need to sort from mid to high. This is our problem. This is what is problematic. This is our problematic area. Understand again with an example. What am I saying? Look at the example. Is start to low -1, let's assume it's -1. Is everything up to here zero? Yes, we have already assumed that everything is zero. Very good. High +1 to end, everything here is two. We have already assumed that everything here is two. Low to mid -1, well, it has no significance right now. Everything from 0 to -1 is one. There is no reason for it right now. So, we don't know about it. Mid to high. Mid to high, meaning 0 to 5, is everything unsorted? Is it problematic? Yes, it is problematic. You can see that it's all jumbled up. It is not in order, so this is what needs to be sorted. This is what needs to be sorted. Okay? Now, the teacher strategy I mentioned: if you see a topper, try to send them to the start. If you see a failure, try to send them to the end. We will do the same thing now. So, what is our problematic area? Mid = 0. i is n-1. Now, this needs to be sorted. So why don't we run mid from zero to the end? The teacher would do this, right? The teacher will go through the entire class. The teacher will check every student one by one. Check every student one by one. Until when? From mid to high. Why? Because we have assumed high plus one to end is sorted. High plus one to end is sorted. And it will always remain sorted. We will make sure of that. See, you might be thinking, how did we just assume this? Why assume it? Well, this is an algorithm. The name of this algorithm is the Dutch National Flag. Right? So, this algorithm has been designed. You will have to follow it. We haven't just assumed this for no reason. We will make sure that this remains true. It must be true every single time. So, in every case, in every iteration, these four things must be true. Right? Now, let's see. What are we doing? We are running mid from zero to the end. Right? So, we will go from mid to high. Okay? Now, mid will run up to high. Now look, there can be three cases for array of mid, right? What can you find in array of mid? First, you can find a zero, then you can find a one, and then you can find a two. You can only find three things, right? The array only has three types of elements. Right? Let's see what happens in each case one by one. What was the first thing I said? The teacher found a topper. So, the teacher will tell the topper to go and stand with the other toppers. So the teacher will say, where the topper is standing, right here, you go and stand after this. Go and stand after him. And what about the boy who is currently there? What will we do with that boy? We will swap that boy. So look, see, look again, look again, if I am the teacher, I will say, if you are a zero, go to A of low. Look again, where are the zeros? Zeros are up to low minus one. So what is the next empty space for a zero? We are assuming up to low minus one is already filled. The next empty space is at low. Right? We will say swap A of low and A of mid where we currently are. Swap them. What did this achieve? The zero in the middle went to low first. Right? It went to low first. The zero in the middle went to low first. Right? That's good. And Will anything come from low? What can come from low? Can a zero come from low? No. Why? Because where was The zero was up to low-1. The zero was up to low-1. A zero cannot come from low. Can a two come from there? no, no. Two is from high plus one to the end. What can come from low? Only a one can come from low, brother. Only a one can come from low. Only a one can come from low. And if a one is coming, then it's great, because we need a one in the middle anyway. So, nothing that causes a problem can come from low. Only a one can come from low. We are sending a zero, and a one is coming. So, very good. Do this. Increase low. Because now the range of zeros has increased. Increase mid as well. Mid's job is done. A one has arrived here. We needed a one. If we find a one at A mid, that's the best case. Best case, we only needed a one. We only need a one, brother. There is already a zero. There is a two here. If we find all ones here, that's great. Good. We find ones in all of them. Increase mid. No need to do anything. Look at this one. This is a special case. You found a two. So where can we send the two? Where should the two be sent? It must be sent to the end. Where the two is standing. Where is the two standing? Where is the two's end standing? The two is standing at high + 1 and the end. Right? So if high is here and high + 1 is here, then it's full of twos from here. There are many twos. So where do we put the two? We will put the two right before it. So bring the two and place it here. Bring it and place it here. Bring it and place it here. Is that correct or not? Bring the two and place it here. So, my internet keeps disconnecting. Right? Please have a little patience. Sorry. Yes. Now, where are we sending this two? We are sending it to the end. Right? So, one thing you must have understood is that we swapped A mid and A high. Okay, once we swapped them, what were we doing in the first one? We were swapping in the first one as well. Very good. And we were incrementing both. So, will we do the same thing here? Should we say, increment mid, brother, and high won't increase anymore? High will only decrease. High is coming from the opposite side. Well, we can't do that. Why can't we? Understand this very carefully. What were we expecting from array of low? We have already proven that only one could come from array of low. Why? Because zero was up to low minus one. From low to mid it was one, so one would come from here. Right? What can come from high? What can come from high? Look at that flow chart again. What is in high? See, from mid to high, this is the high area. This area is problematic, brother. There is nothing deterministic in this. What did we say? From start to low minus one, there is zero. From high plus one to end, there is two. From low to mid minus one, there is one. But this area is problematic. So, anything can come from high. Zero, one, or two; anything can come from high. Anything can come. Anything can come. So, anything can come from high. So, you have to decrease high because what have we just put in high? We have put two in high. So, it has become part of the two family. So, now we will bring high here, and it becomes high minus one. That is a very good thing. We should do high minus minus. But we won't do anything to mid. Why won't we do anything to mid? Because if a zero has come from there, you will have to do this again. If a one has come here, you will have to do this again. If a two has come from there, you will have to do this again. So, because that area is problematic and we don't know what has come from high, we won't do anything to mid and we will stop. And until when will this whole story continue? What is the problematic area? From mid to high. So, as soon as mid becomes greater than high, we will stop doing this. We will stop. Let's do a dry run, you all will understand completely. This is a bit of a hard algorithm. I agree, it's very hard. But we have to do it. Okay? 2 0 2 1 0 0 1 2 3 4 5 What did I say? Increase low, low = 0, mid = 0. High = n-1 5, how long to run mid? Until it crosses high. Very good. Come on, run it. What is mid = 0? What is mid = 0? It's two. What did we do with two? We used to swap mid and high. We used to swap mid and high. That's what we did, right? We used to swap mid and high. We will swap now. So first of all, what was here? There was a two here and a zero here. Swap the mid and the high. So we wrote two here. We wrote zero here. And we decreased high by one. We decreased high by one. We decreased high by one, but do we increase mid? No, we don't increase mid because we don't know what came from there; anything could come. That's why we will go to the next iteration. Mid equals 0 again, mid hasn't increased. Now look, a zero has come. What were we supposed to do? Swap mid and low. Look here, mid is also zero, low is also zero, so there's no need, a swap will keep it the same, and we have to increment both. Very good! So increment both, mid and low. Make it one. Mid is equal to one. At mid = 1, a zero came again. What needs to be done? Swap both. Both are the same, so it won't make a difference. Both need to be incremented. Good. Increment both. Make it two. Mid = 2. At mid = 2, a two has come. Now, when a two comes, what do we do? Swap with whom? With high. So we will swap it with high = 4. So when we swap with four, this happens, we put two at four, and decrease high. We will decrease high, but we won't increment mid. Very good. So mid = 2, what is at mid = 2? One. What is one? Best case. Very good. Just increase mid, brother. Just need to increase mid. Just need to increase mid. Good. Now mid equals three, mid equals three. Watch carefully. Watch carefully. Has it crossed the high? Not crossed yet. It is equal. We can do it. Mid equals to high, there's a one again. Very good. Very good. Increase the mid. Increase the mid. Now look, mid is equal to four. Mid equals four, has mid crossed three? Yes, it has increased. This means the problematic area we started with, mid to high, is now solved. Exit the program. Now see, is your array sorted? Is your array sorted? Has your zero come here? Has your one come here? Has your two come here? Yes, it has. Then return it. So that is the complete explanation. I think we've already written the pseudo-code and you have seen it. Code link will be in the description. So these are both questions. Very important questions. I am saying it repeatedly. They are important questions. Watch it again. Watch repeatedly, understand it. Submit it and yes, make sure to submit. You can take some reference from the code link. Whether it's C ++, Java, or Python, you can refer to all those. But do make sure to submit. Do make sure to submit. See you tomorrow.
+
+
+[00:00] Alright, brother. So today is Day 5 of
+[00:02] the two-pointer pattern, and it's the
+[00:04] last day for this pattern. Why am I
+[00:06] calling it the last day? Because if you
+[00:08] look at the sheet, there are two more
+[00:11] questions left. Okay? One is Triplets
+[00:15] Smaller Sum and the other is Dutch
+[00:18] National Flag. There are other
+[00:23] questions remaining. One is the
+[00:24] sub-array question. And the product
+[00:28] question. And three problem challenges
+[00:31] are left. If you look closely at the
+[00:33] sheet, there are three problem
+[00:35] challenges written at the end. Now look
+[00:37] , I don't want to cover these right now
+[00:41] . Why? Because these are more sliding
+[00:44] window pattern questions than
+[00:45] two-pointer. These are more sliding
+[00:48] window questions. I mean, it's not that
+[00:50] they aren't both. And we are keeping
+[00:52] all the problem challenges for the end.
+[00:55] Because once we've learned many
+[00:57] patterns, how will you revise? How will
+[01:00] you know if you still remember what you
+[01:02] learned? We will do the problem
+[01:04] challenge for every pattern at the end.
+[01:06] Now, why is this a sliding window one?
+[01:08] Because two-pointer is a superset of
+[01:12] the pattern. Sliding window is a type
+[01:15] of two-pointer itself. Sliding window
+[01:19] is a type of two-pointer with some
+[01:22] conditions. So every sliding window is
+[01:25] a two-pointer. But not every
+[01:26] two-pointer is a sliding window. Okay?
+[01:29] That is why we will do these questions
+[01:31] right after we move to sliding window.
+[01:35] So two questions remain in this pattern
+[01:36] , which we will cover in this lecture,
+[01:38] and tomorrow we will do a full revision
+[01:40] of the two-pointer pattern. What will
+[01:43] we do in the revision? We will take it
+[01:45] question by question. We will
+[01:47] understand what the question was and
+[01:49] understand why two-pointer. Why
+[01:51] two-pointer is the most important part.
+[01:54] We will look at why two-pointer and the
+[01:57] types of two-pointers, that they can be
+[02:01] different. It can be low and high. What
+[02:05] the low and high movement does, and how
+[02:07] to recognize it. We will go through
+[02:10] that flowchart once again. So, tomorrow
+[02:12] will be a revision session. Make sure
+[02:13] to watch tomorrow's lecture. Today, we
+[02:15] will do these two questions. Okay?
+[02:17] Which two questions will we do today?
+[02:19] The first will be Triplets Smaller Sum
+[02:22] and the Dutch National Flag. Both of
+[02:25] these are very important questions.
+[02:26] Both are very important questions for
+[02:29] you. First, we will do the explanation
+[02:31] for this one. Then go and check the
+[02:33] code link provided. Then we will do the
+[02:34] explanation for this one. Go and check
+[02:36] the code link. And one thing, this
+[02:38] knocking sound that you hear, this
+[02:40] sound that keeps coming, it will
+[02:42] persist for a few days. Because right
+[02:44] now, you must be seeing that my video
+[02:46] isn't there; you just see a board, the
+[02:48] video that used to be here isn't there.
+[02:51] That is because we are at home right
+[02:52] now, and there is a bit of an internet
+[02:54] issue. So when we make this side video,
+[02:57] a 1-hour video ends up being around 10
+[03:00] GB. So, editing that 10 GB video and
+[03:03] then uploading it to YouTube consumes a
+[03:05] lot of data, and it takes too much time
+[03:07] . I don't have that much internet. So,
+[03:10] I am recording directly on the iPad
+[03:11] right now. That is why you hear this
+[03:13] sound a little bit. Please bear with it
+[03:15] . It's not that loud, but I will try to
+[03:16] make sure it doesn't come. It shouldn't
+[03:17] come that much. It will come a little
+[03:18] bit. Look, if you write like this, then
+[03:20] it will touch the surface. Even on a
+[03:21] blackboard, there is some sound, right?
+[03:22] So, there will be a little bit. I will
+[03:24] try to keep it minimal. So, please bear
+[03:26] with it. Okay? Triplets smaller.
+[03:29] Now, whoever hasn't
+[03:34] watched yesterday's lecture, the 3Sum
+[03:36] lecture, they won't understand this. I
+[03:38] gave this warning beforehand. Those who
+[03:40] have watched that lecture will
+[03:41] understand this in 5 minutes. That's
+[03:43] good. Okay? What does the question say?
+[03:47] You have
+[03:49] triplets. You are given an array. Okay?
+[03:52] What is the given array? -1, 0, 1, and
+[03:57] 3. Alright then. You are given a sum
+[04:01] which is two. What do you need to tell?
+[04:04] The number of i, j, k triplets whose
+[04:09] sum is less than the given sum. Their
+[04:14] sum should be less than the given sum,
+[04:19] meaning ai + aj + ak is less than the
+[04:23] target. How many such triplets are
+[04:25] there? If there are three such, you
+[04:27] have to give the answer as three. How
+[04:28] many different triplets are like that?
+[04:30] These i, j, k are indices. They are
+[04:32] indices. Okay? These are i, j, k
+[04:35] indices. Okay? And you are told that
+[04:37] all elements in the array are distinct.
+[04:39] All elements are distinct. So, no
+[04:41] duplicates, that issue isn't there at
+[04:44] all. Those who watched yesterday's
+[04:45] lecture must understand why duplicates
+[04:47] are so important. Why am I saying this?
+[04:48] No duplicates. Okay? Again, I’m
+[04:51] saying, if you haven’t watched
+[04:52] yesterday’s Three Sum lecture, watch
+[04:54] that first. Watch that first, otherwise
+[04:56] , you won't understand this. It will be
+[04:57] a waste. Don’t waste your time on
+[04:58] this one. Pause now and go watch that
+[05:00] first. Alright? Now, for those who
+[05:03] watched yesterday’s Three Sum,
+[05:05] isn’t it exactly the same question?
+[05:07] There’s a slight twist. What did we
+[05:08] do yesterday? We found triplets. Find
+[05:13] triplets whose sum equals zero. And
+[05:17] find triplets whose sum equals a given
+[05:22] target. Equals a given target. These
+[05:26] were the two questions we did yesterday
+[05:27] . Right? And what else did we do? Sum
+[05:30] closest to the target. Closest to
+[05:33] target. So we saw
+[05:36] these three types of questions
+[05:37] yesterday. This question asks for the
+[05:41] number of triplets with a sum smaller
+[05:45] than the target. Smaller than the
+[05:49] target. One thing is certain: it’s
+[05:52] the same type of question. It’s
+[05:54] certain that a two-pointer approach
+[05:56] will be used. No one should have any
+[05:58] doubt about that. After watching
+[05:59] yesterday’s lecture, the two-sum
+[06:02] concept will apply. Just like we have
+[06:04] been doing with triplets. What have we
+[06:05] been doing with triplets? We used to
+[06:07] fix i. For every i, we used left and
+[06:10] right pointers. Based on the sum, we
+[06:13] would increase or decrease the left or
+[06:15] right pointers. We would either
+[06:17] increase or decrease them. This is what
+[06:20] we have been doing consistently in
+[06:22] Three Sum since yesterday, right?
+[06:23] That’s what we’ve been doing, right
+[06:24] ? Okay? So now look, what was the very
+[06:27] first step? In yesterday’s and
+[06:29] today’s question, sort the array,
+[06:30] brother. Sort it. If you sort it, what
+[06:33] will the array become? The array is
+[06:35] already given as sorted. But still, 0 1
+[06:39] 3, okay? What is your sum? 2. i used to
+[06:45] run from where to where? i used to run
+[06:49] from 0 to n-2. It did, right? For every
+[06:52] i, what was left? i + 1, and what was
+[06:57] right? The last element n-1, we’ve
+[06:59] been doing this since yesterday,
+[07:01] brother. Okay? After that, what did we
+[07:03] do? After that, we calculated the sum.
+[07:06] What was the sum? a [i] + a [left] + a
+[07:11] [right]. Okay? After that, we made
+[07:16] three types of decisions. How did we
+[07:18] make the decisions? Sum equals target,
+[07:25] Sum less than target. There were always
+[07:29] three conditions, right? Sum greater
+[07:31] than target. There were three
+[07:33] conditions every time. Okay? We did
+[07:36] something or the other every time.
+[07:37] Generally, we did different things
+[07:39] while speaking. According to the
+[07:41] different questions. But generally,
+[07:43] here left was incremented and here
+[07:46] right was decremented. Generally, if we
+[07:50] had to handle duplicates when sum
+[07:51] equals target, we would increment both.
+[07:54] First, we would increment left. We
+[07:57] would decrement right and keep
+[07:59] incrementing until there were no
+[08:01] duplicates. Right? We used to do this.
+[08:04] Now, according to each question, you
+[08:06] will have to change these three
+[08:07] conditions. The conditions remain the
+[08:09] same. Look, the conditions will remain
+[08:10] the same. The sum can be equal to the
+[08:12] target, less than it, or greater than
+[08:15] it. In 99%of cases, both of these will
+[08:17] remain the same. You will have to
+[08:18] change this one. You might need to
+[08:20] change things by 10%here and there.
+[08:22] Okay? Now see, what is your goal?
+[08:25] Everything up to here is the same. What
+[08:26] is your goal? Your goal is to find this
+[08:29] , right? Your goal is the target, the
+[08:32] smaller sum, and you don't have to
+[08:34] print any triplets. You just have to
+[08:37] find the number. You have to find the
+[08:40] number. So
+[08:44] , which part do you need? You need this
+[08:47] one. You need this one. Do you need
+[08:49] this one? No. Do you need this one? No.
+[08:52] So, can we take only two conditions?
+[08:55] One condition where we found the sum
+[08:57] less than the target. Combine the next
+[08:59] two conditions because if the sum is
+[09:01] equal to or greater than the target,
+[09:03] it's the same thing because what are
+[09:04] you looking for? You are looking for a
+[09:06] sum smaller than the target. Even if
+[09:08] the sum is equal to the target, it is
+[09:10] still too large. Whenever we get
+[09:12] something larger, what do we do? We
+[09:13] decrement the right. That's what we do,
+[09:15] right? Listen carefully again. You want
+[09:17] the sum to be smaller than the target.
+[09:19] If you get a sum equal to the target,
+[09:21] that means it's too large. You don't
+[09:23] want that. If you don't want something
+[09:25] large, what do you do? You decrement
+[09:27] the right. If it's smaller, you
+[09:29] increment the left. So, this is our
+[09:31] condition. This is our perfect
+[09:33] condition. This is a useless condition.
+[09:36] In this, we will increment. So, can we
+[09:39] do it like this, where we calculate the
+[09:41] sum? sum = ai + a left + a right. Now
+[09:51] if sum greater than or equal to target
+[09:57] What is this? These are both conditions
+[09:59] . These are both conditions. This one
+[10:01] is a condition and this one is also a
+[10:03] condition. It means your sum is either
+[10:05] equal to the target or greater. So we
+[10:07] don't really want that. We want it to
+[10:08] be smaller. So for smaller, just do
+[10:11] right minus minus. It's simple. There
+[10:15] are no duplicates, so no need to handle
+[10:16] them. Very good. But, but, but else,
+[10:19] what does this mean? That your sum is
+[10:22] less than the target. That's exactly
+[10:24] what we want. Now, the answer, look, we
+[10:26] definitely need this. What does that
+[10:29] mean? Let's understand with an example.
+[10:31] Now here, you have to calculate the
+[10:32] answer. But how will you calculate the
+[10:34] answer? Your i is here, your left is
+[10:38] here, and your right is here. Right?
+[10:44] Look, i is here, so -2 + 0 + 3 is what?
+[10:49] One. It's one, right? One is smaller
+[10:52] than the target. Yes, it's smaller. One
+[10:54] is smaller than two, right? Yes. Now,
+[10:56] how do we find the answer? Now, look,
+[10:58] can you do this; your left is here,
+[11:00] right is here. Right? And i is here. So
+[11:03] one triplet is your -2, 0, and 3. That
+[11:08] is one triplet. Right? So you can
+[11:11] either add one to the answer. You can
+[11:13] increment the answer. But, but look
+[11:15] very closely. Look very carefully. You
+[11:18] are saying that my i is this, my left
+[11:20] is this, and my three is this. The
+[11:23] whole array is sorted. You are saying
+[11:26] that my -2 + 0 + 3 is less than my sum.
+[11:30] That is why you are taking this as a
+[11:32] triplet. Is that correct? Listen
+[11:34] carefully to one thing. If this is the
+[11:37] left, this is the right. Whenever the
+[11:40] sum was less, whenever the sum was less
+[11:43] than the target, what did we do? We
+[11:46] used to increment the left. Right? We
+[11:49] used to increment the left. That's what
+[11:50] we did, right? See, why did we
+[11:51] increment the left? But remember why we
+[11:54] did it? We did it because if we
+[11:56] decrement the right, then if 0 + 3 is
+[11:59] less than my target, then 0 + 1 will
+[12:01] definitely be less than my target.
+[12:04] Listen again. Whenever the sum was less
+[12:07] , why didn't we just move the right
+[12:09] over here? We didn't do it because
+[12:12] whenever the sum of my left and right
+[12:14] is less than my target, then the sum of
+[12:16] everything to the left of right, if you
+[12:19] add it, will also be less. This is the
+[12:22] most basic part of the question. This
+[12:24] is the most basic part of the question.
+[12:26] When your i was here and this was here.
+[12:30] It was here, so you said, okay, -1 0 3
+[12:33] is one of my answers. Good. Will -2 0
+[12:37] and 1, and 1, and 1 also be less? Yes,
+[12:41] it will be less. Why? If -2 + 0 + 3 is
+[12:44] less than your target, then -2 + 0 +
+[12:46] anything to the left of 3 will also be
+[12:49] less, because it's sorted, right?
+[12:51] Whatever 1 is, it will be less than 3.
+[12:54] Let's assume that. So when -2 + 0 + 3
+[12:56] is less than my target, then -2 0 1
+[12:59] will also be less than the target. So
+[13:01] this should also be in the answer.
+[13:03] Right? What are you saying? Let me
+[13:05] explain to you again what I am trying
+[13:07] to say. What is it? Take a bigger array
+[13:11] , then you will understand. It's
+[13:13] possible. See, 0 1 2 3 4 5 6 7 8, okay?
+[13:22] Now write this down. 1 2 3 4 5 6 7 8 9,
+[13:27] your i = 0. So where is your i? i is
+[13:31] here. Your left is here. Your right is
+[13:35] here. That is correct. That is correct,
+[13:39] right? Okay. If you calculate the sum
+[13:43] now, 1 + 2 + 9 That comes to 12.
+[13:48] Suppose your target was 15. Assume
+[13:51] target equals 15. 12 is less than 15,
+[13:53] so you would add one to the answer that
+[13:56] 1, 2, and 9 is one of my answers. Good.
+[13:59] But if the sum of 1, 2, and 9 is less
+[14:02] than your target, then will the sum of
+[14:05] 1, 2, and 8 also be less? Yes, it will
+[14:08] be less because 8 is less than 9, right
+[14:10] . This means your 1, 2, 8 will also be
+[14:14] less. If your 1, 2, 8 is less. Now see,
+[14:17] we have kept i and left fixed. We are
+[14:19] trying to move right back and forth. If
+[14:21] the sum of my 1, 2, and 8 is less, then
+[14:23] will the sum of 1, 2, 7 be less or more
+[14:25] ? It will be less. It will be less.
+[14:27] This will also come in the answer. 1 2
+[14:29] 7, similarly if you find any such left
+[14:32] and right where the sum of i, left, and
+[14:35] right is less, then the sum of all
+[14:37] elements between left and right will be
+[14:40] less. Listen again, right now left is
+[14:42] here and right is here. But if you
+[14:45] place the right pointer anywhere here,
+[14:47] the sum will be lower. If you place the
+[14:50] right at eight, then lower: 7, 6, 5, 4,
+[14:53] 3, 2, so 0 and 1—these are your I and
+[14:56] left. Zero and one. These are your I
+[14:59] and left. Along with this, if you keep
+[15:01] any right from two to eight, the sum
+[15:04] will be lower. That is why, whenever we
+[15:07] get a sum less than the target.
+[15:11] Whenever we get a sum less than the
+[15:13] target, we don't just do answer equals
+[15:16] answer plus one. How many elements can
+[15:18] come in between? See, your left is one.
+[15:21] How much is this? Count how many
+[15:25] elements are there from left plus one
+[15:29] to the right that you found. 1, 2, 3, 4
+[15:34] , 5, 6, 7; why did it come? This seven
+[15:39] came from 8-1, doing 8-1 equals 7. How
+[15:43] many numbers are there between any two
+[15:44] numbers? By subtracting the low number
+[15:47] from the high number. So, how many
+[15:49] numbers are there between one and eight
+[15:51] ? So, there are numbers 2, 3, 4, 5, 6,
+[15:53] 7. You have to do 8-1. That is why you
+[15:56] should not do this. This is useless.
+[15:59] Answer equals answer plus right minus
+[16:04] left. Yes, right minus left. Did you
+[16:08] understand why we are doing this? Now
+[16:10] that is done once. Now look. If you
+[16:13] have done this, then this left's work
+[16:15] is finished. This left has already
+[16:16] formed pairs with whoever it could.
+[16:19] Okay? Now you have to increment the
+[16:21] left, which we used to do. Which is
+[16:23] that if the sum was less than the
+[16:25] target, we used to increase the left.
+[16:27] But before increasing the left, we
+[16:30] calculated that whatever pairs this
+[16:33] left could form with any right, we
+[16:35] counted them in our answer. Now we will
+[16:39] increment the left here and do similar
+[16:42] work for this. Did you understand? Why
+[16:44] are we doing this? Why did we add to
+[16:45] the answer like that? After this, we
+[16:47] will increment the left because that is
+[16:49] what we used to do. So, look, did the
+[16:52] condition remain the same or not? You
+[16:53] only have two conditions. Sum less than
+[16:56] target and sum greater than or equal to
+[16:58] target. So, there are the same three
+[17:00] conditions for you. You are doing the
+[17:01] same work. But before doing the work,
+[17:03] you are doing whatever you need to do
+[17:04] with your answer. Okay? Understood? If
+[17:07] anyone didn't understand, please
+[17:08] comment. I will explain it again
+[17:10] tomorrow. Understanding is very
+[17:11] important. That’s right. So, this is
+[17:13] its pseudo-code. You all must have
+[17:15] understood the pseudo-code. The code
+[17:16] from yesterday and a simple link to the
+[17:18] code will be available here. Go and
+[17:19] take a look at that. Time complexity
+[17:22] again, order of N and order of one
+[17:24] space. This is the time. Okay? No,
+[17:28] sorry, order of N², yes, look at
+[17:29] yesterday's lecture and you will
+[17:31] understand. Why N², N² time, order of
+[17:33] one space, that is the question. Come
+[17:36] to the next question. Dutch National
+[17:40] Flag. Okay? Now, this is a different
+[17:43] type of question. The three-term
+[17:45] approach we were doing is a different
+[17:46] type of question. In my opinion, of all
+[17:47] the questions we've done in the sheet
+[17:49] so far, this is the most unique one.
+[17:50] Okay? So, what are you asked to do in
+[17:53] this? It says you are given an array.
+[17:55] Okay, an array is given. Okay? It says
+[18:01] there are only three types of elements
+[18:03] in the array. 0, 1, 2, well, this is
+[18:06] not sorted. So it could be in any order
+[18:08] , like one, zero, zero, two, zero, one,
+[18:11] it could be like that. Okay? It said
+[18:14] you should Rearrange the array.
+[18:17] Do it in-place. So
+[18:23] that all the zeros come together. All
+[18:26] the ones come together. After that, all
+[18:28] the twos come together. Let the array
+[18:30] become like this. Do it like this.
+[18:33] Rearrange, do it in-place, and do it
+[18:37] without sorting. You have to do it
+[18:40] without sorting. Do it without sorting.
+[18:44] This is what you are told in the
+[18:46] question to do. First of all, first of
+[18:48] all, which pattern will apply to this?
+[18:50] How to identify that. Is it an array
+[18:53] question? Yes. Is it sorted? No. But
+[18:58] okay. Okay. It is not sorted. Can we
+[19:01] sort it? Can we sort it? No. The
+[19:04] question said not to sort. Is it a
+[19:07] rearrangement question? Is "rearrange"
+[19:09] mentioned in the question? You have to
+[19:11] do it. Are you understanding? Yes. Yes.
+[19:13] It is a rearrangement question. Do you
+[19:15] have to do it in-place? Meaning no
+[19:17] extra space. No extra space. Yes. So
+[19:21] look, most conditions for two pointers
+[19:23] are satisfied. It is an array question
+[19:25] too. The sorted one didn't get
+[19:27] satisfied. But "rearrange" is written
+[19:30] and you have to do it in-place, so in
+[19:32] my opinion, there is a 90%chance it is
+[19:35] a two-pointer question. This is a
+[19:37] two-pointer question. You have been
+[19:39] given this directly in the question.
+[19:40] Okay? Now look, there are two or three
+[19:44] ways to solve this question. First is
+[19:47] the brute force. First is the brute
+[19:50] force. Right? Brute force. You
+[19:52] understand the question now, right? You
+[19:53] have to bring all the zeros to one side
+[19:55] . You have to create an array of ones
+[19:56] and twos like this. For such an array,
+[19:58] what should you do first as a brute
+[20:00] force? I think many people must have
+[20:02] understood the brute force approach for
+[20:04] this. Create three arrays. Create three
+[20:08] separate arrays. Create three separate
+[20:11] arrays. This is the array for zeros.
+[20:15] This is the array for ones. This is the
+[20:16] array for twos. So, in your main array,
+[20:19] take all the zeros and put them here.
+[20:23] So these become 0 0 0, take all the
+[20:25] ones and put them here, so these become
+[20:28] 1 1, and put all the twos here, so
+[20:30] these become two two. After that, write
+[20:32] all the zeros from this into your main
+[20:35] array, then write all the ones from
+[20:37] this into your main array. Write all
+[20:39] the twos from this into the main array.
+[20:41] So, this is done. What is its time
+[20:43] complexity? O (n) and space complexity
+[20:46] is Order of n because you are creating
+[20:48] separate arrays, so that was the brute
+[20:51] force. Everyone must have understood
+[20:53] this. Optimized, optimized, optimized
+[20:57] —now in this, we do the work we were
+[21:01] doing in brute force a bit faster. What
+[21:05] were you doing? You were creating
+[21:06] arrays and writing zeros in them. But
+[21:08] why is there a need to write zeros? Do
+[21:10] one thing. Take three variables. count0
+[21:14] = 0, count1 = 0, count2 = 0 and
+[21:17] traverse the whole array once. Traverse
+[21:21] the entire array once and count them.
+[21:23] So you will understand that I have 4
+[21:25] zeros. 3 ones and 2 twos. Now write
+[21:29] into the array based on these variables
+[21:31] . You know that there are four zeros in
+[21:33] your entire array. Three ones. Two twos
+[21:36] . So just 0 0 Write three ones in the
+[21:40] array. Anywhere in the array, look, the
+[21:42] total size of the array will be 4 + 3 =
+[21:44] 7 + 2 = 9; that is certain because the
+[21:45] variables were created by counting from
+[21:47] this array itself. So just write it
+[21:49] like this, overwrite the array. This is
+[21:51] your final array. This is your final
+[21:54] array. Right? How much time complexity
+[21:56] did this take? Order of n. How much
+[21:58] space did this take? Order of one. No
+[22:00] space was used, man. Where is the space
+[22:01] ? There is space for Three variables
+[22:03] are constant. So this
+[22:05] is one of the best approaches. This is
+[22:07] one of the best approaches. If you
+[22:09] explain this in any interview, the
+[22:10] interviewer won't be able to argue with
+[22:12] you because the two-pointer approach we
+[22:14] are learning is the same approach. That
+[22:16] also has the same time complexity and
+[22:18] same space complexity. If you write
+[22:20] this in an interview, no one will be
+[22:23] able to argue. But if by chance they do
+[22:27] , and say, "Tell me the two-pointer
+[22:29] approach," then for the specific thing
+[22:31] we're learning this for, this becomes
+[22:33] the best approach. Let me explain why
+[22:37] this is the best approach. How many
+[22:39] passes are you doing here? What do you
+[22:42] mean by passes? How many times are you
+[22:44] going through the whole array? First,
+[22:46] you traversed the entire array once to
+[22:48] create these zeros, ones, and twos. It
+[22:50] only gets created that way. You have to
+[22:51] go through the whole array once for it
+[22:52] to happen. So that's one. And then you
+[22:55] passed through the array again. To
+[22:56] overwrite that there are four zeros. So
+[22:59] we wrote them in the first four
+[23:00] positions. Then we wrote them in the
+[23:01] next three. Then in the next two. So
+[23:03] you had to do two passes. Meaning you
+[23:05] had to go through the entire array
+[23:07] twice like that. Right? It doesn't make
+[23:08] a huge difference, but you had to do it
+[23:10] . Right? In the best approach, you only
+[23:13] do one pass. Meaning you go from the
+[23:15] start to the end of the array, and the
+[23:16] whole array gets sorted. So this is a
+[23:18] single-pass approach. That is why it is
+[23:19] the best approach. So the interviewer
+[23:21] might tell you to do a single pass.
+[23:23] Explain the single-pass approach. This
+[23:27] is the only approach for a single pass.
+[23:30] Right? Explain the single-pass approach
+[23:32] . What have we understood so far? We
+[23:35] need to sort the array. Right? And we
+[23:39] need to do it in a single pass. We
+[23:42] shouldn't use space. Two-pointer will
+[23:45] be used. Two-pointer will be used.
+[23:47] Right? Let me open the question once so
+[23:50] I can get the problem statement for it.
+[23:53] Get an example. Oh, you need an example
+[23:55] , right? Right? We have this example.
+[24:04] We have the example: 2, 0, 2, 1, 0,
+[24:08] very good. Okay, so how do we use two
+[24:14] pointers in this? So look, how should
+[24:17] your final array turn out? Once your
+[24:20] final array is formed, it will look
+[24:22] like this: 0, 1, 2, 3, 4, 5, so what
+[24:28] will your final array look like? There
+[24:33] will be two zeros, two ones, and two
+[24:36] twos. It will look just like that,
+[24:37] right? Now, pay attention to this. This
+[24:40] is your zero region. This is your zero
+[24:43] region. This is your two region. This
+[24:47] is your one region. Right? So, this is
+[24:51] zero. This is one, and this one here is
+[24:54] two. So, whatever array you create,
+[24:56] your final array is divided into three
+[24:58] parts. You see, there is a zero region.
+[25:01] There is a one region and a two region.
+[25:03] I mean, the array will start, and it
+[25:07] will come to a zero. Until the end of
+[25:10] zero. Then one will begin. One will end
+[25:16] . Two will begin, and two will end. Now
+[25:23] see, your array will look like this,
+[25:25] won't it? The array will start
+[25:26] somewhere, which will be from zero. But
+[25:28] that's okay. So, the array will start
+[25:31] somewhere. The array will run up to
+[25:33] here, to zero. Then one will start. One
+[25:35] will also end eventually. Then right
+[25:37] after that, two will start and two will
+[25:39] end. So, this was your zero area. This
+[25:41] one for one, this one for two. This is
+[25:43] what's happening, right? In this case,
+[25:45] what is it? What is your start? Your
+[25:47] start index is zero. At which index did
+[25:51] zero end? Zero ended at this index, at
+[25:53] one. At one. At which index did one
+[25:55] begin? At two. At which index did one
+[25:57] end? At three. At which index did two
+[25:59] begin? At four. And at which index did
+[26:01] two end? At five. Okay? Did everyone
+[26:04] understand this much or not? Up to here
+[26:06] . Okay? Now, let's do the next part.
+[26:09] The video will continue right on this.
+[26:11] Look, did everyone understand up to
+[26:13] here that your array is divided? Your
+[26:15] array is divided. It is divided into
+[26:17] chunks. Into zero, into one, into two,
+[26:19] for everything. Now suppose, let's just
+[26:23] suppose that the array you are given,
+[26:26] your input array, the input array given
+[26:29] to you is 2 0 2 1 0 0 1 2 5, let's
+[26:38] assume this region here is already
+[26:41] given to you somewhere. Along with that
+[26:44] , this region is also given to you.
+[26:48] What I am trying to say is, suppose
+[26:51] this region...sorry, my recording went
+[26:54] off. Okay? So, what was I just saying?
+[26:57] You have your regions in the array.
+[26:59] Right? So, if we take three pointers,
+[27:03] like this, and assume something. Look,
+[27:06] you need to process this entire array.
+[27:08] Rearrange it. Let's assume that there
+[27:11] is some part to the left and some part
+[27:13] to the right of this array. Right? We
+[27:16] say that wherever the array starts,
+[27:19] let's assume it's a huge infinite array
+[27:21] . You only need to worry about this
+[27:24] part. But this array is infinite. I'm
+[27:26] just telling you for the sake of
+[27:27] explanation. So, assume that from the
+[27:31] start to low -1, everything is zero.
+[27:36] Assume everything here is zero. This is
+[27:39] in its correct form. Good. Also assume
+[27:43] that from high +1 to the end,
+[27:46] everything is two, so it's sorted. This
+[27:50] is also in its correct form. So, from
+[27:52] here to here, everything is two. Good.
+[27:54] You need to sort the middle part. You
+[27:56] need
+[27:59] to sort the middle part. Ideally, what
+[28:02] should have been there is that the
+[28:04] middle part should all be ones.
+[28:07] That’s what it should be, right? If
+[28:08] we say the array is stuck somewhere in
+[28:10] the middle. Here, everything is zero.
+[28:12] Here, everything is two. So, there
+[28:14] should be ones here. Right? So, your
+[28:17] problem has now shrunk. Your problem is
+[28:19] slowly getting smaller. Getting smaller
+[28:21] . Look, you are a teacher. All the
+[28:23] topper students are standing here. All
+[28:24] the failing students are standing here.
+[28:26] You are given that average students
+[28:28] should be in the middle. So, if only
+[28:30] averages were here, it would be fine.
+[28:33] If only averages were here, everything
+[28:34] would be fine. But just think like a
+[28:37] human. Think like a teacher. Think
+[28:39] carefully about it. All the toppers are
+[28:41] here. All the toppers are here. All the
+[28:45] failures are here. You are the teacher.
+[28:48] You have to arrange them. So, if you
+[28:50] see a failure here, what will you say?
+[28:52] Go and stand at the very end. That's
+[28:54] correct. What will you say if you see a
+[28:56] topper? Go and stand at the beginning.
+[28:58] What will you say to a failure? Go and
+[29:00] stand at the end. Yes, this is an
+[29:02] average student. One is an average
+[29:03] student. One
+[29:05] should have been right here. Leave the
+[29:06] one. Leave the average alone. Then ask
+[29:08] them, "Hey, what are you doing here?"
+[29:09] Go and stand with the topper at the
+[29:12] start. That is what we are going to do.
+[29:13] Okay?
+[29:15] That is what we are going to do. Did
+[29:17] you understand? Now, look, what did I
+[29:20] say? Low = 0. Mid = 0. High = n-1. What
+[29:31] did we say? What is the range of zero?
+[29:33] From start
+[29:36] to low -1, everything is zero. What is
+[29:42] the range of two? It's not high +1 at
+[29:46] high. From +1 to the end, whatever the
+[29:48] end is, let it be infinite. There is no
+[29:50] problem. Here is the range of two. What
+[29:52] will be the range of one? Then what
+[29:54] will be the range of one? From low to
+[29:58] mid -1. That will be the middle range.
+[30:02] Now, one range is left in this. See, if
+[30:04] you look at the three pointers, one
+[30:06] range is left. We covered start to low-
+[30:09] 1, so this part is covered. We covered
+[30:11] high +1 to end, so this part is covered
+[30:13] too. Low to mid -1, this part is also
+[30:16] covered. But this range is left. This
+[30:18] is the range that
+[30:20] needs to be sorted. This is the range
+[30:22] we need to sort. So, this is the range
+[30:24] we need to sort. We need to sort from
+[30:27] mid to high. This is our problem. This
+[30:30] is what is problematic. This is our
+[30:33] problematic area. Understand again with
+[30:36] an example. What am I saying? Look at
+[30:38] the example. Is start to low -1, let's
+[30:42] assume it's -1. Is everything up to
+[30:45] here zero? Yes, we have already assumed
+[30:46] that everything is zero. Very good.
+[30:47] High +1 to end, everything here is two.
+[30:50] We have already assumed that everything
+[30:52] here is two. Low to mid -1, well, it
+[30:55] has no significance right now.
+[30:57] Everything from 0 to -1 is one. There
+[30:59] is no reason for it right now. So, we
+[31:01] don't know about it. Mid to high. Mid
+[31:03] to high, meaning 0 to 5, is everything
+[31:05] unsorted? Is it problematic? Yes, it is
+[31:07] problematic. You can see that it's all
+[31:09] jumbled up. It is not in order, so this
+[31:11] is what needs to be sorted. This is
+[31:13] what needs to be sorted. Okay? Now, the
+[31:15] teacher strategy I mentioned: if you
+[31:17] see a topper, try to send them to the
+[31:19] start. If you see a failure, try to
+[31:21] send them to the end. We will do the
+[31:23] same thing now. So, what is our
+[31:25] problematic area? Mid = 0. i is n-1.
+[31:31] Now, this needs to be sorted. So why
+[31:34] don't we run mid from zero to the end?
+[31:37] The teacher would do this, right? The
+[31:39] teacher will go through the entire
+[31:40] class. The teacher will check every
+[31:42] student one by one. Check every student
+[31:44] one by one. Until when? From mid to
+[31:46] high. Why? Because we have assumed high
+[31:48] plus one to end is sorted. High plus
+[31:50] one to end is sorted. And it will
+[31:52] always remain sorted. We will make sure
+[31:54] of that. See, you might be thinking,
+[31:56] how did we just assume this? Why assume
+[31:58] it? Well, this is an algorithm. The
+[32:00] name of this algorithm is the Dutch
+[32:01] National Flag. Right? So, this
+[32:03] algorithm has been designed. You will
+[32:05] have to follow it. We haven't just
+[32:07] assumed this for no reason. We will
+[32:08] make sure that this remains true. It
+[32:10] must be true every single time. So, in
+[32:12] every case, in every iteration, these
+[32:14] four things must be true. Right? Now,
+[32:16] let's see. What are we doing? We are
+[32:20] running mid from zero to the end. Right
+[32:23] ? So, we will go from mid to high. Okay
+[32:27] ? Now, mid will run up to high. Now
+[32:30] look, there can be three cases for
+[32:32] array of mid, right? What can you find
+[32:34] in array of mid? First, you can find a
+[32:36] zero, then you can find a one, and then
+[32:39] you can find a two. You can only find
+[32:41] three things, right? The array only has
+[32:42] three types of elements. Right? Let's
+[32:43] see what happens in each case one by
+[32:45] one. What was the first thing I said?
+[32:47] The teacher found a topper. So, the
+[32:48] teacher will tell the topper to go and
+[32:50] stand with the other toppers. So the
+[32:52] teacher will say, where the topper is
+[32:54] standing, right here, you go and stand
+[32:56] after this. Go and stand after him. And
+[32:59] what about the boy who is currently
+[33:01] there? What will we do with that boy?
+[33:02] We will swap that boy. So look, see,
+[33:06] look again, look again, if I am
+[33:10] the teacher, I will say, if you are a
+[33:14] zero, go to A of low. Look again, where
+[33:17] are the zeros? Zeros are up to low
+[33:19] minus one. So what is the next empty
+[33:21] space for a zero? We are assuming up to
+[33:23] low minus one is already filled. The
+[33:25] next empty space is at low. Right? We
+[33:28] will say swap A of low and A of mid
+[33:30] where we currently are. Swap them. What
+[33:34] did this achieve? The zero in the
+[33:37] middle went to low first. Right? It
+[33:39] went to low first. The zero in the
+[33:42] middle went to low first. Right? That's
+[33:45] good. And Will anything come from low?
+[33:49] What can
+[33:51] come from low? Can a zero come from low
+[33:53] ? No. Why? Because where was The zero
+[33:56] was up to low-1. The zero was
+[33:59] up to low-1. A zero cannot come from
+[34:01] low. Can a two come from there? no, no.
+[34:04] Two is from high plus one to
+[34:06] the end. What can come from low? Only a
+[34:08] one can come from low, brother. Only a
+[34:09] one can come from low. Only a one can
+[34:11] come from low. And if a one is coming,
+[34:13] then it's great, because we need a one
+[34:14] in the middle anyway. So, nothing that
+[34:16] causes a problem can come from low.
+[34:19] Only a one can come from low. We are
+[34:21] sending a zero, and a one is coming. So
+[34:23] , very good. Do this. Increase low.
+[34:26] Because now the range of zeros has
+[34:28] increased. Increase mid as well. Mid's
+[34:30] job is done. A one has arrived here. We
+[34:32] needed a one. If we find a one at A mid
+[34:34] , that's the best case. Best case, we
+[34:36] only needed a one. We only need a one,
+[34:37] brother. There is already a zero. There
+[34:39] is a two here. If we find all ones here
+[34:41] , that's great. Good. We find ones in
+[34:43] all of them. Increase mid. No need to
+[34:46] do anything. Look at this one. This is
+[34:48] a special case. You found a two. So
+[34:50] where can we send the two? Where should
+[34:52] the two be sent? It must be sent to the
+[34:53] end. Where the two is standing. Where
+[34:55] is the two standing? Where is the two's
+[34:56] end standing? The two is standing at
+[34:59] high + 1 and the end. Right? So if high
+[35:02] is here and high + 1 is here, then it's
+[35:05] full of twos from here. There are many
+[35:08] twos. So where do we put the two? We
+[35:10] will put the two right before it. So
+[35:11] bring the two and place it here. Bring
+[35:13] it and place it here. Bring it and
+[35:14] place it here. Is that correct or not?
+[35:18] Bring the two and place it here. So, my
+[35:20] internet keeps disconnecting. Right?
+[35:24] Please have a little patience. Sorry.
+[35:27] Yes. Now, where are we sending this two
+[35:30] ? We are sending it to the end. Right?
+[35:33] So, one thing you must have understood
+[35:37] is that we swapped A mid and A high.
+[35:41] Okay, once we swapped them, what were
+[35:43] we doing in the first one? We were
+[35:45] swapping in the first one as well. Very
+[35:46] good. And we were incrementing both. So
+[35:48] , will we do the same thing here?
+[35:51] Should we say, increment mid, brother,
+[35:53] and high won't increase anymore? High
+[35:55] will only decrease. High is coming from
+[35:56] the opposite side. Well, we can't do
+[35:59] that. Why can't we? Understand this
+[36:01] very carefully. What were we expecting
+[36:04] from array of low? We have already
+[36:06] proven that only one could come from
+[36:08] array of low. Why? Because zero was up
+[36:11] to low minus one. From low to mid it
+[36:13] was one, so one would come from here.
+[36:15] Right? What can come from high? What
+[36:17] can come from high? Look at that flow
+[36:19] chart again. What is in high? See, from
+[36:23] mid to high, this is the high area.
+[36:26] This area is problematic, brother.
+[36:27] There is nothing deterministic in this.
+[36:30] What did we say? From start to low
+[36:32] minus one, there is zero. From high
+[36:34] plus one to end, there is two. From low
+[36:36] to mid minus one, there is one. But
+[36:38] this area is problematic. So, anything
+[36:40] can come from high. Zero, one, or two;
+[36:43] anything can come from high. Anything
+[36:46] can come. Anything can come. So,
+[36:49] anything can come from high. So, you
+[36:52] have to decrease high because what have
+[36:54] we just put in high? We have put two in
+[36:56] high. So, it has become part of the two
+[36:58] family. So, now we will bring high here
+[37:00] , and it becomes high minus one. That
+[37:02] is a very good thing. We should do high
+[37:04] minus minus. But we won't do anything
+[37:06] to mid. Why won't we do anything to mid
+[37:08] ? Because if a zero has come from there
+[37:11] , you will have to do this again. If a
+[37:13] one has come here, you will have to do
+[37:15] this again. If a two has come from
+[37:17] there, you will have to do this again.
+[37:19] So, because that area is problematic
+[37:21] and we don't know what has come from
+[37:23] high, we won't do anything to mid and
+[37:25] we will stop. And until when will this
+[37:28] whole story continue? What is the
+[37:29] problematic area? From mid to high. So,
+[37:33] as soon as mid becomes greater than
+[37:36] high, we will stop doing this. We will
+[37:40] stop. Let's do
+[37:43] a dry run, you all will understand
+[37:45] completely. This is a bit of a hard
+[37:47] algorithm. I agree, it's very hard. But
+[37:50] we have to do it.
+[37:53] Okay? 2 0 2 1 0 0 1 2 3 4 5 What did I
+[38:04] say? Increase low, low = 0, mid = 0.
+[38:12] High = n-1 5, how long to run mid?
+[38:16] Until it crosses high. Very good. Come
+[38:19] on, run it. What is mid = 0? What is
+[38:23] mid = 0? It's two. What did we do with
+[38:25] two? We used to swap mid and high. We
+[38:28] used to swap mid and high. That's what
+[38:31] we did, right? We used to swap mid and
+[38:34] high. We will swap now. So first of all
+[38:37] , what was here? There was a two here
+[38:40] and a zero here. Swap the mid and the
+[38:44] high. So we wrote two here. We wrote
+[38:49] zero here. And we decreased high by one
+[38:51] . We decreased high by one. We
+[38:54] decreased high by one, but do we
+[38:56] increase mid? No, we don't increase mid
+[38:58] because we don't know what came from
+[38:59] there; anything could come. That's why
+[39:01] we will go to the next iteration. Mid
+[39:03] equals 0 again, mid hasn't increased.
+[39:05] Now look, a zero has come. What were we
+[39:07] supposed to do? Swap mid and low. Look
+[39:09] here, mid is also zero, low is also
+[39:11] zero, so there's no need, a swap will
+[39:14] keep it the same, and we have to
+[39:16] increment both. Very good! So increment
+[39:18] both, mid and low. Make it one. Mid is
+[39:22] equal to one. At mid = 1, a zero came
+[39:25] again. What needs to be done? Swap both
+[39:27] . Both are the same, so it won't make a
+[39:28] difference. Both need to be incremented
+[39:29] . Good. Increment both. Make it two.
+[39:32] Mid = 2. At mid = 2, a two
+[39:37] has come. Now, when a two comes, what
+[39:39] do we do? Swap with whom? With high. So
+[39:43] we will swap it with high = 4. So when
+[39:47] we swap with four, this happens, we put
+[39:49] two at four, and decrease high. We will
+[39:52] decrease high, but we won't increment
+[39:54] mid. Very good. So mid = 2, what is at
+[39:57] mid = 2? One. What is one? Best case.
+[40:00] Very good. Just increase mid, brother.
+[40:01] Just need to increase mid. Just need to
+[40:03] increase mid
+[40:04] . Good. Now mid equals three, mid
+[40:08] equals three. Watch carefully. Watch
+[40:11] carefully. Has it crossed the high? Not
+[40:13] crossed yet. It is equal. We can do it.
+[40:15] Mid equals to high, there's a one again
+[40:17] . Very good. Very good. Increase the
+[40:19] mid. Increase the mid. Now look, mid is
+[40:21] equal to four. Mid equals four, has mid
+[40:25] crossed three? Yes, it has increased.
+[40:28] This means the problematic area we
+[40:30] started with, mid to high, is now
+[40:32] solved. Exit the program. Now see, is
+[40:35] your array sorted? Is your array sorted
+[40:38] ? Has your zero come here? Has your one
+[40:40] come here? Has your two come here? Yes,
+[40:42] it has. Then return it. So that is the
+[40:46] complete explanation. I think we've
+[40:48] already written the pseudo-code and you
+[40:51] have seen it. Code link will be in the
+[40:53] description. So these are both
+[40:55] questions. Very important questions. I
+[40:57] am saying it repeatedly. They are
+[40:58] important questions. Watch it again.
+[41:00] Watch repeatedly, understand it. Submit
+[41:02] it and yes, make sure to submit. You
+[41:05] can take some reference from the code
+[41:07] link. Whether it's C ++, Java, or
+[41:09] Python, you can refer to all those. But
+[41:12] do make sure to submit. Do make sure to
+[41:14] submit. See you tomorrow.
