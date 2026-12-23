@@ -144,14 +144,40 @@ def parse_all_video():
 
 
 
-# test the code
-processed_videos = parse_all_video()
 
-print("Total videos:", len(processed_videos))
 
-print("First video:", processed_videos[0]["title"])
+def save_processed_videos(processed_video):
+    output_dir = Path("data/processed")
+    
+    output_dir.mkdir(parents=True , exist_ok=True) 
+    output_file = output_dir / "processed_transcripts.json"
+    with open(output_file , "w" , encoding="utf-8") as file:
+        json.dump(
+            processed_video,
+            file ,
+            indent=2,
+            ensure_ascii=False
+        )
+        
+    print("✅ Processed transcripts saved succesfuly")    
+    
+    
+    
+    
 
-print("First video segments:",
-      len(processed_videos[0]["segments"]))
+    
+if __name__ == "__main__":
 
-print("Last video:", processed_videos[-1]["title"])
+    processed_videos = parse_all_video()
+
+    print("Total videos:", len(processed_videos))
+
+    save_processed_videos(processed_videos) 
+    with open("data/processed/processed_transcripts.json",
+          "r", encoding="utf-8") as file:
+
+     saved_data = json.load(file)
+
+print("Videos saved:", len(saved_data))
+print("First video:", saved_data[0]["title"])
+print("Last video:", saved_data[-1]["title"])  
