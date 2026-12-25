@@ -3,17 +3,28 @@ def build_candidate_blocks(segments, max_chars=500, max_gap=10):
     """
     Groups fragmented transcript segments into candidate text blocks.
 
-    These are NOT final semantic chunks.
-    They will be used for embedding-based boundary detection.
+    Each block preserves original segment IDs and timestamps.
+    These are candidate blocks, NOT final semantic chunks.
     """
 
     blocks = []
     current_segments = []
+    current_segment_ids = []
     current_text = ""
     start_time = None
     previous_time = None
 
-    for segment in segments:
+    def save_block():
+        """Save the current candidate block with source references."""
+        blocks.append({
+            "block_id": len(blocks) + 1,
+            "start_time": start_time,
+            "end_time": previous_time,
+            "segment_ids": current_segment_ids.copy(),
+            "text": current_text.strip()
+        })
+
+    for segment_id, segment in enumerate(segments):
         timestamp = segment["start"]
         text = segment["text"].strip()
 
@@ -35,13 +46,10 @@ def build_candidate_blocks(segments, max_chars=500, max_gap=10):
         )
 
         if should_split:
-            blocks.append({
-                "start_time": start_time,
-                "end_time": previous_time,
-                "text": current_text.strip()
-            })
+            save_block()
 
             current_segments = []
+            current_segment_ids = []
             current_text = ""
             start_time = None
 
@@ -49,15 +57,13 @@ def build_candidate_blocks(segments, max_chars=500, max_gap=10):
             start_time = timestamp
 
         current_segments.append(segment)
+        current_segment_ids.append(segment_id)
         current_text += " " + text
         previous_time = timestamp
 
-    # Save the final block
+    # Save the final block.
     if current_segments:
-        blocks.append({
-            "start_time": start_time,
-            "end_time": previous_time,
-            "text": current_text.strip()
-        })
+        save_block()
 
     return blocks
+

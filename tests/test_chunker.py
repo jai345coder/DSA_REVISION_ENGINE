@@ -23,3 +23,5 @@ for index, block in enumerate(blocks, start=1):
     print(f"Time: {block['start_time']} - {block['end_time']}")
     print("START:", block["text"][:150])
     print("END:", block["text"][-150:])
+    print("Block ID:", block["block_id"])
+    print("Segment IDs:", block["segment_ids"])
