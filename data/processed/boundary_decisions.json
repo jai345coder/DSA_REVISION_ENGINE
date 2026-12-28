@@ -1,0 +1,219 @@
+{
+    "video_title": "The Best and Fastest Way To Learn DSA in 2026 | DSA Patterns by IITian",
+    "total_blocks": 43,
+    "total_windows": 14,
+    "total_boundaries": 42,
+    "total_decisions": 42,
+    "decisions": [
+        {
+            "boundary_id": "B1_B2",
+            "decision": "CONTINUE",
+            "reason": "Both blocks are part of the introductory remarks and motivation for learning DSA."
+        },
+        {
+            "boundary_id": "B2_B3",
+            "decision": "CONTINUE",
+            "reason": "Block 3 continues the same motivational argument about the necessity of DSA, still within the introduction."
+        },
+        {
+            "boundary_id": "B3_B4",
+            "decision": "CONTINUE",
+            "reason": "Block 4 remains within the introductory section, providing an analogy to reinforce the motivation, not a new teaching unit."
+        },
+        {
+            "boundary_id": "B4_B5",
+            "decision": "CONTINUE",
+            "reason": "Block 5 continues the same English‑learning analogy introduced in block 4."
+        },
+        {
+            "boundary_id": "B5_B6",
+            "decision": "CONTINUE",
+            "reason": "Block 6 continues the same analogy and discussion from block 5."
+        },
+        {
+            "boundary_id": "B6_B7",
+            "decision": "CONTINUE",
+            "reason": "Block 7 is a direct continuation of the analogy and argument started in block 6."
+        },
+        {
+            "boundary_id": "B7_B8",
+            "decision": "CONTINUE",
+            "reason": "Continues discussion on topic-wise learning analogy."
+        },
+        {
+            "boundary_id": "B8_B9",
+            "decision": "CONTINUE",
+            "reason": "Still discussing mastery of arrays."
+        },
+        {
+            "boundary_id": "B9_B10",
+            "decision": "CONTINUE",
+            "reason": "Continues explanation of topic-wise approach."
+        },
+        {
+            "boundary_id": "B10_B11",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Introduces new concept of DSA patterns."
+        },
+        {
+            "boundary_id": "B11_B12",
+            "decision": "CONTINUE",
+            "reason": "Block 12 continues the discussion of DSA patterns introduced in block 11, providing examples of specific patterns."
+        },
+        {
+            "boundary_id": "B12_B13",
+            "decision": "CONTINUE",
+            "reason": "Block 13 continues explaining the application of patterns and their benefits, directly following block 12."
+        },
+        {
+            "boundary_id": "B13_B14",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 14 shifts focus to outlining the course structure and phases, marking a new teaching unit."
+        },
+        {
+            "boundary_id": "B14_B15",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 15 introduces Phase One as a distinct unit, starting a new segment of the lesson."
+        },
+        {
+            "boundary_id": "B15_B16",
+            "decision": "CONTINUE",
+            "reason": "Both blocks discuss Phase One planning and basic DSA teaching, continuing the same unit."
+        },
+        {
+            "boundary_id": "B16_B17",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 17 introduces Phase Two and pattern sheet instructions, marking a new teaching unit."
+        },
+        {
+            "boundary_id": "B17_B18",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 18 shifts to basics of programming language fundamentals, distinct from Phase Two patterns."
+        },
+        {
+            "boundary_id": "B18_B19",
+            "decision": "CONTINUE",
+            "reason": "Block 19 continues the same teaching unit on programming basics, elaborating on variables and introducing loops."
+        },
+        {
+            "boundary_id": "B19_B20",
+            "decision": "CONTINUE",
+            "reason": "Block 20 continues the discussion of loops, providing examples and deeper explanation, still within the same unit."
+        },
+        {
+            "boundary_id": "B20_B21",
+            "decision": "CONTINUE",
+            "reason": "Block 21 continues the explanation of functions, a topic introduced in block 20, remaining part of the same teaching unit."
+        },
+        {
+            "boundary_id": "B21_B22",
+            "decision": "CONTINUE",
+            "reason": "Block 22 continues the discussion on functions and introduces recursion, which is a direct extension of the topic covered in block 21."
+        },
+        {
+            "boundary_id": "B22_B23",
+            "decision": "CONTINUE",
+            "reason": "Block 23 starts by further explaining recursion (continuing block 22) before transitioning to data types, keeping the teaching unit cohesive."
+        },
+        {
+            "boundary_id": "B23_B24",
+            "decision": "CONTINUE",
+            "reason": "Block 24 picks up from the discussion on hashmaps in block 23 and continues the overview of topics and scheduling, remaining within the same teaching unit."
+        },
+        {
+            "boundary_id": "B24_B25",
+            "decision": "CONTINUE",
+            "reason": "Both blocks discuss the choice of programming language for teaching DSA, continuing the same topic."
+        },
+        {
+            "boundary_id": "B25_B26",
+            "decision": "CONTINUE",
+            "reason": "The discussion transitions from C++ to Java but remains within the same language selection unit."
+        },
+        {
+            "boundary_id": "B26_B27",
+            "decision": "CONTINUE",
+            "reason": "The narrative moves to Python while still covering language options, staying in the same teaching unit."
+        },
+        {
+            "boundary_id": "B27_B28",
+            "decision": "CONTINUE",
+            "reason": "Both blocks discuss language choice and recommendations, continuing the same teaching unit."
+        },
+        {
+            "boundary_id": "B28_B29",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 29 shifts focus from language recommendation to introducing patterns, a distinct teaching unit."
+        },
+        {
+            "boundary_id": "B29_B30",
+            "decision": "CONTINUE",
+            "reason": "Block 30 continues the discussion on patterns and code examples, staying within the same unit."
+        },
+        {
+            "boundary_id": "B30_B31",
+            "decision": "CONTINUE",
+            "reason": "Both blocks discuss the course structure and inclusion of linked lists, continuing the same teaching unit."
+        },
+        {
+            "boundary_id": "B31_B32",
+            "decision": "CONTINUE",
+            "reason": "Block 32 continues explaining data structure implementation details, staying within the same unit."
+        },
+        {
+            "boundary_id": "B32_B33",
+            "decision": "CONTINUE",
+            "reason": "Block 33 is a direct continuation of the same discussion about stacks and underlying arrays/linked lists."
+        },
+        {
+            "boundary_id": "B33_B34",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 33 discusses stack implementation details, while block 34 shifts to a meta-discussion about consistency and course expectations, indicating a new teaching unit."
+        },
+        {
+            "boundary_id": "B34_B35",
+            "decision": "CONTINUE",
+            "reason": "Both blocks 34 and 35 continue the same consistency-focused discussion, with no new distinct topic introduced."
+        },
+        {
+            "boundary_id": "B35_B36",
+            "decision": "CONTINUE",
+            "reason": "Block 36 remains within the same consistency theme, extending the previous points without introducing a new unit."
+        },
+        {
+            "boundary_id": "B36_B37",
+            "decision": "CONTINUE",
+            "reason": "Both blocks discuss feedback, consistency, and the instructor’s approach to teaching; they are part of the same teaching unit."
+        },
+        {
+            "boundary_id": "B37_B38",
+            "decision": "CONTINUE",
+            "reason": "The transition moves from feedback to scheduling and recording details, still within the same lecture about course structure."
+        },
+        {
+            "boundary_id": "B38_B39",
+            "decision": "CONTINUE",
+            "reason": "The content continues to describe video timing and content structure, remaining within the same teaching unit."
+        },
+        {
+            "boundary_id": "B39_B40",
+            "decision": "CONTINUE",
+            "reason": "Both blocks discuss the structure of the video and how to navigate its sections, continuing the same teaching unit."
+        },
+        {
+            "boundary_id": "B40_B41",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 41 shifts focus to preparation materials (notebook, laptop, accounts), marking a new teaching unit."
+        },
+        {
+            "boundary_id": "B41_B42",
+            "decision": "CONTINUE",
+            "reason": "Block 42 continues the preparation topic by detailing account creation and code execution options."
+        },
+        {
+            "boundary_id": "B42_B43",
+            "decision": "SPLIT_BEFORE",
+            "reason": "Block 43 contains concluding remarks, subscription prompts, and a summary of requirements, which is a distinct teaching unit from the instructional content in block 42."
+        }
+    ]
+}

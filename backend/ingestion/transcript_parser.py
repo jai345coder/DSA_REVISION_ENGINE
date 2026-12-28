@@ -172,12 +172,16 @@ if __name__ == "__main__":
 
     print("Total videos:", len(processed_videos))
 
-    save_processed_videos(processed_videos) 
-    with open("data/processed/processed_transcripts.json",
-          "r", encoding="utf-8") as file:
+    save_processed_videos(processed_videos)
 
-     saved_data = json.load(file)
+    # Read back the saved file to verify it can be loaded cleanly.
+    with open(
+        "data/processed/processed_transcripts.json",
+        "r",
+        encoding="utf-8",
+    ) as file:
+        saved_data = json.load(file)
 
-print("Videos saved:", len(saved_data))
-print("First video:", saved_data[0]["title"])
-print("Last video:", saved_data[-1]["title"])  
+    print("Videos saved:", len(saved_data))
+    print("First video:", saved_data[0]["title"])
+    print("Last video:", saved_data[-1]["title"])
